@@ -2,15 +2,22 @@
 
 > **Một mùa hè. Ba mươi ngày. Ba trái tim.**
 
+[![Play now](https://img.shields.io/badge/%E2%96%B6%20Ch%C6%A1i%20ngay-GitHub%20Pages-2ea44f?style=for-the-badge)](https://anhluong447.github.io/three-season-one-summer/)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+
 Một visual novel / dating sim chạy trực tiếp trên trình duyệt: bạn có **30 ngày** của mùa hè để chọn lấy một trong ba cô gái — hoặc mất tất cả.
 
 Toàn bộ trò chơi nằm gọn trong **một file HTML duy nhất** (`index.html`, ~5.4 MB). Không cần cài đặt, không cần mạng, không cần server — mở là chơi.
 
 ---
 
-## ▶️ Cách chơi
+## ▶️ Chơi ngay
 
-**Cách 1 — tải về máy:**
+### 🎮 [**anhluong447.github.io/three-season-one-summer**](https://anhluong447.github.io/three-season-one-summer/)
+
+Bấm vào là chơi. Không cần tải, không cần cài, không cần mạng sau khi trang đã load.
+
+### Hoặc tải về máy
 
 ```bash
 git clone https://github.com/anhluong447/three-season-one-summer.git
@@ -18,14 +25,6 @@ cd three-season-one-summer
 ```
 
 Rồi mở `index.html` bằng Chrome / Edge / Firefox. Hết.
-
-**Cách 2 — chơi online:** bật GitHub Pages cho repo này (Settings → Pages → Source: `main` / `/root`), sau đó vào:
-
-```
-https://anhluong447.github.io/three-season-one-summer/
-```
-
----
 
 ## 🎮 Điều khiển
 
