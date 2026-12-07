@@ -64,11 +64,11 @@ Phố chính lúc chiều muộn:
 
 ![City](screenshots/13-city-evening.jpg)
 
-### Khung hình không HUD — chỉ còn cảnh vật
+### Toàn cảnh
 
-| Bãi biển | Đền lúc hoàng hôn |
+| Bãi biển, nhìn từ lối vào | Đền Thờ Trên Đồi lúc hoàng hôn |
 | --- | --- |
-| ![Beach clean](screenshots/15-beach-clean.jpg) | ![Shrine clean](screenshots/16-shrine-clean.jpg) |
+| ![Beach](screenshots/15-beach-clean.jpg) | ![Shrine](screenshots/16-shrine-clean.jpg) |
 
 ### Hội thoại & nhân vật
 
