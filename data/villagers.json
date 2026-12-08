@@ -1,0 +1,568 @@
+{
+  "levels": [
+    0,
+    2,
+    5,
+    9
+  ],
+  "levelNames": [
+    "Stranger",
+    "Acquaintance",
+    "Friend",
+    "Close friend"
+  ],
+  "gen": {
+    "likes": [
+      "skewers",
+      "taiyaki"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "You again! Good. The young ones usually flinch when I tell the one about the squid."
+      },
+      {
+        "level": 2,
+        "text": "Sit, sit. Fifty years on that pier and you're the first to ask what the sea sounds like at night. It sounds like someone breathing slowly."
+      },
+      {
+        "level": 3,
+        "text": "My granddaughter stopped visiting. Don't tell anyone I said that. ...Now, the squid story."
+      }
+    ],
+    "favor": {
+      "item": "skewers",
+      "ask": "Haven't had a decent skewer since the pier closed for the season. Bring me one and I'll owe you.",
+      "hint": "Gen wants a skewer.",
+      "done": "Ahh. Salt, smoke, regret. Perfect. Here, take this; it was my lucky coin until it stopped working.",
+      "effects": [
+        "money 25",
+        "stat fitness 1"
+      ]
+    },
+    "gossip": [
+      {
+        "level": 1,
+        "text": "That track girl, Mira? Never says no to a skewer after a run. Not once in three summers.",
+        "effects": [
+          "know mira skewers"
+        ]
+      },
+      {
+        "level": 2,
+        "text": "She hates sympathy. Hates it. Give her a challenge instead and she'll follow you across the island.",
+        "effects": [
+          "know mira get_well_card"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "Take this. Old men don't need lucky charms. Young people with big summers do.",
+      "effects": [
+        "give sports_drink 1",
+        "stat charm 1"
+      ]
+    },
+    "name": "Bác ngư dân Gen"
+  },
+  "hana": {
+    "likes": [
+      "bookmark",
+      "bouquet"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Oh, it's you! I saved the best asters for people who actually look at them."
+      },
+      {
+        "level": 2,
+        "text": "I only started selling flowers because my mother said silence needs something pretty to sit next to."
+      },
+      {
+        "level": 3,
+        "text": "Between us: the hotel girl buys a single aster every Sunday and leaves it on the bench. She thinks nobody sees."
+      }
+    ],
+    "favor": {
+      "item": "paperback",
+      "ask": "I'd love something to read between customers. A used paperback, anything with a happy ending.",
+      "hint": "Hana wants a paperback.",
+      "done": "A happy ending! I'll read it twice. Take a bouquet, I insist.",
+      "effects": [
+        "give bouquet 1"
+      ]
+    },
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Yuki from the library adores pressed-flower bookmarks. She'd never ask, of course.",
+        "effects": [
+          "know yuki bookmark"
+        ]
+      },
+      {
+        "level": 2,
+        "text": "Rin? She'd never say it, but she melts at anything with a little cat on it.",
+        "effects": [
+          "know rin plush_cat"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "A flower for the way you listen. Consider it a standing order.",
+      "effects": [
+        "give bouquet 1",
+        "stat charm 1"
+      ]
+    },
+    "name": "Bé bán hoa Hana"
+  },
+  "taro": {
+    "likes": [
+      "taiyaki",
+      "arcade_tokens"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Hey, I know you! You're the one who talks to everyone. Are you running for mayor?"
+      },
+      {
+        "level": 2,
+        "text": "I follow people sometimes. For science. You walk like someone with a secret."
+      },
+      {
+        "level": 3,
+        "text": "You're my best friend in the whole village. Don't tell Mira, she'd be jealous."
+      }
+    ],
+    "favor": {
+      "item": "arcade_tokens",
+      "ask": "If I had one strip of tokens I could win the grey cat. It's a matter of destiny.",
+      "hint": "Taro wants a token strip.",
+      "done": "DESTINY! Here, I found this behind the arcade. It's yours now.",
+      "effects": [
+        "money 15",
+        "stat intellect 1"
+      ]
+    },
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Rin plays the claw machine when she thinks nobody's looking. She only wins when nobody's looking.",
+        "effects": [
+          "know rin arcade_tokens"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "I made you a medal! It's mostly cardboard.",
+      "effects": [
+        "give arcade_tokens 1",
+        "stat charm 1"
+      ]
+    },
+    "name": "Nhóc Taro"
+  },
+  "sora": {
+    "likes": [
+      "sports_drink",
+      "skewers"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Taiyaki customer number one! The seagulls are number two, and they never pay."
+      },
+      {
+        "level": 2,
+        "text": "The secret is the batter. And patience. And lying to the seagulls."
+      }
+    ],
+    "gossip": [
+      {
+        "level": 2,
+        "text": "Mira buys a taiyaki on rainy days. Says it's 'recovery fuel'. It's comfort food.",
+        "effects": [
+          "know mira sports_drink"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "Free taiyaki, on the house.",
+      "effects": [
+        "give taiyaki 2"
+      ]
+    },
+    "name": "Người bán dạo Sora"
+  },
+  "sunbather": {
+    "likes": [
+      "sports_drink"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Fifth day of my tan. Progress is measured in freckles."
+      },
+      {
+        "level": 2,
+        "text": "Quiet confession: I'm hiding from my inbox."
+      }
+    ],
+    "bond": {
+      "text": "Here, sunscreen advice and a sports drink. Stay hydrated.",
+      "effects": [
+        "give sports_drink 1"
+      ]
+    },
+    "name": "Cô gái tắm nắng"
+  },
+  "ume": {
+    "likes": [
+      "green_tea",
+      "tea_sweets",
+      "premium_tea"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "You hold the cup properly. Good. Most people squeeze it like a stress ball."
+      },
+      {
+        "level": 2,
+        "text": "The girl at the back table reads every spine twice. Once with her eyes, once with her thumb."
+      },
+      {
+        "level": 3,
+        "text": "I never married. Tea is a patient husband."
+      }
+    ],
+    "favor": {
+      "item": "green_tea",
+      "ask": "My sencha ran out and the delivery is late. A tin from the shop would save my afternoon.",
+      "hint": "Madam Ume wants sencha leaves.",
+      "done": "Hm. Fresh. You may sit at the good table now. Take this for your trouble.",
+      "effects": [
+        "money 30",
+        "stat intellect 1"
+      ]
+    },
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Yuki drinks sencha and nothing else. Good taste. Frightening consistency.",
+        "effects": [
+          "know yuki green_tea"
+        ]
+      },
+      {
+        "level": 2,
+        "text": "A fountain pen would not offend her. Loud things would.",
+        "effects": [
+          "know yuki fountain_pen",
+          "know yuki party_horn"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "A gift for a regular. Try not to drink it all in one sitting.",
+      "effects": [
+        "give tea_sweets 1",
+        "stat intellect 1"
+      ]
+    },
+    "name": "Cụ bà Ume"
+  },
+  "pip": {
+    "likes": [
+      "paperback",
+      "bookmark"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Shh— oh, it's you. Okay, you can talk. Quietly."
+      },
+      {
+        "level": 2,
+        "text": "I'm on my fourth reread of the same mystery. The butler did it. The butler always did it."
+      }
+    ],
+    "favor": {
+      "item": "bookmark",
+      "ask": "I keep folding page corners and Yuki gives me a look. A bookmark would save my dignity.",
+      "hint": "Pip wants a bookmark.",
+      "done": "No more dog-ears! Take this, I found it in a returned book.",
+      "effects": [
+        "money 12",
+        "stat intellect 1"
+      ]
+    },
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Yuki hides in the rooftop room at night. Don't say I told you. Bring tea.",
+        "effects": [
+          "know yuki green_tea"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "Borrow my favourite. Return it, or Yuki will find you.",
+      "effects": [
+        "give paperback 1"
+      ]
+    },
+    "name": "Mọt sách Pip"
+  },
+  "oka": {
+    "likes": [
+      "green_tea",
+      "tea_sweets"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Mm. Another quiet one. Sit."
+      },
+      {
+        "level": 2,
+        "text": "Forty years in a bank and I never once relaxed. Tea fixes things. Slowly."
+      }
+    ],
+    "bond": {
+      "text": "Retirement taught me one thing: tip the staff. Here.",
+      "effects": [
+        "money 20"
+      ]
+    },
+    "name": "Thủ thư Oka"
+  },
+  "ota": {
+    "likes": [
+      "premium_tea"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "You are persistent. The young mistress notices persistence. She says she doesn't."
+      },
+      {
+        "level": 2,
+        "text": "She was not always this guarded. She used to laugh at the hotel dinners."
+      }
+    ],
+    "gossip": [
+      {
+        "level": 2,
+        "text": "She is fond of gyokuro. And allergic to flattery. Please remember both.",
+        "effects": [
+          "know rin premium_tea",
+          "know rin praise_card"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "A small kindness from the staff. Do not mention it.",
+      "effects": [
+        "money 25"
+      ]
+    },
+    "name": "Lễ tân Ota"
+  },
+  "bo": {
+    "likes": [
+      "cat_treats"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "You saw the cat? Of course you did. It saw you first."
+      },
+      {
+        "level": 2,
+        "text": "I talk to the roses. They never interrupt."
+      }
+    ],
+    "favor": {
+      "item": "cat_treats",
+      "ask": "The garden cat's been sulking. A bag of fish treats would restore order.",
+      "hint": "Bo wants cat treats.",
+      "done": "The cat has forgiven the world. Take this for your trouble.",
+      "effects": [
+        "money 15",
+        "stat charm 1"
+      ]
+    },
+    "bond": {
+      "text": "Take a bouquet from the garden. The roses insisted.",
+      "effects": [
+        "give bouquet 1"
+      ]
+    },
+    "name": "Bác làm vườn Bo"
+  },
+  "hayashi": {
+    "likes": [
+      "gold_watch",
+      "arcade_tokens"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "A customer who browses and returns. Rare. I like you."
+      },
+      {
+        "level": 2,
+        "text": "Everything has a price, I said. I did not say the price was always money."
+      }
+    ],
+    "bond": {
+      "text": "A discount for an honest face. Take a token strip.",
+      "effects": [
+        "give arcade_tokens 1"
+      ]
+    },
+    "name": "Quản lý Hayashi"
+  },
+  "lan": {
+    "likes": [
+      "sports_drink",
+      "taiyaki"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Hungry? You look hungry. Everyone looks hungry to me, it's an occupational hazard."
+      },
+      {
+        "level": 2,
+        "text": "Mira once ate eleven skewers in a row and then ran a lap. I have never been so proud."
+      }
+    ],
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Mira always orders two and pretends one is for a friend.",
+        "effects": [
+          "know mira skewers"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "On the house. Don't argue.",
+      "effects": [
+        "give skewers 2"
+      ]
+    },
+    "name": "Cô Lan Barista"
+  },
+  "rei": {
+    "likes": [
+      "arcade_tokens",
+      "plush_cat"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Psst. I'm a professional claw machine analyst."
+      },
+      {
+        "level": 2,
+        "text": "The hoodie girl uses a strategy. She counts the pulses. I respect it."
+      }
+    ],
+    "gossip": [
+      {
+        "level": 1,
+        "text": "The grey cat plush? Rin's been eyeing it for two weeks.",
+        "effects": [
+          "know rin plush_cat"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "Free tokens. For research purposes.",
+      "effects": [
+        "give arcade_tokens 1"
+      ]
+    },
+    "name": "Game thủ Rei"
+  },
+  "mina": {
+    "likes": [
+      "bouquet",
+      "tea_sweets"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Darling, a little colour never hurt. Come try the scarf."
+      },
+      {
+        "level": 2,
+        "text": "I dress half this town. They don't know it. It's very satisfying."
+      }
+    ],
+    "gossip": [
+      {
+        "level": 1,
+        "text": "Mira would rather be caught dead than in a skirt. Wristbands, though? Wristbands she'd marry.",
+        "effects": [
+          "know mira wristband"
+        ]
+      }
+    ],
+    "bond": {
+      "text": "A small scarf. Wear it with confidence.",
+      "effects": [
+        "stat charm 2"
+      ]
+    },
+    "name": "Tiểu thư Mina"
+  },
+  "kenji": {
+    "name": "Delivery Boy Kenji",
+    "location": "square",
+    "likes": [
+      "skewers",
+      "sports_drink"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Always running deliveries between the harbor and the square. You hear a lot on the road."
+      }
+    ]
+  },
+  "tanaka": {
+    "name": "Old Scholar Tanaka",
+    "location": "library",
+    "likes": [
+      "tea",
+      "paperback"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "Books preserve what the wind tries to blow away. And people gossip far too much."
+      }
+    ]
+  },
+  "patron": {
+    "name": "Hotel Patron",
+    "location": "hotel",
+    "likes": [
+      "coffee",
+      "dessert"
+    ],
+    "chat": [
+      {
+        "level": 1,
+        "text": "The atmosphere at the Grand Hotel is unmatched. One simply observes the high society drama unfold."
+      }
+    ]
+  }
+}

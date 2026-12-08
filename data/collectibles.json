@@ -1,0 +1,332 @@
+{
+  "sets": {
+    "shells": {
+      "name": "Seashells",
+      "icon": "🐚",
+      "hint": "Beach sand, any time.",
+      "rewards": [
+        {
+          "need": 3,
+          "effects": [
+            "money 30"
+          ],
+          "text": "Sora trades you a few coins for your shells."
+        },
+        {
+          "need": 6,
+          "effects": [
+            "stat fitness 1",
+            "give sports_drink 1"
+          ],
+          "text": "A full set! Sora hands you a cold drink."
+        }
+      ]
+    },
+    "flowers": {
+      "name": "Pressed Flowers",
+      "icon": "🌸",
+      "hint": "Gardens, lawns and quiet corners.",
+      "rewards": [
+        {
+          "need": 3,
+          "effects": [
+            "give bookmark 1"
+          ],
+          "text": "Hana turns your flowers into a bookmark."
+        },
+        {
+          "need": 6,
+          "effects": [
+            "stat charm 1",
+            "give bouquet 1"
+          ],
+          "text": "A full bouquet, bound by Hana."
+        }
+      ]
+    },
+    "postcards": {
+      "name": "Lost Postcards",
+      "icon": "✉️",
+      "hint": "Scraps of the town's memory. One per place.",
+      "rewards": [
+        {
+          "need": 3,
+          "effects": [
+            "know mira wristband",
+            "know yuki bookmark",
+            "know rin plush_cat"
+          ],
+          "text": "The notes hint at what each of them quietly loves."
+        },
+        {
+          "need": 6,
+          "effects": [
+            "stat intellect 1",
+            "money 40"
+          ],
+          "text": "Pieced together, the postcards tell the whole summer."
+        }
+      ]
+    },
+    "stars": {
+      "name": "Night & Rain Finds",
+      "icon": "✨",
+      "hint": "Only at night, or when it rains.",
+      "rewards": [
+        {
+          "need": 3,
+          "effects": [
+            "stat charm 1"
+          ],
+          "text": "Something about the strange nights stays with you."
+        },
+        {
+          "need": 5,
+          "effects": [
+            "money 60",
+            "stat fitness 1",
+            "stat intellect 1"
+          ],
+          "text": "The town rewards the ones who wander at odd hours."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "shell_1",
+      "set": "shells",
+      "name": "Pink Scallop",
+      "desc": "A scallop the colour of a sunrise.",
+      "map": "beach",
+      "x": 9,
+      "y": 10,
+      "icon": "🐚"
+    },
+    {
+      "id": "shell_2",
+      "set": "shells",
+      "name": "Spiral Whelk",
+      "desc": "Hold it to your ear. It mostly says \"snack\".",
+      "map": "beach",
+      "x": 11,
+      "y": 9,
+      "icon": "🐚"
+    },
+    {
+      "id": "shell_3",
+      "set": "shells",
+      "name": "Sand Dollar",
+      "desc": "Perfectly round and impossibly lucky.",
+      "map": "beach",
+      "x": 12,
+      "y": 6,
+      "icon": "🐚"
+    },
+    {
+      "id": "shell_4",
+      "set": "shells",
+      "name": "Moon Snail",
+      "desc": "Smooth, pale and faintly warm.",
+      "map": "beach",
+      "x": 10,
+      "y": 1,
+      "icon": "🐚"
+    },
+    {
+      "id": "shell_5",
+      "set": "shells",
+      "name": "Tiny Conch",
+      "desc": "No bigger than a thumbnail, with a very big attitude.",
+      "map": "beach",
+      "x": 12,
+      "y": 10,
+      "icon": "🐚"
+    },
+    {
+      "id": "shell_6",
+      "set": "shells",
+      "name": "Starlit Cowrie",
+      "desc": "Speckled like a night sky.",
+      "map": "beach",
+      "x": 11,
+      "y": 0,
+      "icon": "🐚"
+    },
+    {
+      "id": "flower_1",
+      "set": "flowers",
+      "name": "Sea-aster",
+      "desc": "The bluest flower in the county, which is not saying much.",
+      "map": "square",
+      "x": 3,
+      "y": 4,
+      "icon": "🌸"
+    },
+    {
+      "id": "flower_2",
+      "set": "flowers",
+      "name": "Wild Daisy",
+      "desc": "Pressed flat, it keeps its smile.",
+      "map": "square",
+      "x": 2,
+      "y": 5,
+      "icon": "🌸"
+    },
+    {
+      "id": "flower_3",
+      "set": "flowers",
+      "name": "Hotel Rose",
+      "desc": "A single stubborn bloom from the garden.",
+      "map": "hotel",
+      "x": 11,
+      "y": 7,
+      "icon": "🌸"
+    },
+    {
+      "id": "flower_4",
+      "set": "flowers",
+      "name": "Lavender Sprig",
+      "desc": "Smells like a library at dusk.",
+      "map": "hotel",
+      "x": 7,
+      "y": 13,
+      "icon": "🌸"
+    },
+    {
+      "id": "flower_5",
+      "set": "flowers",
+      "name": "Clover Charm",
+      "desc": "Four leaves. Probably.",
+      "map": "beach",
+      "x": 15,
+      "y": 17,
+      "icon": "🌸"
+    },
+    {
+      "id": "flower_6",
+      "set": "flowers",
+      "name": "Courtyard Poppy",
+      "desc": "Red as a stop sign, soft as a sigh.",
+      "map": "library",
+      "x": 12,
+      "y": 17,
+      "icon": "🌸"
+    },
+    {
+      "id": "postcard_1",
+      "set": "postcards",
+      "name": "Postcard from Old School",
+      "desc": "A torn postcard: \"Don't forget us.\" The ink is smudged.",
+      "map": "home",
+      "x": 6,
+      "y": 3,
+      "icon": "✉️"
+    },
+    {
+      "id": "postcard_2",
+      "set": "postcards",
+      "name": "Faded Race Bib",
+      "desc": "Number 7, creased from many mornings. A runner left this.",
+      "map": "square",
+      "x": 6,
+      "y": 16,
+      "icon": "✉️"
+    },
+    {
+      "id": "postcard_3",
+      "set": "postcards",
+      "name": "Library Note",
+      "desc": "A folded note: \"Tea at five? —Y\". Never delivered.",
+      "map": "library",
+      "x": 17,
+      "y": 0,
+      "icon": "✉️"
+    },
+    {
+      "id": "postcard_4",
+      "set": "postcards",
+      "name": "Hotel Menu Card",
+      "desc": "A concierge menu with one dish circled twice.",
+      "map": "hotel",
+      "x": 13,
+      "y": 8,
+      "icon": "✉️"
+    },
+    {
+      "id": "postcard_5",
+      "set": "postcards",
+      "name": "Arcade Ticket",
+      "desc": "A prize ticket stuck to the floor. Someone won big and left.",
+      "map": "arcade",
+      "x": 20,
+      "y": 14,
+      "icon": "✉️"
+    },
+    {
+      "id": "postcard_6",
+      "set": "postcards",
+      "name": "Rooftop Sketch",
+      "desc": "A pencil sketch of the town at night. Signed with a star.",
+      "map": "rooftop",
+      "x": 6,
+      "y": 4,
+      "icon": "✉️"
+    },
+    {
+      "id": "star_1",
+      "set": "stars",
+      "name": "Fallen Star Shard",
+      "desc": "Glows faintly. Only appears when the town sleeps.",
+      "map": "rooftop",
+      "x": 6,
+      "y": 2,
+      "icon": "✨",
+      "cond": "slot == night"
+    },
+    {
+      "id": "star_2",
+      "set": "stars",
+      "name": "Moon Pebble",
+      "desc": "Cold, bright and humming softly.",
+      "map": "rooftop",
+      "x": 2,
+      "y": 1,
+      "icon": "✨",
+      "cond": "slot == night"
+    },
+    {
+      "id": "star_3",
+      "set": "stars",
+      "name": "Tide Glass",
+      "desc": "Green glass polished by midnight waves.",
+      "map": "beach",
+      "x": 16,
+      "y": 9,
+      "icon": "✨",
+      "cond": "slot == night"
+    },
+    {
+      "id": "star_4",
+      "set": "stars",
+      "name": "Rain Frog Charm",
+      "desc": "A tiny ceramic frog. It only shows up when it pours.",
+      "map": "hotel",
+      "x": 3,
+      "y": 5,
+      "icon": "✨",
+      "cond": "weather == rain"
+    },
+    {
+      "id": "star_5",
+      "set": "stars",
+      "name": "Puddle Mirror",
+      "desc": "A cracked pocket mirror that reflects the wrong sky.",
+      "map": "square",
+      "x": 6,
+      "y": 2,
+      "icon": "✨",
+      "cond": "weather == rain"
+    }
+  ]
+}

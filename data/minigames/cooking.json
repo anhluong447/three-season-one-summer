@@ -1,0 +1,91 @@
+{
+  "_readme": "Cooking: each step is a sweet-spot bar. Press when the marker is inside the green zone (centre = perfect). Step score: perfect 2, good 1, miss 0. Tier: average >= great = 2, >= ok = 1, else 0. Add recipes freely and reference them with params {\"recipe\":\"id\"}.",
+  "great": 1.35,
+  "ok": 0.7,
+  "recipes": {
+    "bento": {
+      "title": "Bento Box",
+      "icon": "🍱",
+      "steps": [
+        {
+          "label": "Chop the vegetables",
+          "icon": "🔪",
+          "speed": 1,
+          "zone": 0.3
+        },
+        {
+          "label": "Fry the egg",
+          "icon": "🍳",
+          "speed": 1.2,
+          "zone": 0.26
+        },
+        {
+          "label": "Shape the rice",
+          "icon": "🍙",
+          "speed": 1.4,
+          "zone": 0.24
+        },
+        {
+          "label": "Pack the box",
+          "icon": "🍱",
+          "speed": 1.6,
+          "zone": 0.22
+        }
+      ]
+    },
+    "tart": {
+      "title": "Fruit Tart",
+      "icon": "🥧",
+      "steps": [
+        {
+          "label": "Roll out the dough",
+          "icon": "🥖",
+          "speed": 1.1,
+          "zone": 0.28
+        },
+        {
+          "label": "Bake until golden",
+          "icon": "🔥",
+          "speed": 1.5,
+          "zone": 0.2
+        },
+        {
+          "label": "Whip the cream",
+          "icon": "🥄",
+          "speed": 1.3,
+          "zone": 0.26
+        },
+        {
+          "label": "Arrange the fruit",
+          "icon": "🍓",
+          "speed": 1.7,
+          "zone": 0.22
+        }
+      ]
+    },
+    "stew": {
+      "title": "Fisherman's Stew",
+      "icon": "🍲",
+      "steps": [
+        {
+          "label": "Clean the fish",
+          "icon": "🐟",
+          "speed": 1.2,
+          "zone": 0.28
+        },
+        {
+          "label": "Simmer the broth",
+          "icon": "♨️",
+          "speed": 1.4,
+          "zone": 0.24
+        },
+        {
+          "label": "Season to taste",
+          "icon": "🧂",
+          "speed": 1.8,
+          "zone": 0.18
+        }
+      ]
+    }
+  }
+}

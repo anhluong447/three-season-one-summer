@@ -1,0 +1,274 @@
+{
+  "promise_attend_mira_clinic_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "By the quiet coastal clinic near the beach, Mira sits on the wooden bench, an ice pack resting against her knee. Hearing your steps on the gravel, she looks up with an unguarded sigh of relief.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "expr": "sad",
+        "text": "You actually came... The doctor says it's a sprained ligament. No competition for at least three weeks. I thought... I thought I was going to have to walk home alone with this news.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Offer your shoulder and gently walk her home along the beach path.",
+            "next": "d1",
+            "effects": [
+              "promise promise_mira_clinic_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Mira leans gently against your shoulder as the cool evening tide rolls in. 'Thank you, {player}. Having you here makes the distance feel a lot shorter. I won't forget this.'"
+      }
+    }
+  },
+  "promise_attend_mira_dawn_jog_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "The morning mist is just clearing over the beach as the sun crests the horizon. Mira is already stretching in her running shoes, her ponytail swaying in the brisk coastal wind.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Right on time! Let's see if you can keep up with my morning pace all the way to the lighthouse rocks!",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Match her rhythm step-for-step across the glistening morning sand.",
+            "next": "d1",
+            "effects": [
+              "promise promise_mira_dawn_jog_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Catching her breath beside you at the rocks, Mira's face glows in the sunrise. 'Not bad at all! Running beside someone who keeps pace with you... it really feels completely different.'"
+      }
+    }
+  },
+  "promise_attend_yuki_manuscript_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "In the secluded alcove of the library archives, Yuki sits under the soft amber lamp. Beside her is a freshly bound folder of handwritten pages, her fingers nervous on the cover.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "yuki",
+        "expr": "blush",
+        "text": "{player}... you're here. This is chapter four. I've never let anyone outside my family read it... please be honest with me.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Read her chapter carefully, sharing sincere and heartfelt praise.",
+            "next": "d1",
+            "effects": [
+              "promise promise_yuki_manuscript_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Yuki's eyes widen with quiet joy as color returns to her cheeks. 'You understood the metaphor about the sea... Having someone truly listen to my words means the world to me.'"
+      }
+    }
+  },
+  "promise_attend_yuki_lighthouse_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "On the windy balcony of the old lighthouse at night, Yuki holds a small brass flashlight, looking up into the velvet sky studded with thousands of summer stars.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Look... right between Vega and the horizon, that's the constellation Lyra. Ancient sailors believed it carried the songs of lost travelers back home.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Share a warm blanket and stargaze quietly beside her.",
+            "next": "d1",
+            "effects": [
+              "promise promise_yuki_lighthouse_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "yuki",
+        "expr": "blush",
+        "text": "Yuki edges slightly closer against the ocean breeze, her shoulder warm against yours. 'I used to watch the stars alone... but sharing the night like this makes the darkness feel gentle.'"
+      }
+    }
+  },
+  "promise_attend_rin_arcade_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Deep inside the retro arcade, Rin stands in a large dark hoodie, her cap pulled low over her eyes. She is glaring intensely at the glass of the claw machine.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "expr": "blush",
+        "text": "Punctual as promised. Don't look at me like that—I'm 'Rina' today. That Grumpy Cat plush on the top shelf has eluded me five times. Help me guide the claw!",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Time the joystick drop together to hook the plush cleanly.",
+            "next": "d1",
+            "effects": [
+              "promise promise_rin_arcade_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "The chute clicks, and the plush drops! Rin clutches it tightly to her chest, laughing like an ordinary high-school girl. 'We actually got it! Just... keep this our little secret, okay?'"
+      }
+    }
+  },
+  "promise_attend_rin_recital_support_01": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "In the private music salon of the seaside hotel, the grand piano gleams under polished chandeliers. Rin sits at the bench, her posture poised yet fragile.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Everyone wants me to play competitive Chopin... but this is the piece my grandmother played when the summer storms raged. Listen for me, {player}.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Sit in attentive silence, taking in every note of her melody.",
+            "next": "d1",
+            "effects": [
+              "promise promise_rin_recital_support_01 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "rin",
+        "expr": "blush",
+        "text": "As the final chord resonates softly into the quiet room, Rin exhales, a radiant warmth softening her guarded expression. 'You listened to my true voice, not the Hoshizaki name. Thank you.'"
+      }
+    }
+  },
+  "promise_attend_conflict_mira_day14": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "On the sands of the evening beach, Mira sits catching her breath after an intense workout, massaging her hamstring with a grimace.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "You chose to show up for me tonight... With everything going on, knowing you'd be here helped me push through that final sprint.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Help her apply the cold compress and assist with gentle leg stretches.",
+            "next": "d1",
+            "effects": [
+              "promise promise_conflict_mira_day14 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Mira sighs comfortably as the tension in her muscles eases. 'You're really reliable, you know that? Having your support gives me strength.'"
+      }
+    }
+  },
+  "promise_attend_conflict_rin_day14": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "In the secluded garden gazebo of the hotel, Rin sits beside a warm porcelain teapot, looking weary under the pressure of family expectations.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "My mother insisted on a formal dinner with the town council tonight... but I slipped away to keep our word. You came.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Pour the tea and sit quietly by her side, offering an oasis of calm.",
+            "next": "d1",
+            "effects": [
+              "promise promise_conflict_rin_day14 complete"
+            ]
+          }
+        ]
+      },
+      "d1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Rin sips the chamomile tea, her posture easing back against the garden seat. 'Here with you, the heavy expectations of the Hoshizaki family can't reach me. Thank you for being my sanctuary.'"
+      }
+    }
+  }
+}

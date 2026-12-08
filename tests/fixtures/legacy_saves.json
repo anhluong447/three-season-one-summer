@@ -1,0 +1,171 @@
+{
+  "v1_default_newgame": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 1,
+    "slot": 0,
+    "money": 60,
+    "stats": { "charm": 0, "intellect": 0, "fitness": 0 },
+    "affection": { "mira": 70, "yuki": 70, "rin": 70 },
+    "flags": {},
+    "inventory": {},
+    "journal": [],
+    "location": { "map": "home", "x": 5, "y": 6, "dir": "down" }
+  },
+  "v1_met_only": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 3,
+    "slot": 1,
+    "money": 55,
+    "stats": { "charm": 1, "intellect": 0, "fitness": 1 },
+    "affection": { "mira": 75, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_kaito_near": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 7,
+    "slot": 2,
+    "money": 80,
+    "stats": { "charm": 2, "intellect": 1, "fitness": 2 },
+    "affection": { "mira": 80, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "near_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_kaito_rival": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 11,
+    "slot": 2,
+    "money": 90,
+    "stats": { "charm": 3, "intellect": 2, "fitness": 2 },
+    "affection": { "mira": 65, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "near_mira": true,
+      "rival_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_lost_heroine": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 16,
+    "slot": 3,
+    "money": 40,
+    "stats": { "charm": 2, "intellect": 1, "fitness": 1 },
+    "affection": { "mira": 40, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "lost_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_lost_with_aftermath": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 20,
+    "slot": 2,
+    "money": 30,
+    "stats": { "charm": 1, "intellect": 1, "fitness": 1 },
+    "affection": { "mira": 35, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "lost_mira": true,
+      "after_mira": true,
+      "haunt_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_romance_committed": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 22,
+    "slot": 1,
+    "money": 120,
+    "stats": { "charm": 6, "intellect": 4, "fitness": 5 },
+    "affection": { "mira": 95, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "romance_mira": true,
+      "committed": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_romance_uncommitted": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 18,
+    "slot": 2,
+    "money": 70,
+    "stats": { "charm": 4, "intellect": 3, "fitness": 3 },
+    "affection": { "mira": 85, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "romance_mira": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_conflicting_lost_and_romance": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 24,
+    "slot": 3,
+    "money": 50,
+    "stats": { "charm": 3, "intellect": 3, "fitness": 3 },
+    "affection": { "mira": 50, "yuki": 70, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "lost_mira": true,
+      "romance_mira": true,
+      "committed": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_multi_heroine_asymmetric": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": 19,
+    "slot": 1,
+    "money": 110,
+    "stats": { "charm": 5, "intellect": 5, "fitness": 4 },
+    "affection": { "mira": 90, "yuki": 60, "rin": 70 },
+    "flags": {
+      "met_mira": true,
+      "romance_mira": true,
+      "committed": true,
+      "met_yuki": true,
+      "near_yuki": true,
+      "rival_yuki": true
+    },
+    "inventory": {},
+    "journal": []
+  },
+  "v1_corrupted_partial": {
+    "version": 1,
+    "playerName": "Alex",
+    "day": -5,
+    "slot": 12,
+    "money": -250,
+    "stats": { "charm": -3, "intellect": 45, "fitness": "invalid_num" },
+    "affection": { "mira": 70 },
+    "flags": null,
+    "inventory": null,
+    "journal": null
+  }
+}

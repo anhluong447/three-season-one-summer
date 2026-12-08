@@ -1,0 +1,149 @@
+{
+  "rival_warn_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Old clerk Tanaka leans across the library counter: 'That young man, Kaito, was here all afternoon yesterday. He helped Yuki-chan rebind the local folklore manuscripts and listened to her explain the dialect poems without once rushing her. It was nice seeing her smile so comfortably.'",
+        "next": "c",
+        "effects": [
+          "flag warned_rival_yuki"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Yuki usually guards her sanctuary fiercely, yet Kaito has been welcomed inside.",
+        "choices": [
+          {
+            "text": "Visit Yuki sincerely and ask her gently about the folklore manuscripts she was binding.",
+            "next": "c1",
+            "effects": [
+              "rel yuki trust 8",
+              "rel yuki security 8",
+              "rival yuki influence -15",
+              "aff yuki 2"
+            ]
+          },
+          {
+            "text": "Scold Yuki for letting a stranger into her private study corner.",
+            "next": "c2",
+            "effects": [
+              "rel yuki resentment 15",
+              "rel yuki trust -10",
+              "aff yuki -2"
+            ]
+          },
+          {
+            "text": "Say nothing. It's just books.",
+            "next": "c3",
+            "effects": [
+              "rel yuki security -5"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "yuki",
+        "expr": "blush",
+        "text": "You... wanted to hear about the poems? Yuki's eyes brighten with quiet warmth. 'I thought you found old stories boring... It means the world that you asked.'"
+      },
+      "c2": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Yuki flinches, clutching her books against her chest. 'Kaito-san treated my work with respect. You never even glanced at my pages, yet now you accuse me...'"
+      },
+      "c3": {
+        "speaker": "narrator",
+        "text": "You walk past the quiet reading tables. Yuki watches you from behind a tall bookshelf, her eyes dimming."
+      }
+    }
+  },
+  "guard_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Under the warm lantern light by the library entrance, Kaito is handing Yuki a cloth-bound notebook. He speaks in a measured, respectful whisper. Yuki holds the manuscript to her chest, looking fragile and overwhelmed.",
+        "next": "c",
+        "effects": [
+          "unflag near_yuki"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "She loves you, but Kaito is offering the patient understanding she craves.",
+        "choices": [
+          {
+            "text": "Step up quietly: 'Yuki, sorry to intrude. I brought that warm tea you like. If you're ready, let's walk home together—only if you want to.'",
+            "next": "pb",
+            "effects": []
+          },
+          {
+            "text": "Angrily demand to know why Kaito is reading her personal notebook.",
+            "next": "q",
+            "effects": []
+          },
+          {
+            "text": "Stay back in the shadows and slip away.",
+            "next": "r",
+            "effects": []
+          }
+        ]
+      },
+      "pb": {
+        "branch": [
+          {
+            "cond": [
+              "rel.yuki.trust >= 45"
+            ],
+            "next": "p"
+          }
+        ],
+        "else": "pf"
+      },
+      "p": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Yuki's shoulders relax completely, a faint, genuine smile gracing her lips. 'I... I would like that very much. Thank you for the notes, Kaito-san. Good night.' Kaito inclines his head respectfully and steps aside.",
+        "effects": [
+          "rival yuki influence -25",
+          "rel yuki trust 10",
+          "rel yuki security 15",
+          "aff yuki 3"
+        ]
+      },
+      "pf": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Yuki shrinks backward, clutching the pages tightly. 'You... you never asked to read what I write. You only show up with tea when someone else is here to witness it... Please don't patronize me.'",
+        "effects": [
+          "rel yuki resentment 15",
+          "rel yuki trust -15",
+          "rel yuki security -10",
+          "aff yuki -3"
+        ]
+      },
+      "q": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "'Lower your voice!' Yuki whispers fiercely, trembling. 'Why must you make a public spectacle? Kaito-san treated my manuscript with quiet respect, while you shout at me like I committed a crime! Leave me alone!'",
+        "effects": [
+          "rel yuki resentment 25",
+          "rel yuki trust -25",
+          "aff yuki -4",
+          "scar yuki breach_of_privacy"
+        ]
+      },
+      "r": {
+        "speaker": "narrator",
+        "text": "You step back into the shadows and disappear into the night. Yuki looks around the empty street, her gaze hollow. She bows quietly to Kaito, accepting his offer to escort her home.",
+        "effects": [
+          "rel yuki security -20",
+          "rel yuki resentment 15",
+          "rival yuki influence 15",
+          "aff yuki -3"
+        ]
+      }
+    }
+  }
+}

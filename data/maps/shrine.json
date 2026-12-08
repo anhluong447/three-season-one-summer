@@ -1,0 +1,102 @@
+{
+  "id": "shrine",
+  "name": "Hilltop Shrine",
+  "bgm": "bgm_shrine",
+  "indoor": false,
+  "rows": [
+    "tttttttttttttttttttttttt",
+    "ttggggbbbbbbbbbbbbggtttt",
+    "ttggggbbffffffffbbggtttt",
+    "ttggggbbffccccffbbggtttt",
+    "ttggggbbbbdbbbbbbbggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttglggpppoppppplggggtttt",
+    "ttgggggpppppppggggggtttt",
+    "ttgggggpppppppggggggtttt",
+    "ttglgggppppppgglggggtttt",
+    "ttgggggpppppppggggggtttt",
+    "ttgggggpppppppggggggtttt",
+    "ttglgggpppppppgglgggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttglggggpppppggglgggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttggggggpppppgggggggtttt",
+    "ttggggggpppppgggggggtttt",
+    "tttttttppppppppttttttttt"
+  ],
+  "spawns": {
+    "default": [
+      12,
+      18
+    ],
+    "from_riverside": [
+      11,
+      20
+    ]
+  },
+  "anchors": {
+    "shrine": [
+      12,
+      4
+    ],
+    "overlook": [
+      4,
+      18
+    ]
+  },
+  "transitions": [
+    {
+      "x": 7,
+      "y": 21,
+      "w": 8,
+      "h": 1,
+      "to": "riverside",
+      "spawn": "from_shrine"
+    }
+  ],
+  "hotspots": [
+    {
+      "x": 12,
+      "y": 4,
+      "w": 2,
+      "h": 1,
+      "id": "pray",
+      "label": "Shrine Altar",
+      "icon": "pray",
+      "text": "Điện thờ cổ kính dưới bóng râm của rặng anh đào. Tiếng chuông gió leng keng thanh tịnh."
+    },
+    {
+      "x": 16,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "id": "fortune",
+      "label": "Fortune Box",
+      "icon": "star",
+      "text": "Hộp quẻ may mắn Omikuji. Bạn rút được quẻ 'Đại Cát' cho chuyện tình cảm mùa hè này!"
+    },
+    {
+      "x": 4,
+      "y": 18,
+      "w": 2,
+      "h": 1,
+      "id": "scenic_overlook",
+      "label": "Coastal Overlook",
+      "icon": "look",
+      "text": "Từ đỉnh đồi nhìn xuống, toàn bộ thị trấn Shiomi và vịnh biển trải dài đẹp như một bức tranh."
+    },
+    {
+      "id": "sign_riverside",
+      "_k": "shrine.sign_riverside",
+      "x": 12,
+      "y": 19,
+      "w": 1,
+      "h": 1,
+      "label": "Cổng đền: Lối xuống Bờ sông & Thị trấn (Hướng Nam v)"
+    }
+  ],
+  "ambient": []
+}

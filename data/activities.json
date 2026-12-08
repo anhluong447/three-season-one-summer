@@ -1,0 +1,339 @@
+{
+  "run_laps": {
+    "label": "Run laps on the track",
+    "desc": "Fitness +1. Not in the rain.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [
+      "weather != rain"
+    ],
+    "price": 0,
+    "stat": {
+      "fitness": 1
+    },
+    "flavor": [
+      "You run until your lungs burn and your legs forget their own names. Fitness up.",
+      "Lap after lap. The track hums under your shoes. You are definitely getting faster. Probably.",
+      "You race your own shadow around the oval and lose, but only by a little."
+    ]
+  },
+  "swim": {
+    "label": "Swim in the sea",
+    "desc": "Fitness +1. Sunny days only.",
+    "slots": [
+      "morning",
+      "afternoon"
+    ],
+    "cond": [
+      "weather == sunny"
+    ],
+    "price": 0,
+    "stat": {
+      "fitness": 1
+    },
+    "flavor": [
+      "The water is cold, then perfect, then salty in places you did not expect. Fitness up.",
+      "You swim out past the buoy and float, listening to your own heartbeat and the gulls."
+    ]
+  },
+  "read_books": {
+    "label": "Read in the library",
+    "desc": "Intellect +1.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 0,
+    "stat": {
+      "intellect": 1
+    },
+    "flavor": [
+      "You lose a few hours to a thick book on tides. Somehow it is gripping. Intellect up.",
+      "The library smells of dust and rain-soaked paper. You read until the light moves across the table.",
+      "You finally understand chapter three. It feels like winning an argument with yourself."
+    ]
+  },
+  "study_tea": {
+    "label": "Study over a pot of tea",
+    "desc": "Costs 4. Intellect +1.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 4,
+    "stat": {
+      "intellect": 1
+    },
+    "flavor": [
+      "Steam, a notebook, and a pot of barley tea. The afternoon quietly turns into progress. Intellect up.",
+      "You practise the town's old dialect words from a phrasebook. The teahouse owner nods approvingly."
+    ]
+  },
+  "socialize": {
+    "label": "Chat with the townsfolk",
+    "desc": "Charm +1.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 0,
+    "stat": {
+      "charm": 1
+    },
+    "flavor": [
+      "You trade small talk and one terrible joke with half the square. They laugh anyway. Charm up.",
+      "An old man teaches you how to compliment a stranger's cabbages. This is surprisingly useful.",
+      "You practise your smile in a shop window. A passer-by smiles back. It works!"
+    ]
+  },
+  "style_up": {
+    "label": "Try on outfits",
+    "desc": "Costs 8. Charm +1.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 8,
+    "stat": {
+      "charm": 1
+    },
+    "flavor": [
+      "The boutique owner drapes you in three scarves and declares you 'almost presentable'. Charm up.",
+      "You pick a shirt that is not a hoodie. The mirror seems impressed."
+    ]
+  },
+  "beach_stall_job": {
+    "label": "Help at the beach stall",
+    "desc": "Earn 20. Morning or afternoon.",
+    "slots": [
+      "morning",
+      "afternoon"
+    ],
+    "cond": [],
+    "price": 0,
+    "earn": 20,
+    "stat": {},
+    "flavor": [
+      "You flip taiyaki until the batter runs out. The vendor tips you generously. +20.",
+      "Ice, cups, change. Ice, cups, change. A tourist calls you 'young man' and tips extra. +20."
+    ]
+  },
+  "shelve_books": {
+    "label": "Shelve books",
+    "desc": "Earn 15. Morning or afternoon.",
+    "slots": [
+      "morning",
+      "afternoon"
+    ],
+    "cond": [],
+    "price": 0,
+    "earn": 15,
+    "stat": {},
+    "flavor": [
+      "You re-shelve four hundred paperbacks in what you hope is alphabetical order. +15.",
+      "A returned book has someone's pressed flower inside. You put it back exactly where you found it. +15."
+    ]
+  },
+  "tea_waiter": {
+    "label": "Wait tables at the tea house",
+    "desc": "Earn 18. Afternoon or evening.",
+    "slots": [
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 0,
+    "earn": 18,
+    "stat": {},
+    "flavor": [
+      "You carry tea without spilling it on anyone important. Madam Ume gives you a nod and your pay. +18.",
+      "You learn the difference between sencha and genmaicha the hard way. +18."
+    ]
+  },
+  "shop_clerk": {
+    "label": "Work the register at the store",
+    "desc": "Earn 21. Morning or afternoon.",
+    "slots": [
+      "morning",
+      "afternoon"
+    ],
+    "cond": [],
+    "price": 0,
+    "earn": 21,
+    "stat": {},
+    "flavor": [
+      "Mr. Hayashi teaches you the sacred art of bagging eggs without cracking them. +21.",
+      "Nine hours of 'Anything else?' compressed into three. Your cheeks ache. +21."
+    ]
+  },
+  "arcade_attendant": {
+    "label": "Change tokens at the arcade",
+    "desc": "Earn 17. Afternoon or evening.",
+    "slots": [
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 0,
+    "earn": 17,
+    "stat": {},
+    "flavor": [
+      "You hand out tokens, unjam a claw machine, and defend the high-score board from a ten-year-old. +17.",
+      "The arcade owner pays you in cash and one free play. You use it on the claw machine and lose. +17."
+    ]
+  },
+  "fishing": {
+    "label": "Fish off the rocks",
+    "desc": "Mini-game. Catch fish to cook, gift, or sell.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 0,
+    "stat": {},
+    "minigame": {
+      "game": "fishing",
+      "params": {}
+    },
+    "results": {
+      "0": {
+        "text": "Not a single bite. The sea keeps its secrets, and your bait. You go home with a sunburn and a lesson in patience."
+      },
+      "1": {
+        "text": "A modest haul. Enough for a story, and maybe a snack."
+      },
+      "2": {
+        "text": "The bucket is heavy and the gulls are jealous. A passing fisherman buys your spare fish. +10.",
+        "effects": [
+          "money 10"
+        ]
+      }
+    }
+  },
+  "cook_bento": {
+    "label": "Cook a bento",
+    "desc": "Costs 6. Mini-game. Makes a gift-worthy lunch.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 6,
+    "stat": {},
+    "minigame": {
+      "game": "cooking",
+      "params": {
+        "recipe": "bento"
+      }
+    },
+    "results": {
+      "0": {
+        "text": "The rice is a brick and the egg has opinions. You eat it anyway, standing at the counter."
+      },
+      "1": {
+        "text": "A decent bento. A little lopsided, mostly delicious.",
+        "effects": [
+          "give homemade_bento 1"
+        ]
+      },
+      "2": {
+        "text": "Perfect rice, perfect egg, and a sausage octopus with a face. You made two!",
+        "effects": [
+          "give homemade_bento 2",
+          "stat charm 1"
+        ]
+      }
+    }
+  },
+  "cook_tart": {
+    "label": "Bake a fruit tart",
+    "desc": "Costs 9. Mini-game. A sweet gift.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [],
+    "price": 9,
+    "stat": {},
+    "minigame": {
+      "game": "cooking",
+      "params": {
+        "recipe": "tart"
+      }
+    },
+    "results": {
+      "0": {
+        "text": "The crust collapsed and the cream refused to set. You call it 'pudding' and move on."
+      },
+      "1": {
+        "text": "A tart! It leans a little to the left, like a tiny tower of Pisa.",
+        "effects": [
+          "give fruit_tart 1"
+        ]
+      },
+      "2": {
+        "text": "Golden crust, glossy fruit, a dusting of sugar. You almost feel bad about giving it away.",
+        "effects": [
+          "give fruit_tart 2",
+          "stat intellect 1"
+        ]
+      }
+    }
+  },
+  "cook_stew": {
+    "label": "Cook fisherman's stew",
+    "desc": "Needs a Silver Minnow. Mini-game. A hearty gift.",
+    "slots": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cond": [
+      "item.fish_minnow >= 1"
+    ],
+    "price": 3,
+    "consume": {
+      "fish_minnow": 1
+    },
+    "stat": {},
+    "minigame": {
+      "game": "cooking",
+      "params": {
+        "recipe": "stew"
+      }
+    },
+    "results": {
+      "0": {
+        "text": "The stew tastes like the sea in a bad mood. The cat next door sniffs it and leaves."
+      },
+      "1": {
+        "text": "A warm, salty, honest stew.",
+        "effects": [
+          "give fisher_stew 1"
+        ]
+      },
+      "2": {
+        "text": "The kind of stew people write letters about. You fill two jars.",
+        "effects": [
+          "give fisher_stew 2",
+          "stat fitness 1"
+        ]
+      }
+    }
+  }
+}

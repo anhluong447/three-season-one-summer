@@ -1,0 +1,1671 @@
+{
+  "yuki_first_meeting": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "fm1",
+    "nodes": {
+      "fm1": {
+        "speaker": "narrator",
+        "text": "The library door has a bell, and the bell has exactly one thin note. Inside, it smells of paper, dust and, faintly, the sea.",
+        "next": "fm2"
+      },
+      "fm2": {
+        "branch": [
+          {
+            "cond": [
+              "weather == rain"
+            ],
+            "next": "fm2r"
+          }
+        ],
+        "else": "fm3"
+      },
+      "fm2r": {
+        "speaker": "narrator",
+        "text": "Rain taps the tall windows in no particular hurry. Behind the desk a girl glances at the weather, then at you, and almost smiles. Almost.",
+        "next": "fm3"
+      },
+      "fm3": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "...Welcome. Quietly, if you can. The shelves are light sleepers, and I'm the one who has to calm them down.",
+        "next": "fmc1"
+      },
+      "fmc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "(Whisper) Sorry. I'm new in town. I'll be quiet as a bookmark.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "fm4"
+          },
+          {
+            "text": "Hi! WOW, this place is HUGE! Do you have comics?!",
+            "effects": [
+              "tag yuki loud 2"
+            ],
+            "next": "fm3l"
+          },
+          {
+            "text": "Good afternoon. I'd like to ask about a library card, please.",
+            "effects": [
+              "tag yuki formal 2"
+            ],
+            "next": "fm4"
+          }
+        ],
+        "text": "How do you answer?"
+      },
+      "fm3l": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "...Inside voice. Please. A dictionary just fell off its shelf out of embarrassment.",
+        "next": "fm3l2"
+      },
+      "fm3l2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Try again. Gently. I have all day. Literally. I live in the building's mood.",
+        "next": "fmc1b"
+      },
+      "fmc1b": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "(Whisper) Better?",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "fm4"
+          },
+          {
+            "text": "(Stage whisper, still way too loud) SORRY!!",
+            "effects": [
+              "tag yuki loud 1"
+            ],
+            "next": "fm3l3"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 1",
+              "aff yuki 2"
+            ],
+            "next": "fm4",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ]
+      },
+      "fm3l3": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...The cat on the windowsill just left. She has been here nine years. She has never left.",
+        "next": "fm4"
+      },
+      "fm4": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "A transfer student. In summer. That is either brave or a clerical error.",
+        "next": "fm5"
+      },
+      "fm5": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Library card. Name, address, and one book you're embarrassed to like. Take your time. ...Not too much time.",
+        "next": "fmc2"
+      },
+      "fmc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "A cookbook. I can't cook. I just like the pictures.",
+            "effects": [
+              "tag yuki honest 2"
+            ],
+            "next": "fm6a"
+          },
+          {
+            "text": "Something impressive. Obviously, the giant whale book.",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "fm6b"
+          },
+          {
+            "text": "Could you hurry it up? I have a lot of town to see today.",
+            "effects": [
+              "aff yuki -2"
+            ],
+            "next": "fm6c"
+          }
+        ],
+        "text": "The form has one blank left."
+      },
+      "fm6a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Honest. ...Good. A cookbook is a recipe for a story you get to eat. I'll write it down. Quietly.",
+        "next": "fm7"
+      },
+      "fm6b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Nobody has finished that whale book. Not the whale, not the editor. Don't lie to me. I keep records.",
+        "next": "fm6b2"
+      },
+      "fm6b2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...I'll put 'Ambitious.' It's a kind word for it.",
+        "next": "fm7"
+      },
+      "fm6c": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Hurry. A word for people who have not yet looked at where they are.",
+        "next": "fmc3"
+      },
+      "fmc3": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "You're right. Sorry. I'll wait.",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "fm6c2"
+          },
+          {
+            "text": "Fast is fine, it's only a card!",
+            "effects": [
+              "tag yuki loud 1"
+            ],
+            "next": "fm6c3"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 1",
+              "aff yuki 2"
+            ],
+            "next": "fm6c2",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ]
+      },
+      "fm6c2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "...Thank you. A card made fast is a card made badly. This one will be made correctly.",
+        "next": "fm7"
+      },
+      "fm6c3": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Only a card. Only a book. Only a sea. Someone said 'only' and a lot of things were lost. Sit. Wait.",
+        "next": "fm7"
+      },
+      "fm7": {
+        "speaker": "narrator",
+        "text": "She stamps the card with a small, deliberate thump, like a judge with very tiny cases.",
+        "next": "fm8"
+      },
+      "fm8": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "There. Three rules. One: voices low. Two: no food near the encyclopedias. Three: return books before the sea rises.",
+        "next": "fmc4"
+      },
+      "fmc4": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "What happens when the sea rises?",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "fm9a"
+          },
+          {
+            "text": "Is rule three a joke?",
+            "effects": [
+              "tag yuki honest 1"
+            ],
+            "next": "fm9b"
+          },
+          {
+            "text": "I'll follow all three. Two, at least. Three, probably.",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "fm9c"
+          }
+        ]
+      },
+      "fm9a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Then the books float. Which is why they're shelved above the second line. ...That's a joke. I think. The line is real.",
+        "next": "fm10"
+      },
+      "fm9b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Yes. Deadpan is just humor with good posture. Most people miss it. I'm used to that.",
+        "next": "fm10"
+      },
+      "fm9c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "'Probably.' A bold word for someone holding a card I could revoke. I'll allow it.",
+        "next": "fm10"
+      },
+      "fm10": {
+        "branch": [
+          {
+            "cond": [
+              "weather == rain"
+            ],
+            "next": "fm10r"
+          }
+        ],
+        "else": "fm10d"
+      },
+      "fm10r": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "It's still raining. You can stay, if you want. The tea table is warm, and nobody there will ask you to speak.",
+        "next": "fm11"
+      },
+      "fm10d": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Come back on a rainy afternoon, if you can. The library is at its best when the weather is wrong.",
+        "next": "fm11"
+      },
+      "fm11": {
+        "speaker": "narrator",
+        "text": "You leave with a card, three rules, and the odd sensation of having been politely evaluated by a lighthouse.",
+        "effects": [
+          "flag met_yuki",
+          "aff yuki 5"
+        ]
+      }
+    }
+  },
+  "yuki_e1": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Ah. You. Please sit. I have been meaning to test something, and you have the face of a volunteer.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "The quiet rule. Ten minutes, no speaking, no sighing, no theatrical page turning. Fail, and you reshelve the returns cart.",
+        "next": "ac1"
+      },
+      "ac1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Ten minutes. Easy. I am a statue.",
+            "effects": [
+              "tag yuki challenge 1"
+            ],
+            "next": "a3"
+          },
+          {
+            "text": "Can we start with five? I'm very out of practice.",
+            "effects": [
+              "tag yuki honest 1"
+            ],
+            "next": "a3b"
+          },
+          {
+            "text": "Why would I need to prove I can be silent?",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "a3c"
+          }
+        ],
+        "text": "The test?"
+      },
+      "a3": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Confidence. We'll see how long it lasts. I am timing with the big clock, which is slow. It helps nobody.",
+        "next": "a4"
+      },
+      "a3b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Five. Fine. Then ten. Honesty gets a discount, but only once.",
+        "next": "a4"
+      },
+      "a3c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Because most people can't. And the ones who can... are worth sitting next to. I'm not being sentimental. It's data.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "narrator",
+        "text": "Silence settles over the reading room like dust, if dust were polite. She slides a slip of paper across the desk.",
+        "next": "a5"
+      },
+      "a5": {
+        "speaker": "narrator",
+        "text": "Note, in tidy script: 'You are breathing loudly. Please do not.'",
+        "next": "ac2"
+      },
+      "ac2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "'Define loudly.' (Underline it twice.)",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "a6a"
+          },
+          {
+            "text": "Draw a small ghost that is holding its breath.",
+            "effects": [
+              "tag yuki kind 1"
+            ],
+            "next": "a6b"
+          },
+          {
+            "text": "'Is this a test, or are you jealous of my lungs?'",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "a6c"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki nerdy 1",
+              "aff yuki 2"
+            ],
+            "next": "a6a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "You write back."
+      },
+      "a6a": {
+        "speaker": "narrator",
+        "text": "Her reply arrives quickly: 'Loudly: audible past the third shelf. See also: you.' A tiny star is drawn beside the word 'you'.",
+        "next": "a7"
+      },
+      "a6b": {
+        "speaker": "narrator",
+        "text": "She studies the ghost for a long time. Under it she writes: 'Better than most librarians' ghosts. Needs a hat.' You draw a hat.",
+        "next": "a7"
+      },
+      "a6c": {
+        "speaker": "narrator",
+        "text": "'Jealous of your lungs. I only have the one pair and they are mostly used for sighing at returns.' She does not look at you. Her ears do.",
+        "next": "a7"
+      },
+      "a7": {
+        "speaker": "narrator",
+        "text": "Note, again: 'Rule one of the library: a book is a door. Rule two: you may not slam doors.' Her handwriting is unreasonably elegant.",
+        "next": "a8"
+      },
+      "a8": {
+        "speaker": "narrator",
+        "text": "Another note: 'I keep lists. Of books people return damaged. It is a tiny, petty ledger. You are not in it. Yet.'",
+        "next": "ac3"
+      },
+      "ac3": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "'Why do you keep a ledger?' (Silently, with eyebrows.)",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "a9a"
+          },
+          {
+            "text": "Write: 'Add me. I want to be on the list.'",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "a9b"
+          },
+          {
+            "text": "Say nothing. Just slide the note back with a nod.",
+            "effects": [
+              "tag yuki formal 1"
+            ],
+            "next": "a9c"
+          }
+        ],
+        "text": "A last note, then silence."
+      },
+      "a9a": {
+        "speaker": "narrator",
+        "text": "She lifts the paper, reads it, then folds it into a very small square. 'Because someone has to remember,' she mouths. It almost sounds like her.",
+        "next": "a10"
+      },
+      "a9b": {
+        "speaker": "narrator",
+        "text": "She frowns, then writes: 'Misbehave on purpose and I will consider it.' Underneath, tiny: 'Please do not misbehave.'",
+        "next": "a10"
+      },
+      "a9c": {
+        "speaker": "narrator",
+        "text": "She nods back, with the dignity of two people closing a treaty in absolute silence.",
+        "next": "a10"
+      },
+      "a10": {
+        "speaker": "narrator",
+        "text": "Then, near the end of the ten minutes: a thump from the returns slot. A gull, or a very large book. Your heart jumps. Her eyes meet yours.",
+        "next": "ac4"
+      },
+      "ac4": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "(Stay silent. Mouth 'bless you' to the slot.)",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "a11a"
+          },
+          {
+            "text": "Whoa! What was THAT?!",
+            "effects": [
+              "tag yuki loud 2"
+            ],
+            "next": "a11b"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 2",
+              "aff yuki 2"
+            ],
+            "next": "a11a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "Don't make a sound."
+      },
+      "a11a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Ten minutes, nearly. You passed. I am surprised, and I am rarely surprised. It's a feeling I'm filing.",
+        "next": "a12"
+      },
+      "a11b": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...Nine minutes, forty seconds. So close. And so loud. I'll count it as a pass anyway. A limping pass.",
+        "next": "a12"
+      },
+      "a12": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I will say this once, in a normal voice. Most people hate silence. It makes them itch. You sat in it like a chair.",
+        "next": "a13"
+      },
+      "a13": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Take this. A card stamp: 'Quiet Reader'. I made it years ago, for nobody. Now it has a use.",
+        "next": "a14"
+      },
+      "a14": {
+        "speaker": "narrator",
+        "text": "She stamps the back of your hand. A tiny, perfect rectangle of ink. It doesn't wash off for two days.",
+        "effects": [
+          "flag yuki_e1_done",
+          "aff yuki 6"
+        ]
+      }
+    }
+  },
+  "yuki_e2": {
+    "heroine": "yuki",
+    "bg": "tea_house",
+    "start": "b1",
+    "nodes": {
+      "b1": {
+        "speaker": "narrator",
+        "text": "The back table. A kettle, two cups, the smell of grass after rain. Yuki sets down a plate of rice crackers as though they were evidence.",
+        "next": "b2"
+      },
+      "b2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Sit, {nick}. Tea is a ceremony, and a ceremony needs witnesses. Otherwise it's only hot water with opinions.",
+        "next": "b3"
+      },
+      "b3": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Sencha. Eighty degrees. Not boiling. Boiling is aggression. You will remember that, and never repeat it to anyone.",
+        "next": "b4"
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "You hand over the paperback you borrowed last week. A bookmark slips out. So does something else: a pencil note in the margin.",
+        "next": "bc1"
+      },
+      "bc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Read one aloud. 'The keeper counts waves, not days. Days are for people with calendars.'",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "b5a"
+          },
+          {
+            "text": "'Hold on. This handwriting matches your library card.'",
+            "effects": [
+              "tag yuki honest 1",
+              "tag yuki tease 1"
+            ],
+            "next": "b5b"
+          },
+          {
+            "text": "Say nothing. Put the book down and pour more tea.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "b5c"
+          }
+        ],
+        "text": "You notice pencil in the margins. Tiny, neat, everywhere."
+      },
+      "b5a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Someone was in a mood, apparently. Not me. I have no idea whose pencil that is.",
+        "next": "b6"
+      },
+      "b5b": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Handwriting is a coincidence. There is only so much a person can do with the alphabet. Drink your tea.",
+        "next": "b6"
+      },
+      "b5c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...You didn't ask. Thank you. I have just realized that I was holding my breath. Which is hypocritical of me, in here.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "There is more in the margins. A line about a keeper named Ono, a lamp that needs trimming, and a sea that never writes back.",
+        "next": "bc2"
+      },
+      "bc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Whoever wrote this has excellent taste in lighthouses.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "b7a"
+          },
+          {
+            "text": "[Intellect 3] The pencil notes follow the plot, not the book. Someone is writing their own story over it.",
+            "cond": [
+              "stat.intellect >= 3"
+            ],
+            "lockedHint": "Needs Intellect 3",
+            "next": "b7b"
+          },
+          {
+            "text": "Okay, I give up, whose pencil is it? Say it, say it, say it.",
+            "effects": [
+              "tag yuki loud 1",
+              "tag yuki challenge 1"
+            ],
+            "next": "b7c"
+          }
+        ],
+        "text": "What do you say?"
+      },
+      "b7a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...They do. I mean, so I hear. A lot of people have written lighthouses. It's a popular hobby among librarians. Unreported.",
+        "next": "b8"
+      },
+      "b7b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...That is a very sharp observation. Hmm. Please never use it to examine me directly. Over tea. Anytime else is fine.",
+        "next": "b8",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "b7c": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Not 'say it three times.' A name isn't a prize at a fair. Let it come when it comes. ...Or doesn't.",
+        "next": "b8"
+      },
+      "b8": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "The tea is cooling. Rule four, invented just now: a cup of tea outranks any interrogation.",
+        "next": "b9"
+      },
+      "b9": {
+        "speaker": "narrator",
+        "text": "She refills your cup. Her handwriting on the sugar tin label matches the one in the margins exactly. You do not mention it. It sits between you both, kindly, like a sleeping cat.",
+        "effects": [
+          "flag yuki_e2_done",
+          "aff yuki 6"
+        ]
+      }
+    }
+  },
+  "yuki_e3": {
+    "heroine": "yuki",
+    "bg": "rooftop_night",
+    "start": "c1",
+    "nodes": {
+      "c1": {
+        "speaker": "narrator",
+        "text": "The rooftop at night: a bench, a telescope under a canvas hood, and more stars than seems fair. Yuki is wrapped in a cardigan, looking up.",
+        "next": "c2"
+      },
+      "c2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Mr. {player}. You found my second library. It has no roof, and the ceiling is in excellent condition.",
+        "next": "c3"
+      },
+      "c3": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "I come here when the shelves get too crowded with my own thoughts. The sea is a very good listener. It never interrupts.",
+        "next": "cc1"
+      },
+      "cc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Point out the Summer Triangle. Vega, Deneb, Altair.",
+            "effects": [
+              "tag yuki nerdy 2"
+            ],
+            "next": "c4a"
+          },
+          {
+            "text": "Say nothing. Just look up with her.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "c4b"
+          },
+          {
+            "text": "Ask loudly: 'Which star is the biggest? Ooh, can I name one?'",
+            "effects": [
+              "tag yuki loud 1"
+            ],
+            "next": "c4c"
+          }
+        ],
+        "text": "You sit at the other end of the bench."
+      },
+      "c4a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Vega, Deneb, Altair. An old story says they're lovers kept apart by a river of stars. I always found that a design flaw.",
+        "next": "c5"
+      },
+      "c4b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Thank you. Most people fill silence like it's a gap in a wall. You just let the wall be.",
+        "next": "c5"
+      },
+      "c4c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "The biggest star is the one that's not talking. Sorry. That was... unkind. Quietly, please. They're easier to hear.",
+        "next": "c5"
+      },
+      "c5": {
+        "speaker": "narrator",
+        "text": "A satellite drifts past, small and blinking. For a while neither of you speaks. The roof hums with a soft, salt wind.",
+        "next": "c6"
+      },
+      "c6": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I'm going to say something, and you must not react. If you react, I'll stop. Please keep your face still.",
+        "next": "c7"
+      },
+      "c7": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...I write. Not lists. Not book reports. Something long. I won't say what. I don't know why I told you.",
+        "next": "cc2"
+      },
+      "cc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "That's wonderful! What's it about? Can I read it?",
+            "effects": [
+              "tag yuki loud 1",
+              "aff yuki -2"
+            ],
+            "next": "c8push"
+          },
+          {
+            "text": "Okay. Whenever you want to share it. Or never.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "c8good"
+          },
+          {
+            "text": "[Intellect 4] 'Keepers of light. Counting waves. I think I might know the genre.'",
+            "cond": [
+              "stat.intellect >= 4"
+            ],
+            "lockedHint": "Needs Intellect 4",
+            "next": "c8smart"
+          },
+          {
+            "text": "Thank you for telling me. I'll keep it safe.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "c8good"
+          }
+        ],
+        "text": "She is staring very hard at Altair."
+      },
+      "c8push": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...I said you must not react. That was a reaction. A cheerful one, which is the worst kind. It chases you down.",
+        "next": "c9push"
+      },
+      "c9push": {
+        "speaker": "narrator",
+        "text": "She pulls the cardigan closer, as though it could hide the whole sky. The wind ruffles the pages of nothing.",
+        "next": "cc3"
+      },
+      "cc3": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "I'm sorry. That was too much. You don't have to say anything more.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "c10"
+          },
+          {
+            "text": "Sit quietly beside her until the moment passes.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "c10"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 2",
+              "aff yuki 2"
+            ],
+            "next": "c10",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "What now?"
+      },
+      "c8good": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...That is the right answer. It's rare. I'd like to say you win something, but we have no prizes. Only tea.",
+        "next": "c10",
+        "effects": [
+          "flag knows_novel"
+        ]
+      },
+      "c8smart": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Lighthouses. Hmm. You did read the margins. I should have burned the pencil. Don't tell anyone, please.",
+        "next": "c10",
+        "effects": [
+          "flag knows_novel",
+          "aff yuki 2"
+        ]
+      },
+      "c10": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "It's about someone who tends a light that nobody sees. I'm afraid... that someone will read it and find the keeper is me.",
+        "next": "c11"
+      },
+      "c11": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Not tonight. I am not ready. But I think, maybe, I'd like you to be the first one to ask. When it's time.",
+        "next": "c12",
+        "effects": [
+          "flag knows_novel"
+        ]
+      },
+      "c12": {
+        "speaker": "narrator",
+        "text": "The sea breathes below. A lighthouse, a real one far away, turns its thin beam across the water, and for once you are both quiet in exactly the same way.",
+        "effects": [
+          "aff yuki 7"
+        ]
+      }
+    },
+    "cond": [
+      "loc == rooftop"
+    ]
+  },
+  "yuki_e4": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "d1",
+    "nodes": {
+      "d1": {
+        "speaker": "narrator",
+        "text": "After closing. One lamp over the desk. The CLOSED sign is turned, the shelves loom in a friendly kind of dark, and rain, if there is any, is being very tactful.",
+        "next": "d2"
+      },
+      "d2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "{nick}. I locked the door. It's not a trap. It's a... precaution. Against interruptions. Against courage leaking out.",
+        "next": "d3"
+      },
+      "d3": {
+        "speaker": "narrator",
+        "text": "She sets a thick stack of paper on the desk, tied with plain string. The title page reads, in tiny capital letters: THE KEEPER OF THE LATE LIGHT.",
+        "next": "d4"
+      },
+      "d4": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Four hundred pages. Pencil first, ink later. You may read the first chapters. Here. Where I can see you. Where I can... not see you.",
+        "next": "d5"
+      },
+      "d5": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "One condition. The book references other books. Old ones, public ones. If you don't know them, you won't miss much. But I'd like to know if you do.",
+        "next": "dq"
+      },
+      "dq": {
+        "minigame": "quiz",
+        "params": {
+          "rounds": 4
+        },
+        "next": {
+          "0": "dr0",
+          "1": "dr1",
+          "2": "dr2"
+        }
+      },
+      "dr0": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "You missed the references. And yet... you stayed. I think I like that more than if you'd guessed. Hold on. Let me explain them.",
+        "next": "dr0b",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "dr0b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "This one is the whale. This is the rabbit hole. This is a sea-monster that only appears in sad sentences. Read on. The references are decoration.",
+        "next": "d6"
+      },
+      "dr1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Some right, some wrong. Which means you were actually thinking, not performing. I'll take thinking over a perfect score.",
+        "next": "d6",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "dr2": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...All of them. I wrote half of those as a trap for myself. You walked right over it. I'm... delighted. Do not tell anyone I said 'delighted'.",
+        "next": "d6",
+        "effects": [
+          "aff yuki 4",
+          "stat intellect 1"
+        ]
+      },
+      "d6": {
+        "speaker": "narrator",
+        "text": "You read. Chapter one: the keeper, Ono, tends a lamp in a harbor that has long forgotten her. Chapter two: a letter arrives that she cannot open. Chapter three: she opens it.",
+        "next": "d7"
+      },
+      "d7": {
+        "speaker": "narrator",
+        "text": "It is funny in places and so lonely in others that you pause to look at the lamp. Across the desk, Yuki is pretending to shelve something already shelved.",
+        "next": "d8"
+      },
+      "d8": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Please say something. Anything. A weather report. 'Mostly sunny.' Something that doesn't weigh anything.",
+        "next": "dc1"
+      },
+      "dc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "It's good. Really good. The line about the lamp that 'forgets nothing but its own hours' stuck with me.",
+            "effects": [
+              "tag yuki honest 2",
+              "tag yuki kind 1"
+            ],
+            "next": "d9a"
+          },
+          {
+            "text": "Chapter three drags a little. The letter scene needs a faster hand. But the voice is yours. It's wonderful.",
+            "effects": [
+              "tag yuki honest 3"
+            ],
+            "next": "d9b"
+          },
+          {
+            "text": "It's amazing! You're a genius! Best book ever!",
+            "effects": [
+              "tag yuki flattery 2",
+              "aff yuki 1"
+            ],
+            "next": "d9c"
+          },
+          {
+            "text": "I don't want to say anything yet. I want to keep reading.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "d9d"
+          }
+        ],
+        "text": "What do you say about the book?"
+      },
+      "d9a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "That line... I rewrote it nine times. Eight versions are in a drawer. The ninth is the one you picked. That is not a coincidence. It is a... miracle.",
+        "next": "d10"
+      },
+      "d9b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...You said 'drags.' Out loud. In my library. Fine. You're right. I know. I knew. It stung for exactly one second and then it felt like air.",
+        "next": "d10"
+      },
+      "d9c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "...Thank you. A lot of exclamation marks. I'll keep them. In a drawer, beside the paper clips I don't like. I'd like you to read it again, slowly.",
+        "next": "d10"
+      },
+      "d9d": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Keep reading. Take it home. Take a week. The best response I've ever had to a book is 'let me keep going'.",
+        "next": "d10"
+      },
+      "d10": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I don't know what happens to someone like me when someone reads their words and doesn't flinch. I think... I should sit down. I am sitting.",
+        "next": "d11"
+      },
+      "d11": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Thank you, {nick}. For reading without shouting. For not asking if it's autobiographical. It is. A bit. Mostly in the lamp.",
+        "next": "d12"
+      },
+      "d12": {
+        "speaker": "narrator",
+        "text": "She pushes the manuscript toward you, gently, as if you could break it, or it could break you. 'Bring it back when you reach the ending. I haven't decided it yet.'",
+        "effects": [
+          "flag yuki_arc_done",
+          "aff yuki 8",
+          "give manuscript_draft 1",
+          "memory record memory_yuki_reading",
+          "rel yuki trust 15",
+          "rel yuki security 15",
+          "promise promise_yuki_manuscript_01 offer"
+        ]
+      }
+    }
+  },
+  "yuki_confession": {
+    "heroine": "yuki",
+    "bg": "rooftop_night",
+    "start": "k1",
+    "nodes": {
+      "k1": {
+        "speaker": "narrator",
+        "text": "Yuki is at the back table, a pot of tea gone lukewarm and a pencil forgotten behind her ear. She looks up as you approach, then at your hands, then at your face.",
+        "next": "k2"
+      },
+      "k2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...You have the face of someone carrying something that won't fit in a normal sentence. Sit. Quietly. I'm listening.",
+        "next": "kc1"
+      },
+      "kc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "I don't have a speech. I just wanted to sit with you, and tell you, quietly, that I like you. A lot.",
+            "effects": [
+              "flag yuki_conf_1"
+            ],
+            "next": "k3"
+          },
+          {
+            "text": "Meet me at the festival stage tomorrow! I'll shout it for everyone to hear!",
+            "next": "kf1"
+          },
+          {
+            "text": "Okay. So. Feelings. Yours, mine, and the answer is yes, right? Say it now.",
+            "next": "kf2"
+          }
+        ],
+        "text": "How do you begin?"
+      },
+      "k3": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...You didn't make it loud. You didn't make it a performance. I'm... very glad. I'd like to be braver than this, but I'm also warm.",
+        "next": "k4"
+      },
+      "k4": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "There's a thing, though. When you read the book... you saw the keeper. All of her. What if you like the writer less than the writing?",
+        "next": "kc2"
+      },
+      "kc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "I've read the worst sentences. I'm still here. And I'd like to read the ending when you write it. No rush.",
+            "effects": [
+              "flag yuki_conf_2"
+            ],
+            "next": "ks1"
+          },
+          {
+            "text": "There's nothing to fear! You're perfect, honestly. Perfect people have nothing to worry about.",
+            "next": "kf3"
+          },
+          {
+            "text": "Then let me read all of it right now, every page, until you feel better.",
+            "next": "kf4"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "flag yuki_conf_2",
+              "aff yuki 2"
+            ],
+            "next": "ks1",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "She won't look at you."
+      },
+      "ks1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...No rush. Those two words. I've had two thousand pages of rush from the world. Thank you for not adding one.",
+        "next": "ks2"
+      },
+      "ks2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Then... I like you too. I like you in the way I like rainy afternoons and a clean first page. Which is more than it sounds.",
+        "next": "ks3"
+      },
+      "ks3": {
+        "speaker": "narrator",
+        "text": "She reaches across the table, hesitates, and then takes your hand. It's small and cool and ink-stained. The tea on the table sighs and goes cold, content.",
+        "next": "ks4"
+      },
+      "ks4": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Stay a minute. I'll turn the lamp down. ...No. Don't say anything. This silence is the good kind. I'm marking it.",
+        "next": "ks5"
+      },
+      "ks5": {
+        "speaker": "narrator",
+        "text": "The lamp dims. Outside, the sea keeps its slow time. For a while there is only the warmth of her hand, and the soft thump of the clock, which is, as always, slightly wrong.",
+        "effects": [
+          "flag romance_yuki",
+          "flag committed",
+          "aff yuki 8",
+          "relstate yuki dating",
+          "rel yuki trust 30",
+          "rel yuki security 30"
+        ]
+      },
+      "kf1": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...The festival. The stage. The crowd. All of those together, in one sentence, as a gift. ...I need more time, {nick}.",
+        "next": "kfend"
+      },
+      "kf2": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...Say it now. As if it were a book returned late. I need more time. Please. I'm not saying never.",
+        "next": "kfend"
+      },
+      "kf3": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...Perfect people. I'm not one. And that sentence made me smaller, in a room I was trying to be larger in. I need more time.",
+        "next": "kfend"
+      },
+      "kf4": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Every page. Right now. ...No. I can't. I'm sorry. It's my fault, and also yours, a bit. I need more time.",
+        "next": "kfend"
+      },
+      "kfend": {
+        "speaker": "narrator",
+        "text": "She picks up her pencil and doesn't write anything with it. 'Come back when the rain's in a gentler mood,' she says at last. It is not a no.",
+        "effects": [
+          "aff yuki -3"
+        ]
+      }
+    }
+  },
+  "yuki_festival": {
+    "heroine": "yuki",
+    "bg": "festival_night",
+    "start": "f1",
+    "nodes": {
+      "f1": {
+        "speaker": "narrator",
+        "text": "Lanterns, drums, three hundred voices at once. Yuki is beside you, holding the edge of your sleeve with two fingers, as one holds a loose page.",
+        "next": "f2"
+      },
+      "f2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I'm fine. This is fine. It's only a sea of noise with lanterns on it. I have read worse. ...I have not read worse.",
+        "next": "fc1"
+      },
+      "fc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Lead her through the crowd, step by step, with a steady hand near her sleeve.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "f3a"
+          },
+          {
+            "text": "Say 'Let's find a quiet corner. I saw one behind the shaved-ice stall.'",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "f3b"
+          },
+          {
+            "text": "Cheer! 'Come on, jump in! It's just people!'",
+            "effects": [
+              "tag yuki loud 2"
+            ],
+            "next": "f3c"
+          }
+        ],
+        "text": "The crowd surges toward the food stalls."
+      },
+      "f3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Thank you. You walk like someone who's thinking about my pace. Please never stop doing that. It's rare.",
+        "next": "f4"
+      },
+      "f3b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A quiet corner. At a festival. You are either a genius or a liar. I'll decide in ninety seconds.",
+        "next": "f4"
+      },
+      "f3c": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "'Just people.' That is exactly what a person says. ...I'll forgive you. Eventually. After at least one lantern.",
+        "next": "f4"
+      },
+      "f4": {
+        "speaker": "narrator",
+        "text": "Behind the stalls: a stack of crates, a single paper lantern, and a gap in the noise. The music arrives muffled, like the sea heard from inside a shell.",
+        "next": "f5"
+      },
+      "f5": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "This is better. Not quiet. But quiet adjacent. I can breathe near it. Do you know why I hate crowds?",
+        "next": "fc2",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "fc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Because everyone talks and no one listens?",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "f6a"
+          },
+          {
+            "text": "Because it's hard to hear yourself think?",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "f6b"
+          },
+          {
+            "text": "Because crowds don't read the room?",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "f6c"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki nerdy 1",
+              "aff yuki 2"
+            ],
+            "next": "f6a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "She waits."
+      },
+      "f6a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Partly. In a crowd, everything is announced. Nothing is told. I prefer stories to announcements.",
+        "next": "f7"
+      },
+      "f6b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Yes. ...Exactly. My own thoughts, in a crowd, are the quietest voice. And they're the only one I like.",
+        "next": "f7"
+      },
+      "f6c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "A joke. A good one. ...A crowd is a room with no walls, so it can't be read. I like to read.",
+        "next": "f7"
+      },
+      "f7": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Here. You bought me a small paper fan with a fish on it. I've never owned a fish. It's... perfect. Please don't tell.",
+        "next": "f8"
+      },
+      "f8": {
+        "speaker": "narrator",
+        "text": "A first firework cracks somewhere above the stalls. Yuki flinches, then laughs, a small surprised thing, and does not let go of your sleeve.",
+        "next": "f9"
+      },
+      "f9": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "One hour. I lasted one hour in a festival. For someone like me, that's a heroic poem. Short, but heroic.",
+        "effects": [
+          "aff yuki 4"
+        ]
+      }
+    }
+  },
+  "yuki_beach": {
+    "heroine": "yuki",
+    "bg": "beach_day",
+    "start": "g1",
+    "nodes": {
+      "g1": {
+        "speaker": "narrator",
+        "text": "A big striped parasol, a mound of towels, and a book the size of a loaf of bread. Yuki sits under it in a sunhat, glaring at the sun like it owes her money.",
+        "next": "g2"
+      },
+      "g2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Ah. {nick}. I am here by treaty, not by choice. The sea is a very large, very loud library, and no one is shushing it.",
+        "next": "gc1"
+      },
+      "gc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "'Nice parasol. Very... library.'",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "g3a"
+          },
+          {
+            "text": "'You're reading at the beach. Of course you are.'",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "g3b"
+          },
+          {
+            "text": "'What are you reading? Is it about the sea?'",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "g3c"
+          }
+        ],
+        "text": "You sit beside her on the sand."
+      },
+      "g3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Thank you. It is a structure of shade, silence and bad decisions. I have already regretted most of them.",
+        "next": "g4"
+      },
+      "g3b": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Teasing a reader on holiday is a crime in six prefectures. I'll let this one go. Sand has gotten between the pages.",
+        "next": "g4"
+      },
+      "g3c": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A sea-monster atlas. It's wrong about two of the monsters. I found nine errors so far. It's the best vacation I've ever had.",
+        "next": "g4"
+      },
+      "g4": {
+        "speaker": "narrator",
+        "text": "A gust blows sand across her page. She holds the book to her chest, as if the book could be hurt, then glances at you, slightly sunburned at the nose.",
+        "next": "gc2"
+      },
+      "gc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Offer her your towel to shield the book, and say nothing about her nose.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "g5a"
+          },
+          {
+            "text": "Splash her a little with seawater. Gently. A small mischievous drizzle.",
+            "effects": [
+              "tag yuki tease 2"
+            ],
+            "next": "g5b"
+          },
+          {
+            "text": "Say: 'You're allowed to put the book down once. The sea won't tell.'",
+            "effects": [
+              "tag yuki honest 1",
+              "tag yuki gentle 1"
+            ],
+            "next": "g5c"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki honest 1",
+              "tag yuki gentle 1",
+              "aff yuki 2"
+            ],
+            "next": "g5c",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "She is trying very hard to look dignified."
+      },
+      "g5a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...You noticed the nose. I know. It's the only part of me with ambitions. Thank you. For the towel. And for the silence about it.",
+        "next": "g6"
+      },
+      "g5b": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "...A drizzle. Of salt. On a paper-based life. I will remember this when I assign your next reading list.",
+        "next": "g6"
+      },
+      "g5c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Once. For one wave. I'll count it. Don't look at the book. ...It's looking at me, honestly.",
+        "next": "g6"
+      },
+      "g6": {
+        "speaker": "narrator",
+        "text": "The sea drags a long white line up the beach and takes it back. She shuts the atlas on her finger, and for a minute you both just watch.",
+        "next": "g7"
+      },
+      "g7": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Fine. The sea is... acceptable. Better than expected. As a book, it has no plot, but excellent pacing.",
+        "effects": [
+          "aff yuki 4"
+        ]
+      }
+    }
+  },
+  "yuki_fireworks_romance": {
+    "heroine": "yuki",
+    "bg": "fireworks_night",
+    "start": "h1",
+    "nodes": {
+      "h1": {
+        "speaker": "narrator",
+        "text": "Last night of the summer. The sky waits, dark and patient. Yuki sits close beside you with a thin folder in her lap, her fingers tight around it.",
+        "next": "h2"
+      },
+      "h2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I finished it. The ending. Last night, at three. The lamp finally has someone to light the way for. I won't say who. You'll guess.",
+        "next": "h3"
+      },
+      "h3": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "I promised the first page of the ending. Not the whole. A page. It's about the size of what I can bear to say aloud.",
+        "next": "hc1"
+      },
+      "hc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "I'd love to hear it. Whenever you're ready.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "h4"
+          },
+          {
+            "text": "You can read it later if you want. I can wait.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "h4"
+          },
+          {
+            "text": "Say nothing. Just lean a little closer, so she knows you're listening.",
+            "effects": [
+              "tag yuki formal 1",
+              "tag yuki gentle 1"
+            ],
+            "next": "h4"
+          }
+        ],
+        "text": "The first firework hasn't gone up yet."
+      },
+      "h4": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Right. 'The keeper put out the lamp, not because the ships had gone, but because someone had come ashore. The sea, for once, had nothing to say.'",
+        "next": "h5"
+      },
+      "h5": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "'She stood in the doorway of the tower with the dark behind her and, for the first time, did not mind how loud the world was.'",
+        "next": "h6"
+      },
+      "h6": {
+        "speaker": "narrator",
+        "text": "A rocket whistles up and bursts above the water. Gold, then a slow rain of sparks. It is very loud. Yuki doesn't flinch.",
+        "next": "h7"
+      },
+      "h7": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "That wasn't in the plan. The loud part. I thought I'd mind. ...I don't. I think someone taught me that.",
+        "next": "hc2"
+      },
+      "hc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Take her hand. 'The ending is perfect. So is this, a little.'",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "h8a"
+          },
+          {
+            "text": "'Thank you for letting me be the first reader.'",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "h8b"
+          },
+          {
+            "text": "'Can I be the last reader too?'",
+            "effects": [
+              "tag yuki honest 2"
+            ],
+            "next": "h8c"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 2",
+              "aff yuki 2"
+            ],
+            "next": "h8a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "She turns the page over in her lap."
+      },
+      "h8a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...A little. I'll accept 'a little.' It's more than most books get. Most books get a polite cough.",
+        "next": "h9"
+      },
+      "h8b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "You waited. All summer. You didn't ask once, after the first night. ...I want you to know I noticed every day you didn't.",
+        "next": "h9"
+      },
+      "h8c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...The last reader. That's a big promise, in my line of work. Yes. Please. Yes. Quietly, yes.",
+        "next": "h9"
+      },
+      "h9": {
+        "speaker": "narrator",
+        "text": "The sky opens in blue and silver. Somewhere down the beach someone is cheering. Up here, there is only her shoulder against yours and the warm paper of a finished page.",
+        "next": "h10"
+      },
+      "h10": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "{player}. ...I'd like to try something. A small thing. Close your eyes, if you want. I'm going to be brave for exactly one second.",
+        "next": "h11"
+      },
+      "h11": {
+        "speaker": "narrator",
+        "text": "It is, as she promised, brief. Another firework blooms overhead, and the rest of the evening is a quiet that belongs to you both. The page in her lap glows.",
+        "effects": [
+          "aff yuki 5"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "rnd_lost_cat": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "A grey cat with a stitched-looking frown darts between your legs, a red ribbon trailing from its collar. Somewhere behind you, someone is shouting 'MOCHI!'",
+        "next": "pick"
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Offer cat treats",
+            "cond": [
+              "item.cat_treats >= 1"
+            ],
+            "next": "treat",
+            "effects": [
+              "take cat_treats 1"
+            ]
+          },
+          {
+            "text": "Chase it down",
+            "next": "chase"
+          },
+          {
+            "text": "Let it go",
+            "next": "ignore"
+          }
+        ]
+      },
+      "treat": {
+        "speaker": "narrator",
+        "text": "You crouch and rattle the bag. Mochi stops, sniffs, and climbs into your arms like a king taking a throne. The owner arrives, breathless, and presses coins into your hand. +20, and a very smug cat.",
+        "next": "end",
+        "effects": [
+          "money 20",
+          "stat charm 1"
+        ]
+      },
+      "chase": {
+        "speaker": "narrator",
+        "text": "You sprint after a cat that clearly invented sprinting. Three alleys later you catch it by sheer stubbornness. The owner is overjoyed. +12 and a scratch you are proud of.",
+        "next": "end",
+        "effects": [
+          "money 12",
+          "stat fitness 1"
+        ]
+      },
+      "ignore": {
+        "speaker": "narrator",
+        "text": "Mochi disappears over a wall with the confidence of a creature who has never once been lost. Probably.",
+        "next": "end"
+      },
+      "end": {
+        "end": true
+      }
+    }
+  },
+  "rnd_street_performer": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "A busker has set up a battered accordion near the fountain and is playing something between a sea shanty and a lullaby. A small crowd sways.",
+        "next": "pick"
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "You...",
+        "choices": [
+          {
+            "text": "Drop 3 coins in the hat",
+            "cond": [
+              "money >= 3"
+            ],
+            "next": "tip",
+            "effects": [
+              "money -3"
+            ]
+          },
+          {
+            "text": "Join the sway",
+            "next": "sway"
+          },
+          {
+            "text": "Listen from the back",
+            "next": "listen"
+          }
+        ]
+      },
+      "tip": {
+        "speaker": "narrator",
+        "text": "The busker winks and dedicates the next tune to 'the generous one with the nice shoes'. People look. You glow.",
+        "next": "end",
+        "effects": [
+          "stat charm 1"
+        ]
+      },
+      "sway": {
+        "speaker": "narrator",
+        "text": "You sway badly, but with commitment. An old woman pats your arm and says, 'Now that is how you do it.' It is not.",
+        "next": "end",
+        "effects": [
+          "stat fitness 1"
+        ]
+      },
+      "listen": {
+        "speaker": "narrator",
+        "text": "The song ends on a note that hangs in the air until the gulls take it away. You stay a little longer than you meant to.",
+        "next": "end",
+        "effects": [
+          "stat intellect 1"
+        ]
+      },
+      "end": {
+        "end": true
+      }
+    }
+  },
+  "rnd_found_coins": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Something glints between two cobblestones. A coin, then another, then a small knotted handkerchief with a note: 'Finders keepers, signed, the sea.'",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "You pocket them. +9.",
+        "end": true,
+        "effects": [
+          "money 9"
+        ]
+      }
+    }
+  },
+  "rnd_vendor_sample": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "npc:Auntie Lan",
+        "text": "You! The skinny one! Open your mouth. Taste. Tell me the truth. Too salty? No? Good. Take it, I made too many.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "A free skewer, hot enough to make you hop. Auntie Lan watches you eat it like a hawk watching a mouse, then nods once, satisfied.",
+        "end": true,
+        "effects": [
+          "give skewers 1"
+        ]
+      }
+    }
+  },
+  "rnd_bottle": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "A green glass bottle rolls in with the tide. Inside, a note in careful handwriting: 'To whoever finds this: the best part of summer is the part you did not plan.'",
+        "next": "pick"
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "What do you do with it?",
+        "choices": [
+          {
+            "text": "Keep the note",
+            "next": "keep",
+            "effects": [
+              "stat intellect 1"
+            ]
+          },
+          {
+            "text": "Throw it back with a note of your own",
+            "next": "throw",
+            "effects": [
+              "stat charm 1"
+            ]
+          }
+        ]
+      },
+      "keep": {
+        "speaker": "narrator",
+        "text": "You tuck the note into your pocket. It is exactly the kind of sentence you would like to have written yourself.",
+        "next": "end"
+      },
+      "throw": {
+        "speaker": "narrator",
+        "text": "You scribble 'Agreed.' on the back and send the bottle out again. Somewhere, someone will find it. That is the whole point.",
+        "next": "end"
+      },
+      "end": {
+        "end": true
+      }
+    }
+  },
+  "rnd_shooting_star": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "A streak of white tears across the dark. Then another. A late meteor shower, and apparently you are the only one on the roof who noticed.",
+        "next": "pick"
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "Quick, make a wish!",
+        "choices": [
+          {
+            "text": "Stronger legs",
+            "next": "end",
+            "effects": [
+              "stat fitness 1"
+            ]
+          },
+          {
+            "text": "A sharper mind",
+            "next": "end",
+            "effects": [
+              "stat intellect 1"
+            ]
+          },
+          {
+            "text": "A better smile",
+            "next": "end",
+            "effects": [
+              "stat charm 1"
+            ]
+          }
+        ]
+      },
+      "end": {
+        "speaker": "narrator",
+        "text": "The sky goes quiet again. You are not sure if wishes work, but you feel lighter anyway.",
+        "end": true
+      }
+    }
+  },
+  "rnd_rain_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Mira skids under the awning beside you, hair plastered flat, grinning like the rain is a personal challenge she accepted. 'Race you to the next shelter?' 'Or,' you say, tilting your umbrella over her, 'we could share.'",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "text": "Okay. This is nice. Don't tell anyone I said that.",
+        "expr": "happy",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "The shower passes, but for a few minutes the world is only the size of one umbrella.",
+        "end": true,
+        "effects": [
+          "aff mira 4",
+          "flag rain_mira"
+        ]
+      }
+    }
+  },
+  "rnd_rain_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Yuki is standing under the library eaves with a stack of books clutched to her chest, watching the rain with an expression of deep betrayal. You hold your umbrella out. She hesitates, then steps in without a word and keeps her eyes on the pavement.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "yuki",
+        "text": "...Thank you. My books were about to drown. It would have been tragic.",
+        "expr": "happy",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "The shower passes, but for a few minutes the world is only the size of one umbrella.",
+        "end": true,
+        "effects": [
+          "aff yuki 4",
+          "flag rain_yuki"
+        ]
+      }
+    }
+  },
+  "rnd_rain_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Rin is sitting on a bench in the rain. Not sheltering. Just sitting. When you stop, she looks up, completely unbothered. 'It is quieter like this,' she says. You sit down next to her, umbrella tilted over you both, and she does not object.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "text": "The rain is a good metronome. You can stay.",
+        "expr": "happy",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "The shower passes, but for a few minutes the world is only the size of one umbrella.",
+        "end": true,
+        "effects": [
+          "aff rin 4",
+          "flag rain_rin"
+        ]
+      }
+    }
+  }
+}

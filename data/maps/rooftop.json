@@ -1,0 +1,58 @@
+{
+  "id": "rooftop",
+  "name": "Library Rooftop",
+  "bgm": "bgm_library",
+  "indoor": false,
+  "rows": [
+    "xxxxxxxxxxxxxxxx",
+    "xffffffffffffffx",
+    "xffflfffffffbbfx",
+    "xffffffnnfffbbfx",
+    "xffffffffffffffx",
+    "xffffffffffffffx",
+    "xffffffffffffmfx",
+    "xffffffffffffffx",
+    "xfyffffffffffffx",
+    "xxxxxxxxxxxxxxxx"
+  ],
+  "spawns": {
+    "default": [
+      3,
+      8
+    ],
+    "from_library": [
+      3,
+      8
+    ]
+  },
+  "anchors": {
+    "bench": [
+      7,
+      4
+    ]
+  },
+  "transitions": [
+    {
+      "x": 2,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "to": "library",
+      "spawn": "from_rooftop"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 1,
+      "h": 1,
+      "id": "telescope",
+      "x": 13,
+      "y": 6,
+      "label": "Old Telescope",
+      "icon": "star",
+      "text": "A battered brass telescope aimed at the sky. Through it, the stars are just sharp enough to make you feel small in a good way.",
+      "model": "telescope"
+    }
+  ],
+  "ambient": []
+}

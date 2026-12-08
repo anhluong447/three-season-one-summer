@@ -1,0 +1,147 @@
+[
+  {
+    "id": "mira_first_meeting",
+    "heroine": "mira",
+    "stage": 1,
+    "trigger": "enter",
+    "dialogue": "mira_first_meeting",
+    "cond": [
+      "!flag.met_mira",
+      "loc == beach"
+    ],
+    "priority": 100,
+    "slotCost": 1,
+    "journal": {
+      "title": "Met: the track captain",
+      "text": "Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I."
+    }
+  },
+  {
+    "id": "mira_e1",
+    "heroine": "mira",
+    "stage": 1,
+    "trigger": "meet",
+    "dialogue": "mira_e1",
+    "cond": [
+      "aff.mira >= 10",
+      "ev.mira_first_meeting >= 1",
+      "loc == arcade"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "The Dragon Skewer",
+      "text": "Mira and I finished Auntie Lan's seven-chili Dragon Skewer, side by side, crying. It was the best worst meal of my life. She says I am now an official rival."
+    }
+  },
+  {
+    "id": "mira_e2",
+    "heroine": "mira",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "mira_e2",
+    "cond": [
+      "aff.mira >= 30",
+      "ev.mira_e1 >= 1",
+      "loc == beach"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "Why she runs",
+      "text": "Mira told me about her old relay team, all graduated and gone. She keeps running the same track so no one can leave her behind. I did not say much. Listening seemed to be the point."
+    }
+  },
+  {
+    "id": "mira_e3",
+    "heroine": "mira",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "mira_e3",
+    "cond": [
+      "aff.mira >= 48",
+      "ev.mira_e2 >= 1",
+      "!flag.knows_knee",
+      "loc == beach"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "The knee",
+      "text": "Her leg buckled mid-sprint. She has been hiding an old knee injury from everyone, even the coach. She asked me to keep her secret. I will."
+    },
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "mira_e4",
+    "heroine": "mira",
+    "stage": 3,
+    "trigger": "meet",
+    "dialogue": "mira_e4",
+    "cond": [
+      "aff.mira >= 65",
+      "flag.knows_knee",
+      "ev.mira_e2 >= 1",
+      "loc == beach"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "The last race",
+      "text": "Mira asked me to run her last race with her, track to pier and back, at sunrise. I will remember the sand, the salt wind and her laughing at the finish line for a very long time."
+    }
+  },
+  {
+    "id": "mira_confession",
+    "heroine": "mira",
+    "stage": 3,
+    "trigger": "menu",
+    "dialogue": "mira_confession",
+    "cond": [
+      "day >= 25",
+      "stage.mira >= 3",
+      "ev.mira_e4 >= 1",
+      "!flag.committed"
+    ],
+    "priority": 50,
+    "slotCost": 1,
+    "menuLabel": "Confess your feelings",
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "mira_challenge",
+    "heroine": "mira",
+    "stage": 1,
+    "trigger": "menu",
+    "dialogue": "mira_challenge",
+    "cond": [
+      "loc == beach",
+      "ev.mira_first_meeting >= 1"
+    ],
+    "priority": 5,
+    "slotCost": 1,
+    "menuLabel": "Challenge her to a race",
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "snap_mira",
+    "heroine": "mira",
+    "stage": 1,
+    "trigger": "meet",
+    "dialogue": "snap_mira",
+    "cond": [
+      "flag.rival_mira",
+      "!flag.snapped_mira",
+      "!flag.lost_mira"
+    ],
+    "priority": 95,
+    "slotCost": 1,
+    "journal": {
+      "title": "She is done waiting",
+      "text": "She stopped being polite. I should have noticed days ago."
+    }
+  }
+]

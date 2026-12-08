@@ -1,0 +1,148 @@
+{
+  "barks": {
+    "any": [
+      "Hm hm hm~",
+      "Lovely day, isn't it?",
+      "Did you see that?",
+      "Now where did I put it...",
+      "Summer never lasts, does it.",
+      "Mind the step!",
+      "Ah, a new face!",
+      "Fresh tea, anyone?"
+    ],
+    "sunny": [
+      "Sunscreen! Remember sunscreen!",
+      "Perfect beach weather!",
+      "Bright enough to burn toast out here."
+    ],
+    "cloudy": [
+      "Grey skies, warm heart.",
+      "Might rain later. Might not.",
+      "Good weather for a long walk."
+    ],
+    "rain": [
+      "Drip, drip, drip...",
+      "Got an umbrella? No? Bold.",
+      "Puddles! My favourite."
+    ],
+    "morning": [
+      "Early bird gets the worm.",
+      "Morning! Coffee first, words later.",
+      "The air smells like salt today."
+    ],
+    "evening": [
+      "The sky is going orange again.",
+      "Dinner time soon...",
+      "Look at those colours!"
+    ],
+    "night": [
+      "Shh, the town is sleeping.",
+      "So many stars tonight.",
+      "Don't stay out too late!"
+    ]
+  },
+  "critters": {
+    "square": [
+      {
+        "kind": "cat",
+        "x": 9,
+        "y": 5
+      },
+      {
+        "kind": "cat",
+        "x": 20,
+        "y": 14
+      },
+      {
+        "kind": "pigeon",
+        "x": 11,
+        "y": 10
+      },
+      {
+        "kind": "pigeon",
+        "x": 13,
+        "y": 10
+      },
+      {
+        "kind": "pigeon",
+        "x": 14,
+        "y": 9
+      }
+    ],
+    "beach": [
+      {
+        "kind": "gull",
+        "x": 9,
+        "y": 5
+      },
+      {
+        "kind": "gull",
+        "x": 10,
+        "y": 7
+      },
+      {
+        "kind": "crab",
+        "x": 8,
+        "y": 11
+      },
+      {
+        "kind": "crab",
+        "x": 9,
+        "y": 15
+      },
+      {
+        "kind": "gull",
+        "x": 12,
+        "y": 15
+      }
+    ],
+    "library": [
+      {
+        "kind": "cat",
+        "x": 10,
+        "y": 2
+      }
+    ],
+    "hotel": [
+      {
+        "kind": "cat",
+        "x": 6,
+        "y": 15
+      },
+      {
+        "kind": "pigeon",
+        "x": 14,
+        "y": 15
+      }
+    ],
+    "arcade": [
+      {
+        "kind": "cat",
+        "x": 20,
+        "y": 9
+      },
+      {
+        "kind": "pigeon",
+        "x": 12,
+        "y": 10
+      },
+      {
+        "kind": "pigeon",
+        "x": 13,
+        "y": 11
+      }
+    ],
+    "rooftop": [
+      {
+        "kind": "gull",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "kind": "cat",
+        "x": 9,
+        "y": 6
+      }
+    ]
+  }
+}

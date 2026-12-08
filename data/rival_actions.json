@@ -1,0 +1,106 @@
+{
+  "friendly_contact": {
+    "id": "friendly_contact",
+    "name": "Tiếp xúc thân thiện",
+    "cost": 1,
+    "cooldownDays": 1,
+    "allowedPhases": ["observing", "courting"],
+    "requiresIntel": null,
+    "baseUtility": 15,
+    "influenceGain": 6,
+    "interestGain": 4,
+    "journalEntry": {
+      "mira": "Dân làng thấy Kaito chào hỏi và cổ vũ Mira bên đường chạy dốc.",
+      "yuki": "Kaito ghé quầy mượn sách chào hỏi Yuki một cách lịch thiệp.",
+      "rin": "Kaito cúi chào Rin ngoài tiền sảnh khách sạn Shiomi Grand."
+    }
+  },
+  "shared_interest": {
+    "id": "shared_interest",
+    "name": "Chia sẻ sở thích chung",
+    "cost": 2,
+    "cooldownDays": 2,
+    "allowedPhases": ["courting", "threatening"],
+    "requiresIntel": {
+      "mira": "mira_training",
+      "yuki": "yuki_literature",
+      "rin": "rin_piano"
+    },
+    "baseUtility": 25,
+    "influenceGain": 12,
+    "interestGain": 8,
+    "journalEntry": {
+      "mira": "Kaito cùng chạy bền với Mira và mang theo nước điện giải chuyên dụng.",
+      "yuki": "Kaito ngồi cùng bàn thảo luận văn học cổ điển hàng giờ liền với Yuki.",
+      "rin": "Kaito lắng nghe Rin đàn dương cầm tại thính phòng khách sạn."
+    }
+  },
+  "reliable_presence": {
+    "id": "reliable_presence",
+    "name": "Hiện diện đúng lúc khi đối phương bị bỏ rơi",
+    "cost": 2,
+    "cooldownDays": 2,
+    "allowedPhases": ["courting", "threatening", "fractured"],
+    "requiresIntel": null,
+    "minNeglectDays": 2,
+    "baseUtility": 35,
+    "influenceGain": 16,
+    "interestGain": 10,
+    "securityDamage": -10,
+    "journalEntry": {
+      "mira": "Khi bạn vắng mặt, Kaito đã ở bên cạnh dìu Mira về sau khi cô ấy đau chân.",
+      "yuki": "Yuki ngồi một mình trong thư viện vắng và Kaito đã xuất hiện phụ xếp sách.",
+      "rin": "Kaito đã đến dự buổi trà chiều khi chiếc ghế đối diện của bạn bị bỏ trống."
+    }
+  },
+  "social_positioning": {
+    "id": "social_positioning",
+    "name": "Tạo dựng uy tín xã hội",
+    "cost": 1,
+    "cooldownDays": 3,
+    "allowedPhases": ["observing", "courting", "threatening"],
+    "requiresIntel": null,
+    "baseUtility": 18,
+    "influenceGain": 8,
+    "reputationGain": 10,
+    "journalEntry": {
+      "mira": "Auntie Lan tấm tắc khen Kaito là một chàng trai lễ phép và đáng tin cậy.",
+      "yuki": "Cụ thủ thư cao tuổi khen ngợi Kaito am hiểu lịch sử thị trấn Shiomi.",
+      "rin": "Gia đình Hoshizaki đánh giá cao phong thái đĩnh đạc của Kaito."
+    }
+  },
+  "suggest_doubt": {
+    "id": "suggest_doubt",
+    "name": "Gieo rắc nghi ngờ về sự thành thật của người chơi",
+    "cost": 2,
+    "cooldownDays": 3,
+    "allowedPhases": ["threatening", "fractured"],
+    "requiresIntel": null,
+    "minPlayerResentment": 25,
+    "baseUtility": 30,
+    "influenceGain": 14,
+    "trustDamage": -8,
+    "journalEntry": {
+      "mira": "Kaito ám chỉ rằng người chơi chỉ coi bãi biển là một kỳ nghỉ hè thoáng qua.",
+      "yuki": "Kaito băn khoăn liệu người chơi có thực sự trân trọng những trang viết của Yuki.",
+      "rin": "Kaito khuyên Rin nên cảnh giác trước những lời hứa hão huyền của khách lạ."
+    }
+  },
+  "withdraw": {
+    "id": "withdraw",
+    "name": "Rút lui khi người chơi gắn kết quá vững chắc",
+    "cost": 0,
+    "cooldownDays": 99,
+    "allowedPhases": ["observing", "courting"],
+    "requiresIntel": null,
+    "maxPlayerNeglect": 0,
+    "minPlayerTrust": 75,
+    "baseUtility": 50,
+    "influenceGain": 0,
+    "journalEntry": {
+      "mira": "Kaito nhận thấy mối gắn kết bền chặt giữa bạn và Mira nên đã chủ động giữ khoảng cách.",
+      "yuki": "Kaito mỉm cười chào tạm biệt Yuki khi thấy cô ấy đã tìm được người bạn tâm giao thực sự.",
+      "rin": "Kaito lịch sự rút lui, chúc Rin hạnh phúc bên người thấu hiểu con người thật của cô."
+    }
+  }
+}

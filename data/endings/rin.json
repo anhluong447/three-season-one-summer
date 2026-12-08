@@ -1,0 +1,16 @@
+{
+  "id": "ending_rin",
+  "title": "Two Cups, No Spare",
+  "cond": [
+    "flag.romance_rin"
+  ],
+  "priority": 100,
+  "bg": "hotel_garden",
+  "epilogue": [
+    "The ferry left on a pale, windless morning. Rin did not come to the pier in a car with a driver. She walked, in sneakers, with a plush grey cat under one arm, and she shouted your name across the water in a voice no one at the Grand Hotel had ever heard.",
+    "She never went to the finishing academy. Her mother raised one eyebrow for a full week, signed a new set of papers that said 'on her own terms', and quietly moved a second chair into the garden gazebo. Nobody has ever said who it was for.",
+    "The piano room is no longer reserved for recitals. On slow afternoons the lullaby drifts through the open windows, now with the final warm bar, and guests have been known to stop in the lobby and forget their luggage. Baron sleeps on the lid and judges every wrong note.",
+    "On Wednesdays and Saturdays, a girl in a grey hoodie and sunglasses haunts the arcade claw machine. She has won exactly one plush cat. She has lost two hundred tokens in pursuit of the second. She calls it an investment, and has never once stopped smiling.",
+    "Every holiday you take the train back to Shiomi Cove. The gazebo is set for two, with real cups, never a spare. Rin pours with surgical care, pretends she did not wait at the gate, and says, with all the dignity she has left: 'You are late, {player}. Sit. It is still hot.'"
+  ]
+}

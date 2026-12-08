@@ -1,0 +1,191 @@
+{
+  "id": "library",
+  "name": "Library & Tea House",
+  "bgm": "bgm_library",
+  "indoor": false,
+  "rows": [
+    "tpppppppppppppppppppppppt",
+    "tpplpppppppppppppppplpppt",
+    "tppppppplppppppplpppppppt",
+    "tpppppppppppppppppppppppt",
+    "tbbbbbdbbbbbbgbbdbbbbbbbt",
+    "tbkkkfffkkfybgbffffffffbt",
+    "tbffffffffffbgbfffccccfbt",
+    "tbffffffffffbgbffffffffbt",
+    "tbfkkkkffkkfbgbffffffffbt",
+    "tbffffffffffbgbffffffffbt",
+    "tbffffffffffbgbffTfffTfbt",
+    "tbffffccccffbgbfffRRRffbt",
+    "tbfTTfffffffbgbfffRRRffbt",
+    "tbRRRRffffcfbgbffffTfffbt",
+    "tbRRRRffffcfbgbffffffffbt",
+    "tbffffffffffbgbffffffffbt",
+    "tbbbbbbbbbbbbgbbbbbbbbbbt",
+    "tgggggggggggggggggggggggt"
+  ],
+  "spawns": {
+    "default": [
+      12,
+      1
+    ],
+    "from_square": [
+      12,
+      1
+    ],
+    "from_rooftop": [
+      11,
+      6
+    ]
+  },
+  "anchors": {
+    "desk": [
+      7,
+      10
+    ],
+    "nook": [
+      4,
+      13
+    ],
+    "tea_table": [
+      19,
+      12
+    ]
+  },
+  "transitions": [
+    {
+      "x": 11,
+      "y": 0,
+      "w": 3,
+      "h": 1,
+      "to": "square",
+      "spawn": "from_library"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "to": "rooftop",
+      "spawn": "from_library",
+      "cond": [
+        "slotIndex >= 2"
+      ],
+      "blocked": "The stairwell door is locked until the evening."
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 2,
+      "h": 1,
+      "id": "reading_table",
+      "x": 3,
+      "y": 12,
+      "label": "Reading Table",
+      "icon": "book",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "read_books"
+        }
+      ]
+    },
+    {
+      "w": 1,
+      "h": 2,
+      "id": "book_cart",
+      "x": 10,
+      "y": 13,
+      "label": "Book Cart",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "book_cart"
+        },
+        {
+          "kind": "activity",
+          "id": "shelve_books"
+        }
+      ]
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "id": "tea_counter",
+      "x": 18,
+      "y": 6,
+      "label": "Tea Counter",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "tea_counter"
+        },
+        {
+          "kind": "activity",
+          "id": "tea_waiter"
+        },
+        {
+          "kind": "activity",
+          "id": "study_tea"
+        }
+      ]
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "id": "return_desk",
+      "x": 6,
+      "y": 11,
+      "label": "Return Desk",
+      "icon": "sign",
+      "text": "A handwritten sign: 'LIBRARY RULES: 1. Be quiet. 2. If you must talk, be interesting. 3. Rain is not an excuse to run.'"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "ume",
+      "name": "Madam Ume",
+      "x": 19,
+      "y": 5,
+      "color": "#b0a090",
+      "lines": [
+        "Tea is not a drink, dear. It is a conversation with patience.",
+        "The librarian's table is the one by the window. She likes rain. I don't know why. Rain ruins my laundry.",
+        {
+          "text": "On a rainy afternoon that girl does not move from her tea. Don't make noise near her.",
+          "cond": [
+            "weather == rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pip",
+      "name": "Bookworm Pip",
+      "x": 8,
+      "y": 13,
+      "color": "#90b0d0",
+      "lines": [
+        "Shh! I'm at the good part.",
+        {
+          "text": "The librarian sometimes stays after closing. I heard typing once. Typing! In a library!",
+          "effects": [
+            "journal rumor_yuki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oka",
+      "name": "Regular Mr. Oka",
+      "x": 21,
+      "y": 12,
+      "color": "#a0a0a0",
+      "lines": [
+        "I come here to think. Sometimes I think about leaving. Then the tea arrives.",
+        "The roof stairs open in the evening. Stars, if the weather agrees."
+      ]
+    }
+  ]
+}

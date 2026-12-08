@@ -1,0 +1,173 @@
+{
+  "id": "mira",
+  "order": 0,
+  "name": "Mira",
+  "title": "The Sunny Athlete",
+  "color": "#ff7a45",
+  "tags": [
+    "extrovert",
+    "energetic",
+    "competitive",
+    "teasing",
+    "always hungry",
+    "loyal",
+    "restless"
+  ],
+  "bio": [
+    {
+      "text": "Captain of the Shiomi Cove track team. She is loud, quick to tease, fiercely competitive and permanently hungry. You can usually hear her before you can see her.",
+      "cond": []
+    },
+    {
+      "text": "She treats every conversation like a friendly race and every meal like a championship. Underneath the noise, she gets quiet whenever someone brings up what comes after the summer.",
+      "cond": [
+        "stage.mira >= 2"
+      ]
+    },
+    {
+      "text": "Her old running team all graduated and drifted away. She still trains at the same spot on the beach every morning, as if they might turn up for practice.",
+      "cond": [
+        "flag.mira_e2_done"
+      ]
+    },
+    {
+      "text": "An old knee injury ended her racing career quietly, and she hid it from everyone. She is terrified of being pitied, and even more terrified of being left behind.",
+      "cond": [
+        "flag.knows_knee"
+      ]
+    }
+  ],
+  "likes": [
+    "skewers",
+    "sports_drink",
+    "wristband"
+  ],
+  "dislikes": [
+    "get_well_card",
+    "plush_cushion"
+  ],
+  "likeTags": [
+    "food",
+    "sport"
+  ],
+  "dislikeTags": [
+    "pity",
+    "lazy"
+  ],
+  "giftReactions": {
+    "love": [
+      "WHOA! For me?! This is perfect! You officially get a gold medal for gift-giving, {nick}!",
+      "You remembered! I take back every mean thing I said about you. Okay, most of them!",
+      "This is the best thing that has happened to me today! And I had two breakfasts today!"
+    ],
+    "like": [
+      "Oh, nice! You get me. A little. A good amount, even!",
+      "Hey, thanks! I will absolutely use this. Possibly by lunchtime.",
+      "Not bad, {nick}! Not bad at all! Keep going and I might start to like you!"
+    ],
+    "neutral": [
+      "Huh. Okay. Thanks! I think. Can I eat it? No? Okay, I will find a use for it.",
+      "A gift! That is nice of you! I have no idea what it is for, but it is nice!",
+      "Thanks, {nick}! It is... a thing! A thing that exists! I appreciate it!"
+    ],
+    "dislike": [
+      "...Um. Thanks. I guess. Please do not look at me like I should sit down and rest.",
+      "Wow. That is... a very specific choice. I will put it where I will not see it.",
+      "You are joking, right? Right? Tell me you are joking. I will pretend you are joking."
+    ]
+  },
+  "itemLines": {
+    "skewers": "SKEWERS! Hot, salty, sweet and perfect! I am marrying you. Not literally! Probably! Give me that!",
+    "sports_drink": "An ice-cold sports drink! That is a real friend! I am not hydrated, I am HYPER-hydrated!",
+    "wristband": "A wristband! A real one, bright, breathable and fast! I am wearing this on race day. And every other day.",
+    "get_well_card": "A get-well card? I am not sick! I am not hurt! I am... why is there a bandage on it? Why?!",
+    "plush_cushion": "A cushion for sitting still. You bought me a THING for sitting still? Do you even know me, {nick}?"
+  },
+  "nicknames": [
+    "Newbie",
+    "Rookie",
+    "Partner"
+  ],
+  "stageNames": [
+    "Rival",
+    "Running Buddy",
+    "Best Teammate"
+  ],
+  "tagWeights": {
+    "tease": 1.5,
+    "challenge": 1.5,
+    "kind": 0.5,
+    "pity": -2,
+    "flattery": 0.5,
+    "nerdy": 0,
+    "formal": -0.5,
+    "gentle": 0.5,
+    "honest": 1,
+    "lazy": -1.5
+  },
+  "talkPools": {
+    "1": [
+      "mira_talk_1a",
+      "mira_talk_1b",
+      "mira_talk_1c"
+    ],
+    "2": [
+      "mira_talk_2a",
+      "mira_talk_2b",
+      "mira_talk_2c"
+    ],
+    "3": [
+      "mira_talk_3a",
+      "mira_talk_3b",
+      "mira_talk_3c"
+    ]
+  },
+  "idleLines": {
+    "1": [
+      "Hey, Newbie! Sit down and I will beat you at something later!",
+      "Stretching! Stretching is for people who lose! ...I am stretching.",
+      "Do not talk to me before breakfast. Also do not talk to me after breakfast. Talk to me DURING!"
+    ],
+    "2": [
+      "Rookie! Did you eat yet? No? Great, so we are going to eat.",
+      "Pace check! Slow it down! You look like you are being chased by a wasp!",
+      "You came back again. I counted. Four days in a row. That is a streak, Rookie!"
+    ],
+    "3": [
+      "Partner! I was just about to look for you. Totally by accident.",
+      "Whatever you are about to say, say it while walking. I get restless.",
+      "Hey, Partner. Stay a minute. I do not need anything. I just like it when you are around."
+    ]
+  },
+  "outings": [
+    {
+      "id": "mira_crawl",
+      "label": "Street-food crawl",
+      "desc": "Hit every stall at the arcade with Mira. Costs 12.",
+      "cost": 12,
+      "slots": [
+        "afternoon",
+        "evening"
+      ],
+      "cond": [
+        "flag.met_mira"
+      ],
+      "dialogue": "mira_outing_crawl",
+      "cooldown": 3
+    },
+    {
+      "id": "mira_jog",
+      "label": "Dawn beach jog",
+      "desc": "An easy sunrise jog along the shore. Free.",
+      "cost": 0,
+      "slots": [
+        "morning"
+      ],
+      "cond": [
+        "flag.met_mira"
+      ],
+      "dialogue": "mira_outing_jog",
+      "cooldown": 3
+    }
+  ]
+}

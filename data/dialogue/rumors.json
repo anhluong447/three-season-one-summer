@@ -1,0 +1,109 @@
+{
+  "rumor_rin_arcade_hear": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "kenji",
+        "text": "Hey {player}! You won't believe what people are whispering at the arcade. They say someone saw Miss Hoshizaki herself playing claw machines in the corner! Crazy, right?",
+        "next": "c",
+        "effects": [
+          "rumor learn rumor_rin_arcade"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Kenji is spreading the sighting. If this reaches hotel elders or Kaito, Rin's sanctuary will be ruined.",
+        "choices": [
+          {
+            "text": "Tell Kenji it was just someone who looked like her and ask him to keep it quiet.",
+            "next": "c1",
+            "effects": [
+              "rel rin security 5"
+            ]
+          },
+          {
+            "text": "Confirm the rumor boldly: 'Yeah, she was there with me, so what?'",
+            "next": "c2",
+            "effects": [
+              "rel rin resentment 15",
+              "rel rin security -15",
+              "scar rin public_humiliation"
+            ]
+          },
+          {
+            "text": "Laugh it off and change the subject.",
+            "next": "c3",
+            "effects": []
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "kenji",
+        "text": "Yeah, you're right. Probably just a college tourist who looks fancy. I won't go around spreading nonsense."
+      },
+      "c2": {
+        "speaker": "kenji",
+        "text": "Whoa... seriously?! Man, the whole town's gonna be talking about this!"
+      },
+      "c3": {
+        "speaker": "kenji",
+        "text": "Anyway, let's grab some soda."
+      }
+    }
+  },
+  "rumor_yuki_plagiarism_hear": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "patron",
+        "text": "Did you hear? People are saying the quiet library girl doesn't actually write those poems. They say she copied them from antique town archives and claimed the credit!",
+        "next": "c",
+        "effects": [
+          "rumor learn rumor_yuki_plagiarism"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "A vicious rumor is circulating about Yuki's life work.",
+        "choices": [
+          {
+            "text": "Produce Yuki's original handwritten manuscript drafts to prove her originality.",
+            "cond": "item.manuscript_draft >= 1",
+            "next": "c1",
+            "effects": [
+              "rumor debunk rumor_yuki_plagiarism manuscript_draft",
+              "rel yuki trust 15",
+              "rel yuki security 15"
+            ]
+          },
+          {
+            "text": "Angrily shout at the patron for spreading lies without proof.",
+            "next": "c2",
+            "effects": [
+              "rel yuki security -5"
+            ]
+          },
+          {
+            "text": "Stay silent. Gossip will fade on its own.",
+            "next": "c3",
+            "effects": [
+              "rel yuki trust -10"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "narrator",
+        "text": "You show the patron the dated, handwritten revisions and personal marginalia in Yuki's notebook. The patron stammers an apology, thoroughly chastised: 'I... I had no idea. I apologize for repeating baseless gossip.' The rumor is decisively squashed."
+      },
+      "c2": {
+        "speaker": "patron",
+        "text": "'Hey, don't shoot the messenger! I'm just saying what everyone's thinking!' People around glance over with suspicious murmurs."
+      },
+      "c3": {
+        "speaker": "narrator",
+        "text": "You walk away in silence. Unchallenged, the whispers continue to spread through the reading room."
+      }
+    }
+  }
+}

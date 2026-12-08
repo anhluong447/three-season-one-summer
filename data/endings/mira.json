@@ -1,0 +1,16 @@
+{
+  "id": "ending_mira",
+  "title": "The Long Way Round the Pier",
+  "cond": [
+    "flag.romance_mira"
+  ],
+  "priority": 100,
+  "bg": "beach_sunset",
+  "epilogue": [
+    "The ferry left on a bright, windless morning. Mira ran alongside it down the length of the pier, shouting your name and a list of dinner requests, until she ran out of pier. She stopped at the end, both arms in the air, and did not look left behind at all.",
+    "Her knee never got better, exactly, but she stopped hiding it. She told her coach in September. She trained the younger runners from the side of the track with a stopwatch and a bag of skewers, and by winter they were the loudest team in the prefecture.",
+    "She was afraid of being the one who stayed. Turns out staying is a kind of racing too. Every holiday you took the train back to Shiomi Cove, and every time she was waiting on the platform with her wristband on, pretending she had not been there for an hour.",
+    "You never beat her on the long loop. Not once. It turned out she let you tie the first time, on the morning of her last race, and she has never admitted it. You have never asked.",
+    "On quiet evenings the two of you sit at Auntie Lan's stall, trading skewers, planning the next trip, and not slowing down for anything. The track is still there. So is she. Right on the finish line, grinning, saying: 'Partner, you are late.'"
+  ]
+}

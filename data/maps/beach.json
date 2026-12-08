@@ -1,0 +1,182 @@
+{
+  "id": "beach",
+  "name": "Beach & Track",
+  "bgm": "bgm_beach",
+  "indoor": false,
+  "rows": [
+    "wwwwwwwsssssspggggggggggg",
+    "wwwwwwwsssssspuuuuuuuuuug",
+    "wwwwwwwssvvvvpuuuuuuuuuug",
+    "wwwwwwwssvvvvpuugggggguug",
+    "wwwwwwwssvvvvpuugggggguug",
+    "wwwwwwwsssssspuugggggguug",
+    "wwwwwwwsssssspuuuuuuuuuug",
+    "wwwwwwwsssssspuuuuuuuuuug",
+    "wwwwwwwsssssspppppppppppp",
+    "wwwwwwwsssssspppppppppppp",
+    "wwwwwwwsssssspppppppppppp",
+    "wwwwwwwsssssspgggggggggpp",
+    "wwwwwwwsssssspggggggggppp",
+    "wwwwwwwsscccspgtgggggggpp",
+    "wwwwwwwsssssspgggggggggpp",
+    "wwwwwwwsssssspgggtgggggpp",
+    "wwwwwwwsssssspgggggtggggg",
+    "wwwwwwwsssssspggggggggggg"
+  ],
+  "spawns": {
+    "default": [
+      23,
+      9
+    ],
+    "from_square": [
+      23,
+      9
+    ],
+    "from_riverside": [
+      23,
+      14
+    ]
+  },
+  "anchors": {
+    "track": [
+      15,
+      4
+    ],
+    "pavilion": [
+      11,
+      3
+    ],
+    "shore": [
+      8,
+      9
+    ],
+    "stall": [
+      12,
+      12
+    ]
+  },
+  "transitions": [
+    {
+      "x": 24,
+      "y": 8,
+      "w": 1,
+      "h": 3,
+      "to": "square",
+      "spawn": "from_beach"
+    },
+    {
+      "x": 24,
+      "y": 13,
+      "w": 1,
+      "h": 3,
+      "to": "riverside",
+      "spawn": "from_beach"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 1,
+      "h": 1,
+      "id": "track_start",
+      "x": 17,
+      "y": 2,
+      "label": "Start Line",
+      "icon": "run",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "run_laps"
+        }
+      ]
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "id": "shoreline",
+      "x": 7,
+      "y": 11,
+      "label": "Shoreline",
+      "icon": "swim",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "swim"
+        }
+      ]
+    },
+    {
+      "w": 3,
+      "h": 1,
+      "id": "beach_stall",
+      "x": 9,
+      "y": 13,
+      "label": "Beach Stall",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "beach_stall"
+        },
+        {
+          "kind": "activity",
+          "id": "beach_stall_job"
+        }
+      ],
+      "model": "stall"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "id": "fishing_rock",
+      "x": 7,
+      "y": 6,
+      "label": "Fishing Spot",
+      "icon": "fish",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "fishing"
+        }
+      ]
+    },
+    {
+      "id": "sign_riverside",
+      "_k": "beach.sign_riverside",
+      "x": 22,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Bờ sông ngắm hoa & Đền Shinto (Đi theo con đường ven biển về hướng Nam v)"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "sora",
+      "name": "Vendor Sora",
+      "x": 10,
+      "y": 14,
+      "color": "#f0c060",
+      "lines": [
+        "Taiyaki! Hot! Eat it before the seagulls notice.",
+        "The track girl buys three sports drinks a day. THREE. I have a whole shelf just for her.",
+        {
+          "text": "Rain keeps the tourists away. Good for my feet, bad for my wallet.",
+          "cond": [
+            "weather == rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sunbather",
+      "name": "Sunbather",
+      "x": 8,
+      "y": 5,
+      "color": "#c08fb0",
+      "lines": [
+        "Don't mind me, I'm just here to turn a different colour.",
+        "Sun, sand, silence. If you say one more word I will charge you rent."
+      ]
+    }
+  ]
+}

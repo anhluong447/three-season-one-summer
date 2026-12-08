@@ -1,0 +1,174 @@
+{
+  "id": "yuki",
+  "order": 1,
+  "name": "Yuki",
+  "title": "The Quiet Bookworm",
+  "color": "#7e6bd0",
+  "tags": [
+    "introvert",
+    "bookish",
+    "deadpan",
+    "observant",
+    "tea lover",
+    "night owl"
+  ],
+  "bio": [
+    {
+      "text": "Runs the old Shiomi Cove library more or less alone. She speaks softly, shelves faster than anyone alive, and believes silence is a form of politeness.",
+      "cond": []
+    },
+    {
+      "text": "She keeps a pot of tea going at the back table and a strict rule against shouting. Rainy afternoons are, by her own report, 'the good ones'.",
+      "cond": [
+        "stage.yuki >= 2"
+      ]
+    },
+    {
+      "text": "Several returned books carry tiny pencil notes in the margins, in handwriting identical to hers. She insists she has no idea whose they are.",
+      "cond": [
+        "flag.yuki_e2_done"
+      ]
+    },
+    {
+      "text": "She is secretly writing a novel about a lighthouse keeper, and the thought of anyone reading it frightens her more than any crowd.",
+      "cond": [
+        "flag.knows_novel"
+      ]
+    }
+  ],
+  "likes": [
+    "fountain_pen",
+    "green_tea",
+    "bookmark"
+  ],
+  "dislikes": [
+    "party_horn",
+    "karaoke_voucher"
+  ],
+  "likeTags": [
+    "book",
+    "tea"
+  ],
+  "dislikeTags": [
+    "loud",
+    "crowd"
+  ],
+  "giftReactions": {
+    "love": [
+      "...For me? This is exactly what I would have asked for, if I asked people for things. Which I don't. Thank you.",
+      "I am going to pretend I'm calm about this. Please do not look at my ears.",
+      "This is... unreasonably right. Did you read my mind, or just my shelves?"
+    ],
+    "like": [
+      "That's thoughtful. It goes in the good drawer. I have a good drawer now, apparently.",
+      "Mm. Yes. Thank you. I will use this and think of... the fact that you gave it to me.",
+      "Kind of you. I'll try not to say anything embarrassing about it. No promises."
+    ],
+    "neutral": [
+      "Oh. A gift. I will find a place for it. Possibly a shelf. Everything eventually reaches a shelf.",
+      "Thank you. It's... a thing. A nice thing. I'm still deciding what kind.",
+      "Unexpected. I accept it with the dignity of someone with no idea what to say."
+    ],
+    "dislike": [
+      "...I will accept this. Quietly. Very quietly. Please never bring it indoors again.",
+      "I see. You have chosen violence, and also volume. Thank you, I suppose.",
+      "This will go somewhere far away. Perhaps the sea. The sea is large and has heard worse."
+    ]
+  },
+  "itemLines": {
+    "fountain_pen": "A fountain pen. Heavy, balanced, made for long nights. ...I will not ask how you knew. I will simply write something worthy of it.",
+    "green_tea": "Fresh sencha. The smell alone is a small weather system. I'll brew it properly. Sit. You're having some.",
+    "bookmark": "A sea-aster, pressed under glass. It will keep my place in the thickest book I own. Which is, fittingly, very thick.",
+    "party_horn": "A party horn. In a library. You have found the one object that could end this friendship, and handed it to me smiling.",
+    "karaoke_voucher": "Two hours in a tiny loud room with a microphone. I would rather be filed under 'Lost' and left there."
+  },
+  "nicknames": [
+    "Visitor",
+    "Mr. {player}",
+    "{player}"
+  ],
+  "stageNames": [
+    "Library Regular",
+    "Tea Companion",
+    "Trusted Reader"
+  ],
+  "tagWeights": {
+    "tease": -1.5,
+    "nerdy": 1.5,
+    "kind": 1,
+    "gentle": 1.5,
+    "challenge": -0.5,
+    "flattery": 0,
+    "formal": 0.5,
+    "honest": 1,
+    "loud": -2,
+    "pity": -1
+  },
+  "talkPools": {
+    "1": [
+      "yuki_talk_1a",
+      "yuki_talk_1b",
+      "yuki_talk_1c"
+    ],
+    "2": [
+      "yuki_talk_2a",
+      "yuki_talk_2b",
+      "yuki_talk_2c"
+    ],
+    "3": [
+      "yuki_talk_3a",
+      "yuki_talk_3b",
+      "yuki_talk_3c"
+    ]
+  },
+  "idleLines": {
+    "1": [
+      "Yes? ...Ah. Quietly, please. The shelves are listening.",
+      "The returns slot is that way. It is also, on occasion, a very small mailbox for dust.",
+      "I am not ignoring you. I am finishing a sentence. They are fragile."
+    ],
+    "2": [
+      "Tea's still warm, if you want some. I made too much. On purpose, but let's not discuss it.",
+      "You walk quietly now. I noticed. I don't say it, but I noticed.",
+      "Sit anywhere. Except my chair. ...Fine, also my chair, if it's raining."
+    ],
+    "3": [
+      "Oh, {nick}. I was just thinking about you. About a chapter. Mostly the chapter.",
+      "Come here a moment. Don't say anything. I just like it when the room has you in it.",
+      "The page can wait. You, however, are standing in the light. Stay there. It's good."
+    ]
+  },
+  "outings": [
+    {
+      "id": "yuki_tea_out",
+      "label": "Tea together",
+      "desc": "Share a quiet pot of tea at the back table. Costs 10.",
+      "cost": 10,
+      "slots": [
+        "afternoon",
+        "evening"
+      ],
+      "cond": [
+        "flag.met_yuki"
+      ],
+      "dialogue": "yuki_outing_tea",
+      "cooldown": 3
+    },
+    {
+      "id": "yuki_reading_out",
+      "label": "Quiet reading hour",
+      "desc": "Read side by side in the library. Free.",
+      "cost": 0,
+      "slots": [
+        "morning",
+        "afternoon",
+        "evening"
+      ],
+      "cond": [
+        "flag.met_yuki"
+      ],
+      "dialogue": "yuki_outing_reading",
+      "cooldown": 3
+    }
+  ]
+}

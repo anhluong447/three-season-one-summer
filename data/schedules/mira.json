@@ -1,0 +1,96 @@
+{
+  "heroine": "mira",
+  "default": {
+    "morning": "beach/track",
+    "afternoon": "arcade/food_stall",
+    "evening": "arcade/food_stall",
+    "night": null
+  },
+  "rules": [
+    {
+      "when": [
+        "flag.lost_mira"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "!flag.met_mira",
+        "slot in morning,afternoon"
+      ],
+      "place": "beach/track"
+    },
+    {
+      "when": [
+        "!flag.met_mira"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "slot == morning",
+        "weather == rain"
+      ],
+      "place": "beach/pavilion"
+    },
+    {
+      "when": [
+        "slot == morning",
+        "weekday in sat,sun"
+      ],
+      "place": "beach/shore"
+    },
+    {
+      "when": [
+        "slot == morning"
+      ],
+      "place": "beach/track"
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weather == rain"
+      ],
+      "place": "arcade/food_stall"
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weekday in mon,wed,fri,sun"
+      ],
+      "place": "beach/track"
+    },
+    {
+      "when": [
+        "slot == afternoon"
+      ],
+      "place": "arcade/food_stall"
+    },
+    {
+      "when": [
+        "slot == evening",
+        "weekday == sun"
+      ],
+      "place": "square/fountain"
+    },
+    {
+      "when": [
+        "slot == evening"
+      ],
+      "place": "arcade/food_stall"
+    },
+    {
+      "when": [
+        "slot == night",
+        "weekday == fri"
+      ],
+      "place": "beach/shore"
+    },
+    {
+      "when": [
+        "slot == night"
+      ],
+      "place": null
+    }
+  ]
+}

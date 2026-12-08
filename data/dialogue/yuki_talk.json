@@ -1,0 +1,1078 @@
+{
+  "yuki_talk_1a": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "You're staring at the shelves. Most people stare at the exits. ...That's a compliment. Barely.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Forty thousand books, one librarian. The math is poor, but the company is excellent. They never ask me to be funnier.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Don't you get lonely, running this place alone?",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "How do you know where everything is?",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Forty thousand? Show-off.",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "What do you ask?"
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Sometimes. Mostly the loneliness is the good kind: the one with a cup of tea beside it. Thank you for asking. It's a short list.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A system. Mine. Part alphabet, part memory, part superstition. If you move a book, I feel it. Like a tooth.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Forty thousand and eleven. The eleven are in the returns box, making their case. Don't encourage them.",
+        "next": "t4"
+      },
+      "t4": {
+        "speaker": "narrator",
+        "text": "She goes back to shelving, with the efficient quiet of someone who has performed a small ritual for years."
+      }
+    }
+  },
+  "yuki_talk_1b": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "I'm reading an old sea almanac. Tides, weather, the moods of lighthouses. It has no plot, and a great deal of integrity.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Do you read, {nick}? Not for school. For being elsewhere.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Mostly mysteries. I like finding out who did it before the detective.",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Not much. I'm more of a doer than a reader.",
+            "effects": [
+              "tag yuki honest 1"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Whatever's on the shelf closest to the door.",
+            "effects": [
+              "tag yuki challenge 1"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "You answer honestly."
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A rival detective. ...Dangerous. Don't tell me the culprit. I like the last page to be honest with me.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Honest. Fine. Try a short one. A short book is a very polite door. I'll pick one. Not tonight.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "The shelf nearest the door is the 'Damaged Returns' shelf. You've been reading a pile of sorrow. Impressive.",
+        "next": "t4"
+      },
+      "t4": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Sorry. I said something nearly friendly. It won't happen again. Probably. Hand me that cart."
+      }
+    }
+  },
+  "yuki_talk_1c": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "narrator",
+        "text": "Rain on the tall windows. A soft, steady applause. Yuki has opened one shutter and is watching the water run down the glass.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Rain. The good kind, with no thunder. ...Do you hear it? It sounds like a hundred people turning pages at once.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "It sounds like applause for everyone who stayed in.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Honestly, it's mostly wet noise.",
+            "effects": [
+              "tag yuki honest 1",
+              "tag yuki tease 1"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Tell me what's good about it. I want to hear.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "What do you think of rain?"
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...That's lovely. I'll steal it. Not for anything. For nothing. For a very small note somewhere.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Wet noise. Hmm. Noise that asks nothing of you. I've known worse neighbors.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Everything slows. People stop pretending that outside is more interesting. The whole town reads a little. Nobody admits it.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t4": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Stay until it eases, if you like. The floorboards by the window are warm. And I won't ask you anything."
+      }
+    },
+    "cond": [
+      "weather == rain"
+    ]
+  },
+  "yuki_talk_2a": {
+    "heroine": "yuki",
+    "bg": "tea_house",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "You're early, {nick}. The tea isn't ready. It's still deciding. Sit anywhere. Except... fine, my chair, if it's raining.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "There's a method. Warm the cup. Cool the water. Count thirty seconds, no more. People who rush tea deserve the bitterness.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Pour it yourself. I'd ruin it.",
+            "effects": [
+              "tag yuki gentle 1"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Try pouring, very carefully, counting under your breath.",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Dump it all in at once. 'Efficiency!'",
+            "effects": [
+              "tag yuki loud 1",
+              "tag yuki tease 1"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "She hands you the kettle."
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Wise. A man who knows his limits gets the second cup first. Here.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Twenty-eight. Twenty-nine. Thirty. That's... almost correct. You counted. No one counts. I'm moved. A little.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "...That was the tea. The tea you just drowned. I'm not angry. I'm in mourning, with posture.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t4": {
+        "speaker": "narrator",
+        "text": "Steam curls up between you, in no hurry to go anywhere."
+      }
+    }
+  },
+  "yuki_talk_2b": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "The festival is coming. I have been rehearsing excuses. 'Allergic to lanterns.' 'Cursed by a drum.' None sound true.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I don't dislike people, {nick}. I dislike being a small thing among a loud thing. ...There's a difference. A subtle one.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "If you go, I'll stay beside you the whole time.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "You don't have to go. Skipping it is allowed.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "You should go! It'll be fun! Think of the food!",
+            "effects": [
+              "tag yuki loud 1",
+              "tag yuki challenge 1"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "What do you say?"
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Stay beside me. That sentence. I'll keep it somewhere. In the good drawer, where I keep the things that were said gently.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Permission. A rare gift. I'll probably go anyway. Skipping is only comforting when it's optional.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "The food. A noble reason. ...Fine. I'll think about it. In a corner. With a book as a shield.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t4": {
+        "speaker": "narrator",
+        "text": "She straightens a book that was already straight and says nothing more about it."
+      }
+    }
+  },
+  "yuki_talk_2c": {
+    "heroine": "yuki",
+    "bg": "tea_house",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Hypothetical. The library is flooding. You may save one book. Which one, {nick}? Choose with care. The others will hear.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "The oldest one. History matters more than taste.",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "t2a"
+          },
+          {
+            "text": "The one nobody has ever borrowed. It must be lonely.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "t2b"
+          },
+          {
+            "text": "The one you love most.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t2c"
+          }
+        ],
+        "text": "Which one?"
+      },
+      "t2a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Practical. Noble. A little cold. I approve of it, and I will add it to my file on you.",
+        "next": "t3",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "t2b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...The unborrowed one. I save that one every year, in a quiet inventory. Nobody knows. ...You do now.",
+        "next": "t3",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t2c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "I won't say which. It would ruin the hypothetical. ...But thank you for wanting to know.",
+        "next": "t3",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "The rest can swim. Most of them are quite good at it. It's the commentary they carry that sinks."
+      }
+    }
+  },
+  "yuki_talk_3a": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "{nick}. Good timing. I just wrote a sentence I like. Do you know how rare that is? Roughly one a week. Like a comet.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "I write at night, mostly. Pencil first. The pencil forgives. Ink is for after you've decided to be brave.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Read me the sentence. If you want.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Congratulations. I'll keep the comet company with tea.",
+            "effects": [
+              "tag yuki kind 2"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Wow, a comet a week? You must be a genius!",
+            "effects": [
+              "tag yuki flattery 2"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "What do you say?"
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "'The lamp was patient, because it had no other talent.' ...There. Don't say anything yet. Let it be in the room.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A comet and tea. A very good evening. I'll bring the second cup. ...I made two already. Coincidence.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "A genius. Hmm. That word has bitten me before. But from you it sounds like a kind weather report. Thanks.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t4": {
+        "speaker": "narrator",
+        "text": "She taps the pencil against her cheek, then, very quietly, hums for a second. She doesn't notice."
+      }
+    }
+  },
+  "yuki_talk_3b": {
+    "heroine": "yuki",
+    "bg": "tea_house",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "When I was eleven a teacher read one of my stories aloud. To the whole class. Kindly. I have never recovered from 'kindly'.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Nobody laughed. They clapped. I wanted the floor to open and make me into a footnote. ...That's why I hide the pages.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "I'm sorry. That sounds like it hurt, even though they meant well.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Your stories deserved applause. Just not that kind.",
+            "effects": [
+              "tag yuki honest 2"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "Aw, poor thing. That's so sad.",
+            "effects": [
+              "tag yuki pity 2"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "She watches the steam."
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Yes. Exactly. It hurt, and they meant well, and both are true. Nobody says both. Thank you.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "The right kind. Hmm. Quiet, from one reader, who stays. I think I could bear that. Possibly.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...Poor thing. I have been that, in other people's mouths. I'd rather be a person. But thank you for trying.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t4": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Tell no one. It's a very small story. It takes up an alarming amount of the room."
+      }
+    }
+  },
+  "yuki_talk_3c": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Summer ends. I've been counting. I don't like that I've been counting. It's not a habit of mine. It's a habit of yours.",
+        "next": "t2"
+      },
+      "t2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "The ferry, the bell on the door, the days like pages. ...When you go, will you write? Not a postcard. A letter. A long, badly punctuated one.",
+        "next": "tc"
+      },
+      "tc": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Long and badly punctuated. Every week. I promise.",
+            "effects": [
+              "tag yuki honest 2"
+            ],
+            "next": "t3a"
+          },
+          {
+            "text": "Don't talk about leaving. Let's have today.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "t3b"
+          },
+          {
+            "text": "I'll try. Maybe. Life gets busy.",
+            "effects": [
+              "tag yuki formal 1",
+              "aff yuki -1"
+            ],
+            "next": "t3c"
+          }
+        ],
+        "text": "What do you promise?"
+      },
+      "t3a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Badly punctuated. I'll correct them in red, then keep them in a box. ...That is the best deal I've been offered this year.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 4"
+        ]
+      },
+      "t3b": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "Today. Yes. Today has a very good chair. Sit in it. I'll bring the tea.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "t3c": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "Maybe. A modest word. I'll file it under 'maybe', which is where I keep things I'm afraid to open.",
+        "next": "t4",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "t4": {
+        "speaker": "narrator",
+        "text": "She goes quiet in a way that isn't a closed door. It's a door held open a little, in case."
+      }
+    }
+  },
+  "yuki_outing_tea": {
+    "heroine": "yuki",
+    "bg": "tea_house",
+    "start": "o1",
+    "nodes": {
+      "o1": {
+        "speaker": "narrator",
+        "text": "The back table, late light on the floorboards. Yuki has laid out two cups, a plate of crackers, and a tiny jar of honey she insists is 'strictly emergency'.",
+        "next": "o2"
+      },
+      "o2": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Today's tea is a gyokuro substitute. It's not a gyokuro. It's... a very ambitious sencha. We'll call it a character study.",
+        "next": "o3"
+      },
+      "o3": {
+        "speaker": "narrator",
+        "text": "You drink in a comfortable silence that lasts exactly as long as the tea.",
+        "next": "oc1"
+      },
+      "oc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Ask her what kind of tea she'd be.",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "o4a"
+          },
+          {
+            "text": "Ask her to teach you the tea ceremony, properly.",
+            "effects": [
+              "tag yuki formal 1",
+              "tag yuki gentle 1"
+            ],
+            "next": "o4b"
+          },
+          {
+            "text": "Tell her a long, rambling story about your old school's lunch menu.",
+            "effects": [
+              "tag yuki loud 1"
+            ],
+            "next": "o4c"
+          }
+        ],
+        "text": "She is turning her cup slowly."
+      },
+      "o4a": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Barley tea. Plain, warm, unfashionable, underestimated. And better cold than anyone expects. You?",
+        "next": "o5",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "o4b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Then sit up. Hold the cup in both hands. Turn it twice. Not three times. Three is for show-offs.",
+        "next": "o5",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "o4c": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "...Curry bread. A forty-minute story about curry bread. I'll admit, I laughed once. Silently. Internally. Under oath.",
+        "next": "o5",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "o5": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "I rarely invite anyone to this table. It has a certain... population. Me, mostly. And now a witness.",
+        "next": "o6"
+      },
+      "o6": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "The cat visits at six. She is judgmental. If she sits on your lap, you've been accepted. If she leaves, it's not personal. Much.",
+        "next": "oc2"
+      },
+      "oc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Hold out a hand, and wait. Quietly.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "o7a"
+          },
+          {
+            "text": "Say 'Here, kitty kitty kitty!' very loudly.",
+            "effects": [
+              "tag yuki loud 2"
+            ],
+            "next": "o7b"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 2",
+              "aff yuki 2"
+            ],
+            "next": "o7a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "The window cat arrives, early, and sizes you up."
+      },
+      "o7a": {
+        "speaker": "narrator",
+        "text": "The cat sniffs your fingers, considers your entire life, and steps into your lap. Yuki stares, then smiles in a way she doesn't seem to know about.",
+        "next": "o8",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "o7b": {
+        "speaker": "narrator",
+        "text": "The cat stares at you, then at Yuki, then leaves in a puff of professional disappointment. Yuki's shoulders shake. She is laughing, silently.",
+        "next": "o8",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "o8": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Thank you for the afternoon, {nick}. The cup is empty. The table isn't. That's... how I judge an afternoon.",
+        "effects": [
+          "aff yuki 3"
+        ]
+      }
+    }
+  },
+  "yuki_outing_reading": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "o1",
+    "nodes": {
+      "o1": {
+        "speaker": "narrator",
+        "text": "The nook by the window: two chairs, one lamp, one rug older than both of you. Yuki hands you a book without asking what you want. It is, annoyingly, exactly right.",
+        "next": "o2"
+      },
+      "o2": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Rules for reading together. One: no commentary. Two: no sighing at the good parts. Three: page-turns are allowed, but must be respectful.",
+        "next": "o3"
+      },
+      "o3": {
+        "speaker": "narrator",
+        "text": "An hour passes. Dust moves in the light. You can hear her turn pages, and she, you. It isn't quiet. It's two kinds of quiet, taking turns.",
+        "next": "oc1"
+      },
+      "oc1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Look up and ask: 'Want to swap books for the last chapter?'",
+            "effects": [
+              "tag yuki nerdy 1"
+            ],
+            "next": "o4a"
+          },
+          {
+            "text": "Quietly slide your bookmark into her book as a joke.",
+            "effects": [
+              "tag yuki tease 1"
+            ],
+            "next": "o4b"
+          },
+          {
+            "text": "Keep reading. Don't break the spell.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "o4c"
+          }
+        ],
+        "text": "Halfway through, she sets her book down."
+      },
+      "o4a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Swap. Yes. Reading someone else's last chapter is like walking into their dream. A little rude. Delightful.",
+        "next": "o5",
+        "effects": [
+          "aff yuki 2"
+        ]
+      },
+      "o4b": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "You moved my bookmark. The cardinal sin. ...Fine. It's a better bookmark than mine. Don't ever do that again. Do it again.",
+        "next": "o5",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "o4c": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Thank you. You didn't rescue the silence. You just let it sit. I've been trying to teach that to people for years.",
+        "next": "o5",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "o5": {
+        "speaker": "narrator",
+        "text": "Your shoulders are a few inches apart. Then, without either of you saying it, a few fewer.",
+        "next": "o6"
+      },
+      "o6": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...Do you ever read a sentence and wish someone were there to hear you read it? Out loud, I mean. Just once.",
+        "next": "oc2"
+      },
+      "oc2": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Read it to me. I'm right here.",
+            "effects": [
+              "tag yuki gentle 2"
+            ],
+            "next": "o7a"
+          },
+          {
+            "text": "I do. Constantly. It's a lonely hobby.",
+            "effects": [
+              "tag yuki honest 2"
+            ],
+            "next": "o7b"
+          },
+          {
+            "text": "[Intellect 5] Quote the line she was just thinking of.",
+            "effects": [
+              "tag yuki gentle 2",
+              "aff yuki 2"
+            ],
+            "next": "o7a",
+            "cond": [
+              "stat.intellect >= 5"
+            ]
+          }
+        ],
+        "text": "She isn't looking at you."
+      },
+      "o7a": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "...Fine. Once. 'Rain is the sky's way of closing the library for the day.' It's not mine. I wish it were. ...That one's mine, actually.",
+        "next": "o8",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "o7b": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A lonely hobby. Yes. It becomes less lonely when someone sits close enough to hear the pages. ...That sounded sentimental. Ignore it.",
+        "next": "o8",
+        "effects": [
+          "aff yuki 3"
+        ]
+      },
+      "o8": {
+        "speaker": "narrator",
+        "text": "The light shifts across the rug. When you finally close your books, neither of you speaks. It's the best hour of the day.",
+        "effects": [
+          "aff yuki 1"
+        ]
+      }
+    }
+  },
+  "yuki_book_quiz": {
+    "heroine": "yuki",
+    "bg": "library_inside",
+    "start": "q1",
+    "nodes": {
+      "q1": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "A quiz. A formal challenge to the librarian. In her own library. ...Bold. I accept, and I will be gentle, mostly.",
+        "next": "q2"
+      },
+      "q2": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Five questions. Books, tea, and the occasional lie I invented to catch you. Ready? Say 'ready' very quietly.",
+        "next": "qm"
+      },
+      "qm": {
+        "minigame": "quiz",
+        "params": {
+          "rounds": 5
+        },
+        "next": {
+          "0": "r0",
+          "1": "r1",
+          "2": "r2"
+        }
+      },
+      "r0": {
+        "speaker": "yuki",
+        "expr": "sad",
+        "text": "...Not your best. It happens. The books don't mind. They've survived worse. Come back tomorrow. I'll leave the hard ones out.",
+        "next": "re0",
+        "effects": [
+          "aff yuki 1"
+        ]
+      },
+      "r1": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "A respectable score. You've read enough to be dangerous, and not enough to be insufferable. The perfect balance. Well done.",
+        "next": "re1",
+        "effects": [
+          "aff yuki 3",
+          "stat intellect 1"
+        ]
+      },
+      "r2": {
+        "speaker": "yuki",
+        "expr": "shy",
+        "text": "...A perfect run. ...I wrote question four to trap you. You walked through it like a door. I'm either impressed or annoyed. Both.",
+        "next": "re2",
+        "effects": [
+          "aff yuki 5",
+          "stat intellect 1"
+        ]
+      },
+      "re0": {
+        "speaker": "narrator",
+        "text": "She slides a short paperback across the desk. 'Study this. Not for me. For the sake of your pride.'"
+      },
+      "re1": {
+        "speaker": "narrator",
+        "text": "She stamps your card a second time, with the faintest smile. It might be the lamp."
+      },
+      "re2": {
+        "speaker": "narrator",
+        "text": "She writes 'Quiet Scholar' on a slip of paper, folds it small, and tucks it into your hand. 'Don't spend it all at once.'"
+      }
+    }
+  },
+  "snap_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Oh, so now you have time? Funny. Kaito never has to be reminded I exist.",
+        "next": "b",
+        "effects": [
+          "flag snapped_yuki",
+          "aff yuki -3"
+        ]
+      },
+      "b": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Every day I compare the two of you, and every day you lose. Fix it, or stop wasting my time.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "Her words land like a slap. You realize you can still turn this around, but not for long."
+      }
+    }
+  }
+}

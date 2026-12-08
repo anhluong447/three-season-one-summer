@@ -1,0 +1,14 @@
+{
+  "_readme": "Mira's reaction/timing race: wait for the GO light, then tap/press Space as fast as you can; three starts, then a final sprint meter. `speed` in dialogue params scales how fast her time is (0.8 easy .. 1.25 hard). Tier: beat her by 0.04s+ = 2, within 0.12s = 1, else 0. Stats shift the result a little (Fitness).",
+  "rounds": 3,
+  "miraBase": 0.3,
+  "miraSpread": 0.08,
+  "falseStartPenalty": 0.25,
+  "fitnessBonusPerPoint": 0.018,
+  "greatMargin": 0.04,
+  "okMargin": 0.12,
+  "goDelayRange": [
+    0.9,
+    2.4
+  ]
+}

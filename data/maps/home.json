@@ -1,0 +1,100 @@
+{
+  "id": "home",
+  "name": "Your Room",
+  "bgm": "bgm_home",
+  "indoor": true,
+  "rows": [
+    "bbbbbbbbbbbb",
+    "bffffffffffb",
+    "bTTffffffTTb",
+    "bffffffffffb",
+    "bfffRRRRfffb",
+    "bfffRRRRfffb",
+    "bfffRRRRfffb",
+    "bffffffffffb",
+    "bbbbbdbbbbbb"
+  ],
+  "spawns": {
+    "default": [
+      5,
+      6
+    ],
+    "start": [
+      5,
+      6
+    ],
+    "from_square": [
+      5,
+      7
+    ]
+  },
+  "anchors": {},
+  "transitions": [
+    {
+      "x": 5,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "to": "square",
+      "spawn": "from_home"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 2,
+      "h": 1,
+      "id": "bed",
+      "x": 9,
+      "y": 2,
+      "label": "Bed",
+      "icon": "bed",
+      "entries": [
+        {
+          "kind": "rest"
+        },
+        {
+          "kind": "sleep"
+        },
+        {
+          "kind": "save"
+        }
+      ],
+      "model": "bed"
+    },
+    {
+      "w": 2,
+      "h": 1,
+      "id": "desk",
+      "x": 1,
+      "y": 2,
+      "label": "Desk",
+      "icon": "sign",
+      "text": "Your desk is covered in boxes you haven't unpacked. A postcard from your old school is pinned above it: 'Don't forget us. -everyone'. You smile and don't unpack anything.",
+      "model": "desk"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "id": "kitchen",
+      "x": 6,
+      "y": 1,
+      "label": "Kitchenette",
+      "icon": "cook",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "cook_bento"
+        },
+        {
+          "kind": "activity",
+          "id": "cook_tart"
+        },
+        {
+          "kind": "activity",
+          "id": "cook_stew"
+        }
+      ]
+    }
+  ],
+  "ambient": []
+}

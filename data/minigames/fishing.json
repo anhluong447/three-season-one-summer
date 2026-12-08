@@ -1,0 +1,35 @@
+{
+  "_readme": "Fishing: 4 casts. Wait for the bobber to dip (pressing early scares the fish), press to hook, then press again while the marker is inside the green zone. `fish` entries: w=weight, speed=marker speed, zone=green width (0-1), value=score. Charm widens the zone a little. Tier: score >= great = 2, >= ok = 1, else 0.",
+  "casts": 4,
+  "waitRange": [
+    1.1,
+    3.2
+  ],
+  "biteWindow": 0.95,
+  "zoneBonusPerCharm": 0.015,
+  "great": 5,
+  "ok": 2,
+  "fish": [
+    {
+      "id": "fish_minnow",
+      "w": 5,
+      "speed": 1.1,
+      "zone": 0.3,
+      "value": 1
+    },
+    {
+      "id": "fish_mackerel",
+      "w": 3,
+      "speed": 1.6,
+      "zone": 0.21,
+      "value": 2
+    },
+    {
+      "id": "fish_golden_carp",
+      "w": 1,
+      "speed": 2.3,
+      "zone": 0.14,
+      "value": 4
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "hotel",
+  "name": "Hotel Garden & Piano Room",
+  "bgm": "bgm_hotel",
+  "indoor": false,
+  "rows": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bbfffffffffffbbffffffffbb",
+    "bbffcccccffffbbffffPPffbb",
+    "bbfffffffffffbbffffffffbb",
+    "bbfffRRRRRfffbbffRRRRRfbb",
+    "bbfffRRRRRfffbbffffffffbb",
+    "bbbbbbbdbbbbbbbbbbbdbbbbb",
+    "hggggggpgggggggggggpggggh",
+    "hggggggpppppppppppppggggh",
+    "hggggggggggpppggggggggggh",
+    "hggvvvvggglppplFFFFgggggh",
+    "hggvvvvggggpppgFFFFgggggh",
+    "hggvvvvggggpopgFFFFgggggh",
+    "hggggggggggpppggggggggggh",
+    "hgFFFgggFFFpppggggggggggh",
+    "hgFFFgggFFFpppggggggggggh",
+    "hhhhhhhhhhgpppghhhhhhhhhh",
+    "hhhhhhhhhhhppphhhhhhhhhhh"
+  ],
+  "spawns": {
+    "default": [
+      12,
+      16
+    ],
+    "from_square": [
+      12,
+      16
+    ]
+  },
+  "anchors": {
+    "gazebo": [
+      4,
+      11
+    ],
+    "piano_room": [
+      19,
+      3
+    ],
+    "lawn": [
+      9,
+      12
+    ]
+  },
+  "transitions": [
+    {
+      "x": 11,
+      "y": 17,
+      "w": 3,
+      "h": 1,
+      "to": "square",
+      "spawn": "from_hotel"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 1,
+      "h": 1,
+      "id": "garden_cat",
+      "x": 21,
+      "y": 13,
+      "label": "Garden Cat",
+      "icon": "cat",
+      "text": "A grey cat is loafing on the warm stone. It opens one eye, judges you, and allows exactly one scratch behind the ears.",
+      "effects": [
+        "flag petted_garden_cat"
+      ]
+    },
+    {
+      "w": 5,
+      "h": 1,
+      "id": "concierge_desk",
+      "x": 4,
+      "y": 2,
+      "label": "Reception",
+      "icon": "sign",
+      "text": "The Shiomi Grand Hotel. Fine rooms, finer manners, and a piano that is, according to the brochure, \"reserved for the family\"."
+    }
+  ],
+  "ambient": [
+    {
+      "id": "ota",
+      "name": "Concierge Ota",
+      "x": 6,
+      "y": 1,
+      "color": "#4a4a6a",
+      "lines": [
+        "Good day. I'm afraid the young mistress is not receiving visitors. ...Please do not tell her I said that.",
+        "The piano room is the young mistress's refuge. Some days I hear her play. Some days I hear her stop.",
+        "A word of advice: she dislikes flattery. She has had a lifetime of it."
+      ]
+    },
+    {
+      "id": "bo",
+      "name": "Gardener Bo",
+      "x": 17,
+      "y": 14,
+      "color": "#6a8a4a",
+      "lines": [
+        "The cat? Nobody owns the cat. The cat owns the garden. And me.",
+        "Roses need patience. So do people."
+      ]
+    }
+  ]
+}

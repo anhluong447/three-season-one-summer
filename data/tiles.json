@@ -1,0 +1,127 @@
+{
+  "g": {
+    "name": "grass",
+    "color": "#7cc36b",
+    "solid": false
+  },
+  "p": {
+    "name": "cobble",
+    "color": "#cdbd9f",
+    "solid": false
+  },
+  "s": {
+    "name": "sand",
+    "color": "#efdca5",
+    "solid": false
+  },
+  "w": {
+    "name": "water",
+    "color": "#4fa6e3",
+    "solid": true,
+    "anim": "water"
+  },
+  "t": {
+    "name": "tree",
+    "color": "#7cc36b",
+    "solid": true,
+    "deco": "tree"
+  },
+  "b": {
+    "name": "wall",
+    "color": "#8d7260",
+    "solid": true
+  },
+  "d": {
+    "name": "door",
+    "color": "#b8692a",
+    "solid": false,
+    "deco": "door"
+  },
+  "f": {
+    "name": "wood floor",
+    "color": "#dcbf90",
+    "solid": false
+  },
+  "c": {
+    "name": "counter",
+    "color": "#7c4c2c",
+    "solid": true
+  },
+  "k": {
+    "name": "bookshelf",
+    "color": "#5c3b24",
+    "solid": true,
+    "deco": "shelf"
+  },
+  "T": {
+    "name": "table",
+    "color": "#a06f3f",
+    "solid": true
+  },
+  "R": {
+    "name": "rug",
+    "color": "#c2506a",
+    "solid": false
+  },
+  "h": {
+    "name": "hedge",
+    "color": "#3f8f4a",
+    "solid": true
+  },
+  "F": {
+    "name": "flowers",
+    "color": "#7cc36b",
+    "solid": false,
+    "deco": "flowers"
+  },
+  "x": {
+    "name": "fence",
+    "color": "#8a8a8a",
+    "solid": true,
+    "deco": "fence"
+  },
+  "u": {
+    "name": "track",
+    "color": "#d4674a",
+    "solid": false
+  },
+  "l": {
+    "name": "lamp",
+    "color": "#7cc36b",
+    "solid": true,
+    "deco": "lamp"
+  },
+  "n": {
+    "name": "bench",
+    "color": "#8b5a2b",
+    "solid": true
+  },
+  "m": {
+    "name": "cabinet",
+    "color": "#3d3d73",
+    "solid": true,
+    "deco": "cabinet"
+  },
+  "P": {
+    "name": "piano",
+    "color": "#1a1a1f",
+    "solid": true
+  },
+  "o": {
+    "name": "fountain",
+    "color": "#86d4ff",
+    "solid": true,
+    "anim": "fountain"
+  },
+  "v": {
+    "name": "covered",
+    "color": "#bda77f",
+    "solid": false
+  },
+  "y": {
+    "name": "stairs",
+    "color": "#b0b0b8",
+    "solid": false,
+    "deco": "stairs"
+  }
+}

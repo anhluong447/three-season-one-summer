@@ -1,0 +1,211 @@
+{
+  "id": "arcade",
+  "name": "Arcade & Shops",
+  "bgm": "bgm_arcade",
+  "indoor": false,
+  "rows": [
+    "tgggggggggpppgggggggggggt",
+    "tbbbbbbbbbggbbbbbbbbbbbbt",
+    "tbfffffffbggbfmmmfmmmmfbt",
+    "tbfcccccfbggbfffffffffcbt",
+    "tbfffffffbggbfmmffffmmcbt",
+    "tbfffffffbggbffffffffffbt",
+    "tbbbbdbbbbggbbbbbdbbbbbbt",
+    "ppppppppppppppppppppppppp",
+    "ppppppppppppppppppppppppp",
+    "ppppppppppppppppppppppppp",
+    "ppppppppppppppppppppppppp",
+    "tpppppppppppppppppppppppt",
+    "tpppvvvvvvpplppppppppplpt",
+    "tpppvvvvvvpppppccpppppppt",
+    "tppppccccpppppppppppppppt",
+    "tppppppppppppppppppplpppt",
+    "tpppppppppppppppppppppppt",
+    "tgggggggggggggggggggggggt"
+  ],
+  "spawns": {
+    "default": [
+      1,
+      9
+    ],
+    "from_square": [
+      1,
+      9
+    ],
+    "from_city": [
+      23,
+      9
+    ]
+  },
+  "anchors": {
+    "cabinet": [
+      17,
+      3
+    ],
+    "food_stall": [
+      6,
+      13
+    ],
+    "street": [
+      12,
+      9
+    ]
+  },
+  "transitions": [
+    {
+      "x": 0,
+      "y": 8,
+      "w": 1,
+      "h": 3,
+      "to": "square",
+      "spawn": "from_arcade"
+    },
+    {
+      "x": 24,
+      "y": 7,
+      "w": 1,
+      "h": 4,
+      "to": "city",
+      "spawn": "from_arcade"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "w": 3,
+      "h": 1,
+      "to": "city",
+      "spawn": "from_arcade"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 5,
+      "h": 1,
+      "id": "general_store",
+      "x": 3,
+      "y": 3,
+      "label": "Hayashi General Store",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "general_store"
+        },
+        {
+          "kind": "activity",
+          "id": "shop_clerk"
+        }
+      ]
+    },
+    {
+      "w": 1,
+      "h": 2,
+      "id": "prize_counter",
+      "x": 22,
+      "y": 3,
+      "label": "Prize Counter",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "arcade_counter"
+        },
+        {
+          "kind": "activity",
+          "id": "arcade_attendant"
+        }
+      ]
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "id": "food_stall",
+      "x": 5,
+      "y": 14,
+      "label": "Auntie Lan's Stall",
+      "icon": "shop",
+      "entries": [
+        {
+          "kind": "shop",
+          "id": "street_food"
+        }
+      ],
+      "model": "stall"
+    },
+    {
+      "w": 2,
+      "h": 1,
+      "id": "fitting_corner",
+      "x": 15,
+      "y": 13,
+      "label": "Pop-up Boutique",
+      "icon": "shirt",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "style_up"
+        }
+      ]
+    },
+    {
+      "id": "sign_city",
+      "_k": "arcade.sign_city",
+      "x": 22,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Đại lộ Phố Thương Mại sầm uất (Đi thẳng về hướng Đông ->)"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "hayashi",
+      "name": "Mr. Hayashi",
+      "x": 5,
+      "y": 2,
+      "color": "#8a7a5a",
+      "lines": [
+        "Everything has a price. Even the things that say they do not.",
+        "You want to impress someone? Do not buy the gold watch. Everyone who buys the gold watch regrets it."
+      ]
+    },
+    {
+      "id": "lan",
+      "name": "Auntie Lan",
+      "x": 6,
+      "y": 15,
+      "color": "#e0a050",
+      "lines": [
+        "Skewers! Hot! The track girl says mine are the best in town. She also says that about every stall, so don't let it go to your head.",
+        {
+          "text": "Rain means everyone crowds under my awning. Business is wonderful. My patience is not.",
+          "cond": [
+            "weather == rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rei",
+      "name": "Arcade Kid Rei",
+      "x": 14,
+      "y": 5,
+      "color": "#8080d0",
+      "lines": [
+        "There is a girl who comes here in a hoodie and wrecks the claw machine. She thinks nobody knows who she is.",
+        "Don't stand behind her when she's playing. She elbows."
+      ]
+    },
+    {
+      "id": "mina",
+      "name": "Boutique Owner Mina",
+      "x": 15,
+      "y": 14,
+      "color": "#d080a0",
+      "lines": [
+        "Confidence is the best accessory. The second best is this scarf. It is 8 coins.",
+        "A good outfit is a promise you make to the rest of the day."
+      ]
+    }
+  ]
+}

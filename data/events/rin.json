@@ -1,0 +1,147 @@
+[
+  {
+    "id": "rin_first_meeting",
+    "heroine": "rin",
+    "stage": 1,
+    "trigger": "enter",
+    "dialogue": "rin_first_meeting",
+    "cond": [
+      "!flag.met_rin",
+      "loc == hotel"
+    ],
+    "priority": 100,
+    "slotCost": 1,
+    "journal": {
+      "title": "Met: the hotel heiress",
+      "text": "Her name is Rin Hoshizaki, of the Shiomi Grand Hotel. She calls me 'Commoner', pours tea like a surgeon and keeps a spare cup that is definitely not for anyone. I have been told to forget the stammering. I will not."
+    }
+  },
+  {
+    "id": "rin_e1",
+    "heroine": "rin",
+    "stage": 1,
+    "trigger": "enter",
+    "dialogue": "rin_e1",
+    "cond": [
+      "loc == arcade",
+      "aff.rin >= 8",
+      "flag.met_rin"
+    ],
+    "priority": 90,
+    "slotCost": 1,
+    "journal": {
+      "title": "Rina, the cousin",
+      "text": "At the arcade, a girl in a grey hoodie was losing a war with the claw machine. She insisted she was 'Rina', a cousin. We played the two-player shooter. She laughs like a snorting goose, and I am sworn to secrecy."
+    }
+  },
+  {
+    "id": "rin_e2",
+    "heroine": "rin",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "rin_e2",
+    "cond": [
+      "aff.rin >= 30",
+      "ev.rin_e1 >= 1",
+      "loc == hotel"
+    ],
+    "priority": 30,
+    "slotCost": 1,
+    "journal": {
+      "title": "The unfinished lullaby",
+      "text": "Rin took me to the reserved piano room and played her grandmother's lullaby until the bar she could not remember. I did not clap. She seemed to like that more than any applause."
+    }
+  },
+  {
+    "id": "rin_e3",
+    "heroine": "rin",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "rin_e3",
+    "cond": [
+      "aff.rin >= 45",
+      "ev.rin_e2 >= 1",
+      "!flag.knows_family_pressure",
+      "loc == hotel"
+    ],
+    "priority": 30,
+    "slotCost": 1,
+    "journal": {
+      "title": "Baron and the plan",
+      "text": "Rin was scratching the garden cat when I found her, using a voice no hotel guest has ever heard. Afterward she told me about her mother's plan: the hotel, then finishing school abroad. She is very good at nodding. That is the saddest part."
+    },
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "rin_e4",
+    "heroine": "rin",
+    "stage": 3,
+    "trigger": "meet",
+    "dialogue": "rin_e4",
+    "cond": [
+      "aff.rin >= 65",
+      "flag.knows_family_pressure",
+      "ev.rin_e2 >= 1",
+      "loc == hotel"
+    ],
+    "priority": 30,
+    "slotCost": 1,
+    "journal": {
+      "title": "One ordinary night",
+      "text": "I helped Rin sneak out for one ordinary night: skewers, taiyaki and a claw-machine victory over a grey plush cat. Then she walked back into the hotel and said no to the academy. Her mother dropped a teacup. I think that means she won."
+    }
+  },
+  {
+    "id": "rin_confession",
+    "heroine": "rin",
+    "stage": 3,
+    "trigger": "menu",
+    "dialogue": "rin_confession",
+    "cond": [
+      "day >= 25",
+      "stage.rin >= 3",
+      "ev.rin_e4 >= 1",
+      "!flag.committed"
+    ],
+    "priority": 50,
+    "slotCost": 1,
+    "menuLabel": "Confess your feelings",
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "rin_piano_lesson",
+    "heroine": "rin",
+    "stage": 2,
+    "trigger": "menu",
+    "dialogue": "rin_piano_lesson",
+    "cond": [
+      "loc == hotel",
+      "ev.rin_e2 >= 1"
+    ],
+    "priority": 5,
+    "slotCost": 1,
+    "menuLabel": "Ask for a piano lesson",
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "snap_rin",
+    "heroine": "rin",
+    "stage": 1,
+    "trigger": "meet",
+    "dialogue": "snap_rin",
+    "cond": [
+      "flag.rival_rin",
+      "!flag.snapped_rin",
+      "!flag.lost_rin"
+    ],
+    "priority": 95,
+    "slotCost": 1,
+    "journal": {
+      "title": "She is done waiting",
+      "text": "She stopped being polite. I should have noticed days ago."
+    }
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "heroine": "yuki",
+  "default": {
+    "morning": "library/desk",
+    "afternoon": "library/desk",
+    "evening": "library/desk",
+    "night": null
+  },
+  "rules": [
+    {
+      "when": [
+        "flag.lost_yuki"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "!flag.met_yuki",
+        "slot in morning,afternoon,evening"
+      ],
+      "place": "library/desk"
+    },
+    {
+      "when": [
+        "!flag.met_yuki"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "slot == night",
+        "weather == rain"
+      ],
+      "place": "library/desk"
+    },
+    {
+      "when": [
+        "slot == night",
+        "weekday in tue,wed,thu,sat",
+        "aff.yuki >= 15"
+      ],
+      "place": "rooftop/bench"
+    },
+    {
+      "when": [
+        "slot == night"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weather == rain"
+      ],
+      "place": "library/tea_table"
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weekday in sat,sun"
+      ],
+      "place": "library/tea_table"
+    },
+    {
+      "when": [
+        "slot == morning",
+        "weekday in sat,sun"
+      ],
+      "place": "library/nook"
+    },
+    {
+      "when": [
+        "slot == evening",
+        "weekday in tue,thu,sat"
+      ],
+      "place": "library/tea_table"
+    }
+  ]
+}

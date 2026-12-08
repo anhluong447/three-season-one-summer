@@ -1,0 +1,148 @@
+{
+  "rival_warn_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "lan",
+        "text": "Oh, you're looking for Mira? I saw her earlier up by the shrine hill. Kaito was running with her, pacing her splits and carrying an ice pack when her ankle twinged. Such a polite, thoughtful young man.",
+        "next": "c",
+        "effects": [
+          "flag warned_rival_mira"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Kaito has been spending a lot of time around Mira lately.",
+        "choices": [
+          {
+            "text": "Head over immediately to check on Mira's ankle with quiet, sincere care.",
+            "next": "c1",
+            "effects": [
+              "rel mira trust 8",
+              "rel mira security 8",
+              "rival mira influence -15",
+              "aff mira 2"
+            ]
+          },
+          {
+            "text": "Confront Mira later and demand to know why she needs another running partner.",
+            "next": "c2",
+            "effects": [
+              "rel mira resentment 15",
+              "rel mira trust -10",
+              "aff mira -2"
+            ]
+          },
+          {
+            "text": "Shrug it off. Mira can train with whoever she wants.",
+            "next": "c3",
+            "effects": [
+              "rel mira security -5"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "You came all the way up here just to check on my ankle? ...Thanks. Having you by my side makes the training bearable."
+      },
+      "c2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Why are you questioning me like a suspect? Kaito was just helping with my stride. Don't lecture me about commitment when you barely show up yourself."
+      },
+      "c3": {
+        "speaker": "narrator",
+        "text": "You say nothing. The distance between you and Mira quietly widens."
+      }
+    }
+  },
+  "guard_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "At the coastal pier, Kaito is leaning against the railing next to Mira. He offers her an electrolyte drink, his tone smooth and encouraging. Mira catches your eye, looking breathless and torn.",
+        "next": "c",
+        "effects": [
+          "unflag near_mira"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Kaito is steadily stepping into the spaces you left empty.",
+        "choices": [
+          {
+            "text": "Step up beside her: 'Mira, take a breath. I'm here. If you need pacing or just someone to listen, you know I won't leave you stranded.'",
+            "next": "pb",
+            "effects": []
+          },
+          {
+            "text": "Aggressively challenge Kaito: 'Back off, Kaito. She's with me.'",
+            "next": "q",
+            "effects": []
+          },
+          {
+            "text": "Pretend you didn't notice and turn away.",
+            "next": "r",
+            "effects": []
+          }
+        ]
+      },
+      "pb": {
+        "branch": [
+          {
+            "cond": [
+              "rel.mira.trust >= 45"
+            ],
+            "next": "p"
+          }
+        ],
+        "else": "pf"
+      },
+      "p": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Mira exhales softly, the tension melting from her shoulders. 'Thanks for the drink, Kaito, but I have my running partner. Let's head back together.' Kaito nods politely, stepping back.",
+        "effects": [
+          "rival mira influence -25",
+          "rel mira trust 10",
+          "rel mira security 10",
+          "aff mira 3"
+        ]
+      },
+      "pf": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Mira turns away toward the ocean, her voice tight. 'Don't act like you're always here. Where were you when my knee locked up on Tuesday? Kaito carried my pack back. Don't make promises you only remember when you feel challenged.'",
+        "effects": [
+          "rel mira resentment 15",
+          "rel mira security -10",
+          "aff mira -3"
+        ]
+      },
+      "q": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "'Stop it!' Mira snaps, stepping between you. 'I am not a trophy for you two to posture over! Kaito was just giving me pacing tips. Don't humiliate me with your jealousy.'",
+        "effects": [
+          "rel mira resentment 20",
+          "rel mira trust -15",
+          "aff mira -4",
+          "rival mira influence -5"
+        ]
+      },
+      "r": {
+        "speaker": "narrator",
+        "text": "You turn and walk away into the gathering dusk. Mira watches your retreating figure in silence, the hope draining from her expression. Kaito smiles softly and offers her the bottle again.",
+        "effects": [
+          "rel mira security -20",
+          "rel mira resentment 15",
+          "rival mira influence 15",
+          "aff mira -3"
+        ]
+      }
+    }
+  }
+}

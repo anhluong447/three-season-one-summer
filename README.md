@@ -162,7 +162,7 @@ Và **Kaito** — không phải nhân vật phụ vô hại. Hắn có kế ho�
 - Kiến trúc tách lõi logic khỏi phần render, chạy được cả trong môi trường test headless.
 - Chơi offline 100%. Tiến trình lưu bằng `localStorage`.
 
-> Repo này chỉ chứa **bản build dist** (`index.html`) và ảnh chụp màn hình. Mã nguồn đầy đủ (`js/`, `data/`, `tools/`, `tests/`) không được đẩy lên đây.
+> Repo chứa cả **mã nguồn** (`js/`, `data/`, `tools/`, `tests/`, `docs/`) lẫn bản build (`index.html`). Build lại bằng `node tools/build.js`, chạy test bằng `node tests/run_all.js` (cần Node.js).
 
 ---
 

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "ending_friendship",
+    "title": "Three Seasons of Friends",
+    "cond": [
+      "friendsCount >= 2",
+      "!flag.committed"
+    ],
+    "priority": 50,
+    "bg": "beach_sunset",
+    "epilogue": [
+      "You never said the big words to anyone. Looking back, that was not cowardice. It was a kind of honesty: the summer was too full of people to pour it all into one.",
+      "Mira sends you race results with captions in all capitals. Yuki sends you a single page every Sunday, no explanation, and you have learned to read the silence between the lines. Rin sends you photos of cats she has met in hotels on three continents, each one captioned 'Unimpressed.'",
+      "{player}, you left Shiomi Cove with a suitcase, a pocket full of sand, and three people who would answer the phone at any hour. Some summers end in a kiss. Yours ended in a group chat that never went quiet.",
+      "Next year, the three of them say, you are coming back. You have already checked the train times."
+    ]
+  },
+  {
+    "id": "ending_lonely",
+    "title": "The Quiet Platform",
+    "cond": [],
+    "priority": 0,
+    "bg": "street_evening",
+    "epilogue": [
+      "The thirtieth day ended the way a tide does: without fuss, and without asking whether you were ready.",
+      "You spent the summer walking past people instead of toward them. The town was kind about it. Nobody blamed you. That was almost the worst part.",
+      "On the platform, with your suitcase between your feet, you looked back once at the roofs of Shiomi Cove and understood that a month is long enough to change a life, if you let it.",
+      "The train came. You boarded. Somewhere behind you a girl was laughing at the beach, a page was being turned, and a piano stopped, then started again. Next time, you promise yourself, you will knock on the door."
+    ]
+  },
+  {
+    "id": "ending_lost_mira",
+    "title": "Someone Who Showed Up",
+    "cond": [
+      "flag.lost_mira",
+      "!flag.committed"
+    ],
+    "priority": 60,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Mira does not even glance your way. She is too busy fixing his collar and laughing at something he whispered.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_lost_yuki",
+    "title": "Someone Who Showed Up",
+    "cond": [
+      "flag.lost_yuki",
+      "!flag.committed"
+    ],
+    "priority": 60,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Yuki holds the manuscript with his name on the first page against her chest and never once lifts her eyes to the crowd.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_lost_rin",
+    "title": "Someone Who Showed Up",
+    "cond": [
+      "flag.lost_rin",
+      "!flag.committed"
+    ],
+    "priority": 60,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Rin's driver waits with an umbrella for him, not for you. She tells Tanabe to carry his bags.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_empty_mira_yuki",
+    "title": "A Summer of Empty Chairs",
+    "cond": [
+      "flag.lost_mira",
+      "flag.lost_yuki",
+      "!flag.committed"
+    ],
+    "priority": 70,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_empty_yuki_rin",
+    "title": "A Summer of Empty Chairs",
+    "cond": [
+      "flag.lost_yuki",
+      "flag.lost_rin",
+      "!flag.committed"
+    ],
+    "priority": 70,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_empty_mira_rin",
+    "title": "A Summer of Empty Chairs",
+    "cond": [
+      "flag.lost_mira",
+      "flag.lost_rin",
+      "!flag.committed"
+    ],
+    "priority": 70,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  },
+  {
+    "id": "ending_nobody",
+    "title": "The Backdrop",
+    "cond": [
+      "flag.lost_mira",
+      "flag.lost_yuki",
+      "flag.lost_rin"
+    ],
+    "priority": 80,
+    "bg": "street_evening",
+    "epilogue": [
+      "Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.",
+      "Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.",
+      "Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\"",
+      "Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back."
+    ]
+  }
+]

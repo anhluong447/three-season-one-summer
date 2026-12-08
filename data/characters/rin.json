@@ -1,0 +1,177 @@
+{
+  "id": "rin",
+  "order": 2,
+  "name": "Rin",
+  "title": "The Chaotic Rich Girl",
+  "color": "#e0457b",
+  "tags": [
+    "tsundere",
+    "heiress",
+    "perfectionist",
+    "proud",
+    "secretly lonely",
+    "tea snob",
+    "closet gamer"
+  ],
+  "bio": [
+    {
+      "text": "Rin Hoshizaki, heiress of the Shiomi Grand Hotel. Sharp-tongued, spotless, and convinced that everyone beneath the fourth floor is a 'commoner'. She pours tea like a surgeon and insults like a duelist.",
+      "cond": []
+    },
+    {
+      "text": "She plays piano in the hotel's reserved room and avoids praise like a draft. Compliments make her suspicious, and being ignored makes her furious. The garden is the only place she lets herself slow down.",
+      "cond": [
+        "stage.rin >= 2"
+      ]
+    },
+    {
+      "text": "Under the hoodie and the pride: Rin sneaks to the arcade, hoards cheap claw-machine prizes, and feeds the garden cat in secret. She wants, very badly, one ordinary evening.",
+      "cond": [
+        "flag.rin_arcade_secret"
+      ]
+    },
+    {
+      "text": "Her mother has planned her whole future: the hotel, then a finishing academy abroad. Rin nods at every dinner and goes home lonelier than before. She has never been asked what she wants.",
+      "cond": [
+        "flag.knows_family_pressure"
+      ]
+    }
+  ],
+  "likes": [
+    "premium_tea",
+    "arcade_tokens",
+    "plush_cat"
+  ],
+  "dislikes": [
+    "gold_watch",
+    "praise_card"
+  ],
+  "likeTags": [
+    "music",
+    "cat",
+    "sweet"
+  ],
+  "dislikeTags": [
+    "flattery",
+    "flashy"
+  ],
+  "giftReactions": {
+    "love": [
+      "...For me? Not for the hotel? Not for 'Miss Hoshizaki'? Hm. Acceptable. Very acceptable. Do not stand there staring at my face.",
+      "This is... exactly what I would have bought myself, if I were permitted to buy things. How did you know, {nick}?!",
+      "I am not smiling. That is the lighting. ...Thank you. I mean it. Do not tell anyone I said so."
+    ],
+    "like": [
+      "Hm. A gift. Not entirely tasteless. I shall allow it a place on my desk.",
+      "How thoughtful. I suppose a commoner can have good instincts. By accident, of course.",
+      "You remembered I liked this? ...Noted. Acceptable. Please stop smiling like that."
+    ],
+    "neutral": [
+      "I see. A... thing. It is a thing, and you have given it to me. I will find an appropriate drawer.",
+      "Oh. Thank you. I think. I am not certain what the proper response is, so I shall say 'noted'.",
+      "A gift from {nick}. Well. The intention is the point. The object is... also present."
+    ],
+    "dislike": [
+      "What is this? It is loud. It is shiny. It looks like it wants to be seen. Take it back, please.",
+      "I am a Hoshizaki. People give me things to buy my approval, and this one is the worst offender I have met.",
+      "...Did you really think that was me? Ouch. That is rather a lot of ouch."
+    ]
+  },
+  "itemLines": {
+    "premium_tea": "Gyokuro?! A proper shaded-leaf gyokuro, from a COMMONER? Did you rob someone? Wait. Do not answer. I accept.",
+    "arcade_tokens": "Tokens. A whole strip. For the machine that has taken fourteen of mine. ...You do understand me. That is unnerving.",
+    "plush_cat": "It has the frown. The exact frown! I have wanted this one for weeks. ...Councilor Frown. His name is Councilor Frown.",
+    "gold_watch": "A gold watch? A GOLD watch? I am not a banker at a wedding. It is gaudy. It shouts. Why does it shout?",
+    "praise_card": "'YOU ARE THE BEST AND THE MOST BRILLIANT'. Every adult in my life has said this to my face. Do not be one of them."
+  },
+  "nicknames": [
+    "Commoner",
+    "{player}",
+    "{player}"
+  ],
+  "stageNames": [
+    "Peasant",
+    "Tolerated Guest",
+    "Secret Friend"
+  ],
+  "tagWeights": {
+    "tease": 0.5,
+    "flattery": -2,
+    "kind": 1,
+    "gentle": 1,
+    "challenge": 1,
+    "honest": 1.5,
+    "ignore": -2,
+    "formal": 0,
+    "nerdy": 0.5,
+    "loud": -0.5,
+    "lazy": 0
+  },
+  "talkPools": {
+    "1": [
+      "rin_talk_1a",
+      "rin_talk_1b",
+      "rin_talk_1c"
+    ],
+    "2": [
+      "rin_talk_2a",
+      "rin_talk_2b",
+      "rin_talk_2c"
+    ],
+    "3": [
+      "rin_talk_3a",
+      "rin_talk_3b",
+      "rin_talk_3c"
+    ]
+  },
+  "idleLines": {
+    "1": [
+      "Do not loiter in my garden, Commoner. If you must, loiter at a respectable distance.",
+      "The tea is not for you. ...It might be. Do not ask. It is none of your business.",
+      "How tiresome. Everyone either bows to me or ignores me. You do neither. I am undecided."
+    ],
+    "2": [
+      "Oh. It is you again. I suppose I was not busy. I was, in fact, waiting. ...For the kettle.",
+      "{nick}. Your shoes are sandy. Wipe them. ...Then sit. There is tea.",
+      "I was not looking for you. I was simply looking at the door. Over and over."
+    ],
+    "3": [
+      "{nick}! I mean... Good day. Come. Sit. I saved the good cups.",
+      "I told Mother I had a 'standing appointment'. She asked with whom. I said 'tea'. It is half true.",
+      "You are here. Good. The garden is quite complete when you are."
+    ]
+  },
+  "outings": [
+    {
+      "id": "rin_outing_arcade",
+      "label": "Arcade run",
+      "desc": "Sneak Rin to the arcade for a hoodie-and-sunglasses game night. Costs 10.",
+      "cost": 10,
+      "slots": [
+        "afternoon",
+        "evening"
+      ],
+      "cond": [
+        "ev.rin_e1 >= 1"
+      ],
+      "dialogue": "rin_outing_arcade",
+      "cooldown": 3
+    },
+    {
+      "id": "rin_outing_tea",
+      "label": "Tea in the gazebo",
+      "desc": "A proper tea with homemade sandwiches. Costs 8.",
+      "cost": 8,
+      "slots": [
+        "morning",
+        "afternoon",
+        "evening"
+      ],
+      "cond": [
+        "flag.met_rin"
+      ],
+      "dialogue": "rin_outing_tea",
+      "cooldown": 3
+    }
+  ]
+}

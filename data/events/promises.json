@@ -1,0 +1,146 @@
+[
+  {
+    "id": "event_promise_mira_clinic_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_mira_clinic_01",
+    "heroine": "mira",
+    "cond": [
+      "promise.promise_mira_clinic_01.status == accepted",
+      "day == 12",
+      "slot == evening",
+      "loc == beach"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_mira_dawn_jog_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_mira_dawn_jog_01",
+    "heroine": "mira",
+    "cond": [
+      "promise.promise_mira_dawn_jog_01.status == accepted",
+      "day == 16",
+      "slot == morning",
+      "loc == beach"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_yuki_manuscript_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_yuki_manuscript_01",
+    "heroine": "yuki",
+    "cond": [
+      "promise.promise_yuki_manuscript_01.status == accepted",
+      "day == 13",
+      "slot == afternoon",
+      "loc == library"
+    ],
+    "place": {
+      "map": "library",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_yuki_lighthouse_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_yuki_lighthouse_01",
+    "heroine": "yuki",
+    "cond": [
+      "promise.promise_yuki_lighthouse_01.status == accepted",
+      "day == 17",
+      "slot == night",
+      "loc == beach"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_rin_arcade_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_rin_arcade_01",
+    "heroine": "rin",
+    "cond": [
+      "promise.promise_rin_arcade_01.status == accepted",
+      "day == 11",
+      "slot == evening",
+      "loc == arcade"
+    ],
+    "place": {
+      "map": "arcade",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_rin_recital_support_01",
+    "trigger": "enter",
+    "dialogue": "promise_attend_rin_recital_support_01",
+    "heroine": "rin",
+    "cond": [
+      "promise.promise_rin_recital_support_01.status == accepted",
+      "day == 15",
+      "slot == afternoon",
+      "loc == hotel"
+    ],
+    "place": {
+      "map": "hotel",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_conflict_mira_day14",
+    "trigger": "enter",
+    "dialogue": "promise_attend_conflict_mira_day14",
+    "heroine": "mira",
+    "cond": [
+      "promise.promise_conflict_mira_day14.status == accepted",
+      "day == 14",
+      "slot == evening",
+      "loc == beach"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "event_promise_conflict_rin_day14",
+    "trigger": "enter",
+    "dialogue": "promise_attend_conflict_rin_day14",
+    "heroine": "rin",
+    "cond": [
+      "promise.promise_conflict_rin_day14.status == accepted",
+      "day == 14",
+      "slot == evening",
+      "loc == hotel"
+    ],
+    "place": {
+      "map": "hotel",
+      "spawn": "default"
+    },
+    "slotCost": 1,
+    "priority": 95
+  }
+]

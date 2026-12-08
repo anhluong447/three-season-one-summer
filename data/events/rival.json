@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rival_warn_mira",
+    "trigger": "forced",
+    "dialogue": "rival_warn_mira",
+    "cond": [
+      "flag.near_mira",
+      "!flag.rival_mira",
+      "!flag.lost_mira",
+      "!flag.warned_rival_mira",
+      "rival.mira.influence >= 45"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 83
+  },
+  {
+    "id": "rival_warn_yuki",
+    "trigger": "forced",
+    "dialogue": "rival_warn_yuki",
+    "cond": [
+      "flag.near_yuki",
+      "!flag.rival_yuki",
+      "!flag.lost_yuki",
+      "!flag.warned_rival_yuki",
+      "rival.yuki.influence >= 45"
+    ],
+    "place": {
+      "map": "library",
+      "spawn": "default"
+    },
+    "slotCost": 0,
+    "priority": 83
+  },
+  {
+    "id": "rival_warn_rin",
+    "trigger": "forced",
+    "dialogue": "rival_warn_rin",
+    "cond": [
+      "flag.near_rin",
+      "!flag.rival_rin",
+      "!flag.lost_rin",
+      "!flag.warned_rival_rin",
+      "rival.rin.influence >= 45"
+    ],
+    "place": {
+      "map": "hotel",
+      "spawn": "from_square"
+    },
+    "slotCost": 0,
+    "priority": 83
+  }
+]

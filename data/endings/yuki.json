@@ -1,0 +1,16 @@
+{
+  "id": "ending_yuki",
+  "title": "The Lighthouse Keeper's Reader",
+  "cond": [
+    "flag.romance_yuki"
+  ],
+  "priority": 100,
+  "bg": "rooftop_night",
+  "epilogue": [
+    "The summer ended the way Yuki said all good books do: slightly too soon, and with the last page held back a moment longer than necessary. The ferry horn was loud, and for once she did not mind. She held your hand through the whole announcement.",
+    "She mailed you the finished manuscript in October, in a box far too big for it, with a pressed sea-aster taped inside the lid. The dedication page was one line, in that impossibly neat handwriting: 'For the first reader, who waited.' You read it three times before you reached chapter one.",
+    "A small press in the city wrote back in winter. Yuki called you at midnight, whispering, as if the good news might wake the publisher. 'They said yes,' she said. 'Please say something quiet so I know this is real.' You said her name. It was enough.",
+    "The library still smells of paper, dust and the sea, in that order. On holidays you take the train back, and the bell over the door gives its one thin note. A cup of sencha is already steeping at the back table, and the chair beside hers is, for the record, not hers anymore.",
+    "Some nights you climb the stairs to the rooftop together and say nothing at all, which turns out to be the best thing either of you has ever written. Somewhere out on the dark water, a lighthouse keeps turning. You like to think she wrote it just for you."
+  ]
+}

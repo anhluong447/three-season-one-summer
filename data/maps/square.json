@@ -1,0 +1,238 @@
+{
+  "id": "square",
+  "name": "Town Square",
+  "bgm": "bgm_town",
+  "indoor": false,
+  "rows": [
+    "tttttttttttpppttttttttttt",
+    "tggggggggggpppggggggggggt",
+    "tgFFFFgggggpppggggbbbbbgt",
+    "tgFFFFgggggpppggggbbbbbgt",
+    "tgFFFFgggggpppggggbbdpppp",
+    "tggggggxppppppppppggppppp",
+    "tggggggppnpppppnppggppppp",
+    "tggggggppplppplpppggppppp",
+    "ppppppppppppppppppppppppp",
+    "ppppppppppppopppppppppppp",
+    "ppppppppppppppppppppppppp",
+    "ppppgggppplppplpppggggggt",
+    "ppppgggppnpppppnppggggtgt",
+    "ppppFFgpppppppppppggtgggt",
+    "ppppFFgggggpppggggggggggt",
+    "ppppggtggggpppggggtgggggt",
+    "tggggggggggpppggggggggggt",
+    "tttttttttttpppttttttttttt"
+  ],
+  "spawns": {
+    "default": [
+      20,
+      5
+    ],
+    "from_beach": [
+      1,
+      9
+    ],
+    "from_arcade": [
+      23,
+      9
+    ],
+    "from_hotel": [
+      12,
+      1
+    ],
+    "from_library": [
+      12,
+      16
+    ],
+    "from_home": [
+      20,
+      5
+    ],
+    "festival": [
+      12,
+      12
+    ],
+    "from_city": [
+      23,
+      5
+    ],
+    "from_riverside": [
+      1,
+      14
+    ]
+  },
+  "anchors": {
+    "fountain": [
+      13,
+      9
+    ],
+    "bench": [
+      14,
+      6
+    ]
+  },
+  "transitions": [
+    {
+      "x": 0,
+      "y": 8,
+      "w": 1,
+      "h": 3,
+      "to": "beach",
+      "spawn": "from_square"
+    },
+    {
+      "x": 24,
+      "y": 8,
+      "w": 1,
+      "h": 3,
+      "to": "arcade",
+      "spawn": "from_square"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "w": 3,
+      "h": 1,
+      "to": "hotel",
+      "spawn": "from_square"
+    },
+    {
+      "x": 11,
+      "y": 17,
+      "w": 3,
+      "h": 1,
+      "to": "library",
+      "spawn": "from_square"
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "w": 1,
+      "h": 1,
+      "to": "home",
+      "spawn": "from_square"
+    },
+    {
+      "x": 24,
+      "y": 4,
+      "w": 1,
+      "h": 4,
+      "to": "city",
+      "spawn": "from_square"
+    },
+    {
+      "x": 0,
+      "y": 13,
+      "w": 1,
+      "h": 3,
+      "to": "riverside",
+      "spawn": "from_square"
+    }
+  ],
+  "hotspots": [
+    {
+      "w": 1,
+      "h": 1,
+      "id": "notice",
+      "x": 7,
+      "y": 5,
+      "label": "Notice Board",
+      "icon": "sign",
+      "text": "SHIOMI COVE SUMMER NOTICES: Festival on the 10th, evening, in the square. Beach day on the 20th. Fireworks on the last night. Lost: one umbrella (blue). Found: one umbrella (also blue).",
+      "model": "board"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "id": "gossip_bench",
+      "x": 15,
+      "y": 12,
+      "label": "Gossip Bench",
+      "icon": "chat",
+      "entries": [
+        {
+          "kind": "activity",
+          "id": "socialize"
+        }
+      ]
+    },
+    {
+      "id": "sign_city",
+      "_k": "square.sign_city",
+      "x": 20,
+      "y": 7,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Phố thương mại sầm uất & Quán cà phê ven biển (Đi về hướng Đông Bắc ->)"
+    },
+    {
+      "id": "sign_riverside",
+      "_k": "square.sign_riverside",
+      "x": 4,
+      "y": 11,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Bờ sông ngắm hoa & Đền thờ cổ Shinto (Đi về hướng Tây Nam <-)"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "gen",
+      "name": "Old Fisherman Gen",
+      "x": 5,
+      "y": 10,
+      "color": "#8a9aa8",
+      "lines": [
+        {
+          "text": "That Mira girl runs the beach track every morning. You'll hear her before you see her.",
+          "effects": [
+            "journal rumor_mira"
+          ]
+        },
+        "The sea is calm today. Calm days make for boring stories.",
+        "In my day we had one festival a year and we liked it. Of course we also had no phones.",
+        {
+          "text": "Rain tomorrow, my knees say. They are never wrong. Annoyingly.",
+          "cond": [
+            "weather != rain"
+          ]
+        },
+        {
+          "text": "Rain. Nobody on the beach but gulls and teenagers with something to prove.",
+          "cond": [
+            "weather == rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "name": "Flower Seller Hana",
+      "x": 16,
+      "y": 4,
+      "color": "#e8a0b8",
+      "lines": [
+        {
+          "text": "The Hoshizaki girl from the hotel? She walks past without looking up. I think she's lonelier than the rest of us put together.",
+          "effects": [
+            "journal rumor_rin"
+          ]
+        },
+        "Sea-asters! Bluest in the county! (The only ones in the county, but still.)",
+        "Flowers say what you are too shy to say. Buy two if you are very shy."
+      ]
+    },
+    {
+      "id": "taro",
+      "name": "Kid Taro",
+      "x": 19,
+      "y": 12,
+      "color": "#a0c070",
+      "lines": [
+        "I saw a girl on the roof of the library at night. A ghost! ...Or maybe just the librarian.",
+        "I'm saving money for a cat plush at the arcade. It has a mean face. I love it.",
+        "Are you the new student? You look lost. It's okay, everybody does."
+      ]
+    }
+  ]
+}

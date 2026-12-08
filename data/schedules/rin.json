@@ -1,0 +1,115 @@
+{
+  "heroine": "rin",
+  "default": {
+    "morning": "hotel/gazebo",
+    "afternoon": "hotel/piano_room",
+    "evening": "hotel/gazebo",
+    "night": "hotel/lawn"
+  },
+  "rules": [
+    {
+      "when": [
+        "flag.lost_rin"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "!flag.met_rin",
+        "slot in morning,afternoon,evening"
+      ],
+      "place": "hotel/gazebo"
+    },
+    {
+      "when": [
+        "!flag.met_rin"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "slot == morning",
+        "weather == rain"
+      ],
+      "place": "hotel/piano_room"
+    },
+    {
+      "when": [
+        "slot == morning"
+      ],
+      "place": "hotel/gazebo"
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weekday == sun",
+        "flag.met_rin",
+        "aff.rin >= 8"
+      ],
+      "place": "arcade/cabinet"
+    },
+    {
+      "when": [
+        "slot == afternoon",
+        "weekday == sat"
+      ],
+      "place": "hotel/gazebo"
+    },
+    {
+      "when": [
+        "slot == afternoon"
+      ],
+      "place": "hotel/piano_room"
+    },
+    {
+      "when": [
+        "slot == evening",
+        "weekday in wed,sat",
+        "flag.met_rin",
+        "aff.rin >= 8"
+      ],
+      "place": "arcade/cabinet"
+    },
+    {
+      "when": [
+        "slot == evening",
+        "weekday in mon,fri",
+        "weather == rain"
+      ],
+      "place": "hotel/piano_room"
+    },
+    {
+      "when": [
+        "slot == evening",
+        "weekday in mon,thu,sun"
+      ],
+      "place": "hotel/gazebo"
+    },
+    {
+      "when": [
+        "slot == evening"
+      ],
+      "place": "hotel/lawn"
+    },
+    {
+      "when": [
+        "slot == night",
+        "weekday == sun"
+      ],
+      "place": null
+    },
+    {
+      "when": [
+        "slot == night",
+        "weekday in mon,wed,fri"
+      ],
+      "place": "hotel/piano_room"
+    },
+    {
+      "when": [
+        "slot == night"
+      ],
+      "place": "hotel/lawn"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "rumor_rin_arcade": {
+    "id": "rumor_rin_arcade",
+    "origin": "witnessed_arcade_outing",
+    "subjects": ["player", "rin"],
+    "claim": "secret_arcade_meetup",
+    "truth": "true",
+    "sourceNpc": "kenji",
+    "initialStrength": 60,
+    "lifetime": 7,
+    "text": "Có người trông thấy một cô gái rất giống tiểu thư Hoshizaki chơi game đối kháng ở khu xèng bình dân.",
+    "effectsOnBelief": {
+      "rin": { "security": -15, "resentment": 10 }
+    },
+    "kaitoIntelUnlock": { "heroine": "rin", "fact": "rin_arcade" }
+  },
+  "rumor_mira_injury": {
+    "id": "rumor_mira_injury",
+    "origin": "mira_sprained_ankle",
+    "subjects": ["mira"],
+    "claim": "mira_cannot_compete",
+    "truth": "partial",
+    "sourceNpc": "lan",
+    "initialStrength": 50,
+    "lifetime": 6,
+    "text": "Dân làng truyền tai nhau rằng Mira bị đau khớp chân rất nặng và khó lòng thi đấu mùa giải này.",
+    "effectsOnBelief": {
+      "mira": { "security": -15 }
+    }
+  },
+  "rumor_yuki_plagiarism": {
+    "id": "rumor_yuki_plagiarism",
+    "origin": "manuscript_binding",
+    "subjects": ["yuki"],
+    "claim": "copied_manuscript",
+    "truth": "false",
+    "sourceNpc": "patron",
+    "initialStrength": 55,
+    "lifetime": 6,
+    "text": "Có tin đồn cay nghiệt rằng những bài thơ của Yuki chỉ là bản sao chép từ tài liệu cổ trong kho.",
+    "effectsOnBelief": {
+      "yuki": { "trust": -20, "security": -25, "resentment": 20 }
+    },
+    "debunkableWith": "manuscript_draft"
+  }
+}

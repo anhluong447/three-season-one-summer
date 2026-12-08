@@ -1,0 +1,171 @@
+{
+  "reconcile_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Mira is sitting on the steps overlooking the town, her running shoes untied. The evening wind whips her hair across her face. She looks tired, guarded, but hasn't walked away.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "The distance between you is heavy with broken promises, but she is still sitting here.",
+        "choices": [
+          {
+            "text": "Acknowledge your past failure honestly and commit to showing up for her.",
+            "next": "c1",
+            "effects": [
+              "repair mira broken_promise",
+              "rel mira trust 10",
+              "rel mira resentment -10"
+            ]
+          },
+          {
+            "text": "Beg for immediate forgiveness and promise to never do it again.",
+            "next": "c2",
+            "effects": [
+              "rel mira resentment 15",
+              "rel mira trust -5"
+            ]
+          },
+          {
+            "text": "Sit down quietly beside her in silence, respecting her space.",
+            "next": "c3",
+            "effects": [
+              "rel mira security 10",
+              "rel mira trust 5"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "mira",
+        "expr": "sad",
+        "text": "Mira looks down at her hands. 'At least you're not making up lies this time. I was so angry... not just because you didn't show up, but because I thought I was running alone. Don't promise me anything yet. Just... let me see if you actually stay.'"
+      },
+      "c2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "'Stop it,' Mira says sharply. 'Cheap words don't heal bruises. If you think saying sorry fixes everything in an instant, you never understood me at all.'"
+      },
+      "c3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "The wind rustles the pine trees. After a long silence, Mira slowly leans back against the stone pillar. Neither of you speaks, but the bitter wall between you begins to crack."
+      }
+    }
+  },
+  "reconcile_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "In the narrow alley behind the library, Yuki is shelving returned poetry collections into storage crates. Hearing your footsteps, she freezes, clutching a book defensively before looking up with wounded eyes.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Her private sanctuary was breached. Trusting you again is terrifying for her.",
+        "choices": [
+          {
+            "text": "Keep a respectful distance and apologize sincerely for violating her privacy.",
+            "next": "c1",
+            "effects": [
+              "repair yuki breach_of_privacy",
+              "rel yuki trust 12",
+              "rel yuki resentment -12"
+            ]
+          },
+          {
+            "text": "Try to force her to talk and demand she stop ignoring you.",
+            "next": "c2",
+            "effects": [
+              "rel yuki resentment 25",
+              "rel yuki trust -15",
+              "scar yuki traumatic_fear"
+            ]
+          },
+          {
+            "text": "Place a small bookmark on the crate and step back.",
+            "next": "c3",
+            "effects": [
+              "rel yuki security 12",
+              "rel yuki trust 6"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "yuki",
+        "expr": "blush",
+        "text": "Yuki slowly lowers the book, her knuckles relaxing. 'I... I thought you didn't care how much it hurt. My words are all I have. Thank you for stepping back... and for remembering that.'"
+      },
+      "c2": {
+        "speaker": "yuki",
+        "expr": "angry",
+        "text": "Yuki backs away into the wall, trembling with distress. 'Please... stop cornering me! Just leave me alone!' She flees back inside and bolts the heavy oak door."
+      },
+      "c3": {
+        "speaker": "narrator",
+        "text": "Yuki glances at the delicate pressed-flower bookmark. A faint sigh escapes her lips, and she carefully slips it into her pocket without looking back."
+      }
+    }
+  },
+  "reconcile_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "On the secluded beach pavilion where the town lights fade, Rin stands by the wooden railing. Without her family entourage or formal jewelry, she is wrapped in an oversized wool cardigan, watching the tide.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Between family duty and personal desire, she has been pulled to the breaking point.",
+        "choices": [
+          {
+            "text": "Support her independence without demanding she sacrifice her heritage.",
+            "next": "c1",
+            "effects": [
+              "repair rin public_humiliation",
+              "rel rin trust 12",
+              "rel rin security 15",
+              "rel rin resentment -12"
+            ]
+          },
+          {
+            "text": "Press her to run away with you and abandon the Hoshizaki name.",
+            "next": "c2",
+            "effects": [
+              "rel rin resentment 20",
+              "rel rin trust -15"
+            ]
+          },
+          {
+            "text": "Offer bittersweet closure: 'Whatever you choose with Kaito and your family, I am grateful for the real Rin I knew.'",
+            "next": "c3",
+            "effects": [
+              "relstate rin closure",
+              "rel rin trust 10"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "rin",
+        "expr": "blush",
+        "text": "Rin turns around, her eyes glistening under the moonlight. 'You never asked me to become someone else... That's what I needed most. If we're going to try again, let's do it on our own terms.'"
+      },
+      "c2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Rin shakes her head with sorrowful anger. 'You still don't understand. I cannot just pretend my bloodline doesn't exist. Demanding that is just another kind of cage.'"
+      },
+      "c3": {
+        "speaker": "rin",
+        "expr": "sad",
+        "text": "Rin smiles with gentle, poignant sadness. 'The real Rin... Thank you for knowing her. Even if our paths diverge into the ocean, I will never forget this summer with you.'"
+      }
+    }
+  }
+}

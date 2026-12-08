@@ -1,0 +1,26 @@
+{
+  "arrival": {
+    "title": "Arrival",
+    "text": "I've got one summer in Shiomi Cove. Thirty days. The town is small, people keep routines, and routines can be learned. I should walk around, meet people, and keep track of who is where."
+  },
+  "rumor_mira": {
+    "title": "Rumor: the track captain",
+    "text": "Locals say a girl named Mira runs the beach track most mornings. 'You'll hear her before you see her.'"
+  },
+  "rumor_yuki": {
+    "title": "Rumor: the librarian",
+    "text": "The old library is run by one quiet girl, Yuki. Apparently she hates crowds and loves rainy afternoons."
+  },
+  "rumor_rin": {
+    "title": "Rumor: the hotel heiress",
+    "text": "The Shiomi Grand Hotel belongs to the Hoshizaki family. Their daughter, Rin, is said to spend her days in the garden or at the piano. Nobody dares to bother her."
+  },
+  "tip_gifts": {
+    "title": "Tip: gifts",
+    "text": "Everyone has things they love and things they can't stand. One gift per person per day. The shops know what's in stock; the girls know what they like."
+  },
+  "tip_time": {
+    "title": "Tip: time",
+    "text": "Four slots a day. Talking, working, training and outings each take one slot. Walking around is free, so scout first and plan the day."
+  }
+}

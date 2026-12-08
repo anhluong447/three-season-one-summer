@@ -1,0 +1,1188 @@
+{
+  "mira_talk_1a": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "{nick}! Perfect timing. I need someone to hold the stopwatch while I destroy my personal best.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Don't look at it until I cross the line. If you cheer, I'll hear it. If you laugh, I'll hear that too.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Ready when you are, Captain.",
+            "next": "b1",
+            "effects": [
+              "tag mira challenge 2"
+            ]
+          },
+          {
+            "text": "Do you ever stop running?",
+            "next": "b2",
+            "effects": [
+              "tag mira honest 1"
+            ]
+          },
+          {
+            "text": "Pretty sure the clock is broken.",
+            "next": "b3",
+            "effects": [
+              "tag mira tease 2"
+            ]
+          }
+        ],
+        "text": "She crouches at the start."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Captain! I like how that sounds. Say it again after I win.",
+        "next": "b4",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Stop? Why would I stop? Stopping is what people do right before they get lazy.",
+        "next": "b4",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Broken? The CLOCK? I'll show you broken! ...Wait. It says two seconds faster. Don't tell anyone.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "She blasts down the lane and lands at the line in a cloud of sand. A good time. A very good time.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Hah! Take that, universe! Come back tomorrow. I'll do better. I always do.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "She grins at you, hands on hips, completely certain of herself. It's impossible not to grin back."
+      }
+    },
+    "bg": "track_morning"
+  },
+  "mira_talk_1b": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rain is falling hard. Mira is standing under a shop awning, bouncing from foot to foot like a caged tiger.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "I hate rain. I hate sitting still. I hate that you can't sprint on wet sand without eating the sand.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Do something! Anything! Tell me a joke. Tell me a game. Tell me about your hometown.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Rock, paper, scissors. Best of nine.",
+            "next": "b1",
+            "effects": [
+              "tag mira challenge 3"
+            ]
+          },
+          {
+            "text": "Tell her about the city you came from.",
+            "next": "b2",
+            "effects": [
+              "tag mira honest 1",
+              "aff mira 1"
+            ]
+          },
+          {
+            "text": "Maybe resting a bit isn't so bad.",
+            "next": "b3",
+            "effects": [
+              "tag mira lazy 1"
+            ]
+          }
+        ],
+        "text": "She's desperate for entertainment."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "YES. Rock, paper, scissors! Shoot! ...Ha! Scissors beat paper! Again!",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "A big city? Tall buildings? Trains every two minutes? ...That sounds exhausting. And kind of amazing.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Resting? Rest is just practice for being left behind. ...Sorry. That was weird. Forget it.",
+        "next": "b4"
+      },
+      "b4": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Okay, I'm calmer now. A little. This is the longest I've stood still all week.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "narrator",
+        "text": "The rain softens, and for a few minutes Mira stands very still beside you, watching the water drip from the awning."
+      }
+    },
+    "bg": "street_rain",
+    "cond": [
+      "weather == rain"
+    ]
+  },
+  "mira_talk_1c": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "{nick}! I've been looking for you. Well, I was looking for snacks, and you were nearby. Same thing.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Okay. Important question. Salty or sweet? Careful. This decides whether we can be friends.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Salty. Always salty.",
+            "next": "b1",
+            "effects": [
+              "tag mira honest 1",
+              "aff mira 1"
+            ]
+          },
+          {
+            "text": "Sweet. Obviously.",
+            "next": "b2",
+            "effects": [
+              "aff mira 1"
+            ]
+          },
+          {
+            "text": "Both. At the same time.",
+            "next": "b3",
+            "effects": [
+              "tag mira challenge 2",
+              "aff mira 2"
+            ]
+          }
+        ],
+        "text": "Her eyebrows are very serious."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Salty! Skewers! Grilled squid! Yes, welcome to the right team.",
+        "next": "b4"
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "SWEET?! ...Okay, wait. Taiyaki is sweet. Taiyaki is allowed. You're lucky.",
+        "next": "b4"
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "BOTH! A genius! A mad genius! Salty-sweet is the greatest invention in history!",
+        "next": "b4"
+      },
+      "b4": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Rookie mistake to ask me for a snack tip, though. My answer is always \"yes, all of them.\"",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "narrator",
+        "text": "She wanders off toward the food stall, already counting coins, humming a victory song."
+      }
+    },
+    "bg": "arcade_inside"
+  },
+  "mira_talk_2a": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "There you are, Rookie! You're late. By eleven seconds. I counted.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Don't make that face. I'm only mean because you're good enough to take it.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Hey, Rookie. Want to try something? We do the long lap together. No racing. Just matching pace.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "No racing? Who are you?",
+            "next": "b1",
+            "effects": [
+              "tag mira tease 2"
+            ]
+          },
+          {
+            "text": "Sure. Pace me.",
+            "next": "b2",
+            "effects": [
+              "tag mira kind 1"
+            ]
+          },
+          {
+            "text": "Race anyway.",
+            "next": "b3",
+            "effects": [
+              "tag mira challenge 3"
+            ]
+          }
+        ],
+        "text": "It's a strange offer from Mira."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "I'm TRYING something new! Be supportive! ...Okay, I'll race you. But only the last ten steps.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Pace me. Yes! Eight minutes. Not a second faster. Let's see if you can survive being slow.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "I knew it! You can't resist a challenge either. We're the same, you and me.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "You run side by side. The waves hush against the shore, and her breathing matches yours, step for step.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "See? That wasn't so hard. Running with someone. It's... better. I mean it's okay. It's a little better.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "She doesn't look at you, but she's smiling at the horizon."
+      }
+    },
+    "bg": "track_morning"
+  },
+  "mira_talk_2b": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "The sun is blazing. Mira is lying on the sand with a popsicle, wearing sunglasses she claims make her look \"intimidating.\"",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Rookie! Hot enough for you? I've eaten three of these. Two were mine. One was... borrowed.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Come sit. Look at that sky. No clouds. It's the kind of day where you'd think nothing could go wrong.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Accept it.",
+            "next": "b1",
+            "effects": [
+              "tag mira kind 1",
+              "aff mira 1"
+            ]
+          },
+          {
+            "text": "Steal the other half.",
+            "next": "b2",
+            "effects": [
+              "tag mira tease 2"
+            ]
+          },
+          {
+            "text": "Challenge her to a popsicle-eating contest.",
+            "next": "b3",
+            "effects": [
+              "tag mira challenge 3"
+            ]
+          }
+        ],
+        "text": "She holds out half a popsicle."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "A gracious receiver! Cherry flavor. It's the best one. Don't ask me about the other flavors.",
+        "next": "b4",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "MY POPSICLE! I'll chase you down the whole beach! ...Okay, keep it. You earned it. Barely.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "A contest! Brain freeze is the enemy! Ready... go! Ahh! Cold! COLD!",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b4": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "You know, days like this, I forget I'm ever scared of anything. Don't repeat that.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "narrator",
+        "text": "The sea sparkles. She tilts her sunglasses up and squints at you, and for a moment she looks completely at ease."
+      }
+    },
+    "bg": "beach_day",
+    "cond": [
+      "weather == sunny"
+    ]
+  },
+  "mira_talk_2c": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Rookie! Look what I found! A lucky coin! It was lying in the street. This is a sign.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "I'm using it on the arcade claw machine. If I win a prize, you get half. If I lose, it's your fault.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "narrator",
+        "text": "The claw machine glitters. Inside is a fat plush seal staring back at you with enormous unimpressed eyes.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Let me try first.",
+            "next": "b1",
+            "effects": [
+              "tag mira challenge 2"
+            ]
+          },
+          {
+            "text": "Give her luck: blow on the coin.",
+            "next": "b2",
+            "effects": [
+              "tag mira kind 1"
+            ]
+          },
+          {
+            "text": "The claw machine is rigged.",
+            "next": "b3",
+            "effects": [
+              "tag mira tease 2",
+              "tag mira honest 1"
+            ]
+          }
+        ],
+        "text": "Mira cracks her knuckles."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "You? Ha! Fine. Try. I'll film your failure for the school newsletter.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Superstition! I like it! Blow... harder! More dramatic!",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Rigged? Of COURSE it's rigged. That's why winning feels amazing. Don't ruin my hope.",
+        "next": "b4",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "The claw drops, slides, and misses the seal by a centimeter. Mira groans so loudly the arcade owner looks over.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Again tomorrow. We'll win that seal. Together. Don't forget.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "She grins, ponytail swinging, already planning tomorrow's rematch with a stuffed animal."
+      }
+    },
+    "bg": "street_evening"
+  },
+  "mira_talk_3a": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Mira is sitting at the edge of the track, her shoes off, bare toes in the sand. She pats the spot beside her without looking.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Partner. I was hoping you'd come.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "I've been thinking about next year. A little. I'm trying not to let it make me run faster. Or slower. Or... anything.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Tell me what you're afraid of.",
+            "next": "b1",
+            "effects": [
+              "tag mira honest 3"
+            ]
+          },
+          {
+            "text": "Whatever happens, I'll be there.",
+            "next": "b2",
+            "effects": [
+              "tag mira kind 2"
+            ]
+          },
+          {
+            "text": "You'll be fine. Don't worry.",
+            "next": "b3",
+            "effects": [
+              "tag mira pity 1"
+            ]
+          }
+        ],
+        "text": "Her voice is soft."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "A year from now, I don't want to be the girl in everyone's old photos. The \"remember her?\" girl.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Being there. A tall order. But I like hearing it. Keep saying it.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "sad",
+        "text": "Fine. Right. Don't worry. I'll... not worry. Easy as pie. Hah.",
+        "next": "b4",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "She rests her head against your shoulder for a few seconds, then pretends she was stretching.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Anyway! Dinner! I'm starving! Come on, Partner, let's find food and be dramatic about it.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "Her laugh trails after her down the beach, a little brighter than before."
+      }
+    },
+    "bg": "beach_sunset"
+  },
+  "mira_talk_3b": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Partner! Warm-ups, then a cooldown. Strict, boring, perfect. The coach in my head is vicious.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "narrator",
+        "text": "She stretches carefully, tapes her knee without a word, and checks your form the way a coach would.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "You know, Partner, before you came, I used to rush through all of this. Like it was a chore.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Now it's the best part of my day. The rest is just... the part before this.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Same for me.",
+            "next": "b1",
+            "effects": [
+              "tag mira honest 2"
+            ]
+          },
+          {
+            "text": "The best part is when you stretch wrong.",
+            "next": "b2",
+            "effects": [
+              "tag mira tease 3"
+            ]
+          },
+          {
+            "text": "I'll keep it going all summer.",
+            "next": "b3",
+            "effects": [
+              "tag mira kind 2"
+            ]
+          }
+        ],
+        "text": "She's blushing a little."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Same? Seriously? Okay. That's... good. That's really good. I'm going to run a lap before I explode.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "I do NOT stretch wrong! ...Okay, I do. A little. The left hamstring is stubborn.",
+        "next": "b4",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "All summer. And then a few more weeks. And then the rest of... never mind. All summer!",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "She jogs off at a gentle pace, glances back twice, and waves at you both times."
+      }
+    },
+    "bg": "track_morning"
+  },
+  "mira_talk_3c": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Evening at the stall. Mira has two skewers and an extra napkin, already holding one out toward you before you arrive.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Partner! I got one for you. Don't argue. It's the good one. I checked.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Hey. Do you remember our first race? You were so slow. You ran like a determined duck.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "I thought, \"This idiot is going to be a problem.\" And then you came back. Every day.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "You made it hard not to.",
+            "next": "b1",
+            "effects": [
+              "tag mira flattery 2",
+              "tag mira honest 1"
+            ]
+          },
+          {
+            "text": "I still think I'd have beaten you if the sand was flatter.",
+            "next": "b2",
+            "effects": [
+              "tag mira tease 3"
+            ]
+          },
+          {
+            "text": "I'd come back every day. That's a promise.",
+            "next": "b3",
+            "effects": [
+              "tag mira kind 2",
+              "tag mira honest 2"
+            ]
+          }
+        ],
+        "text": "She chews slowly, watching you."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "I... made it hard? Good. That's the nicest thing anyone's said to me all week.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "The SAND? You're blaming the sand?! Fine. Rematch. Flat sand. Tomorrow.",
+        "next": "b4",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "A promise. ...I'm writing that down. Right here. On this napkin. Signed, witnessed, delicious.",
+        "next": "b4",
+        "effects": [
+          "aff mira 4"
+        ]
+      },
+      "b4": {
+        "speaker": "narrator",
+        "text": "She tucks the napkin into her pocket as if it were a medal.",
+        "next": "b5"
+      },
+      "b5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Eat up. We have a lot of evening left.",
+        "next": "b6"
+      },
+      "b6": {
+        "speaker": "narrator",
+        "text": "The stall lights flicker on, one by one. Neither of you is in any hurry to leave."
+      }
+    },
+    "bg": "street_evening"
+  },
+  "mira_outing_crawl": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Street food crawl! My favorite sport. And I am NOT being modest.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Rules: we hit every stall in the arcade. We split everything. We rank them. Loser of the final tiebreak carries the napkins.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "narrator",
+        "text": "Stall number one: grilled corn glazed in butter and soy. Mira takes a huge bite and closes her eyes in reverence.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Ten out of ten. No, eleven. The extra one is for the corn farmer.",
+        "next": "a5"
+      },
+      "a5": {
+        "speaker": "narrator",
+        "text": "Stall number two: fish-shaped taiyaki, hot from the iron. Stall number three: skewers. You lose count after that.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Spicy skewer or sweet taiyaki, which one is better?",
+            "next": "b1",
+            "effects": [
+              "tag mira challenge 2"
+            ]
+          },
+          {
+            "text": "I'll let you pick.",
+            "next": "b2",
+            "effects": [
+              "tag mira kind 1"
+            ]
+          },
+          {
+            "text": "Whichever one you finish first.",
+            "next": "b3",
+            "effects": [
+              "tag mira tease 2"
+            ]
+          }
+        ],
+        "text": "Mira holds out two options."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "SPICY. Always spicy. But also sweet. Both. Always both.",
+        "next": "d1",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "You'd let me pick? Okay. I'm going to remember that.",
+        "next": "d1",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "That's a trap! Everything's gone in two bites! ...Yes, I'm choosing everything.",
+        "next": "d1",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "d1": {
+        "speaker": "narrator",
+        "text": "You wander the crowded lane under strings of warm lights, napkins in hand, sticky-fingered and happy.",
+        "next": "d2"
+      },
+      "d2": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Hey. Rookie. Thanks for doing this with me. Most people can't keep up. They get full. They give up.",
+        "next": "d3"
+      },
+      "d3": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "You didn't. You're weirdly good at this. I like that. A lot.",
+        "next": "d4"
+      },
+      "d4": {
+        "speaker": "narrator",
+        "text": "She bumps your shoulder with hers and licks sauce off her thumb, completely unbothered. It's a very good evening.",
+        "next": "d5",
+        "effects": [
+          "aff mira 6"
+        ]
+      },
+      "d5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Same time next week? I'll find an even bigger crawl. A crawl with TEN stalls.",
+        "next": "d6"
+      },
+      "d6": {
+        "speaker": "narrator",
+        "text": "You groan. She laughs. The lights above the lane keep glowing as the crowd thins."
+      }
+    },
+    "bg": "street_evening"
+  },
+  "mira_outing_jog": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Dawn. The beach is empty. The sea is silver and calm, and Mira is already stretching by the shore, wide awake and glowing.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "You made it! Early bird gets the worm, and the worm gets a really good view.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "No racing today. This is a jog. A real one. Easy pace. Talking allowed. Breathing mandatory.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "narrator",
+        "text": "The two of you set off along the water's edge, footprints looping side by side in the wet sand.",
+        "next": "a5"
+      },
+      "a5": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Look! A crab! He's racing us! ...He's winning! Cheater!",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "choices": [
+          {
+            "text": "Pick up the pace. Let's beat the crab.",
+            "next": "b1",
+            "effects": [
+              "tag mira challenge 3"
+            ]
+          },
+          {
+            "text": "Slow down. Enjoy the sunrise.",
+            "next": "b2",
+            "effects": [
+              "tag mira kind 1"
+            ]
+          },
+          {
+            "text": "Tell me what you think about while you run.",
+            "next": "b3",
+            "effects": [
+              "tag mira honest 2"
+            ]
+          }
+        ],
+        "text": "Mira laughs, nearly out of breath."
+      },
+      "b1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "A rival crab! A rival crab and a rival you! I'm having the best morning of my life!",
+        "next": "d1",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "b2": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Sunrise... right. You're right. I never actually look at it. I'm always looking at my feet.",
+        "next": "d1",
+        "effects": [
+          "aff mira 2"
+        ]
+      },
+      "b3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Nothing, mostly. That's why I love it. My brain gets quiet. Now it's... a little busy. With you.",
+        "next": "d1",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "d1": {
+        "speaker": "narrator",
+        "text": "The sun lifts above the horizon, spilling gold across the waves. You slow to a walk without discussing it.",
+        "next": "d2"
+      },
+      "d2": {
+        "speaker": "mira",
+        "expr": "shy",
+        "text": "Hey. I'm glad it's you. Out here. At this hour. It's usually just me and the gulls.",
+        "next": "d3"
+      },
+      "d3": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Okay! Cooldown time! Then breakfast! Don't say no. I'll drag you.",
+        "next": "d4",
+        "effects": [
+          "aff mira 5"
+        ]
+      },
+      "d4": {
+        "speaker": "narrator",
+        "text": "She laughs and bumps your shoulder, and the two of you head back along the waterline as the town starts to wake."
+      }
+    },
+    "bg": "track_morning"
+  },
+  "mira_challenge": {
+    "heroine": "mira",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "A rematch?! Oh, you've made my whole day. Line up, {nick}! Same track, same rules, same inevitable result!",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Ready... set...",
+        "next": "r1"
+      },
+      "r1": {
+        "minigame": "race",
+        "params": {
+          "speed": 1
+        },
+        "next": {
+          "0": "l1",
+          "1": "o1",
+          "2": "w1"
+        }
+      },
+      "l1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Too slow! Too slow! I could do that with my eyes closed. Come back when you've eaten more rice!",
+        "next": "l2",
+        "effects": [
+          "aff mira 1"
+        ]
+      },
+      "l2": {
+        "speaker": "narrator",
+        "text": "She hauls you up from the sand with a cheerful grin. You lost, but you're getting closer.",
+        "next": "l3"
+      },
+      "l3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Seriously though, your form's improving. Don't tell anyone I said that.",
+        "next": "l4"
+      },
+      "l4": {
+        "speaker": "narrator",
+        "text": "She jogs off, whistling, before you can reply."
+      },
+      "o1": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "A photo finish! A PHOTO FINISH! Ooh, we need a referee. Or a camera. Or skewers.",
+        "next": "o2",
+        "effects": [
+          "aff mira 3"
+        ]
+      },
+      "o2": {
+        "speaker": "narrator",
+        "text": "You flop onto the sand beside her, both wheezing and laughing.",
+        "next": "o3"
+      },
+      "o3": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Okay. That was close. Respect. I'll beat you next time. Probably. Maybe. We'll see.",
+        "next": "o4"
+      },
+      "o4": {
+        "speaker": "narrator",
+        "text": "She offers a sweaty high-five. You slap it, and she cackles."
+      },
+      "w1": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "You... WHAT?! You beat me?! The captain?! In front of the seagulls?!",
+        "next": "w2",
+        "effects": [
+          "aff mira 5",
+          "stat fitness 1"
+        ]
+      },
+      "w2": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "...That was awesome! You're getting fast! I'm so proud and so furious, I can't pick one!",
+        "next": "w3"
+      },
+      "w3": {
+        "speaker": "narrator",
+        "text": "She grabs your wrist and lifts it in the air like a boxing referee. Even her pout can't hide the smile.",
+        "next": "w4"
+      },
+      "w4": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Rematch tomorrow! No, tonight! No, RIGHT NOW. Ahh, I love this!",
+        "next": "w5"
+      },
+      "w5": {
+        "speaker": "narrator",
+        "text": "She sprints off down the beach, laughing, daring you to catch up."
+      }
+    },
+    "bg": "beach_day"
+  },
+  "snap_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Oh, so now you have time? Funny. Kaito never has to be reminded I exist.",
+        "next": "b",
+        "effects": [
+          "flag snapped_mira",
+          "aff mira -3"
+        ]
+      },
+      "b": {
+        "speaker": "mira",
+        "expr": "angry",
+        "text": "Every day I compare the two of you, and every day you lose. Fix it, or stop wasting my time.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "Her words land like a slap. You realize you can still turn this around, but not for long."
+      }
+    }
+  }
+}

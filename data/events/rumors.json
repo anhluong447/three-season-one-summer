@@ -1,0 +1,93 @@
+[
+  {
+    "id": "event_rumor_rin_arcade",
+    "trigger": "forced",
+    "dialogue": "rumor_rin_arcade_hear",
+    "cond": [
+      "day >= 5",
+      "rumor.rumor_rin_arcade.active",
+      "!rumor.rumor_rin_arcade.known_by_player",
+      "slot == afternoon"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "default"
+    },
+    "slotCost": 0,
+    "priority": 75
+  },
+  {
+    "id": "event_rumor_yuki_plagiarism",
+    "trigger": "forced",
+    "dialogue": "rumor_yuki_plagiarism_hear",
+    "cond": [
+      "day >= 8",
+      "rumor.rumor_yuki_plagiarism.active",
+      "!rumor.rumor_yuki_plagiarism.known_by_player",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "library",
+      "spawn": "default"
+    },
+    "slotCost": 0,
+    "priority": 75
+  },
+  {
+    "id": "event_reconcile_mira",
+    "trigger": "forced",
+    "dialogue": "reconcile_mira",
+    "cond": [
+      "rel.mira.status in acquaintance,strained,broken,reconciling",
+      "rel.mira.has_scar.broken_promise",
+      "!scar.mira.broken_promise.repaired",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "from_square"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "event_reconcile_yuki",
+    "trigger": "forced",
+    "dialogue": "reconcile_yuki",
+    "cond": [
+      "rel.yuki.status in acquaintance,strained,broken,reconciling",
+      "rel.yuki.has_scar.breach_of_privacy",
+      "!scar.yuki.breach_of_privacy.repaired",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "library",
+      "spawn": "from_square"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "event_reconcile_rin",
+    "trigger": "forced",
+    "dialogue": "reconcile_rin",
+    "cond": [
+      "rel.rin.status in acquaintance,strained,broken,reconciling",
+      "rel.rin.has_scar.public_humiliation",
+      "!scar.rin.public_humiliation.repaired",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "from_square"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "repeatable": true,
+    "cooldown": 2
+  }
+]

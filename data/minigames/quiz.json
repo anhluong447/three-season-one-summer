@@ -1,0 +1,166 @@
+{
+  "_readme": "Yuki's book quiz. Each round picks a random unseen question. `rounds` comes from the dialogue node params. Result tier: 0 = fewer than half right, 1 = at least half right, 2 = at most one mistake. Add questions freely.",
+  "timePerQuestion": 14,
+  "questions": [
+    {
+      "q": "Who wrote 'Pride and Prejudice'?",
+      "a": [
+        "Jane Austen",
+        "Charlotte Bronte",
+        "Mary Shelley",
+        "George Eliot"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "In 'Alice's Adventures in Wonderland', what does the White Rabbit keep checking?",
+      "a": [
+        "A pocket watch",
+        "A map",
+        "A compass",
+        "A diary"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Which novel begins with the line 'Call me Ishmael'?",
+      "a": [
+        "Moby-Dick",
+        "Treasure Island",
+        "Robinson Crusoe",
+        "Great Expectations"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Who is the famous detective of 221B Baker Street?",
+      "a": [
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Philip Marlowe",
+        "Father Brown"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "'Frankenstein' was written by...",
+      "a": [
+        "Mary Shelley",
+        "Emily Bronte",
+        "Bram Stoker",
+        "Oscar Wilde"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "In Natsume Soseki's 'I Am a Cat', the narrator is a...",
+      "a": [
+        "Nameless cat",
+        "Schoolteacher",
+        "Wandering monk",
+        "Fisherman"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Which Shakespeare play features the line 'To be, or not to be'?",
+      "a": [
+        "Hamlet",
+        "Macbeth",
+        "Othello",
+        "King Lear"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "What is the name of the hobbit who carries the One Ring to Mount Doom?",
+      "a": [
+        "Frodo",
+        "Bilbo",
+        "Samwise",
+        "Pippin"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "'The Little Prince' lives on a tiny...",
+      "a": [
+        "Asteroid",
+        "Island",
+        "Moon",
+        "Ship"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Who wrote 'Kokoro' and 'Botchan'?",
+      "a": [
+        "Natsume Soseki",
+        "Haruki Murakami",
+        "Osamu Dazai",
+        "Ryunosuke Akutagawa"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "A haiku traditionally has how many syllables in total?",
+      "a": [
+        "17",
+        "21",
+        "31",
+        "12"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "In 'The Tale of Genji', Genji is the son of a...",
+      "a": [
+        "Emperor",
+        "Samurai",
+        "Merchant",
+        "Monk"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Which of these is a novel by Jules Verne?",
+      "a": [
+        "Twenty Thousand Leagues Under the Sea",
+        "The Time Machine",
+        "The Invisible Man",
+        "Dracula"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "Which poet wrote 'The Raven'?",
+      "a": [
+        "Edgar Allan Poe",
+        "Walt Whitman",
+        "Robert Frost",
+        "Lord Byron"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "In 'Don Quixote', Sancho Panza is Quixote's...",
+      "a": [
+        "Squire",
+        "Brother",
+        "Landlord",
+        "Doctor"
+      ],
+      "correct": 0
+    },
+    {
+      "q": "'Anne of Green Gables' takes place on which island?",
+      "a": [
+        "Prince Edward Island",
+        "Ireland",
+        "Newfoundland",
+        "Iceland"
+      ],
+      "correct": 0
+    }
+  ]
+}

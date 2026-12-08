@@ -1,0 +1,12 @@
+{
+  "edges": [
+    { "from": "lan", "to": "kenji", "weight": 0.8, "location": "square" },
+    { "from": "tanaka", "to": "lan", "weight": 0.7, "location": "square" },
+    { "from": "tanaka", "to": "yuki", "weight": 0.9, "location": "library" },
+    { "from": "lan", "to": "mira", "weight": 0.9, "location": "square" },
+    { "from": "kenji", "to": "kaito", "weight": 0.6, "location": "square" },
+    { "from": "patron", "to": "kaito", "weight": 0.8, "location": "hotel" },
+    { "from": "patron", "to": "rin", "weight": 0.85, "location": "hotel" },
+    { "from": "kenji", "to": "tanaka", "weight": 0.5, "location": "beach" }
+  ]
+}

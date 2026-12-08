@@ -1,0 +1,1135 @@
+{
+  "home": [
+    {
+      "m": "wardrobe",
+      "x": 4.5,
+      "y": 1.3,
+      "solid": true
+    },
+    {
+      "m": "window",
+      "x": 7,
+      "y": 1.03
+    },
+    {
+      "m": "frame",
+      "x": 5.7,
+      "y": 1.03,
+      "hy": 1.75
+    },
+    {
+      "m": "frame",
+      "x": 8.4,
+      "y": 1.03,
+      "hy": 1.6
+    },
+    {
+      "m": "clock",
+      "x": 3.7,
+      "y": 1.03
+    },
+    {
+      "m": "sofa",
+      "x": 1.4,
+      "y": 5,
+      "r": 90,
+      "solid": true,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "m": "armchair",
+      "x": 9.5,
+      "y": 5.5,
+      "r": -90,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 10.5,
+      "y": 6.6
+    },
+    {
+      "m": "floorlamp",
+      "x": 10.6,
+      "y": 4.3
+    },
+    {
+      "m": "bookstack",
+      "x": 3.5,
+      "y": 1.6,
+      "hy": 0
+    },
+    {
+      "m": "pendant",
+      "x": 6,
+      "y": 4.5
+    }
+  ],
+  "square": [
+    {
+      "m": "clocktower",
+      "x": 8.5,
+      "y": 3.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 19.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "cart",
+      "x": 15.5,
+      "y": 4.5,
+      "solid": true
+    },
+    {
+      "m": "crates",
+      "x": 23.5,
+      "y": 3.5,
+      "solid": true
+    },
+    {
+      "m": "mailbox",
+      "x": 22.6,
+      "y": 5.7
+    },
+    {
+      "m": "signpost",
+      "x": 10.3,
+      "y": 1.5
+    },
+    {
+      "m": "bin",
+      "x": 8.5,
+      "y": 6.7
+    },
+    {
+      "m": "bin",
+      "x": 16.5,
+      "y": 12.7
+    },
+    {
+      "m": "birdbath",
+      "x": 3.5,
+      "y": 15.5,
+      "solid": true
+    },
+    {
+      "m": "picnic",
+      "x": 21.5,
+      "y": 14.5
+    },
+    {
+      "type": "bunting",
+      "x1": 10.5,
+      "y1": 7.5,
+      "x2": 14.5,
+      "y2": 7.5,
+      "h": 2.5
+    },
+    {
+      "type": "bunting",
+      "x1": 10.5,
+      "y1": 11.5,
+      "x2": 14.5,
+      "y2": 11.5,
+      "h": 2.5
+    },
+    {
+      "type": "bunting",
+      "x1": 10.5,
+      "y1": 7.5,
+      "x2": 10.5,
+      "y2": 11.5,
+      "h": 2.5
+    },
+    {
+      "type": "bunting",
+      "x1": 14.5,
+      "y1": 7.5,
+      "x2": 14.5,
+      "y2": 11.5,
+      "h": 2.5
+    },
+    {
+      "type": "bunting",
+      "x1": 3.5,
+      "y1": 8.5,
+      "x2": 20.5,
+      "y2": 8.5,
+      "h": 3.2,
+      "lights": true,
+      "cond": [
+        "day >= 10",
+        "day <= 12"
+      ]
+    },
+    {
+      "type": "bunting",
+      "x1": 3.5,
+      "y1": 10.5,
+      "x2": 20.5,
+      "y2": 10.5,
+      "h": 3.2,
+      "lights": true,
+      "cond": [
+        "day >= 10",
+        "day <= 12"
+      ]
+    },
+    {
+      "type": "bunting",
+      "x1": 7.5,
+      "y1": 5.5,
+      "x2": 7.5,
+      "y2": 13.5,
+      "h": 3,
+      "lights": true,
+      "cond": [
+        "day >= 10",
+        "day <= 12"
+      ]
+    },
+    {
+      "type": "bunting",
+      "x1": 17.5,
+      "y1": 5.5,
+      "x2": 17.5,
+      "y2": 13.5,
+      "h": 3,
+      "lights": true,
+      "cond": [
+        "day >= 10",
+        "day <= 12"
+      ]
+    }
+  ],
+  "beach": [
+    {
+      "m": "umbrella",
+      "x": 8.5,
+      "y": 6.5,
+      "solid": true
+    },
+    {
+      "m": "umbrella",
+      "x": 11.5,
+      "y": 5.5,
+      "r": 40,
+      "solid": true
+    },
+    {
+      "m": "boat",
+      "x": 10.5,
+      "y": 10,
+      "solid": true,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "m": "lifeguard",
+      "x": 12.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "palm",
+      "x": 7.5,
+      "y": 0.5,
+      "solid": true
+    },
+    {
+      "m": "palm",
+      "x": 12.5,
+      "y": 0.5,
+      "solid": true
+    },
+    {
+      "m": "palm",
+      "x": 8.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "palm",
+      "x": 12.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "surfboards",
+      "x": 12.5,
+      "y": 14.5
+    },
+    {
+      "m": "crates",
+      "x": 8.5,
+      "y": 13.5,
+      "solid": true
+    },
+    {
+      "m": "barrel",
+      "x": 8.5,
+      "y": 14.5,
+      "solid": true
+    },
+    {
+      "m": "buoy",
+      "x": 5.5,
+      "y": 8.5
+    },
+    {
+      "m": "buoy",
+      "x": 3.5,
+      "y": 12.5
+    },
+    {
+      "m": "buoy",
+      "x": 5.5,
+      "y": 15.5
+    },
+    {
+      "m": "sailboat",
+      "x": 3.5,
+      "y": 3.5,
+      "r": 20,
+      "s": 1.3
+    },
+    {
+      "m": "sailboat",
+      "x": 4,
+      "y": 10.2,
+      "r": -30,
+      "s": 1.3
+    },
+    {
+      "m": "sailboat",
+      "x": 2,
+      "y": 15,
+      "r": 70,
+      "s": 1.2
+    },
+    {
+      "m": "lighthouse",
+      "x": 1.5,
+      "y": 6.5,
+      "s": 1.4
+    }
+  ],
+  "library": [
+    {
+      "m": "ladder",
+      "x": 7.5,
+      "y": 5.45
+    },
+    {
+      "m": "globe",
+      "x": 10.5,
+      "y": 6.5
+    },
+    {
+      "m": "plant",
+      "x": 2.5,
+      "y": 15.5
+    },
+    {
+      "m": "plant",
+      "x": 11.5,
+      "y": 15.5
+    },
+    {
+      "m": "plant",
+      "x": 14.5,
+      "y": 15.5
+    },
+    {
+      "m": "plant",
+      "x": 22.5,
+      "y": 15.5
+    },
+    {
+      "m": "plant",
+      "x": 22.5,
+      "y": 7.5
+    },
+    {
+      "m": "armchair",
+      "x": 16.5,
+      "y": 10.5,
+      "r": 90,
+      "solid": true
+    },
+    {
+      "m": "armchair",
+      "x": 20.5,
+      "y": 10.5,
+      "r": -90,
+      "solid": true
+    },
+    {
+      "m": "armchair",
+      "x": 21.5,
+      "y": 13.5,
+      "r": -90,
+      "solid": true
+    },
+    {
+      "m": "frame",
+      "x": 11.97,
+      "y": 7.5,
+      "r": -90,
+      "hy": 1.6
+    },
+    {
+      "m": "frame",
+      "x": 11.97,
+      "y": 10.5,
+      "r": -90,
+      "hy": 1.6
+    },
+    {
+      "m": "frame",
+      "x": 15.03,
+      "y": 7.5,
+      "r": 90,
+      "hy": 1.6
+    },
+    {
+      "m": "frame",
+      "x": 15.03,
+      "y": 13.5,
+      "r": 90,
+      "hy": 1.6
+    },
+    {
+      "m": "frame",
+      "x": 16.5,
+      "y": 5.03,
+      "hy": 1.7
+    },
+    {
+      "m": "frame",
+      "x": 22,
+      "y": 5.03,
+      "hy": 1.7
+    },
+    {
+      "m": "frame",
+      "x": 4.5,
+      "y": 15.97,
+      "r": 180,
+      "hy": 1.7
+    },
+    {
+      "m": "frame",
+      "x": 9,
+      "y": 15.97,
+      "r": 180,
+      "hy": 1.7
+    },
+    {
+      "m": "bookstack",
+      "x": 3.3,
+      "y": 12.5,
+      "hy": 0.78
+    },
+    {
+      "m": "pendant",
+      "x": 4.5,
+      "y": 7
+    },
+    {
+      "m": "pendant",
+      "x": 8.5,
+      "y": 12
+    },
+    {
+      "m": "pendant",
+      "x": 17,
+      "y": 8.5
+    },
+    {
+      "m": "pendant",
+      "x": 20.5,
+      "y": 8.5
+    }
+  ],
+  "hotel": [
+    {
+      "m": "chandelier",
+      "x": 7,
+      "y": 3.5
+    },
+    {
+      "m": "chandelier",
+      "x": 19,
+      "y": 3.5
+    },
+    {
+      "m": "armchair",
+      "x": 3.5,
+      "y": 4.5,
+      "r": 90,
+      "solid": true
+    },
+    {
+      "m": "armchair",
+      "x": 11.5,
+      "y": 4.5,
+      "r": -90,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 2.5,
+      "y": 1.5
+    },
+    {
+      "m": "plant",
+      "x": 12.5,
+      "y": 1.5
+    },
+    {
+      "m": "plant",
+      "x": 15.5,
+      "y": 1.5
+    },
+    {
+      "m": "plant",
+      "x": 22.5,
+      "y": 1.5
+    },
+    {
+      "m": "plant",
+      "x": 2.5,
+      "y": 5.5
+    },
+    {
+      "m": "plant",
+      "x": 12.5,
+      "y": 5.5
+    },
+    {
+      "m": "plant",
+      "x": 15.5,
+      "y": 5.5
+    },
+    {
+      "m": "plant",
+      "x": 22.5,
+      "y": 5.5
+    },
+    {
+      "m": "frame",
+      "x": 5.5,
+      "y": 1.03,
+      "hy": 1.8
+    },
+    {
+      "m": "frame",
+      "x": 7.5,
+      "y": 1.03,
+      "hy": 1.8
+    },
+    {
+      "m": "frame",
+      "x": 16.5,
+      "y": 1.03,
+      "hy": 1.7
+    },
+    {
+      "m": "frame",
+      "x": 18,
+      "y": 1.03,
+      "hy": 1.7
+    },
+    {
+      "m": "clock",
+      "x": 21.5,
+      "y": 1.03
+    },
+    {
+      "m": "topiary",
+      "x": 2.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "topiary",
+      "x": 5.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "topiary",
+      "x": 21.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "topiary",
+      "x": 23.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "topiary",
+      "x": 9.5,
+      "y": 9.5,
+      "solid": true
+    },
+    {
+      "m": "topiary",
+      "x": 15.5,
+      "y": 9.5,
+      "solid": true
+    },
+    {
+      "m": "statue",
+      "x": 8.5,
+      "y": 10.5,
+      "solid": true
+    },
+    {
+      "m": "pergola",
+      "x": 12.5,
+      "y": 14.5
+    },
+    {
+      "m": "pergola",
+      "x": 12.5,
+      "y": 16.5
+    },
+    {
+      "m": "birdbath",
+      "x": 22.5,
+      "y": 11.5,
+      "solid": true
+    },
+    {
+      "type": "bunting",
+      "x1": 10.5,
+      "y1": 10.5,
+      "x2": 14.5,
+      "y2": 10.5,
+      "h": 2.5,
+      "lights": true
+    }
+  ],
+  "arcade": [
+    {
+      "m": "claw",
+      "x": 19.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "claw",
+      "x": 21.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "vending",
+      "x": 13.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 22.5,
+      "y": 5.5
+    },
+    {
+      "m": "crates",
+      "x": 2.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "barrel",
+      "x": 8.5,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 8.5,
+      "y": 2.5
+    },
+    {
+      "m": "rack",
+      "x": 6.5,
+      "y": 4.5
+    },
+    {
+      "m": "frame",
+      "x": 3.5,
+      "y": 2.03,
+      "hy": 1.8
+    },
+    {
+      "m": "frame",
+      "x": 7,
+      "y": 2.03,
+      "hy": 1.8
+    },
+    {
+      "m": "clock",
+      "x": 5.5,
+      "y": 2.03,
+      "hy": 2.4
+    },
+    {
+      "m": "rack",
+      "x": 13.3,
+      "y": 14.3
+    },
+    {
+      "m": "rack",
+      "x": 17.5,
+      "y": 14.5
+    },
+    {
+      "m": "mannequin",
+      "x": 17.5,
+      "y": 12.5,
+      "solid": true
+    },
+    {
+      "m": "vending",
+      "x": 23.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "barrel",
+      "x": 23.5,
+      "y": 11.5,
+      "solid": true
+    },
+    {
+      "m": "crates",
+      "x": 1.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "bin",
+      "x": 22.5,
+      "y": 16.7
+    },
+    {
+      "m": "planter",
+      "x": 6.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 10.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 14.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 18.5,
+      "y": 16.5,
+      "solid": true
+    },
+    {
+      "type": "bunting",
+      "x1": 12.5,
+      "y1": 12.5,
+      "x2": 22.5,
+      "y2": 12.5,
+      "h": 2.4
+    },
+    {
+      "type": "bunting",
+      "x1": 22.5,
+      "y1": 12.5,
+      "x2": 20.5,
+      "y2": 15.5,
+      "h": 2.4
+    }
+  ],
+  "rooftop": [
+    {
+      "m": "planter",
+      "x": 8.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 9.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "planter",
+      "x": 10.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 1.5,
+      "y": 1.5
+    },
+    {
+      "m": "plant",
+      "x": 14.5,
+      "y": 1.5
+    },
+    {
+      "m": "pole",
+      "x": 1.5,
+      "y": 1.5
+    },
+    {
+      "m": "pole",
+      "x": 14.5,
+      "y": 1.5
+    },
+    {
+      "m": "pole",
+      "x": 1.5,
+      "y": 7.5
+    },
+    {
+      "m": "pole",
+      "x": 14.5,
+      "y": 7.5
+    },
+    {
+      "type": "bunting",
+      "x1": 1.5,
+      "y1": 1.5,
+      "x2": 14.5,
+      "y2": 1.5,
+      "h": 2.55,
+      "lights": true
+    },
+    {
+      "type": "bunting",
+      "x1": 1.5,
+      "y1": 7.5,
+      "x2": 14.5,
+      "y2": 7.5,
+      "h": 2.55,
+      "lights": true
+    },
+    {
+      "type": "bunting",
+      "x1": 1.5,
+      "y1": 1.5,
+      "x2": 1.5,
+      "y2": 7.5,
+      "h": 2.55,
+      "lights": true
+    },
+    {
+      "type": "bunting",
+      "x1": 14.5,
+      "y1": 1.5,
+      "x2": 14.5,
+      "y2": 7.5,
+      "h": 2.55,
+      "lights": true
+    }
+  ],
+  "city": [
+    {
+      "m": "vending",
+      "x": 14.5,
+      "y": 3.7
+    },
+    {
+      "m": "vending",
+      "x": 20.5,
+      "y": 3.7
+    },
+    {
+      "m": "mailbox",
+      "x": 6.5,
+      "y": 3.7
+    },
+    {
+      "m": "planter",
+      "x": 12.5,
+      "y": 3.7
+    },
+    {
+      "m": "planter",
+      "x": 18.5,
+      "y": 3.7
+    },
+    {
+      "m": "bin",
+      "x": 15.5,
+      "y": 6.7
+    },
+    {
+      "m": "bin",
+      "x": 8.5,
+      "y": 12.7
+    },
+    {
+      "m": "neon_sign",
+      "x": 10.5,
+      "y": 1.05,
+      "hy": 2.2
+    },
+    {
+      "m": "neon_sign",
+      "x": 18.5,
+      "y": 1.05,
+      "hy": 2.2
+    },
+    {
+      "m": "sakura_tree",
+      "x": 24.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "outdoor_cafe",
+      "x": 6.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "bench",
+      "x": 18.5,
+      "y": 8.5,
+      "solid": true
+    }
+  ],
+  "cafe": [
+    {
+      "m": "espresso_machine",
+      "x": 9.5,
+      "y": 2.2,
+      "hy": 0.1
+    },
+    {
+      "m": "pastry_case",
+      "x": 11.5,
+      "y": 2.2,
+      "hy": 0.1
+    },
+    {
+      "m": "pendant",
+      "x": 5.0,
+      "y": 4.5,
+      "hy": 2.2
+    },
+    {
+      "m": "pendant",
+      "x": 9.0,
+      "y": 4.5,
+      "hy": 2.2
+    },
+    {
+      "m": "pendant",
+      "x": 13.0,
+      "y": 4.5,
+      "hy": 2.2
+    },
+    {
+      "m": "plant",
+      "x": 1.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "plant",
+      "x": 16.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "outdoor_cafe",
+      "x": 3.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "outdoor_cafe",
+      "x": 14.5,
+      "y": 7.5,
+      "solid": true
+    },
+    {
+      "m": "frame",
+      "x": 4.5,
+      "y": 1.05,
+      "hy": 1.6
+    },
+    {
+      "m": "frame",
+      "x": 13.5,
+      "y": 1.05,
+      "hy": 1.6
+    }
+  ],
+  "shrine": [
+    {
+      "m": "torii",
+      "x": 11.5,
+      "y": 19.5,
+      "solid": false
+    },
+    {
+      "m": "saisenbako",
+      "x": 12.0,
+      "y": 5.5,
+      "solid": true
+    },
+    {
+      "m": "chozubachi",
+      "x": 8.5,
+      "y": 14.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 8.5,
+      "y": 10.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 15.5,
+      "y": 10.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 8.5,
+      "y": 15.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 15.5,
+      "y": 15.5,
+      "solid": true
+    },
+    {
+      "m": "sakura_tree",
+      "x": 5.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "sakura_tree",
+      "x": 18.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "sakura_tree",
+      "x": 4.5,
+      "y": 13.5,
+      "solid": true
+    },
+    {
+      "m": "sakura_tree",
+      "x": 19.5,
+      "y": 13.5,
+      "solid": true
+    },
+    {
+      "m": "bench",
+      "x": 5.5,
+      "y": 16.5,
+      "solid": true
+    }
+  ],
+  "riverside": [
+    {
+      "m": "bridge",
+      "x": 12.5,
+      "y": 9.5,
+      "solid": false
+    },
+    {
+      "m": "bridge",
+      "x": 12.5,
+      "y": 10.5,
+      "solid": false
+    },
+    {
+      "m": "bridge",
+      "x": 12.5,
+      "y": 11.5,
+      "solid": false
+    },
+    {
+      "m": "willow",
+      "x": 5.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "willow",
+      "x": 19.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "willow",
+      "x": 5.5,
+      "y": 12.5,
+      "solid": true
+    },
+    {
+      "m": "willow",
+      "x": 19.5,
+      "y": 12.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 9.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 15.5,
+      "y": 8.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 9.5,
+      "y": 12.5,
+      "solid": true
+    },
+    {
+      "m": "shrine_lantern",
+      "x": 15.5,
+      "y": 12.5,
+      "solid": true
+    },
+    {
+      "m": "bench",
+      "x": 8.5,
+      "y": 6.5,
+      "solid": true
+    }
+  ]
+}

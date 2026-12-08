@@ -1,0 +1,1100 @@
+{
+  "group_festival": {
+    "start": "intro",
+    "bg": "festival_night",
+    "nodes": {
+      "intro": {
+        "speaker": "narrator",
+        "text": "Day 10. Paper lanterns stretch across the square from rooftop to rooftop, and the whole of Shiomi Cove has come out to eat things on sticks.",
+        "next": "intro2",
+        "effects": [
+          "flag festival_seen",
+          "memory record memory_summer_festival"
+        ]
+      },
+      "intro2": {
+        "speaker": "narrator",
+        "text": "Somewhere between the skewer stall and the goldfish pool, you spot a few familiar faces. Who do you find?",
+        "next": "pick"
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "Who do you walk over to?",
+        "choices": [
+          {
+            "text": "Mira, shouting at a skewer stall",
+            "cond": [
+              "flag.met_mira"
+            ],
+            "next": "mira",
+            "effects": [
+              "flag festival_with_mira"
+            ]
+          },
+          {
+            "text": "Yuki, wedged beside a lantern pole",
+            "cond": [
+              "flag.met_yuki"
+            ],
+            "next": "yuki",
+            "effects": [
+              "flag festival_with_yuki"
+            ]
+          },
+          {
+            "text": "Rin, staring at a food stall like it is a puzzle",
+            "cond": [
+              "flag.met_rin"
+            ],
+            "next": "rin",
+            "effects": [
+              "flag festival_with_rin"
+            ]
+          },
+          {
+            "text": "Wander the festival on your own",
+            "next": "alone",
+            "effects": [
+              "stat charm 1"
+            ]
+          }
+        ]
+      },
+      "mira": {
+        "call": "mira_festival",
+        "next": "end"
+      },
+      "yuki": {
+        "call": "yuki_festival",
+        "next": "end"
+      },
+      "rin": {
+        "call": "rin_festival",
+        "next": "end"
+      },
+      "alone": {
+        "speaker": "narrator",
+        "text": "You drift through the crowd with a paper bag of taiyaki, chatting with whoever will stand still. By the end of the night you know half the town by name. Not a bad start.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "narrator",
+        "effects": [
+          "fx fireworks",
+          "memory record memory_shrine_fireworks"
+        ],
+        "text": "The lanterns burn down one by one. The festival ends the way good evenings do: reluctantly, and with sticky fingers.",
+        "end": true
+      }
+    }
+  },
+  "group_beach": {
+    "start": "intro",
+    "bg": "beach_day",
+    "nodes": {
+      "intro": {
+        "speaker": "narrator",
+        "text": "Day 20. The sea is flat and blue, the sky is empty, and half the town has had the same idea. Towels, parasols, and at least one sandcastle with ambitions.",
+        "next": "pick",
+        "effects": [
+          "flag beach_seen",
+          "memory record memory_beach_fireworks"
+        ]
+      },
+      "pick": {
+        "speaker": "player",
+        "text": "Who do you spend the afternoon with?",
+        "choices": [
+          {
+            "text": "Mira, already halfway into the surf",
+            "cond": [
+              "flag.met_mira"
+            ],
+            "next": "mira",
+            "effects": [
+              "flag beach_with_mira"
+            ]
+          },
+          {
+            "text": "Yuki, reading under a parasol",
+            "cond": [
+              "flag.met_yuki"
+            ],
+            "next": "yuki",
+            "effects": [
+              "flag beach_with_yuki"
+            ]
+          },
+          {
+            "text": "Rin, in an enormous sunhat",
+            "cond": [
+              "flag.met_rin"
+            ],
+            "next": "rin",
+            "effects": [
+              "flag beach_with_rin"
+            ]
+          },
+          {
+            "text": "Swim laps by yourself",
+            "next": "alone",
+            "effects": [
+              "stat fitness 1"
+            ]
+          }
+        ]
+      },
+      "mira": {
+        "call": "mira_beach",
+        "next": "end"
+      },
+      "yuki": {
+        "call": "yuki_beach",
+        "next": "end"
+      },
+      "rin": {
+        "call": "rin_beach",
+        "next": "end"
+      },
+      "alone": {
+        "speaker": "narrator",
+        "text": "You swim out past the buoy and back again until your arms stop complaining. The water is perfect. The silence is a little too perfect, though.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "narrator",
+        "text": "By the time the sun slides toward the water, your shoulders are pink and your pockets are full of sand.",
+        "end": true
+      }
+    }
+  },
+  "group_fireworks": {
+    "start": "intro",
+    "bg": "fireworks_night",
+    "nodes": {
+      "intro": {
+        "speaker": "narrator",
+        "effects": [
+          "fx fireworks",
+          "memory record memory_shrine_fireworks"
+        ],
+        "text": "Day 30. The last evening. The whole town has gathered along the seawall, and the first rocket whistles up into the dark.",
+        "next": "route"
+      },
+      "route": {
+        "branch": [
+          {
+            "cond": [
+              "flag.romance_mira"
+            ],
+            "next": "mira"
+          },
+          {
+            "cond": [
+              "flag.romance_yuki"
+            ],
+            "next": "yuki"
+          },
+          {
+            "cond": [
+              "flag.romance_rin"
+            ],
+            "next": "rin"
+          }
+        ],
+        "else": "friends"
+      },
+      "mira": {
+        "call": "mira_fireworks_romance",
+        "next": "end"
+      },
+      "yuki": {
+        "call": "yuki_fireworks_romance",
+        "next": "end"
+      },
+      "rin": {
+        "call": "rin_fireworks_romance",
+        "next": "end"
+      },
+      "friends": {
+        "speaker": "narrator",
+        "text": "You find a spot on the seawall. The sky blooms red, then gold, then a shade of green that does not have a name yet.",
+        "next": "friends2"
+      },
+      "friends2": {
+        "branch": [
+          {
+            "cond": [
+              "friendsCount >= 2"
+            ],
+            "next": "friends_many"
+          },
+          {
+            "cond": [
+              "friendsCount >= 1"
+            ],
+            "next": "friends_one"
+          }
+        ],
+        "else": "friends_none"
+      },
+      "friends_many": {
+        "speaker": "narrator",
+        "text": "Three voices find you in the crowd at the same time, each one louder than it needs to be. You squeeze together on the wall and watch the sky burn. Nobody says goodbye. That would be bad luck.",
+        "next": "end"
+      },
+      "friends_one": {
+        "speaker": "narrator",
+        "text": "A familiar face finds you in the crowd and shuffles over without a word. You share the view. The fireworks are lovely; the company is better.",
+        "next": "end"
+      },
+      "friends_none": {
+        "speaker": "narrator",
+        "text": "You watch alone, and the fireworks do their best to make up for it. They are very good. Somewhere in the crowd, laughter you almost recognise. Maybe next summer.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "narrator",
+        "text": "The last rocket fades. The town applauds the dark, as it does every year. Your summer is over.",
+        "end": true
+      }
+    }
+  },
+  "group_dilemma_mira_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Mira and Yuki both find you at the same moment, both with plans for tonight. Neither says a word. The silence is very loud.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "You only have one evening.",
+        "choices": [
+          {
+            "text": "Go with Mira.",
+            "next": "ra",
+            "effects": [
+              "aff mira 4",
+              "aff yuki -4"
+            ]
+          },
+          {
+            "text": "Go with Yuki.",
+            "next": "rb",
+            "effects": [
+              "aff yuki 4",
+              "aff mira -4"
+            ]
+          },
+          {
+            "text": "Try to include both of them.",
+            "next": "rc",
+            "effects": [
+              "aff mira -2",
+              "aff yuki -2"
+            ]
+          }
+        ]
+      },
+      "ra": {
+        "speaker": "narrator",
+        "text": "Mira lights up. Yuki nods, polite and a little too quiet, and walks away."
+      },
+      "rb": {
+        "speaker": "narrator",
+        "text": "Yuki lights up. Mira nods, polite and a little too quiet, and walks away."
+      },
+      "rc": {
+        "speaker": "narrator",
+        "text": "It goes badly. Both of them notice you could not choose, and neither forgets it."
+      }
+    }
+  },
+  "group_dilemma_yuki_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Yuki and Rin both find you at the same moment, both with plans for tonight. Neither says a word. The silence is very loud.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "You only have one evening.",
+        "choices": [
+          {
+            "text": "Go with Yuki.",
+            "next": "ra",
+            "effects": [
+              "aff yuki 4",
+              "aff rin -4"
+            ]
+          },
+          {
+            "text": "Go with Rin.",
+            "next": "rb",
+            "effects": [
+              "aff rin 4",
+              "aff yuki -4"
+            ]
+          },
+          {
+            "text": "Try to include both of them.",
+            "next": "rc",
+            "effects": [
+              "aff yuki -2",
+              "aff rin -2"
+            ]
+          }
+        ]
+      },
+      "ra": {
+        "speaker": "narrator",
+        "text": "Yuki lights up. Rin nods, polite and a little too quiet, and walks away."
+      },
+      "rb": {
+        "speaker": "narrator",
+        "text": "Rin lights up. Yuki nods, polite and a little too quiet, and walks away."
+      },
+      "rc": {
+        "speaker": "narrator",
+        "text": "It goes badly. Both of them notice you could not choose, and neither forgets it."
+      }
+    }
+  },
+  "group_dilemma_mira_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Mira and Rin both find you at the same moment, both with plans for tonight. Neither says a word. The silence is very loud.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "You only have one evening.",
+        "choices": [
+          {
+            "text": "Go with Mira.",
+            "next": "ra",
+            "effects": [
+              "aff mira 4",
+              "aff rin -4"
+            ]
+          },
+          {
+            "text": "Go with Rin.",
+            "next": "rb",
+            "effects": [
+              "aff rin 4",
+              "aff mira -4"
+            ]
+          },
+          {
+            "text": "Try to include both of them.",
+            "next": "rc",
+            "effects": [
+              "aff mira -2",
+              "aff rin -2"
+            ]
+          }
+        ]
+      },
+      "ra": {
+        "speaker": "narrator",
+        "text": "Mira lights up. Rin nods, polite and a little too quiet, and walks away."
+      },
+      "rb": {
+        "speaker": "narrator",
+        "text": "Rin lights up. Mira nods, polite and a little too quiet, and walks away."
+      },
+      "rc": {
+        "speaker": "narrator",
+        "text": "It goes badly. Both of them notice you could not choose, and neither forgets it."
+      }
+    }
+  },
+  "ntr_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "At the pier, Kaito sweeps Mira off her feet as if she weighs nothing. She wraps both arms tight around his neck and laughs, bright and unguarded, the exact laugh you thought belonged to you. She has never looked at you like that.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "text": "Oh. You. Put me down, Kaito, let me say this. Do you know who was on the track at 6 a.m. every single morning? It was not you.",
+        "expr": "angry",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "This is the moment. What do you do?",
+        "choices": [
+          {
+            "text": "[Charm 7] Say what you should have said days ago.",
+            "cond": [
+              "stat.charm >= 7"
+            ],
+            "next": "w0",
+            "effects": [
+              "aff mira 6",
+              "rival mira confrontation_win",
+              "rel mira trust 15",
+              "rel mira security 15",
+              "unflag rival_mira",
+              "inc pullcut_mira 2",
+              "unflag near_mira"
+            ]
+          },
+          {
+            "text": "Beg her to stay. (Nobody has ever looked smaller.)",
+            "next": "bg1",
+            "effects": [
+              "aff mira -100",
+              "rival mira confrontation_loss",
+              "flag lost_mira",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff yuki -10",
+              "aff rin -10"
+            ]
+          },
+          {
+            "text": "Smile, say nothing, and walk away. (No way back.)",
+            "next": "k1",
+            "effects": [
+              "aff mira -100",
+              "rival mira confrontation_loss",
+              "flag lost_mira",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff yuki -10",
+              "aff rin -10"
+            ]
+          }
+        ]
+      },
+      "w0": {
+        "speaker": "mira",
+        "text": "Six a.m. Every day. Rain, wind, whatever. He was there. You were nowhere, and I made excuses for you like a fool.",
+        "expr": "angry",
+        "next": "w"
+      },
+      "w": {
+        "speaker": "mira",
+        "text": "...You came, which is more than I expected. Do not think one sentence fixes what you did. Earn it.",
+        "expr": "happy"
+      },
+      "bg1": {
+        "speaker": "narrator",
+        "text": "You grab her sleeve. Your voice cracks on her name. People turn around to watch.",
+        "next": "bg2"
+      },
+      "bg2": {
+        "speaker": "mira",
+        "text": "Stop it! The whole village is watching and you are on your knees like this?! Get up! You are low, shameless, pathetic, and I am ashamed I ever stood beside you in front of these people.",
+        "expr": "angry",
+        "next": "bg3"
+      },
+      "bg3": {
+        "speaker": "narrator",
+        "text": "Kaito pats your shoulder, gentle as a doctor delivering bad news, and slips twenty coins into your pocket. \"For a cold drink. You look like you need one, buddy.\" The villagers murmur. Someone says: \"Poor guy.\"",
+        "next": "y3",
+        "effects": [
+          "money 20"
+        ]
+      },
+      "k1": {
+        "speaker": "narrator",
+        "text": "A small crowd has gathered. Nobody helps. They are waiting to see how you take it.",
+        "next": "k2"
+      },
+      "k2": {
+        "speaker": "narrator",
+        "text": "Kaito steps forward, calm, like he rehearsed this. \"No hard feelings, man. Honestly, I did not have to try very hard.\"",
+        "next": "k3"
+      },
+      "k3": {
+        "speaker": "narrator",
+        "text": "Mira laughs, loud and bright, the way she used to laugh WITH you.",
+        "next": "y1"
+      },
+      "y1": {
+        "speaker": "mira",
+        "text": "Six a.m. Every day. Rain, wind, whatever. He was there. You were nowhere, and I made excuses for you like a fool.",
+        "expr": "angry",
+        "next": "y2"
+      },
+      "y2": {
+        "speaker": "mira",
+        "text": "I thought you were different. You are just a coward who wanted the reward without showing up. You do not even deserve to be called my friend.",
+        "expr": "angry",
+        "next": "y3"
+      },
+      "y3": {
+        "speaker": "mira",
+        "text": "Do not follow me. Do not wave. Do not even look at us. Your whole summer with me is something I am trying to forget.",
+        "expr": "angry",
+        "next": "z1"
+      },
+      "z1": {
+        "speaker": "narrator",
+        "text": "Kaito offers you a handshake in front of everyone. Refuse and you look petty. Accept and you look beaten. You stand there with your hand half-raised.",
+        "next": "z2"
+      },
+      "z2": {
+        "speaker": "narrator",
+        "text": "Someone starts a slow clap. It is not for you.",
+        "next": "l"
+      },
+      "l": {
+        "speaker": "narrator",
+        "text": "Mira takes Kaito's arm and does not look back. You remember every word she said, and you will remember them tomorrow too. The square empties until you are left with your reflection in the fountain. The whole village knows."
+      }
+    }
+  },
+  "ntr_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "At the tea table that used to be yours, Yuki sits so close to Kaito that their shoulders touch, giggling behind her hand. On the open manuscript of The Keeper of the Late Light, the name of its first reader has been crossed out, and Kaito's is written over it in her careful handwriting.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "yuki",
+        "text": "...Oh. You are here. Before you say anything, I need the rooftop key back. Kaito wants to watch the stars with me, and a stranger lingering around is very inconvenient.",
+        "expr": "angry",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "This is the moment. What do you do?",
+        "choices": [
+          {
+            "text": "[Charm 7] Say what you should have said days ago.",
+            "cond": [
+              "stat.charm >= 7"
+            ],
+            "next": "w0",
+            "effects": [
+              "aff yuki 6",
+              "rival yuki confrontation_win",
+              "rel yuki trust 15",
+              "rel yuki security 15",
+              "unflag rival_yuki",
+              "inc pullcut_yuki 2",
+              "unflag near_yuki"
+            ]
+          },
+          {
+            "text": "Beg her to stay. (Nobody has ever looked smaller.)",
+            "next": "bg1",
+            "effects": [
+              "aff yuki -100",
+              "rival yuki confrontation_loss",
+              "flag lost_yuki",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff mira -10",
+              "aff rin -10"
+            ]
+          },
+          {
+            "text": "Smile, say nothing, and walk away. (No way back.)",
+            "next": "k1",
+            "effects": [
+              "aff yuki -100",
+              "rival yuki confrontation_loss",
+              "flag lost_yuki",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff mira -10",
+              "aff rin -10"
+            ]
+          }
+        ]
+      },
+      "w0": {
+        "speaker": "yuki",
+        "text": "I wrote you into a book once. I do not know why. Editing is easy: one line through the name and it is as if you were never there.",
+        "expr": "angry",
+        "next": "w"
+      },
+      "w": {
+        "speaker": "yuki",
+        "text": "...You came, which is more than I expected. Do not think one sentence fixes what you did. Earn it.",
+        "expr": "happy"
+      },
+      "bg1": {
+        "speaker": "narrator",
+        "text": "You grab her sleeve. Your voice cracks on her name. People turn around to watch.",
+        "next": "bg2"
+      },
+      "bg2": {
+        "speaker": "yuki",
+        "text": "Please do not make this worse. You are begging in a tea shop, in front of people who know me. Kaito never had to ask for anything, and you are asking for everything. That is exactly the difference. Get out.",
+        "expr": "angry",
+        "next": "bg3"
+      },
+      "bg3": {
+        "speaker": "narrator",
+        "text": "Kaito claps your shoulder with sad, patient eyes and presses twenty coins into your pocket. \"For tea somewhere else, mate. Do not take it too hard.\"",
+        "next": "y3",
+        "effects": [
+          "money 20"
+        ]
+      },
+      "k1": {
+        "speaker": "narrator",
+        "text": "A small crowd has gathered. Nobody helps. They are waiting to see how you take it.",
+        "next": "k2"
+      },
+      "k2": {
+        "speaker": "narrator",
+        "text": "Kaito steps forward, calm, like he rehearsed this. \"No hard feelings, man. Honestly, I did not have to try very hard.\"",
+        "next": "k3"
+      },
+      "k3": {
+        "speaker": "narrator",
+        "text": "Yuki covers her mouth, but her shoulders shake. She is laughing at you.",
+        "next": "y1"
+      },
+      "y1": {
+        "speaker": "yuki",
+        "text": "I wrote you into a book once. I do not know why. Editing is easy: one line through the name and it is as if you were never there.",
+        "expr": "angry",
+        "next": "y2"
+      },
+      "y2": {
+        "speaker": "yuki",
+        "text": "Kaito reads every page I give him and says it out loud so I know he understood. You are nothing next to him, and the saddest part is that you did not even notice.",
+        "expr": "angry",
+        "next": "y3"
+      },
+      "y3": {
+        "speaker": "yuki",
+        "text": "The key. On the table. Now. Then leave quietly, the way you always did when something mattered.",
+        "expr": "angry",
+        "next": "z1"
+      },
+      "z1": {
+        "speaker": "narrator",
+        "text": "Kaito offers you a handshake in front of everyone. Refuse and you look petty. Accept and you look beaten. You stand there with your hand half-raised.",
+        "next": "z2"
+      },
+      "z2": {
+        "speaker": "narrator",
+        "text": "Someone starts a slow clap. It is not for you.",
+        "next": "l"
+      },
+      "l": {
+        "speaker": "narrator",
+        "text": "Yuki takes Kaito's arm and does not look back. You remember every word she said, and you will remember them tomorrow too. The square empties until you are left with your reflection in the fountain. The whole village knows."
+      }
+    }
+  },
+  "ntr_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Under the chandeliers of the Grand Hotel lobby, Rin and Kaito play Lullaby together on the grand piano, four hands perfectly in time. On the lobby table sits the arcade plush cat, the one you failed to win a dozen times. Kaito won it in a single try.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "text": "You? Here? Look at yourself. Mud on your shoes and creases on your shirt. This is a hotel, not a beach shack. Tanabe!",
+        "expr": "angry",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "player",
+        "text": "This is the moment. What do you do?",
+        "choices": [
+          {
+            "text": "[Charm 7] Say what you should have said days ago.",
+            "cond": [
+              "stat.charm >= 7"
+            ],
+            "next": "w0",
+            "effects": [
+              "aff rin 6",
+              "rival rin confrontation_win",
+              "rel rin trust 15",
+              "rel rin security 15",
+              "unflag rival_rin",
+              "inc pullcut_rin 2",
+              "unflag near_rin"
+            ]
+          },
+          {
+            "text": "Beg her to stay. (Nobody has ever looked smaller.)",
+            "next": "bg1",
+            "effects": [
+              "aff rin -100",
+              "rival rin confrontation_loss",
+              "flag lost_rin",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff mira -10",
+              "aff yuki -10"
+            ]
+          },
+          {
+            "text": "Smile, say nothing, and walk away. (No way back.)",
+            "next": "k1",
+            "effects": [
+              "aff rin -100",
+              "rival rin confrontation_loss",
+              "flag lost_rin",
+              "time 3",
+              "money -50",
+              "stat charm -5",
+              "stat fitness -5",
+              "stat intellect -5",
+              "aff mira -10",
+              "aff yuki -10"
+            ]
+          }
+        ]
+      },
+      "w0": {
+        "speaker": "rin",
+        "text": "You dared to walk across my carpet like that? You delusional commoner, you actually thought I would choose you.",
+        "expr": "angry",
+        "next": "w"
+      },
+      "w": {
+        "speaker": "rin",
+        "text": "...You came, which is more than I expected. Do not think one sentence fixes what you did. Earn it.",
+        "expr": "happy"
+      },
+      "bg1": {
+        "speaker": "narrator",
+        "text": "You grab her sleeve. Your voice cracks on her name. People turn around to watch.",
+        "next": "bg2"
+      },
+      "bg2": {
+        "speaker": "rin",
+        "text": "Get off your knees, that carpet is imported and you are ruining it. Tanabe! Throw this beggar out before the guests start staring.",
+        "expr": "angry",
+        "next": "bg3"
+      },
+      "bg3": {
+        "speaker": "narrator",
+        "text": "Kaito catches your arm before Tanabe does, pats your shoulder, and tucks a folded tip into your pocket: twenty coins. \"For the taxi. Sorry, buddy.\" Tanabe's hand closes on your collar.",
+        "next": "y3",
+        "effects": [
+          "money 20"
+        ]
+      },
+      "k1": {
+        "speaker": "narrator",
+        "text": "A small crowd has gathered. Nobody helps. They are waiting to see how you take it.",
+        "next": "k2"
+      },
+      "k2": {
+        "speaker": "narrator",
+        "text": "Kaito steps forward, calm, like he rehearsed this. \"No hard feelings, man. Honestly, I did not have to try very hard.\"",
+        "next": "k3"
+      },
+      "k3": {
+        "speaker": "narrator",
+        "text": "Rin lets out a short, delighted laugh and does not hide it.",
+        "next": "y1"
+      },
+      "y1": {
+        "speaker": "rin",
+        "text": "You dared to walk across my carpet like that? You delusional commoner, you actually thought I would choose you.",
+        "expr": "angry",
+        "next": "y2"
+      },
+      "y2": {
+        "speaker": "rin",
+        "text": "Kaito was invited into this lobby. You had to sneak in. Do not speak to me about effort. Effort is not wearing the same shirt three days in a row.",
+        "expr": "angry",
+        "next": "y3"
+      },
+      "y3": {
+        "speaker": "rin",
+        "text": "Tanabe, remove him. Gently, if you like. Slowly, if you do not. He is getting mud on the carpet.",
+        "expr": "angry",
+        "next": "z1"
+      },
+      "z1": {
+        "speaker": "narrator",
+        "text": "Tanabe marches you through the revolving doors and lets go on the steps. Rain hammers down. Through the glass you see Rin turn back to the piano, and Kaito sit beside her as if the bench was always his.",
+        "next": "z2"
+      },
+      "z2": {
+        "speaker": "narrator",
+        "text": "A passing couple tilts their umbrella away from you. The only thing in your pocket is the tip he gave you.",
+        "next": "l"
+      },
+      "l": {
+        "speaker": "narrator",
+        "text": "Rin takes Kaito's arm and does not look back. You remember every word she said, and you will remember them tomorrow too. The square empties until you are left with your reflection in the fountain. The whole village knows."
+      }
+    }
+  },
+  "after_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Mira walks past with Kaito, close enough that you smell her shampoo. She does not turn her head.",
+        "next": "b",
+        "effects": [
+          "flag after_mira",
+          "stat charm -1"
+        ]
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Kaito glances at you, then at her, and smiles the kind of smile that does not need words."
+      }
+    }
+  },
+  "after_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Yuki walks past with Kaito, close enough that you smell her shampoo. She does not turn her head.",
+        "next": "b",
+        "effects": [
+          "flag after_yuki",
+          "stat charm -1"
+        ]
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Kaito glances at you, then at her, and smiles the kind of smile that does not need words."
+      }
+    }
+  },
+  "after_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Rin walks past with Kaito, close enough that you smell her shampoo. She does not turn her head.",
+        "next": "b",
+        "effects": [
+          "flag after_rin",
+          "stat charm -1"
+        ]
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Kaito glances at you, then at her, and smiles the kind of smile that does not need words."
+      }
+    }
+  },
+  "haunt_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Another evening, another corner of town: Mira and Kaito, closer than last time. Someone nearby says your name with the soft cruelty of pity. You walk faster, but they have already seen your face.",
+        "effects": [
+          "stat charm -1",
+          "money -5"
+        ]
+      }
+    }
+  },
+  "toast_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "The whole square is at the lantern festival. Kaito climbs onto a crate with Mira beside him and announces, smiling, that he is \"the luckiest guy in Shiomi Cove.\"",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Everyone cheers. He looks directly at you when he says it, and half the crowd turns to look too. You have never wanted to disappear so badly.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "mira",
+        "expr": "happy",
+        "text": "Thank you all! ...And thank you to the person who taught me exactly what I deserve. You know who you are.",
+        "effects": [
+          "stat charm -2",
+          "flag toasted_mira"
+        ]
+      }
+    }
+  },
+  "haunt_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Another evening, another corner of town: Yuki and Kaito, closer than last time. Someone nearby says your name with the soft cruelty of pity. You walk faster, but they have already seen your face.",
+        "effects": [
+          "stat charm -1",
+          "money -5"
+        ]
+      }
+    }
+  },
+  "toast_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "The whole square is at the lantern festival. Kaito climbs onto a crate with Yuki beside him and announces, smiling, that he is \"the luckiest guy in Shiomi Cove.\"",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Everyone cheers. He looks directly at you when he says it, and half the crowd turns to look too. You have never wanted to disappear so badly.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "yuki",
+        "expr": "happy",
+        "text": "Thank you all! ...And thank you to the person who taught me exactly what I deserve. You know who you are.",
+        "effects": [
+          "stat charm -2",
+          "flag toasted_yuki"
+        ]
+      }
+    }
+  },
+  "haunt_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Another evening, another corner of town: Rin and Kaito, closer than last time. Someone nearby says your name with the soft cruelty of pity. You walk faster, but they have already seen your face.",
+        "effects": [
+          "stat charm -1",
+          "money -5"
+        ]
+      }
+    }
+  },
+  "toast_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "The whole square is at the lantern festival. Kaito climbs onto a crate with Rin beside him and announces, smiling, that he is \"the luckiest guy in Shiomi Cove.\"",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "narrator",
+        "text": "Everyone cheers. He looks directly at you when he says it, and half the crowd turns to look too. You have never wanted to disappear so badly.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Thank you all! ...And thank you to the person who taught me exactly what I deserve. You know who you are.",
+        "effects": [
+          "stat charm -2",
+          "flag toasted_rin"
+        ]
+      }
+    }
+  },
+  "lost_to_rival_mira": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "By the town pier, you see Mira laughing alongside Kaito as they cool down after an evening run. There was a time you thought you might run beside her, but you never stepped forward.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "mira",
+        "expr": "neutral",
+        "text": "Oh, hey {player}. Kaito was just showing me some pacing techniques for the coastal track. He's been really supportive lately.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "She smiles warmly, but it is the smile of an acquaintance moving on with someone else. You realize that by staying hesitant, the chance has quietly slipped away.",
+        "effects": [
+          "flag lost_mira",
+          "rival mira phase won",
+          "aff mira -20"
+        ]
+      }
+    }
+  },
+  "lost_to_rival_yuki": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Outside the library steps, Yuki is carefully passing a notebook of literary reviews to Kaito. He listens attentively, nodding with genuine interest.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "yuki",
+        "expr": "neutral",
+        "text": "Ah... {player}. Kaito and I were discussing the seasonal anthology. He helped me organize the library storage crates this afternoon.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "She bows politely and turns back to her conversation. Without an established bond or courage to speak your heart, she found understanding elsewhere.",
+        "effects": [
+          "flag lost_yuki",
+          "rival yuki phase won",
+          "aff yuki -20"
+        ]
+      }
+    }
+  },
+  "lost_to_rival_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "Near the town square fountain, a private black town car waits. Rin stands in elegant formal attire beside Kaito, whose family has long maintained formal ties with the Hoshizakis.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Good evening, {player}. Kaito is escorting me to the family banquet tonight. It was nice chatting with you this summer, but my duties cannot wait.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "She steps into the car with quiet resignation. The door closes smoothly. You were never more than a passing acquaintance in her world, and the window has closed.",
+        "effects": [
+          "flag lost_rin",
+          "rival rin phase won",
+          "aff rin -20"
+        ]
+      }
+    }
+  }
+}

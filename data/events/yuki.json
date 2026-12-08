@@ -1,0 +1,145 @@
+[
+  {
+    "id": "yuki_first_meeting",
+    "heroine": "yuki",
+    "stage": 1,
+    "trigger": "enter",
+    "dialogue": "yuki_first_meeting",
+    "cond": [
+      "!flag.met_yuki",
+      "loc == library"
+    ],
+    "priority": 100,
+    "slotCost": 1,
+    "journal": {
+      "title": "Met: the librarian",
+      "text": "Her name is Yuki. She runs the old library alone, whispers like it's a legal requirement, and made me a library card before I'd finished apologizing for being loud. I think I passed. Barely."
+    }
+  },
+  {
+    "id": "yuki_e1",
+    "heroine": "yuki",
+    "stage": 1,
+    "trigger": "meet",
+    "dialogue": "yuki_e1",
+    "cond": [
+      "aff.yuki >= 10",
+      "ev.yuki_first_meeting >= 1",
+      "loc == library"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "The Quiet Rule",
+      "text": "Yuki tested whether I could stay silent for ten minutes. We passed notes instead. Her handwriting is unreasonably elegant, and her notes are funnier than she is out loud."
+    }
+  },
+  {
+    "id": "yuki_e2",
+    "heroine": "yuki",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "yuki_e2",
+    "cond": [
+      "aff.yuki >= 30",
+      "ev.yuki_e1 >= 1",
+      "loc == library"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "Pencil in the margins",
+      "text": "Over tea I found a returned book full of tiny pencil notes about a lighthouse keeper. The handwriting matches Yuki's library card. She said 'no idea whose.' Her ears said otherwise."
+    }
+  },
+  {
+    "id": "yuki_e3",
+    "heroine": "yuki",
+    "stage": 2,
+    "trigger": "meet",
+    "dialogue": "yuki_e3",
+    "cond": [
+      "aff.yuki >= 48",
+      "ev.yuki_e2 >= 1",
+      "loc == rooftop"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "Stars and a half-confession",
+      "text": "On the rooftop, under more stars than seemed fair, Yuki admitted she writes. I didn't push. I think that was the right call. It was certainly the quiet one."
+    }
+  },
+  {
+    "id": "yuki_e4",
+    "heroine": "yuki",
+    "stage": 3,
+    "trigger": "meet",
+    "dialogue": "yuki_e4",
+    "cond": [
+      "aff.yuki >= 65",
+      "flag.knows_novel",
+      "ev.yuki_e3 >= 1",
+      "loc == library",
+      "slot == evening"
+    ],
+    "priority": 20,
+    "slotCost": 1,
+    "journal": {
+      "title": "The manuscript",
+      "text": "After closing, Yuki handed me her manuscript: a whole novel about a lighthouse keeper. I read the first chapters under one lamp. She watched me read. It was the longest ten minutes of my life."
+    }
+  },
+  {
+    "id": "yuki_confession",
+    "heroine": "yuki",
+    "stage": 3,
+    "trigger": "menu",
+    "menuLabel": "Confess your feelings",
+    "dialogue": "yuki_confession",
+    "cond": [
+      "day >= 25",
+      "stage.yuki >= 3",
+      "ev.yuki_e4 >= 1",
+      "!flag.committed"
+    ],
+    "priority": 50,
+    "slotCost": 1,
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "yuki_book_quiz",
+    "heroine": "yuki",
+    "stage": 1,
+    "trigger": "menu",
+    "menuLabel": "Challenge her to a book quiz",
+    "dialogue": "yuki_book_quiz",
+    "cond": [
+      "loc == library",
+      "ev.yuki_first_meeting >= 1"
+    ],
+    "priority": 5,
+    "slotCost": 1,
+    "repeatable": true,
+    "cooldown": 1
+  },
+  {
+    "id": "snap_yuki",
+    "heroine": "yuki",
+    "stage": 1,
+    "trigger": "meet",
+    "dialogue": "snap_yuki",
+    "cond": [
+      "flag.rival_yuki",
+      "!flag.snapped_yuki",
+      "!flag.lost_yuki"
+    ],
+    "priority": 95,
+    "slotCost": 1,
+    "journal": {
+      "title": "She is done waiting",
+      "text": "She stopped being polite. I should have noticed days ago."
+    }
+  }
+]

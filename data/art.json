@@ -1,0 +1,170 @@
+{
+  "_readme": "ART & AUDIO SWAP TABLE. Everything here is a PLACEHOLDER drawn in code. To use real assets, put files in /assets and set the path (relative to index.html) in the matching slot below. Leave null to keep the placeholder. Sprites are drawn into a 32x48 box (feet on the tile); portraits into a 200x260 box; backgrounds fill 800x576.",
+  "sprites": {
+    "player": null,
+    "mira": null,
+    "yuki": null,
+    "rin": null,
+    "villager": null
+  },
+  "portraits": {
+    "_note": "key = <heroine> or <heroine>_<expression> (neutral/happy/angry/shy/sad). e.g. \"mira_happy\": \"assets/portraits/mira_happy.png\"",
+    "mira": null,
+    "yuki": null,
+    "rin": null
+  },
+  "tiles": {
+    "_note": "key = tile char from tiles.json, drawn stretched to 32x32. e.g. \"g\": \"assets/tiles/grass.png\"",
+    "g": null,
+    "p": null,
+    "s": null,
+    "w": null,
+    "f": null
+  },
+  "backgrounds": {
+    "_note": "Event backdrops. colors = placeholder vertical gradient. image = optional 800x576 art that replaces it.",
+    "track_morning": {
+      "colors": [
+        "#ffd9a0",
+        "#e8805a"
+      ],
+      "image": null
+    },
+    "beach_day": {
+      "colors": [
+        "#8fd3ff",
+        "#f4e2a8"
+      ],
+      "image": null
+    },
+    "beach_sunset": {
+      "colors": [
+        "#ff9a6b",
+        "#6b4a8f"
+      ],
+      "image": null
+    },
+    "library_inside": {
+      "colors": [
+        "#6b4a30",
+        "#c9a66b"
+      ],
+      "image": null
+    },
+    "tea_house": {
+      "colors": [
+        "#8a6b4a",
+        "#e0c89a"
+      ],
+      "image": null
+    },
+    "rooftop_night": {
+      "colors": [
+        "#0b1033",
+        "#3b3f7a"
+      ],
+      "image": null
+    },
+    "hotel_garden": {
+      "colors": [
+        "#a8e0a0",
+        "#4a8f5a"
+      ],
+      "image": null
+    },
+    "piano_room": {
+      "colors": [
+        "#3a2a3f",
+        "#8a6b7a"
+      ],
+      "image": null
+    },
+    "arcade_inside": {
+      "colors": [
+        "#1b1040",
+        "#7a2f9a"
+      ],
+      "image": null
+    },
+    "street_evening": {
+      "colors": [
+        "#f6a86b",
+        "#5a4a7a"
+      ],
+      "image": null
+    },
+    "street_rain": {
+      "colors": [
+        "#7f8fa0",
+        "#4a5a6a"
+      ],
+      "image": null
+    },
+    "festival_night": {
+      "colors": [
+        "#1a1040",
+        "#e0703a"
+      ],
+      "image": null
+    },
+    "fireworks_night": {
+      "colors": [
+        "#050520",
+        "#2a1f5a"
+      ],
+      "image": null
+    },
+    "home": {
+      "colors": [
+        "#e8d9b5",
+        "#b89a6a"
+      ],
+      "image": null
+    },
+    "classroom": {
+      "colors": [
+        "#cfe3f0",
+        "#9fb7c9"
+      ],
+      "image": null
+    }
+  },
+  "audio": {
+    "_note": "Set file paths to enable. Unmapped sfx keys fall back to synthesized beeps; unmapped music is silent.",
+    "bgm_home": null,
+    "bgm_town": null,
+    "bgm_beach": null,
+    "bgm_library": null,
+    "bgm_hotel": null,
+    "bgm_arcade": null,
+    "bgm_event": null,
+    "bgm_festival": null,
+    "bgm_ending": null,
+    "bgm_title": null,
+    "confirm": null,
+    "cancel": null,
+    "hit": null,
+    "perfect": null,
+    "miss": null,
+    "text": null,
+    "heart": null,
+    "coin": null
+  },
+  "heroineColors": {
+    "mira": {
+      "body": "#d9582b",
+      "hair": "#8a3f1c",
+      "accent": "#f3e3d3"
+    },
+    "yuki": {
+      "body": "#6f63a8",
+      "hair": "#17151f",
+      "accent": "#e8e2f4"
+    },
+    "rin": {
+      "body": "#c63d6e",
+      "hair": "#d9a93e",
+      "accent": "#f8dbe4"
+    }
+  }
+}

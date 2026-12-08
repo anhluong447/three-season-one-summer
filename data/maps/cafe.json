@@ -1,0 +1,94 @@
+{
+  "id": "cafe",
+  "name": "Seaside Café",
+  "bgm": "bgm_cafe",
+  "indoor": true,
+  "rows": [
+    "bbbbbbbbbbbbbbbbbb",
+    "bffffffffffffffffb",
+    "bfccccccccccccccfb",
+    "bffffffffffffffffb",
+    "bfTnnffTnnffTnnffb",
+    "bffffffffffffffffb",
+    "bfTnnffTnnffTnnffb",
+    "bffffffffffffffffb",
+    "bffffffffffffffffb",
+    "bfnppnffnppnffnffb",
+    "bffffffffffffffffb",
+    "bffffffffffffffffb",
+    "bffffffffffffffffb",
+    "bbbbbbbbdbbbbbbbbb"
+  ],
+  "spawns": {
+    "default": [
+      9,
+      11
+    ],
+    "from_city": [
+      8,
+      12
+    ]
+  },
+  "anchors": {
+    "counter": [
+      9,
+      2
+    ],
+    "table": [
+      4,
+      4
+    ]
+  },
+  "transitions": [
+    {
+      "x": 8,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "to": "city",
+      "spawn": "from_cafe"
+    }
+  ],
+  "hotspots": [
+    {
+      "x": 9,
+      "y": 2,
+      "w": 2,
+      "h": 1,
+      "id": "order_coffee",
+      "label": "Espresso Bar",
+      "icon": "drink",
+      "text": "Mùi cà phê rang xay thơm nồng lan tỏa khắp quán. Lan đứng sau quầy mỉm cười chào bạn."
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "w": 2,
+      "h": 1,
+      "id": "relax_view",
+      "label": "Ocean View Table",
+      "icon": "look",
+      "text": "Bàn cạnh cửa sổ kính lớn nhìn thẳng ra đại dương xanh ngắt lấp lánh nắng hè."
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "w": 2,
+      "h": 1,
+      "id": "read_magazine",
+      "label": "Bookshelf",
+      "icon": "book",
+      "text": "Kệ sách nhỏ với các tạp chí du lịch mùa hè và tiểu thuyết của Yuki."
+    },
+    {
+      "id": "exit_door",
+      "_k": "cafe.exit_door",
+      "x": 8,
+      "y": 12,
+      "w": 1,
+      "h": 1,
+      "label": "Cửa ra: Trở về Phố thương mại sầm uất (Bước ra cửa)"
+    }
+  ],
+  "ambient": []
+}

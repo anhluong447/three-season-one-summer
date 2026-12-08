@@ -1,0 +1,43 @@
+{
+  "title": "Three Seasons: One Summer",
+  "days": 30,
+  "startDay": 1,
+  "startWeekday": 0,
+  "startMoney": 40,
+  "startMap": "home",
+  "statCap": 10,
+  "stageThresholds": [
+    0,
+    30,
+    65
+  ],
+  "giftDeltas": {
+    "love": 8,
+    "like": 4,
+    "neutral": 1,
+    "dislike": -4
+  },
+  "weatherWeights": {
+    "sunny": 0.5,
+    "cloudy": 0.28,
+    "rain": 0.22
+  },
+  "forcedWeather": {
+    "10": "sunny",
+    "20": "sunny",
+    "30": "sunny"
+  },
+  "tileSize": 32,
+  "slotLabels": [
+    "Morning",
+    "Afternoon",
+    "Evening",
+    "Night"
+  ],
+  "confessionMinDay": 10,
+  "initialAffection": 0,
+  "attachmentThreshold": 10,
+  "rivalryMinEscalationDays": 2,
+  "rivalryWarningIntervalDays": 2,
+  "rivalryCounterplayWindowDays": 2
+}

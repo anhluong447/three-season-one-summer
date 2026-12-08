@@ -1,0 +1,1108 @@
+{
+  "rin_talk_1a": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rin is seated at the gazebo table with a rulebook-thick menu card, marking it with a tiny silver pencil.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Ah, Commoner. Good. I require a second opinion on tomorrow's afternoon tea. Scones or financiers?",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Do not say 'both'. 'Both' is what people say when they are afraid of consequences.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Too much jam. Reckless. Unprofessional. ...Written down. Section four, 'Reckless Jam'.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "What I... that is not how menus work! One does not simply want. One... evaluates.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "I just told you not to! ...Fine. Both. A scone-financier compromise. Do not look so pleased.",
+        "next": "p1",
+        "effects": [
+          "aff rin 1"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "What is your verdict?",
+        "choices": [
+          {
+            "text": "Scones. Warm ones, with too much jam.",
+            "next": "r1",
+            "effects": [
+              "tag rin honest 1",
+              "tag rin kind 1"
+            ]
+          },
+          {
+            "text": "Whichever one you secretly want.",
+            "next": "r2",
+            "effects": [
+              "tag rin gentle 2"
+            ]
+          },
+          {
+            "text": "Both. I fear no consequences.",
+            "next": "r3",
+            "effects": [
+              "tag rin tease 2"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "The hotel staff never disagree with me. It is deeply inefficient. I only learn what I already think.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "You may sit nearby and be wrong again tomorrow, Commoner. It is... informative."
+      }
+    }
+  },
+  "rin_talk_1b": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "cond": [
+      "weather == rain"
+    ],
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rain beads on the gazebo glass. Rin sits straight-backed with her tea, doing a very poor impression of someone who is not watching the sky.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Rain. The gardeners will be unbearable. They will tell me, at length, how the roses 'needed it'.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Do not stand there dripping, Commoner. If you must exist in my gazebo, do it dryly.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "I do not require a jacket. ...Is it dry? Never mind. I am simply... inspecting its dryness.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "...You do not talk during rain. A rare talent. Most people fill silence like it owes them money.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Correct. Finally, someone with sense. Hot cup, wet window. It is the only weather that behaves.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "The rain keeps coming down.",
+        "choices": [
+          {
+            "text": "Hold your jacket over the drip by her side of the roof.",
+            "next": "r1",
+            "effects": [
+              "tag rin kind 1",
+              "tag rin tease 1"
+            ]
+          },
+          {
+            "text": "Sit down and watch the rain with her.",
+            "next": "r2",
+            "effects": [
+              "tag rin gentle 2"
+            ]
+          },
+          {
+            "text": "Tell her rain is the best weather for tea.",
+            "next": "r3",
+            "effects": [
+              "tag rin honest 1"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "When I was small I used to count the raindrops on this glass. I lost track at forty. Every time.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...That was not a story. It was a statistic. Pour yourself a cup, Commoner, before I regret it."
+      }
+    }
+  },
+  "rin_talk_1c": {
+    "heroine": "rin",
+    "bg": "piano_room",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "A few careful notes drift down the corridor. They stop the instant your shoe squeaks on the marble.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Who is there?! ...Oh. It is you. The Commoner. Do not stand in doorways, it is vulgar. Either enter or evaporate.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "You did not hear that. It was a warm-up. Warm-ups have no audience. It is the Law of Warm-Ups.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "'Nice.' Hm. A very plain word. ...I find I prefer it to 'exquisite'. Do not tell the critics.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Perfect? It had three wrong notes! Do not lie to my face and then clap at my wrongness!",
+        "next": "p1"
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "...You may stay at the door. Behind it. Listening is... tolerable if no one is holding a clipboard.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "What do you say?",
+        "choices": [
+          {
+            "text": "Sounded nice, for a Law of Warm-Ups.",
+            "next": "r1",
+            "effects": [
+              "tag rin honest 1",
+              "tag rin tease 1"
+            ]
+          },
+          {
+            "text": "That was perfect! Truly, the finest music I have ever heard!",
+            "next": "r2",
+            "effects": [
+              "tag rin flattery 2"
+            ]
+          },
+          {
+            "text": "I won't tell anyone. Go on, I'll leave.",
+            "next": "r3",
+            "effects": [
+              "tag rin kind 2"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Mother says the piano is for recitals. Recitals are for impressing people. I am tired of impressing people.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "Hmph. Do not make a face. I said I was tired, not that I was sad. Those are very different forms."
+      }
+    }
+  },
+  "rin_talk_2a": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rin crooks two fingers from the gazebo, like a queen summoning a clock.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "{nick}. Sit. I have a matter of state. The head chef has put a 'daily special' on the lunch menu: octopus-shaped sausages.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...I have been staring at the photograph for ten minutes. I was merely auditing it. They have little faces.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "You are insufferable. ...They are warm. And the faces are quite good. I shall submit a favorable report.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "YES. The faces! Everyone else says 'tacky'. They do not understand craftsmanship.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "...Elegant. Yes. Obviously. I knew that. I was testing you. ...I shall have the soup.",
+        "next": "p1",
+        "effects": [
+          "aff rin 1"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "What do you do?",
+        "choices": [
+          {
+            "text": "Order two and hold out one. 'Audit complete?'",
+            "next": "r1",
+            "effects": [
+              "tag rin tease 2",
+              "tag rin kind 1"
+            ]
+          },
+          {
+            "text": "Tell her the little faces are the best part.",
+            "next": "r2",
+            "effects": [
+              "tag rin honest 1",
+              "tag rin nerdy 1"
+            ]
+          },
+          {
+            "text": "Say it's not very elegant, maybe skip it.",
+            "next": "r3",
+            "effects": [
+              "tag rin formal 1"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "At home, every meal has a purpose. Impress the investor. Greet the ambassador. Never, ever, 'because the faces are good'.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "I like that you do not ask me to explain myself. It is almost restful. Do not let it go to your head."
+      }
+    }
+  },
+  "rin_talk_2b": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "The garden cat, Baron, is asleep on the exact spot where Rin's tea tray usually goes. Rin hovers over him, frozen with a teapot.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "He is on my tray-spot. I cannot move him. He has the unassailable authority of a sleeping animal.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...Also I do not wish to. His ears twitch. It is like a very small clock for dreams.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Yes. Yes! A new tray-spot. Move the whole garden, if necessary. The Baron comes first.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "A blanket. ...Hm. A tiny silk one. I shall make a call. Do NOT repeat that I said 'tiny silk'.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Do NOT! ...Fine, a tiny poke. Gently. Oh, he did not even wake. He is a monarch.",
+        "next": "p1",
+        "effects": [
+          "aff rin 1"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "The teapot is getting heavy.",
+        "choices": [
+          {
+            "text": "Pour the tea on the other table. Let the Baron sleep.",
+            "next": "r1",
+            "effects": [
+              "tag rin gentle 2",
+              "tag rin kind 1"
+            ]
+          },
+          {
+            "text": "Declare a state of emergency and request a cat-sized blanket.",
+            "next": "r2",
+            "effects": [
+              "tag rin tease 2"
+            ]
+          },
+          {
+            "text": "Poke him until he moves. A cat must know his place.",
+            "next": "r3",
+            "effects": [
+              "tag rin loud 1"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "He arrived last winter. No papers, no references. He just walked in and stayed, as if the lobby had been waiting.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "I envy that, a little. The walking in, and the staying. Without anyone asking what he is for."
+      }
+    }
+  },
+  "rin_talk_2c": {
+    "heroine": "rin",
+    "bg": "arcade_inside",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "A hooded figure is leaning against a prize shelf, glaring at the grey cat plush behind the glass. Rin's voice drifts out of the hood.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Do not say my name. I am an anonymous patron. I am 'Rina'. The cousin. We have discussed this.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Fourteen tokens. FOURTEEN. This machine has a ledger of my failures. It should be sued.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...You are giving me tokens. For free. Without asking me to say 'please'. Nobody does that.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "The left side! Of course. You had better be right, or I shall bill you for the tokens.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "A lost... I am the finest, most determined... AH. It dropped it again. I hate you. Do another.",
+        "next": "p1",
+        "effects": [
+          "aff rin 2"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "How do you help?",
+        "choices": [
+          {
+            "text": "Offer her three of your own tokens, no questions.",
+            "next": "r1",
+            "effects": [
+              "tag rin kind 2"
+            ]
+          },
+          {
+            "text": "Give a tip: the claw only grips tight on the left side.",
+            "next": "r2",
+            "effects": [
+              "tag rin nerdy 1",
+              "tag rin challenge 1"
+            ]
+          },
+          {
+            "text": "Tell her she's a lost cause at claw machines.",
+            "next": "r3",
+            "effects": [
+              "tag rin tease 2"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "It is silly. A plush toy costs a fraction of what I spend on a single napkin ring.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "But I did not win the napkin ring. It was just given to me. Winning feels different. Do you understand?"
+      }
+    }
+  },
+  "rin_talk_3a": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rin is at the gazebo with two cups already poured. She does not even pretend one is a spare anymore.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "{nick}. You are four minutes late. I know because I have been very casually not-watching the clock.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "I have started saving my afternoon free hour. It was meant to be 'strategic planning'. It is now yours. ...Do not make that a thing.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "You MADE IT A THING. ...It is a thing. Fine. It is a thing. Drink your tea before I combust.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...Yes. Well. You are welcome. That was... I did not know it could sound like that. Thank you, too.",
+        "next": "p1",
+        "effects": [
+          "aff rin 4"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "That sounds like a greeting card. ...A good greeting card. Still. Say it plainly next time.",
+        "next": "p1",
+        "effects": [
+          "aff rin 1"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "How do you respond?",
+        "choices": [
+          {
+            "text": "Make it a thing. A very good thing.",
+            "next": "r1",
+            "effects": [
+              "tag rin tease 2",
+              "tag rin honest 1"
+            ]
+          },
+          {
+            "text": "Thank her. Quietly. And mean it.",
+            "next": "r2",
+            "effects": [
+              "tag rin honest 2",
+              "tag rin gentle 1"
+            ]
+          },
+          {
+            "text": "Tell her time is the greatest gift anyone can give.",
+            "next": "r3",
+            "effects": [
+              "tag rin flattery 1"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Mother asked what I do with my free hour. I said 'reflection'. She was thrilled. Reflection! I am reflecting you.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "...That sounded better in my head. Pretend I am a very mature person for one more sip."
+      }
+    }
+  },
+  "rin_talk_3b": {
+    "heroine": "rin",
+    "bg": "piano_room",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rin is picking out the lullaby, one hand only, slowly. When she sees you she does not stop this time.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "I found the next bar. In the old music cabinet, in my grandmother's handwriting. A pencil note: 'warm here'.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "'Warm here.' That is all. No tempo, no dynamics. Only that. ...I think I understand it now.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "sad",
+        "text": "...Yes. Listen.",
+        "next": "p1",
+        "effects": [
+          "aff rin 4"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Left hand, you say? Boldly offered. Sit. Try not to disgrace the Steinway. Or my grandmother.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "You can lean. The piano is... it is a little bit mine now. ...I decided it. Just now.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "What do you say?",
+        "choices": [
+          {
+            "text": "'Warm here' sounds like her. Play it.",
+            "next": "r1",
+            "effects": [
+              "tag rin kind 2",
+              "tag rin gentle 1"
+            ]
+          },
+          {
+            "text": "Ask whether she wants company for the left hand.",
+            "next": "r2",
+            "effects": [
+              "tag rin honest 1",
+              "tag rin challenge 1"
+            ]
+          },
+          {
+            "text": "Stay quiet and lean on the piano.",
+            "next": "r3",
+            "effects": [
+              "tag rin gentle 2"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "narrator",
+        "text": "She plays the bar slowly. The notes land somewhere soft, like a hand on a shoulder.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "It does go somewhere warm. Exactly as I said. Do not tell anyone I was right about a feeling."
+      }
+    }
+  },
+  "rin_talk_3c": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Dusk. Rin sits on the gravel beside Baron, Councilor Frown the plush tucked under one arm like a briefcase.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "Mother's dinner is Sunday. I have rehearsed my sentence forty times. 'I would like us to discuss my future as equals.'",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...It sounds absurd out loud. Like a small country declaring independence from a large one.",
+        "next": "c1"
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "A good country. I shall have the flag embroidered. Pale pink, with a grey cat on it.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Fold? I do not FOLD! ...Hm. Well. It is nice that you think I could stand there and not fold.",
+        "next": "p1",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "...Outside. At the gate. With tea, or a skewer. That would be... acceptable. That would be excellent.",
+        "next": "p1",
+        "effects": [
+          "aff rin 4"
+        ]
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "You listen to her.",
+        "choices": [
+          {
+            "text": "It sounds brave. A small country can be a good country.",
+            "next": "r1",
+            "effects": [
+              "tag rin kind 2",
+              "tag rin honest 1"
+            ]
+          },
+          {
+            "text": "Say it with a straight face. She'll fold in two seconds.",
+            "next": "r2",
+            "effects": [
+              "tag rin challenge 2"
+            ]
+          },
+          {
+            "text": "I'll be waiting right outside after dinner.",
+            "next": "r3",
+            "effects": [
+              "tag rin gentle 2"
+            ]
+          }
+        ]
+      },
+      "p1": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "I used to think being proud meant not needing anyone. Turns out it only meant not being asked.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "Thank you for asking, {nick}. Do not look so smug. It is a lovely smug. But do not."
+      }
+    }
+  },
+  "rin_outing_arcade": {
+    "heroine": "rin",
+    "bg": "arcade_inside",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "Rin meets you at the arcade door in the grey hoodie, hood up, sunglasses on. She has, apparently, prepared a cover story.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "We are two tourists. I am 'Rina'. You are my... ugh. Bodyguard? No. My very ordinary friend.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "I brought my own tokens. A full strip. I counted them twice, and then a third time in case it was a lucky count.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "narrator",
+        "text": "You take on the rhythm game, the air hockey table and a racing cabinet whose seat is far too low for either of you.",
+        "next": "a5"
+      },
+      "a5": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "The air hockey puck cheated! It went around the side! There are rules in physics, I read about them!",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "The last token sits in her palm. One cabinet left.",
+        "choices": [
+          {
+            "text": "The claw machine. Winner chooses.",
+            "next": "r1",
+            "effects": [
+              "tag rin challenge 2"
+            ]
+          },
+          {
+            "text": "The photo booth. Strictly as a disguise rehearsal.",
+            "next": "r2",
+            "effects": [
+              "tag rin tease 2"
+            ]
+          },
+          {
+            "text": "Whatever you want. You pick.",
+            "next": "r3",
+            "effects": [
+              "tag rin kind 1",
+              "tag rin gentle 1"
+            ]
+          }
+        ]
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Winner chooses. I choose the claw. I choose to ruin your afternoon with it. ...Oh, it is close. CLOSE!",
+        "next": "p1"
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "A photo booth? Two people, a curtain, flashing lights? It is purely for... rehearsal. Obviously. Obviously.",
+        "next": "p1"
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "I pick? ...Nobody asks me to pick things that are not wine lists. Give me a moment. I wish to choose well.",
+        "next": "p1"
+      },
+      "p1": {
+        "speaker": "narrator",
+        "text": "In the end you share the last token, a single shaky claw drop and a photo strip where Rin's sunglasses slide half off her nose, mid-laugh.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Tell no one that I made that face. The photo is mine. Possibly framed. In my room. Where no one goes.",
+        "next": "p3"
+      },
+      "p3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "This is the third thing I have done this summer that I was not scheduled to do. I am beginning to enjoy the pattern.",
+        "next": "p4",
+        "effects": [
+          "aff rin 4"
+        ]
+      },
+      "p4": {
+        "speaker": "narrator",
+        "text": "She tugs the hood back up, then pushes it down again before leaving, as if the arcade lights deserve to see her face."
+      }
+    }
+  },
+  "rin_outing_tea": {
+    "heroine": "rin",
+    "bg": "hotel_garden",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "The gazebo table has been set for two with a lace cloth, a three-tier stand, and a very small bell that Rin refuses to ring.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "I have arranged a proper tea. Pot of gyokuro, cucumber sandwiches, a plate of tiny cakes. ...I made the sandwiches. Do not inspect the crusts.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "The cook asked why I wanted the kitchen. I said 'research'. She looked at me for a long time and then gave me an apron.",
+        "next": "a4"
+      },
+      "a4": {
+        "speaker": "narrator",
+        "text": "The sandwiches are... adventurous. One is shaped vaguely like a cat. It is very much trying.",
+        "next": "a5"
+      },
+      "a5": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "That one is Baron. Do not say it looks like a triangle. He has a great deal of dignity and a great deal of cucumber.",
+        "next": "c1"
+      },
+      "c1": {
+        "speaker": "player",
+        "text": "She watches your first bite with the intensity of a judge.",
+        "choices": [
+          {
+            "text": "Honestly? The cat is a little crooked, but it's really good.",
+            "next": "r1",
+            "effects": [
+              "tag rin honest 2"
+            ]
+          },
+          {
+            "text": "Take a second one. Then a third, solemnly.",
+            "next": "r2",
+            "effects": [
+              "tag rin kind 1",
+              "tag rin tease 1"
+            ]
+          },
+          {
+            "text": "Delicious! The best sandwich in the history of sandwiches!",
+            "next": "r3",
+            "effects": [
+              "tag rin flattery 2"
+            ]
+          }
+        ]
+      },
+      "r1": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Crooked! It IS crooked. I knew it. I shall redo the whole tier tomorrow. ...Really? Good? You are not merely being polite?",
+        "next": "p1"
+      },
+      "r2": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "Three. You took three. ...I am going to pretend my face is warm because of the tea.",
+        "next": "p1"
+      },
+      "r3": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "The best in history? It is a cucumber sandwich. You are flattering the cucumber. ...But you did eat it. All of it. I shall allow it.",
+        "next": "p1"
+      },
+      "p1": {
+        "speaker": "narrator",
+        "text": "The afternoon slides by in teaspoon increments. She teaches you how to hold a cup, and then, grudgingly, how not to.",
+        "next": "p2"
+      },
+      "p2": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Tea is supposed to be an occasion. For once I think it is just... a nice afternoon. That is quite enough.",
+        "next": "p3",
+        "effects": [
+          "aff rin 5"
+        ]
+      },
+      "p3": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "Come again. I do not mean 'if you are free'. I mean come. I shall have the cat-sandwich fixed by then.",
+        "next": "p4"
+      },
+      "p4": {
+        "speaker": "narrator",
+        "text": "When you leave, you glance back. Rin is eating the crooked sandwich herself, very slowly, smiling at nothing."
+      }
+    }
+  },
+  "rin_piano_lesson": {
+    "heroine": "rin",
+    "bg": "piano_room",
+    "start": "a1",
+    "nodes": {
+      "a1": {
+        "speaker": "narrator",
+        "text": "The piano room is warm and quiet. Rin pats the empty half of the bench, as if it were nothing.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "rin",
+        "expr": "neutral",
+        "text": "A lesson, then. Posture first. Wrists loose. You look like a man defusing a bomb, {nick}.",
+        "next": "a3"
+      },
+      "a3": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Today, a waltz. One-two-three, one-two-three. Count under your breath. I shall conduct with disapproval.",
+        "next": "m1"
+      },
+      "m1": {
+        "minigame": "piano",
+        "params": {
+          "song": "waltz"
+        },
+        "next": {
+          "0": "lo",
+          "1": "mid",
+          "2": "hi"
+        }
+      },
+      "lo": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "A bold interpretation. Bold. I could barely recognize the waltz. ...Again tomorrow, and we shall rescue it.",
+        "effects": [
+          "aff rin 1"
+        ]
+      },
+      "mid": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Respectable! Some wandering in the second line, but the dance is in there. I can hear it.",
+        "effects": [
+          "aff rin 3"
+        ]
+      },
+      "hi": {
+        "speaker": "rin",
+        "expr": "shy",
+        "text": "That was... lovely. Truly. ...I am not going to say anything clever. I am only going to say it again with you.",
+        "effects": [
+          "aff rin 5"
+        ]
+      }
+    }
+  },
+  "snap_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Oh, so now you have time? Funny. Kaito never has to be reminded I exist.",
+        "next": "b",
+        "effects": [
+          "flag snapped_rin",
+          "aff rin -3"
+        ]
+      },
+      "b": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Every day I compare the two of you, and every day you lose. Fix it, or stop wasting my time.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "narrator",
+        "text": "Her words land like a slap. You realize you can still turn this around, but not for long."
+      }
+    }
+  }
+}

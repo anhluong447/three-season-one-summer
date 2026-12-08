@@ -1,0 +1,474 @@
+[
+  {
+    "id": "group_festival",
+    "trigger": "forced",
+    "dialogue": "group_festival",
+    "cond": [
+      "day >= 10",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 100,
+    "journal": {
+      "title": "Summer Festival",
+      "text": "The whole town came out to the square for the festival. Lanterns, skewers, a goldfish game I am still angry about, and one quiet moment I will not forget."
+    }
+  },
+  {
+    "id": "group_beach",
+    "trigger": "forced",
+    "dialogue": "group_beach",
+    "cond": [
+      "day >= 20",
+      "slot == afternoon"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "from_square"
+    },
+    "slotCost": 1,
+    "priority": 100,
+    "journal": {
+      "title": "Beach Day",
+      "text": "Beach day. Sun, sand, bad volleyball, and a long walk along the shoreline that went nowhere and meant everything."
+    }
+  },
+  {
+    "id": "group_fireworks",
+    "trigger": "forced",
+    "dialogue": "group_fireworks",
+    "cond": [
+      "day >= 30",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "beach",
+      "spawn": "from_square"
+    },
+    "slotCost": 0,
+    "finale": true,
+    "priority": 100,
+    "journal": {
+      "title": "The Last Night",
+      "text": "Thirty days. The fireworks went up over the water and the whole summer fit inside one sky."
+    }
+  },
+  {
+    "id": "group_dilemma_mira_yuki",
+    "trigger": "forced",
+    "dialogue": "group_dilemma_mira_yuki",
+    "cond": [
+      "day >= 14",
+      "slot == evening",
+      "flag.met_mira",
+      "flag.met_yuki",
+      "aff.mira >= 30",
+      "aff.yuki >= 30"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "journal": {
+      "title": "One evening, two people",
+      "text": "I could not be in two places at once. Someone was disappointed, and I have to live with that."
+    }
+  },
+  {
+    "id": "group_dilemma_yuki_rin",
+    "trigger": "forced",
+    "dialogue": "group_dilemma_yuki_rin",
+    "cond": [
+      "day >= 14",
+      "slot == evening",
+      "flag.met_yuki",
+      "flag.met_rin",
+      "aff.yuki >= 30",
+      "aff.rin >= 30"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "journal": {
+      "title": "One evening, two people",
+      "text": "I could not be in two places at once. Someone was disappointed, and I have to live with that."
+    }
+  },
+  {
+    "id": "group_dilemma_mira_rin",
+    "trigger": "forced",
+    "dialogue": "group_dilemma_mira_rin",
+    "cond": [
+      "day >= 14",
+      "slot == evening",
+      "flag.met_mira",
+      "flag.met_rin",
+      "aff.mira >= 30",
+      "aff.rin >= 30"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 70,
+    "journal": {
+      "title": "One evening, two people",
+      "text": "I could not be in two places at once. Someone was disappointed, and I have to live with that."
+    }
+  },
+  {
+    "id": "ntr_mira",
+    "trigger": "forced",
+    "dialogue": "ntr_mira",
+    "cond": [
+      "rival.mira.phase == fractured",
+      "aff.mira >= 35",
+      "flag.warned_rival_mira",
+      "flag.romance_mira",
+      "!flag.lost_mira",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 85,
+    "journal": {
+      "title": "Someone who showed up",
+      "text": "I took Mira for granted, and someone else did not. I cannot blame her."
+    }
+  },
+  {
+    "id": "lost_to_rival_mira",
+    "trigger": "forced",
+    "dialogue": "lost_to_rival_mira",
+    "cond": [
+      "rival.mira.phase == fractured",
+      "aff.mira >= 35",
+      "flag.warned_rival_mira",
+      "!flag.romance_mira",
+      "!flag.lost_mira",
+      "!flag.committed",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84
+  },
+  {
+    "id": "ntr_yuki",
+    "trigger": "forced",
+    "dialogue": "ntr_yuki",
+    "cond": [
+      "rival.yuki.phase == fractured",
+      "aff.yuki >= 35",
+      "flag.warned_rival_yuki",
+      "flag.romance_yuki",
+      "!flag.lost_yuki",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 85,
+    "journal": {
+      "title": "Someone who showed up",
+      "text": "I took Yuki for granted, and someone else did not. I cannot blame her."
+    }
+  },
+  {
+    "id": "lost_to_rival_yuki",
+    "trigger": "forced",
+    "dialogue": "lost_to_rival_yuki",
+    "cond": [
+      "rival.yuki.phase == fractured",
+      "aff.yuki >= 35",
+      "flag.warned_rival_yuki",
+      "!flag.romance_yuki",
+      "!flag.lost_yuki",
+      "!flag.committed",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84
+  },
+  {
+    "id": "ntr_rin",
+    "trigger": "forced",
+    "dialogue": "ntr_rin",
+    "cond": [
+      "rival.rin.phase == fractured",
+      "aff.rin >= 35",
+      "flag.warned_rival_rin",
+      "flag.romance_rin",
+      "!flag.lost_rin",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 85,
+    "journal": {
+      "title": "Someone who showed up",
+      "text": "I took Rin for granted, and someone else did not. I cannot blame her."
+    }
+  },
+  {
+    "id": "lost_to_rival_rin",
+    "trigger": "forced",
+    "dialogue": "lost_to_rival_rin",
+    "cond": [
+      "rival.rin.phase == fractured",
+      "aff.rin >= 35",
+      "flag.warned_rival_rin",
+      "!flag.romance_rin",
+      "!flag.lost_rin",
+      "!flag.committed",
+      "slot == evening",
+      "day >= 4"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84
+  },
+  {
+    "id": "after_mira",
+    "trigger": "forced",
+    "dialogue": "after_mira",
+    "cond": [
+      "flag.lost_mira",
+      "!flag.after_mira",
+      "slot == afternoon"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 85
+  },
+  {
+    "id": "after_yuki",
+    "trigger": "forced",
+    "dialogue": "after_yuki",
+    "cond": [
+      "flag.lost_yuki",
+      "!flag.after_yuki",
+      "slot == afternoon"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 85
+  },
+  {
+    "id": "after_rin",
+    "trigger": "forced",
+    "dialogue": "after_rin",
+    "cond": [
+      "flag.lost_rin",
+      "!flag.after_rin",
+      "slot == afternoon"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 85
+  },
+  {
+    "id": "guard_mira",
+    "trigger": "forced",
+    "dialogue": "guard_mira",
+    "cond": [
+      "flag.near_mira",
+      "!flag.rival_mira",
+      "!flag.lost_mira",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84,
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "guard_yuki",
+    "trigger": "forced",
+    "dialogue": "guard_yuki",
+    "cond": [
+      "flag.near_yuki",
+      "!flag.rival_yuki",
+      "!flag.lost_yuki",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84,
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "guard_rin",
+    "trigger": "forced",
+    "dialogue": "guard_rin",
+    "cond": [
+      "flag.near_rin",
+      "!flag.rival_rin",
+      "!flag.lost_rin",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 84,
+    "repeatable": true,
+    "cooldown": 2
+  },
+  {
+    "id": "haunt_mira",
+    "trigger": "forced",
+    "dialogue": "haunt_mira",
+    "cond": [
+      "flag.lost_mira",
+      "flag.after_mira",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 80,
+    "repeatable": true,
+    "cooldown": 3
+  },
+  {
+    "id": "toast_mira",
+    "trigger": "forced",
+    "dialogue": "toast_mira",
+    "cond": [
+      "flag.lost_mira",
+      "!flag.toasted_mira",
+      "day >= 18",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "haunt_yuki",
+    "trigger": "forced",
+    "dialogue": "haunt_yuki",
+    "cond": [
+      "flag.lost_yuki",
+      "flag.after_yuki",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 80,
+    "repeatable": true,
+    "cooldown": 3
+  },
+  {
+    "id": "toast_yuki",
+    "trigger": "forced",
+    "dialogue": "toast_yuki",
+    "cond": [
+      "flag.lost_yuki",
+      "!flag.toasted_yuki",
+      "day >= 18",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 95
+  },
+  {
+    "id": "haunt_rin",
+    "trigger": "forced",
+    "dialogue": "haunt_rin",
+    "cond": [
+      "flag.lost_rin",
+      "flag.after_rin",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 0,
+    "priority": 80,
+    "repeatable": true,
+    "cooldown": 3
+  },
+  {
+    "id": "toast_rin",
+    "trigger": "forced",
+    "dialogue": "toast_rin",
+    "cond": [
+      "flag.lost_rin",
+      "!flag.toasted_rin",
+      "day >= 18",
+      "slot == evening"
+    ],
+    "place": {
+      "map": "square",
+      "spawn": "festival"
+    },
+    "slotCost": 1,
+    "priority": 95
+  }
+]

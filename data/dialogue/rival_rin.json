@@ -1,0 +1,148 @@
+{
+  "rival_warn_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "At the cafe terrace, you overhear hotel patrons murmuring: 'Did you see Kaito-sama visiting the Hoshizaki estate? He brought symphony tickets for Miss Rin and discussed classical repertoire with the family elders. What a distinguished pair they make.'",
+        "next": "c",
+        "effects": [
+          "flag warned_rival_rin"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "Kaito is attacking Rin's world through high-society prestige and family expectations.",
+        "choices": [
+          {
+            "text": "Reassure Rin privately that she doesn't have to put on a formal facade with you.",
+            "next": "c1",
+            "effects": [
+              "rel rin trust 10",
+              "rel rin security 10",
+              "rival rin influence -15",
+              "aff rin 2"
+            ]
+          },
+          {
+            "text": "Bitterly mock the empty elitism of high society in front of her.",
+            "next": "c2",
+            "effects": [
+              "rel rin resentment 18",
+              "rel rin trust -10",
+              "aff rin -2"
+            ]
+          },
+          {
+            "text": "Step away. Her family's world is beyond your reach.",
+            "next": "c3",
+            "effects": [
+              "rel rin security -5"
+            ]
+          }
+        ]
+      },
+      "c1": {
+        "speaker": "rin",
+        "expr": "blush",
+        "text": "Rin pauses, her stiff heiress posture slumping into genuine relief. 'You really see through me, don't you? With you, I can just be Rin... Thank you.'"
+      },
+      "c2": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Rin's face turns cold as stone. 'You think my heritage is something I can casually throw away? Kaito respects the responsibilities I carry. You just insult them.'"
+      },
+      "c3": {
+        "speaker": "narrator",
+        "text": "You say nothing. The heavy golden gates of the Hoshizaki world swing shut between you."
+      }
+    }
+  },
+  "guard_rin": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "narrator",
+        "text": "By the illuminated fountain outside Shiomi Grand Hotel, Kaito is conversing with Rin in fluent, polished manners. Rin wears her elegant formal attire, but her eyes look tired behind her composed smile.",
+        "next": "c",
+        "effects": [
+          "unflag near_rin"
+        ]
+      },
+      "c": {
+        "speaker": "player",
+        "text": "She loves you, but the immense pressure of family status is pulling her away.",
+        "choices": [
+          {
+            "text": "Connect with the authentic Rin: 'Rin, you don't need to carry the whole family reputation tonight. Want to sneak away and grab some melon soda?'",
+            "next": "pb",
+            "effects": []
+          },
+          {
+            "text": "Confront Kaito: 'You think your status and family connections give you the right to buy her affection?!'",
+            "next": "q",
+            "effects": []
+          },
+          {
+            "text": "Turn away and retreat from the gilded plaza.",
+            "next": "r",
+            "effects": []
+          }
+        ]
+      },
+      "pb": {
+        "branch": [
+          {
+            "cond": [
+              "rel.rin.trust >= 45"
+            ],
+            "next": "p"
+          }
+        ],
+        "else": "pf"
+      },
+      "p": {
+        "speaker": "rin",
+        "expr": "happy",
+        "text": "Rin's formal mask suddenly breaks into a radiant, mischievous grin. 'Melon soda... you truly are incorrigible. Kaito-san, forgive me, but I have a pressing appointment. Good evening.' Kaito lowers his eyes with a wry, defeated smile.",
+        "effects": [
+          "rival rin influence -25",
+          "rel rin trust 12",
+          "rel rin security 15",
+          "aff rin 3"
+        ]
+      },
+      "pf": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "Rin's expression freezes into porcelain ice. 'Melon soda? You think my obligations are a trivial game to be mocked? Kaito understands the reality of my responsibilities. You just demean them whenever you feel insecure.'",
+        "effects": [
+          "rel rin resentment 20",
+          "rel rin trust -15",
+          "rel rin security -10",
+          "aff rin -3"
+        ]
+      },
+      "q": {
+        "speaker": "rin",
+        "expr": "angry",
+        "text": "'Stop this disgraceful scene at once!' Rin's voice cuts like glass before the murmuring hotel guests. 'How dare you create a brawl on hotel grounds? Have some dignity!'",
+        "effects": [
+          "rel rin resentment 25",
+          "rel rin trust -20",
+          "aff rin -4"
+        ]
+      },
+      "r": {
+        "speaker": "narrator",
+        "text": "You turn your back on the glittering fountain. Rin watches your silhouette disappear into the town streets, her gaze settling into icy, desolate loneliness.",
+        "effects": [
+          "rel rin security -20",
+          "rel rin resentment 15",
+          "rival rin influence 15",
+          "aff rin -3"
+        ]
+      }
+    }
+  }
+}

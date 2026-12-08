@@ -1,0 +1,273 @@
+{
+  "skewers": {
+    "name": "Grilled Skewers",
+    "desc": "Salty-sweet street skewers, still hot.",
+    "price": 14,
+    "tags": [
+      "food",
+      "street"
+    ],
+    "icon": "🍢"
+  },
+  "taiyaki": {
+    "name": "Taiyaki",
+    "desc": "A fish-shaped cake stuffed with sweet bean paste.",
+    "price": 13,
+    "tags": [
+      "food",
+      "sweet"
+    ],
+    "icon": "🐟"
+  },
+  "sports_drink": {
+    "name": "Sports Drink",
+    "desc": "Ice-cold and suspiciously blue.",
+    "price": 11,
+    "tags": [
+      "sport",
+      "drink"
+    ],
+    "icon": "🥤"
+  },
+  "wristband": {
+    "name": "Sport Wristband",
+    "desc": "Breathable, bright, built for sprinting.",
+    "price": 22,
+    "tags": [
+      "sport"
+    ],
+    "icon": "🎽"
+  },
+  "get_well_card": {
+    "name": "Get-Well-Soon Card",
+    "desc": "A sympathetic card with a sad little bandage on it.",
+    "price": 5,
+    "tags": [
+      "pity"
+    ],
+    "icon": "💌"
+  },
+  "plush_cushion": {
+    "name": "Plush Floor Cushion",
+    "desc": "Perfect for sitting still for hours.",
+    "price": 25,
+    "tags": [
+      "lazy",
+      "cute"
+    ],
+    "icon": "🛋️"
+  },
+  "paperback": {
+    "name": "Used Paperback",
+    "desc": "A well-thumbed novel with a cracked spine.",
+    "price": 18,
+    "tags": [
+      "book"
+    ],
+    "icon": "📖"
+  },
+  "fountain_pen": {
+    "name": "Fountain Pen",
+    "desc": "Smooth, heavy, made for long writing nights.",
+    "price": 40,
+    "tags": [
+      "book",
+      "writing"
+    ],
+    "icon": "🖋️"
+  },
+  "bookmark": {
+    "name": "Pressed-Flower Bookmark",
+    "desc": "A tiny sea-aster pressed under glass.",
+    "price": 16,
+    "tags": [
+      "book",
+      "flower"
+    ],
+    "icon": "🔖"
+  },
+  "green_tea": {
+    "name": "Sencha Tea Leaves",
+    "desc": "Bright, grassy, freshly roasted.",
+    "price": 25,
+    "tags": [
+      "tea"
+    ],
+    "icon": "🍵"
+  },
+  "tea_sweets": {
+    "name": "Wagashi Box",
+    "desc": "Four seasonal sweets, each a tiny painting.",
+    "price": 29,
+    "tags": [
+      "sweet",
+      "tea"
+    ],
+    "icon": "🍡"
+  },
+  "premium_tea": {
+    "name": "Premium Gyokuro",
+    "desc": "Shaded-leaf tea that costs more than it should.",
+    "price": 54,
+    "tags": [
+      "tea",
+      "luxury"
+    ],
+    "icon": "🫖"
+  },
+  "arcade_tokens": {
+    "name": "Token Strip",
+    "desc": "Twenty brass tokens and a lot of bad decisions.",
+    "price": 9,
+    "tags": [
+      "cheap_game"
+    ],
+    "icon": "🪙"
+  },
+  "plush_cat": {
+    "name": "Cat Plush Prize",
+    "desc": "A round grey cat with a stitched-on frown.",
+    "price": 32,
+    "tags": [
+      "cute",
+      "cat"
+    ],
+    "icon": "🐱"
+  },
+  "cat_treats": {
+    "name": "Cat Treats",
+    "desc": "Fish-flavoured. Cats approve. Probably.",
+    "price": 11,
+    "tags": [
+      "cat"
+    ],
+    "icon": "🐟"
+  },
+  "sheet_music": {
+    "name": "Sheet Music Book",
+    "desc": "Easy piano pieces with penciled fingerings.",
+    "price": 36,
+    "tags": [
+      "music"
+    ],
+    "icon": "🎼"
+  },
+  "gold_watch": {
+    "name": "Gaudy Gold Watch",
+    "desc": "Heavy, shiny, and extremely unsubtle.",
+    "price": 72,
+    "tags": [
+      "luxury",
+      "flashy"
+    ],
+    "icon": "⌚"
+  },
+  "praise_card": {
+    "name": "Over-the-Top Praise Card",
+    "desc": "'YOU ARE THE BEST AND THE MOST BRILLIANT!!'",
+    "price": 9,
+    "tags": [
+      "flattery"
+    ],
+    "icon": "💐"
+  },
+  "party_horn": {
+    "name": "Party Horn",
+    "desc": "One blast guarantees a very loud afternoon.",
+    "price": 7,
+    "tags": [
+      "loud"
+    ],
+    "icon": "📯"
+  },
+  "karaoke_voucher": {
+    "name": "Karaoke Voucher",
+    "desc": "Two free hours in a tiny, very loud room.",
+    "price": 18,
+    "tags": [
+      "loud",
+      "crowd"
+    ],
+    "icon": "🎤"
+  },
+  "bouquet": {
+    "name": "Flower Bouquet",
+    "desc": "A cheerful mix of sea-asters and daisies.",
+    "price": 32,
+    "tags": [
+      "flower"
+    ],
+    "icon": "💐"
+  },
+  "fish_minnow": {
+    "name": "Silver Minnow",
+    "desc": "Small, quick, and very shiny.",
+    "price": 7,
+    "tags": [
+      "fish",
+      "cat"
+    ],
+    "icon": "🐟"
+  },
+  "fish_mackerel": {
+    "name": "Fat Mackerel",
+    "desc": "Heavy, striped, and smug about it.",
+    "price": 16,
+    "tags": [
+      "fish",
+      "cat"
+    ],
+    "icon": "🐠"
+  },
+  "fish_golden_carp": {
+    "name": "Golden Carp",
+    "desc": "The old-timers say they bring luck. They also bring a very good photo.",
+    "price": 43,
+    "tags": [
+      "fish",
+      "cat",
+      "luxury"
+    ],
+    "icon": "🏅"
+  },
+  "homemade_bento": {
+    "name": "Homemade Bento",
+    "desc": "Rice, egg and a sausage cut like an octopus. Made with your own hands.",
+    "price": 18,
+    "tags": [
+      "food",
+      "homemade"
+    ],
+    "icon": "🍱"
+  },
+  "fruit_tart": {
+    "name": "Fruit Tart",
+    "desc": "A glossy little tart, slightly lopsided, entirely sincere.",
+    "price": 25,
+    "tags": [
+      "sweet",
+      "homemade"
+    ],
+    "icon": "🥧"
+  },
+  "fisher_stew": {
+    "name": "Fisherman's Stew",
+    "desc": "Hot, salty, and thick enough to stand a spoon in.",
+    "price": 29,
+    "tags": [
+      "food",
+      "homemade"
+    ],
+    "icon": "🍲"
+  },
+  "manuscript_draft": {
+    "name": "Bản thảo thơ viết tay",
+    "desc": "Tập bản thảo thơ viết tay nguyên bản của Yuki với các ghi chú chỉnh sửa tỉ mỉ.",
+    "price": 0,
+    "tags": [
+      "evidence",
+      "unique"
+    ],
+    "icon": "📜"
+  }
+}

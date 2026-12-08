@@ -1,0 +1,142 @@
+{
+  "id": "riverside",
+  "name": "Willow Riverbank",
+  "bgm": "bgm_riverside",
+  "indoor": false,
+  "rows": [
+    "tttttttttttppppttttttttttt",
+    "ttgggggggggppppgggggggggtt",
+    "tggggggggggppppggggggggggt",
+    "tggggggggggppppggggggggggt",
+    "tggggglggggppppggglggggggt",
+    "tggggggggggppppggggggggggt",
+    "tggggggggggppppggggggggggt",
+    "pppppppppppppppppppppppppp",
+    "pppppppppppppppppppppppppp",
+    "wwwwwwwwwwwppppwwwwwwwwwww",
+    "wwwwwwwwwwwppppwwwwwwwwwww",
+    "wwwwwwwwwwwppppwwwwwwwwwww",
+    "pppppppppppppppppppppppppp",
+    "pppppppppppppppppppppppppp",
+    "tggggggggggppppggggggggggt",
+    "tggggglggggppppggglggggggt",
+    "tggggggggggppppggggggggggt",
+    "tggggggggggppppggggggggggt",
+    "ttgggggggggppppgggggggggtt",
+    "tttttttttttppppttttttttttt"
+  ],
+  "spawns": {
+    "default": [
+      12,
+      7
+    ],
+    "from_square": [
+      24,
+      7
+    ],
+    "from_beach": [
+      1,
+      7
+    ],
+    "from_shrine": [
+      12,
+      2
+    ]
+  },
+  "anchors": {
+    "bridge": [
+      12,
+      10
+    ],
+    "pier": [
+      18,
+      12
+    ]
+  },
+  "transitions": [
+    {
+      "x": 0,
+      "y": 7,
+      "w": 1,
+      "h": 2,
+      "to": "beach",
+      "spawn": "from_riverside"
+    },
+    {
+      "x": 25,
+      "y": 7,
+      "w": 1,
+      "h": 2,
+      "to": "square",
+      "spawn": "from_riverside"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "w": 4,
+      "h": 1,
+      "to": "shrine",
+      "spawn": "from_riverside"
+    }
+  ],
+  "hotspots": [
+    {
+      "x": 18,
+      "y": 12,
+      "w": 2,
+      "h": 1,
+      "id": "fish_river",
+      "label": "Fishing Pier",
+      "icon": "fish",
+      "text": "Bến gỗ câu cá yên tĩnh ven sông. Mặt nước lăn tăn phản chiếu bầu trời mùa hè."
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "w": 2,
+      "h": 1,
+      "id": "relax_willow",
+      "label": "Willow Bench",
+      "icon": "bench",
+      "text": "Băng ghế dưới bóng rủ mát rượi của hàng liễu. Làn gió từ mặt sông thổi qua mát lạnh."
+    },
+    {
+      "x": 12,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "id": "view_river",
+      "label": "Stone Bridge",
+      "icon": "look",
+      "text": "Đứng giữa cầu nhìn dòng sông êm đềm xuôi dòng đổ ra biển lớn."
+    },
+    {
+      "id": "sign_square",
+      "_k": "riverside.sign_square",
+      "x": 23,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Quảng trường thị trấn (Hướng Đông ->)"
+    },
+    {
+      "id": "sign_beach",
+      "_k": "riverside.sign_beach",
+      "x": 2,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "label": "Biển chỉ đường: Bãi biển hoàng hôn (Hướng Tây <-)"
+    },
+    {
+      "id": "sign_shrine",
+      "_k": "riverside.sign_shrine",
+      "x": 10,
+      "y": 2,
+      "w": 1,
+      "h": 1,
+      "label": "Cổng Torii: Lối lên Đền thờ cổ Shinto trên đồi (Hướng Bắc ^)"
+    }
+  ],
+  "ambient": []
+}

@@ -1,0 +1,61 @@
+{
+  "street_food": {
+    "name": "Auntie Lan's Street Food",
+    "greeting": "Hot and fresh! What will it be?",
+    "stock": [
+      "skewers",
+      "taiyaki",
+      "sports_drink"
+    ]
+  },
+  "beach_stall": {
+    "name": "Beach Stall",
+    "greeting": "Cold drinks and warm cakes, right here.",
+    "stock": [
+      "sports_drink",
+      "taiyaki"
+    ]
+  },
+  "general_store": {
+    "name": "Hayashi General Store",
+    "greeting": "Welcome. Browse as long as you like.",
+    "stock": [
+      "wristband",
+      "plush_cushion",
+      "get_well_card",
+      "party_horn",
+      "karaoke_voucher",
+      "sheet_music",
+      "gold_watch",
+      "praise_card",
+      "bouquet"
+    ]
+  },
+  "book_cart": {
+    "name": "Book Cart",
+    "greeting": "Fresh paper. Handle with care.",
+    "stock": [
+      "paperback",
+      "fountain_pen",
+      "bookmark"
+    ]
+  },
+  "tea_counter": {
+    "name": "Ume's Tea Counter",
+    "greeting": "Leaves by the ounce. Don't rush the pot.",
+    "stock": [
+      "green_tea",
+      "tea_sweets",
+      "premium_tea"
+    ]
+  },
+  "arcade_counter": {
+    "name": "Prize Counter",
+    "greeting": "Tokens, prizes, and zero refunds!",
+    "stock": [
+      "arcade_tokens",
+      "plush_cat",
+      "cat_treats"
+    ]
+  }
+}

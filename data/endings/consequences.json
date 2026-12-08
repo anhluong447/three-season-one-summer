@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ending_damaged_bond_mira",
+    "title": "The Uneven Pace",
+    "cond": {
+      "all": [
+        "flag.romance_mira",
+        {
+          "any": [
+            "rel.mira.has_scar.broken_promise",
+            "rel.mira.has_scar.knee_pity",
+            "rel.mira.has_scar.kaito_doubt",
+            "rel.mira.resentment >= 25",
+            "rel.mira.trust < 40"
+          ]
+        }
+      ]
+    },
+    "priority": 105,
+    "bg": "beach_sunset",
+    "epilogue": [
+      "The train pulled out under a gray, drifting drizzle. Mira stood on the platform holding your spare sweater, her expression quiet and guarded. She stayed until the train rounded the cape, but there were no triumphant shouts, no race to the pier's end.",
+      "You are together, but the silence between you still remembers the appointments missed and the phone calls left unanswered. When her knee aches before the rain, she still rubs the joint in private before telling you.",
+      "Love did not erase the scars of this summer; it only gave you both a reason to keep trying. Every letter from Shiomi Cove is careful, honest, and measured. It is not the breathless fairy tale of July, but it is real, and it is yours to rebuild."
+    ]
+  },
+  {
+    "id": "ending_bittersweet_closure",
+    "title": "The Waves Still Come In",
+    "cond": {
+      "all": [
+        "!flag.committed",
+        {
+          "any": [
+            "rel.mira.status in closure,tentative",
+            "rel.yuki.status in closure,tentative",
+            "rel.rin.status in closure,tentative"
+          ]
+        }
+      ]
+    },
+    "priority": 65,
+    "bg": "street_evening",
+    "epilogue": [
+      "The morning of the thirtieth day was clear and sharp. On the station platform, you met her eyes one last time. There was no theatrical scene, no bitter recriminations, and no hollow rivalry.",
+      "You both acknowledged the distance that grew between you with the quiet dignity of adults who tried and understood their limits. She wished you well on your journey back to the city, and for the first time in weeks, her smile was completely genuine.",
+      "Some departures are wounds, but this one was a release. You boarded the train with a heart lighter than you expected, carrying the warmth of what was good, and leaving the town without regrets."
+    ]
+  },
+  {
+    "id": "ending_self_inflicted_loss",
+    "title": "The Empty Promises",
+    "cond": [
+      "!flag.committed",
+      "flag.lost_mira",
+      "rel.mira.resentment >= 40"
+    ],
+    "priority": 70,
+    "bg": "street_evening",
+    "epilogue": [
+      "The station clock ticked steadily toward noon. Nobody came to see you off. The platform was completely empty save for the autumn leaves blowing across the concrete.",
+      "You cannot blame Kaito, and you cannot blame the town. You remember every promise made in the heat of the afternoon and casually forgotten by evening. You remember the times someone waited by the pier while you were somewhere else.",
+      "The train rattled over the coastal tracks. In your pocket was a return ticket you would never use. The hardest lesson of Shiomi Cove was that affection is not a bank account to be spent, and people do not wait forever."
+    ]
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "memories": {
+    "mira_dawn_training": {
+      "id": "mira_dawn_training",
+      "heroine": "mira",
+      "name": "Chạy bộ đón bình minh",
+      "desc": "Cùng Mira chạy qua dốc đền khi mặt trời mới nhô lên trên mặt biển."
+    },
+    "mira_ankle_injury": {
+      "id": "mira_ankle_injury",
+      "heroine": "mira",
+      "name": "Cổ chân sưng tấy",
+      "desc": "Mira nén đau bước khập khiễng bên bờ cát hoàng hôn."
+    },
+    "broken_promise_mira": {
+      "id": "broken_promise_mira",
+      "heroine": "mira",
+      "name": "Lời hứa bị bỏ quên",
+      "desc": "Mira đứng đợi một mình dưới cơn gió lạnh ở đường chạy ven biển."
+    },
+    "yuki_secret_notebook": {
+      "id": "yuki_secret_notebook",
+      "heroine": "yuki",
+      "name": "Tập bản thảo bọc vải",
+      "desc": "Yuki ngập ngừng mở trang thơ viết tay đầu tiên cho bạn đọc."
+    },
+    "yuki_library_rain": {
+      "id": "yuki_library_rain",
+      "heroine": "yuki",
+      "name": "Chiều mưa trong thư viện",
+      "desc": "Hai người cùng nép dưới bóng đèn vàng, lắng nghe tiếng mưa rơi đều trên mái ngói."
+    },
+    "breach_of_privacy_yuki": {
+      "id": "breach_of_privacy_yuki",
+      "heroine": "yuki",
+      "name": "Sự xâm phạm phũ phàng",
+      "desc": "Tập bản thảo bí mật bị phơi bày thô bạo giữa đám đông, lòng tin sụp đổ."
+    },
+    "rin_retro_arcade": {
+      "id": "rin_retro_arcade",
+      "heroine": "rin",
+      "name": "Góc máy gắp thú bí mật",
+      "desc": "Tiểu thư Hoshizaki ôm chặt chú gấu bông rẻ tiền, cười rạng rỡ như một nữ sinh bình thường."
+    },
+    "rin_family_rejection": {
+      "id": "rin_family_rejection",
+      "heroine": "rin",
+      "name": "Bức tường gia tộc",
+      "desc": "Cánh cổng dinh thự Hoshizaki khép chặt trước mặt bạn."
+    },
+    "memory_mira_injury": {
+      "id": "memory_mira_injury",
+      "heroine": "mira",
+      "name": "Chấn thương của Mira",
+      "desc": "Khoảnh khắc Mira thẳng thắn chia sẻ về chấn thương dây chằng và nỗi sợ phải từ bỏ điền kinh."
+    },
+    "memory_yuki_reading": {
+      "id": "memory_yuki_reading",
+      "heroine": "yuki",
+      "name": "Trang sách cùng Yuki",
+      "desc": "Kỷ niệm cùng Yuki chia sẻ từng trang sách và những dòng thơ trong thư viện tĩnh lặng."
+    },
+    "memory_rin_piano": {
+      "id": "memory_rin_piano",
+      "heroine": "rin",
+      "name": "Khúc dương cầm của Rin",
+      "desc": "Giai điệu piano dịu dàng của Rin, khúc ru dành riêng cho những rung động chân thật."
+    },
+    "memory_summer_festival": {
+      "id": "memory_summer_festival",
+      "heroine": "all",
+      "name": "Lễ hội mùa hè",
+      "desc": "Đêm hội mùa hè rộn rã ánh đèn lồng, tiếng chuông gió và tiếng cười bên bạn bè."
+    },
+    "memory_shrine_fireworks": {
+      "id": "memory_shrine_fireworks",
+      "heroine": "all",
+      "name": "Pháo hoa trên đỉnh đền",
+      "desc": "Ánh pháo hoa rực rỡ bừng sáng trên bầu trời đêm mùa hè nhìn từ đỉnh dốc đền."
+    },
+    "memory_beach_fireworks": {
+      "id": "memory_beach_fireworks",
+      "heroine": "all",
+      "name": "Pháo hoa bên bờ biển",
+      "desc": "Những vệt pháo hoa phản chiếu lung linh trên mặt biển đêm, hòa cùng tiếng sóng vỗ."
+    }
+  },
+  "scars": {
+    "broken_promise": {
+      "id": "broken_promise",
+      "name": "Vết thương thất hứa",
+      "severity": 2,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "acknowledgment",
+        "sincere_apology",
+        "consistent_presence"
+      ]
+    },
+    "breach_of_privacy": {
+      "id": "breach_of_privacy",
+      "name": "Vết thương xâm phạm đời tư",
+      "severity": 3,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "respectful_distance",
+        "humble_apology",
+        "restoration_of_sanctuary"
+      ]
+    },
+    "public_humiliation": {
+      "id": "public_humiliation",
+      "name": "Vết thương sỉ nhục công cộng",
+      "severity": 3,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "public_defense",
+        "private_contrition",
+        "steadfast_loyalty"
+      ]
+    },
+    "clinic_abandonment": {
+      "id": "clinic_abandonment",
+      "name": "Vết thương bỏ rơi tại phòng khám",
+      "severity": 2,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "acknowledgment",
+        "sincere_apology",
+        "consistent_presence"
+      ]
+    },
+    "manuscript_neglect": {
+      "id": "manuscript_neglect",
+      "name": "Vết thương hờ hững với bản thảo",
+      "severity": 3,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "respectful_distance",
+        "humble_apology",
+        "restoration_of_sanctuary"
+      ]
+    },
+    "arcade_broken_trust": {
+      "id": "arcade_broken_trust",
+      "name": "Vết thương lỡ hẹn góc máy gắp thú",
+      "severity": 2,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "public_defense",
+        "private_contrition",
+        "steadfast_loyalty"
+      ]
+    },
+    "traumatic_fear": {
+      "id": "traumatic_fear",
+      "name": "Nỗi sợ sang chấn",
+      "severity": 3,
+      "maxRepairSteps": 3,
+      "repairSteps": [
+        "respectful_distance",
+        "humble_apology",
+        "restoration_of_sanctuary"
+      ]
+    }
+  }
+}

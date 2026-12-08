@@ -1,0 +1,65 @@
+{
+  "mira": {
+    "name": "Mira",
+    "defaults": {
+      "trust": 50,
+      "security": 50,
+      "resentment": 0,
+      "status": "unmet"
+    },
+    "traits": {
+      "courageBonus": 1.2,
+      "pityPenalty": 1.5,
+      "neglectSensitivity": 1.3
+    },
+    "descriptions": {
+      "guarded": "Mira tỏ ra hơi xa cách và tập trung cao độ vào việc chạy bộ để né tránh bạn.",
+      "insecure": "Mira có vẻ bất an, lo sợ bản thân sẽ lại bị bỏ lại phía sau với chiếc đồng hồ bấm giờ.",
+      "resentful": "Mira bực bội ra mặt, ánh mắt sắc lẹm và từ chối những lời rủ rê chạy bộ buổi sớm.",
+      "warm": "Mira cười tươi hết cỡ, tràn đầy nhiệt huyết và luôn muốn đọ sức cùng bạn.",
+      "deepTrust": "Mira hoàn toàn mở lòng, không ngần ngại chia sẻ về chấn thương và nỗi sợ sâu kín nhất."
+    }
+  },
+  "yuki": {
+    "name": "Yuki",
+    "defaults": {
+      "trust": 50,
+      "security": 50,
+      "resentment": 0,
+      "status": "unmet"
+    },
+    "traits": {
+      "privacySensitivity": 1.6,
+      "quietLoyaltyBonus": 1.4,
+      "interruptionPenalty": 1.2
+    },
+    "descriptions": {
+      "guarded": "Yuki giấu những trang bản thảo thật kỹ, chỉ trả lời cộc lốc bằng những thuật ngữ thư viện.",
+      "insecure": "Yuki thu mình sau những kệ sách, tự hỏi liệu bạn có xem bản thảo của cô ấy là trò cười.",
+      "resentful": "Yuki im lặng đến nghẹt thở. Tách trà sencha đã nguội ngắt từ lâu.",
+      "warm": "Yuki chia sẻ những góc nhìn văn học tinh tế với nụ cười thoảng như gió biển.",
+      "deepTrust": "Yuki trao cho bạn chiếc chìa khóa lên ngọn hải đăng và bản thảo viết tay quý giá nhất."
+    }
+  },
+  "rin": {
+    "name": "Rin",
+    "defaults": {
+      "trust": 50,
+      "security": 50,
+      "resentment": 0,
+      "status": "unmet"
+    },
+    "traits": {
+      "authenticityBonus": 1.5,
+      "statusFlatteryPenalty": 1.4,
+      "familyPressureSensitivity": 1.3
+    },
+    "descriptions": {
+      "guarded": "Rin khoác lên vẻ quý phái lạnh lùng, xưng hô khách khí đến gai người.",
+      "insecure": "Rin giấu nhẹm chiếc mũ trùm đầu của quán arcade, lo lắng về kỳ vọng của gia tộc.",
+      "resentful": "Rin khinh khỉnh quay mặt đi, từ chối ngồi chung bàn trà với bạn.",
+      "warm": "Rin vừa đỏ mặt vừa cằn nhằn nhưng vẫn kín đáo rót thêm cho bạn tách trà thứ hai.",
+      "deepTrust": "Rin thoải mái thể hiện con người thật của mình, cùng bạn hò hét hết mình trước máy gắp thú."
+    }
+  }
+}

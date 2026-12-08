@@ -1,0 +1,130 @@
+[
+  {
+    "id": "rnd_lost_cat",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.3,
+    "dialogue": "rnd_lost_cat",
+    "cond": [
+      "loc in square,beach,arcade"
+    ],
+    "slotCost": 0,
+    "priority": 10,
+    "repeatable": true,
+    "cooldown": 6
+  },
+  {
+    "id": "rnd_street_performer",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.45,
+    "dialogue": "rnd_street_performer",
+    "cond": [
+      "loc == square",
+      "slot == evening"
+    ],
+    "slotCost": 0,
+    "priority": 10,
+    "repeatable": true,
+    "cooldown": 6
+  },
+  {
+    "id": "rnd_found_coins",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.18,
+    "dialogue": "rnd_found_coins",
+    "cond": [
+      "loc in square,beach,arcade,library"
+    ],
+    "slotCost": 0,
+    "priority": 10,
+    "repeatable": true,
+    "cooldown": 5
+  },
+  {
+    "id": "rnd_vendor_sample",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.4,
+    "dialogue": "rnd_vendor_sample",
+    "cond": [
+      "loc == square",
+      "slot == afternoon"
+    ],
+    "slotCost": 0,
+    "priority": 10
+  },
+  {
+    "id": "rnd_bottle",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.35,
+    "dialogue": "rnd_bottle",
+    "cond": [
+      "loc == beach"
+    ],
+    "slotCost": 0,
+    "priority": 10,
+    "repeatable": true,
+    "cooldown": 8
+  },
+  {
+    "id": "rnd_shooting_star",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.55,
+    "dialogue": "rnd_shooting_star",
+    "cond": [
+      "loc == rooftop",
+      "slot == night",
+      "weather != rain"
+    ],
+    "slotCost": 0,
+    "priority": 10,
+    "repeatable": true,
+    "cooldown": 7
+  },
+  {
+    "id": "rnd_rain_mira",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.5,
+    "dialogue": "rnd_rain_mira",
+    "cond": [
+      "weather == rain",
+      "present.mira",
+      "flag.met_mira"
+    ],
+    "slotCost": 0,
+    "priority": 20
+  },
+  {
+    "id": "rnd_rain_yuki",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.5,
+    "dialogue": "rnd_rain_yuki",
+    "cond": [
+      "weather == rain",
+      "present.yuki",
+      "flag.met_yuki"
+    ],
+    "slotCost": 0,
+    "priority": 20
+  },
+  {
+    "id": "rnd_rain_rin",
+    "trigger": "forced",
+    "random": true,
+    "chance": 0.5,
+    "dialogue": "rnd_rain_rin",
+    "cond": [
+      "weather == rain",
+      "present.rin",
+      "flag.met_rin"
+    ],
+    "slotCost": 0,
+    "priority": 20
+  }
+]
