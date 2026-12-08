@@ -1,13 +1,17 @@
-# Three Seasons: One Summer
+<h1 align="center">Three Seasons: One Summer</h1>
 
-> **Một mùa hè. Ba mươi ngày. Ba trái tim.**
+<p align="center">
+  <img src="screenshots/00-banner.jpg" alt="Three Seasons: One Summer — Mira, Yuki và Rin bên bờ biển Shiomi Cove" width="100%">
+</p>
 
-[![Play now](https://img.shields.io/badge/%E2%96%B6%20Ch%C6%A1i%20ngay-GitHub%20Pages-2ea44f?style=for-the-badge)](https://anhluong447.github.io/three-season-one-summer/)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+<p align="center"><b>Một mùa hè. Ba mươi ngày. Ba trái tim.</b></p>
+
+<p align="center">
+<a href="https://anhluong447.github.io/three-season-one-summer/"><img alt="Play now" src="https://img.shields.io/badge/%E2%96%B6%20Ch%C6%A1i%20ngay-GitHub%20Pages-2ea44f?style=for-the-badge"></a>
+<a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"></a>
+</p>
 
 Một visual novel / dating sim chạy trực tiếp trên trình duyệt: bạn có **30 ngày** của mùa hè để chọn lấy một trong ba cô gái — hoặc mất tất cả. Mọi thứ nằm gọn trong **một file HTML duy nhất** (`index.html`, ~5.4 MB): không cài đặt, không cần mạng, mở là chơi.
-
-![Three Seasons: One Summer — màn hình tiêu đề](screenshots/01-title.jpg)
 
 ## ▶️ Chơi ngay
 
