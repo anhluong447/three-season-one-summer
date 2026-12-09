@@ -4,51 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { HeadlessGame } from '@application/game/headlessGame';
 import { createCatalog, createHeadless, stableJson } from '../support/parity';
 import { buildScenario, COMPARISON, runScenario, type ScenarioResult } from '../support/parityEngine';
+import { PARITY_CASES as COVERAGE } from '../support/parityCases';
 
 const REPORTS = path.resolve(__dirname, '..', '..', '..', '..', 'reports', 'phase-a', 'r02');
 
 const STRATEGIES = ['heroine', 'mixed', 'idle', 'economy', 'saveLoad'] as const;
 const SEEDS = [1, 7, 21, 42, 77, 123, 256, 999, 1234, 20240601];
 
-const COVERAGE: Record<string, { status: string; evidence: string }> = {
-  C001: { status: 'PASS', evidence: 'parity.cases.test.ts C001' },
-  C002: { status: 'PASS', evidence: 'parity.cases.test.ts C002' },
-  C003: { status: 'PASS', evidence: 'parity.cases.test.ts C003' },
-  C004: { status: 'PASS', evidence: 'parity.cases.test.ts C004' },
-  C005: { status: 'PASS', evidence: 'parity.cases.test.ts C005' },
-  C006: { status: 'PASS', evidence: 'conditions.test.ts; C006 matrix entry' },
-  C007: { status: 'PASS', evidence: 'effects.test.ts; C007 matrix entry' },
-  C008: { status: 'PASS', evidence: 'parity.cases.test.ts C008' },
-  C009: { status: 'PASS', evidence: 'parity.cases.test.ts C009' },
-  C010: { status: 'PASS', evidence: 'economy.test.ts; C010 matrix entry' },
-  C011: { status: 'PASS', evidence: 'parity.cases.test.ts C011' },
-  C012: { status: 'PASS', evidence: 'parity.cases.test.ts C012' },
-  C013: { status: 'PASS', evidence: 'parity.cases.test.ts C013' },
-  C014: { status: 'PASS', evidence: 'parity.cases.test.ts C014' },
-  C015: { status: 'PASS', evidence: 'parity.cases.test.ts C015/C016' },
-  C016: { status: 'PASS', evidence: 'parity.cases.test.ts C015/C016' },
-  C017: { status: 'PASS', evidence: 'parity.cases.test.ts C017' },
-  C018: { status: 'PASS', evidence: 'parity.cases.test.ts C018' },
-  C019: { status: 'PASS', evidence: 'parity.cases.test.ts C019' },
-  C020: { status: 'PASS', evidence: 'parity.cases.test.ts C020' },
-  C021: { status: 'PASS', evidence: 'world.test.ts all authored transitions and collisions' },
-  C022: { status: 'PASS', evidence: 'world.test.ts focus priority, hotspots, blocked gates' },
-  C023: { status: 'PASS', evidence: 'collect.test.ts all 23 pickups and rewards' },
-  C024: { status: 'PASS_WITH_PORT', evidence: 'collect.test.ts metadata + injected capture; canvas capture remains presentation legacy' },
-  C025: { status: 'PASS', evidence: 'minigames.test.ts race differential' },
-  C026: { status: 'PASS', evidence: 'minigames.test.ts quiz differential' },
-  C027: { status: 'PASS', evidence: 'minigames.test.ts piano differential' },
-  C028: { status: 'PASS', evidence: 'minigames.test.ts fishing differential' },
-  C029: { status: 'PASS', evidence: 'minigames.test.ts cooking differential' },
-  C030: { status: 'PASS', evidence: 'parity.cases.test.ts C030' },
-  C031: { status: 'PASS', evidence: 'save.test.ts V1 fixtures, slots, list/remove' },
-  C032: { status: 'PASS', evidence: 'save.test.ts partial/missing fields and forecast rebuild' },
-  C033: { status: 'PASS', evidence: 'parity.cases.test.ts C033' },
-  C034: { status: 'PARTIAL_BROWSER_BLOCKED', evidence: 'bridge.test.ts title/HUD/dialogue/menus; real browser smoke is separate' },
-  C035: { status: 'PARTIAL_PRESENTATION_LEGACY', evidence: 'bridge.test.ts modal blocking + lifecycle; keyboard/touch mapping stays presentation legacy' },
-  C036: { status: 'PASS', evidence: 'parity.cases.test.ts C036' },
-  C037: { status: 'PASS', evidence: 'parity.cases.test.ts C037; parity scenarios 10 seeds x 30 days' },
-};
+
 
 function writeReport(results: readonly ScenarioResult[], forecastDeterministic: boolean): void {
   fs.mkdirSync(REPORTS, { recursive: true });
@@ -78,8 +41,8 @@ function writeReport(results: readonly ScenarioResult[], forecastDeterministic: 
     coverage: {
       measured: false,
       reason:
-        'No coverage provider is installed in foundation; @vitest/coverage-v8 or c8 is not in package.json. ' +
-        'Thresholds were not lowered: statement/branch coverage for critical rule modules is NOT claimed.',
+        'This R02 parity test does not run a provider. A1.05 installs @vitest/coverage-v8 in foundation and ' +
+        'writes reports/phase-a1/parity/coverage-summary.json from npm run test:coverage.',
       criticalModules: [
         'src/domain/world/gridWorld.ts',
         'src/domain/world/collect.ts',
@@ -101,7 +64,7 @@ function writeReport(results: readonly ScenarioResult[], forecastDeterministic: 
     '',
     `- Generated: ${report.generatedAt}`,
     `- Scenarios: ${report.scenariosPassed}/${report.scenariosTotal} passed`,
-    `- Coverage: not measured (no provider installed); thresholds not lowered`,
+    `- Coverage: see reports/phase-a1/parity/coverage-summary.json (npm run test:coverage)`,
     `- Browser smoke: NOT_RUN_BY_PARITY`,
     '',
     '| Case | Status | Evidence |',

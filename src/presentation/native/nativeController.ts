@@ -715,6 +715,18 @@ export function createNativeController(options: NativeControllerOptions): Native
     if (snapshot !== null && snapshot.phase === 'exploration') applyPreferredView();
   };
 
+  const runPendingArrival = (): void => {
+    if (lastPhase !== 'exploration') return;
+    const pending = session.projection()?.world.pendingEvent ?? null;
+    if (pending === null || pending.heroine === null) return;
+    const arrival = runCommand({
+      type: 'event',
+      heroineId: pending.heroine,
+      eventId: pending.id,
+    });
+    if (arrival.status === 'accepted') afterAccepted();
+  };
+
   const dispatchIntentCommand = (command: GameCommand): void => {
     let result: CommandResult;
     try {
@@ -730,6 +742,7 @@ export function createNativeController(options: NativeControllerOptions): Native
     }
     sessionRevision = result.version;
     afterAccepted();
+    runPendingArrival();
     let notice: string | null = null;
     if (command.type === 'save') {
       notice = `Saved to ${slotName(labels, String(command.slot))} · revision ${result.version}`;
@@ -843,6 +856,7 @@ export function createNativeController(options: NativeControllerOptions): Native
       const yawDelta = pendingYaw;
       pendingYaw = 0;
       session.dispatch({ type: 'moveFirstPerson', dt, ...fpInput, yawDelta });
+      runPendingArrival();
       publish(null, null, false);
       if (!fpActive() && pendingYaw === 0) loop.pause();
       return;
@@ -850,6 +864,7 @@ export function createNativeController(options: NativeControllerOptions): Native
     // A frame can race a phase change (a transition opening dialogue); the
     // rejection is expected and leaves state, RNG and storage untouched.
     session.dispatch({ type: 'move', dt, direction });
+    runPendingArrival();
     publish(null, null, false);
   };
 
@@ -860,7 +875,9 @@ export function createNativeController(options: NativeControllerOptions): Native
     onIdle() {
       // The last step finished: refresh focus/interaction data once, since
       // frames build their model from cached projection data.
-      if (!disposed && lastPhase === 'exploration') publish(null, null);
+      if (disposed) return;
+      runPendingArrival();
+      publish(null, null);
     },
   });
 

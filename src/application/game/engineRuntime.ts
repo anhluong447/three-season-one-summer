@@ -506,10 +506,18 @@ export class EngineRuntime {
         }
         const event = engine.catalog.eventsById[command.eventId];
         if (event === undefined) return refused('unknown-event');
-        if (event.trigger !== 'menu' || event.heroine !== command.heroineId) {
+        if (
+          (event.trigger !== 'menu' && event.trigger !== 'enter') ||
+          event.heroine !== command.heroineId
+        ) {
           return refused('unknown-event');
         }
         if (!engine.isPresent(command.heroineId)) return refused('not-present');
+        if (event.trigger === 'enter') {
+          const present = engine.presentHeroines(engine.state.location.map);
+          if (!engine.events.canRun(event, present)) return refused('invalid-state');
+          return engine.startEvent(event) ? accepted() : refused('invalid-state');
+        }
         return engine.startSpecialEvent(command.heroineId, command.eventId)
           ? accepted()
           : refused('invalid-state');
@@ -974,6 +982,7 @@ export class EngineRuntime {
   private worldProjection(aux: AuxProjection): WorldProjection {
     const engine = this.#game.engine;
     const fp = engine.world.fp;
+    const pending = this.phase() === 'exploration' ? engine.autoEvent() : null;
     return {
       mapId: engine.world.mapId,
       location: this.location(),
@@ -984,6 +993,7 @@ export class EngineRuntime {
       menu: this.#menu,
       actors: aux.actors,
       collectibles: aux.collectibles,
+      pendingEvent: pending === null ? null : { id: pending.id, heroine: pending.heroine ?? null },
     };
   }
 

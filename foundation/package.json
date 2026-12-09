@@ -28,10 +28,12 @@
     "test:legacy": "node tools/legacy/run-legacy-tests.ts",
     "test:e2e": "node ../tests/integration/browser-shell.cjs",
     "test:e2e:native": "node ../tests/integration/native-game.mjs",
+    "test:lifecycle": "node ../tests/integration/native-lifecycle.mjs",
     "test:save:browser": "vitest run ../tests/integration/save-browser.test.ts",
     "content:validate": "node ../tools/content/validate.js",
     "assets:verify": "node tools/assets/cli.ts verify",
-    "verify:phase-a": "npm run typecheck && npm run lint && npm run arch:check && npm test && npm run test:parity && npm run test:assets && npm run build && npm run test:legacy && npm run content:validate && npm run assets:verify"
+    "verify:phase-a": "npm run typecheck && npm run lint && npm run arch:check && npm test && npm run test:parity && npm run test:assets && npm run build && npm run test:legacy && npm run content:validate && npm run assets:verify",
+    "test:coverage": "vitest run --coverage --coverage.provider=v8 --coverage.allowExternal=true --coverage.include=../src/domain/** --coverage.include=../src/application/** --coverage.reporter=json-summary --coverage.reporter=text --coverage.reportsDirectory=../reports/phase-a1/parity/coverage tests/application tests/data tests/domain tests/presentation && node tools/parity/coverage-summary.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
@@ -39,6 +41,7 @@
     "@gltf-transform/functions": "4.5.1",
     "@types/node": "24.19.4",
     "@types/three": "0.187.0",
+    "@vitest/coverage-v8": "5.1.2",
     "ajv": "8.17.1",
     "gltf-validator": "2.0.0-dev.3.10",
     "meshoptimizer": "1.3.0",

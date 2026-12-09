@@ -1,8 +1,8 @@
 # R02 parity report
 
-- Generated: 2026-12-09T10:58:16.736Z
+- Generated: 2026-12-09T13:09:06.854Z
 - Scenarios: 10/10 passed
-- Coverage: not measured (no provider installed); thresholds not lowered
+- Coverage: see reports/phase-a1/parity/coverage-summary.json (npm run test:coverage)
 - Browser smoke: NOT_RUN_BY_PARITY
 
 | Case | Status | Evidence |
@@ -40,8 +40,8 @@
 | C031 | PASS | save.test.ts V1 fixtures, slots, list/remove |
 | C032 | PASS | save.test.ts partial/missing fields and forecast rebuild |
 | C033 | PASS | parity.cases.test.ts C033 |
-| C034 | PARTIAL_BROWSER_BLOCKED | bridge.test.ts title/HUD/dialogue/menus; real browser smoke is separate |
-| C035 | PARTIAL_PRESENTATION_LEGACY | bridge.test.ts modal blocking + lifecycle; keyboard/touch mapping stays presentation legacy |
+| C034 | PASS | bridge.test.ts title/HUD/dialogue/menus; native browser E2E title->world path |
+| C035 | PASS | bridge.test.ts modal blocking + lifecycle; native browser E2E keyboard/touch mapping |
 | C036 | PASS | parity.cases.test.ts C036 |
 | C037 | PASS | parity.cases.test.ts C037; parity scenarios 10 seeds x 30 days |
 

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.05",
+  "generatedAt": "2026-12-09T13:08:31.448Z",
+  "provider": "@vitest/coverage-v8 5.1.2",
+  "command": "npm run test:coverage",
+  "scope": "src/domain/** and src/application/** exercised by tests/application, tests/data, tests/domain, tests/presentation",
+  "thresholdPolicy": "no threshold is configured and none was lowered for this report",
+  "totals": {
+    "statements": 80.92,
+    "branches": 67.55,
+    "functions": 89.27,
+    "lines": 85.71,
+    "files": 42
+  },
+  "files": {
+    "src/application/game/engineRuntime.ts": {
+      "statements": 78.14,
+      "branches": 68.75,
+      "functions": 98.36,
+      "lines": 87.61,
+      "statementCount": 668,
+      "coveredStatements": 522
+    },
+    "src/application/game/headlessGame.ts": {
+      "statements": 80.99,
+      "branches": 70.81,
+      "functions": 93.93,
+      "lines": 89.61,
+      "statementCount": 221,
+      "coveredStatements": 179
+    },
+    "src/application/ports/runtime.ts": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 0,
+      "coveredStatements": 0
+    },
+    "src/application/save/saveStore.ts": {
+      "statements": 88.17,
+      "branches": 90.9,
+      "functions": 80,
+      "lines": 87.5,
+      "statementCount": 93,
+      "coveredStatements": 82
+    },
+    "src/application/session/createGame.ts": {
+      "statements": 76.89,
+      "branches": 74.69,
+      "functions": 93.75,
+      "lines": 84.61,
+      "statementCount": 251,
+      "coveredStatements": 193
+    },
+    "src/domain/content/localization.ts": {
+      "statements": 71.42,
+      "branches": 92.85,
+      "functions": 66.66,
+      "lines": 70.58,
+      "statementCount": 21,
+      "coveredStatements": 15
+    },
+    "src/domain/content/types.ts": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 0,
+      "coveredStatements": 0
+    },
+    "src/domain/dialogue/dialogue.ts": {
+      "statements": 80.53,
+      "branches": 75.12,
+      "functions": 96,
+      "lines": 82.56,
+      "statementCount": 226,
+      "coveredStatements": 182
+    },
+    "src/domain/events/endings.ts": {
+      "statements": 87.5,
+      "branches": 50,
+      "functions": 100,
+      "lines": 83.33,
+      "statementCount": 8,
+      "coveredStatements": 7
+    },
+    "src/domain/events/events.ts": {
+      "statements": 95.83,
+      "branches": 82.45,
+      "functions": 100,
+      "lines": 97.43,
+      "statementCount": 48,
+      "coveredStatements": 46
+    },
+    "src/domain/events/schedule.ts": {
+      "statements": 66.66,
+      "branches": 44,
+      "functions": 66.66,
+      "lines": 70.31,
+      "statementCount": 75,
+      "coveredStatements": 50
+    },
+    "src/domain/game/engine.ts": {
+      "statements": 78.06,
+      "branches": 59.77,
+      "functions": 83.53,
+      "lines": 84,
+      "statementCount": 1012,
+      "coveredStatements": 790
+    },
+    "src/domain/game/host.ts": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 0,
+      "coveredStatements": 0
+    },
+    "src/domain/game/types.ts": {
+      "statements": 0,
+      "branches": 0,
+      "functions": 0,
+      "lines": 0,
+      "statementCount": 1,
+      "coveredStatements": 0
+    },
+    "src/domain/minigames/config.ts": {
+      "statements": 93.75,
+      "branches": 61.29,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 64,
+      "coveredStatements": 60
+    },
+    "src/domain/minigames/cooking.ts": {
+      "statements": 85,
+      "branches": 55.17,
+      "functions": 90.9,
+      "lines": 88.88,
+      "statementCount": 80,
+      "coveredStatements": 68
+    },
+    "src/domain/minigames/fishing.ts": {
+      "statements": 90,
+      "branches": 64.51,
+      "functions": 100,
+      "lines": 92.39,
+      "statementCount": 100,
+      "coveredStatements": 90
+    },
+    "src/domain/minigames/index.ts": {
+      "statements": 91.66,
+      "branches": 66.66,
+      "functions": 75,
+      "lines": 91.66,
+      "statementCount": 12,
+      "coveredStatements": 11
+    },
+    "src/domain/minigames/piano.ts": {
+      "statements": 86.48,
+      "branches": 77.61,
+      "functions": 90.9,
+      "lines": 87.87,
+      "statementCount": 74,
+      "coveredStatements": 64
+    },
+    "src/domain/minigames/quiz.ts": {
+      "statements": 88.6,
+      "branches": 68.96,
+      "functions": 100,
+      "lines": 92.64,
+      "statementCount": 79,
+      "coveredStatements": 70
+    },
+    "src/domain/minigames/race.ts": {
+      "statements": 94.87,
+      "branches": 78.26,
+      "functions": 100,
+      "lines": 98.57,
+      "statementCount": 78,
+      "coveredStatements": 74
+    },
+    "src/domain/minigames/types.ts": {
+      "statements": 84.61,
+      "branches": 64.28,
+      "functions": 66.66,
+      "lines": 83.33,
+      "statementCount": 13,
+      "coveredStatements": 11
+    },
+    "src/domain/relationship/affection.ts": {
+      "statements": 78.33,
+      "branches": 64.1,
+      "functions": 92.85,
+      "lines": 81.63,
+      "statementCount": 60,
+      "coveredStatements": 47
+    },
+    "src/domain/relationship/memory.ts": {
+      "statements": 46.06,
+      "branches": 31.89,
+      "functions": 63.63,
+      "lines": 48.05,
+      "statementCount": 89,
+      "coveredStatements": 41
+    },
+    "src/domain/relationship/promise.ts": {
+      "statements": 46.47,
+      "branches": 32.18,
+      "functions": 70.58,
+      "lines": 47.97,
+      "statementCount": 170,
+      "coveredStatements": 79
+    },
+    "src/domain/relationship/relationship.ts": {
+      "statements": 65.32,
+      "branches": 53.14,
+      "functions": 62.5,
+      "lines": 71.42,
+      "statementCount": 124,
+      "coveredStatements": 81
+    },
+    "src/domain/relationship/rival.ts": {
+      "statements": 85.6,
+      "branches": 77.99,
+      "functions": 80,
+      "lines": 87.27,
+      "statementCount": 250,
+      "coveredStatements": 214
+    },
+    "src/domain/relationship/rumor.ts": {
+      "statements": 86.95,
+      "branches": 67.02,
+      "functions": 91.66,
+      "lines": 93.5,
+      "statementCount": 92,
+      "coveredStatements": 80
+    },
+    "src/domain/rules/conditions.ts": {
+      "statements": 72.8,
+      "branches": 64.13,
+      "functions": 92.3,
+      "lines": 79.34,
+      "statementCount": 125,
+      "coveredStatements": 91
+    },
+    "src/domain/rules/effects.ts": {
+      "statements": 84.56,
+      "branches": 61.44,
+      "functions": 100,
+      "lines": 89.28,
+      "statementCount": 162,
+      "coveredStatements": 137
+    },
+    "src/domain/save/codec.ts": {
+      "statements": 92.47,
+      "branches": 93.25,
+      "functions": 100,
+      "lines": 98.61,
+      "statementCount": 93,
+      "coveredStatements": 86
+    },
+    "src/domain/save/migrate.ts": {
+      "statements": 79.61,
+      "branches": 84.94,
+      "functions": 100,
+      "lines": 80.8,
+      "statementCount": 103,
+      "coveredStatements": 82
+    },
+    "src/domain/save/stateShape.ts": {
+      "statements": 89.78,
+      "branches": 89.79,
+      "functions": 96.15,
+      "lines": 97.27,
+      "statementCount": 137,
+      "coveredStatements": 123
+    },
+    "src/domain/session/contracts.ts": {
+      "statements": 88,
+      "branches": 66.66,
+      "functions": 83.33,
+      "lines": 85.71,
+      "statementCount": 25,
+      "coveredStatements": 22
+    },
+    "src/domain/session/immutability.ts": {
+      "statements": 80,
+      "branches": 81.25,
+      "functions": 69.56,
+      "lines": 82.05,
+      "statementCount": 45,
+      "coveredStatements": 36
+    },
+    "src/domain/session/state.ts": {
+      "statements": 99.12,
+      "branches": 79.48,
+      "functions": 93.33,
+      "lines": 99.1,
+      "statementCount": 114,
+      "coveredStatements": 113
+    },
+    "src/domain/shared/rng.ts": {
+      "statements": 94.44,
+      "branches": 57.14,
+      "functions": 100,
+      "lines": 93.75,
+      "statementCount": 18,
+      "coveredStatements": 17
+    },
+    "src/domain/shared/util.ts": {
+      "statements": 95.83,
+      "branches": 70.58,
+      "functions": 90,
+      "lines": 95,
+      "statementCount": 24,
+      "coveredStatements": 23
+    },
+    "src/domain/world/collect.ts": {
+      "statements": 96.77,
+      "branches": 81.81,
+      "functions": 95.65,
+      "lines": 96.34,
+      "statementCount": 93,
+      "coveredStatements": 90
+    },
+    "src/domain/world/coordinates.ts": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 55,
+      "coveredStatements": 55
+    },
+    "src/domain/world/gridWorld.ts": {
+      "statements": 91.43,
+      "branches": 76.37,
+      "functions": 96.96,
+      "lines": 93.79,
+      "statementCount": 292,
+      "coveredStatements": 267
+    },
+    "src/domain/world/mapSpatial.ts": {
+      "statements": 100,
+      "branches": 90.9,
+      "functions": 100,
+      "lines": 100,
+      "statementCount": 33,
+      "coveredStatements": 33
+    }
+  }
+}

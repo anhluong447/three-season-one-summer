@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.05",
+  "generatedAt": "2026-12-09T13:09:04.986Z",
+  "source": "data/endings/*.json loaded through src/data/content/catalog.ts",
+  "selectionRule": "catalog sorts endings by priority descending (stable), then evaluateEnding returns the first matching condition; the last entry is the fallback when nothing matches",
+  "fallback": "ending_lonely",
+  "priorityTies": [
+    {
+      "priority": 100,
+      "ids": [
+        "ending_mira",
+        "ending_rin",
+        "ending_yuki"
+      ],
+      "resolution": "stable file order from sorted content paths"
+    },
+    {
+      "priority": 70,
+      "ids": [
+        "ending_self_inflicted_loss",
+        "ending_empty_mira_yuki",
+        "ending_empty_yuki_rin",
+        "ending_empty_mira_rin"
+      ],
+      "resolution": "stable file order from sorted content paths"
+    },
+    {
+      "priority": 60,
+      "ids": [
+        "ending_lost_mira",
+        "ending_lost_yuki",
+        "ending_lost_rin"
+      ],
+      "resolution": "stable file order from sorted content paths"
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_damaged_bond_mira",
+      "order": 0,
+      "priority": 105,
+      "condition": {
+        "all": [
+          "flag.romance_mira",
+          {
+            "any": [
+              "rel.mira.has_scar.broken_promise",
+              "rel.mira.resentment >= 25",
+              "rel.mira.trust < 40"
+            ]
+          }
+        ]
+      },
+      "leaves": [
+        "flag.romance_mira",
+        "rel.mira.has_scar.broken_promise",
+        "rel.mira.resentment >= 25",
+        "rel.mira.trust < 40"
+      ],
+      "boundaries": [
+        {
+          "leaf": "rel.mira.resentment >= 25",
+          "values": [
+            24,
+            25
+          ],
+          "results": [
+            false,
+            true
+          ]
+        },
+        {
+          "leaf": "rel.mira.trust < 40",
+          "values": [
+            39,
+            40
+          ],
+          "results": [
+            true,
+            false
+          ]
+        }
+      ],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_damaged_bond_mira",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_mira",
+      "order": 1,
+      "priority": 100,
+      "condition": [
+        "flag.romance_mira"
+      ],
+      "leaves": [
+        "flag.romance_mira"
+      ],
+      "boundaries": [],
+      "reachability": "NATURAL_ROUTE",
+      "reason": "a recorded 30-day trace ended on this ending",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_damaged_bond_mira",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_rin",
+      "order": 2,
+      "priority": 100,
+      "condition": [
+        "flag.romance_rin"
+      ],
+      "leaves": [
+        "flag.romance_rin"
+      ],
+      "boundaries": [],
+      "reachability": "NATURAL_ROUTE",
+      "reason": "a recorded 30-day trace ended on this ending",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_rin",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_yuki",
+      "order": 3,
+      "priority": 100,
+      "condition": [
+        "flag.romance_yuki"
+      ],
+      "leaves": [
+        "flag.romance_yuki"
+      ],
+      "boundaries": [],
+      "reachability": "NATURAL_ROUTE",
+      "reason": "a recorded 30-day trace ended on this ending",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_yuki",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_nobody",
+      "order": 4,
+      "priority": 80,
+      "condition": [
+        "flag.lost_mira",
+        "flag.lost_yuki",
+        "flag.lost_rin"
+      ],
+      "leaves": [
+        "flag.lost_mira",
+        "flag.lost_yuki",
+        "flag.lost_rin"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_nobody",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_self_inflicted_loss",
+      "order": 5,
+      "priority": 70,
+      "condition": [
+        "!flag.committed",
+        "flag.lost_mira",
+        "rel.mira.resentment >= 40"
+      ],
+      "leaves": [
+        "!flag.committed",
+        "flag.lost_mira",
+        "rel.mira.resentment >= 40"
+      ],
+      "boundaries": [
+        {
+          "leaf": "rel.mira.resentment >= 40",
+          "values": [
+            39,
+            40
+          ],
+          "results": [
+            false,
+            true
+          ]
+        }
+      ],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_self_inflicted_loss",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_empty_mira_yuki",
+      "order": 6,
+      "priority": 70,
+      "condition": [
+        "flag.lost_mira",
+        "flag.lost_yuki",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_mira",
+        "flag.lost_yuki",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_empty_mira_yuki",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_empty_yuki_rin",
+      "order": 7,
+      "priority": 70,
+      "condition": [
+        "flag.lost_yuki",
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_yuki",
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_empty_yuki_rin",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_empty_mira_rin",
+      "order": 8,
+      "priority": 70,
+      "condition": [
+        "flag.lost_mira",
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_mira",
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_empty_mira_rin",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_bittersweet_closure",
+      "order": 9,
+      "priority": 65,
+      "condition": {
+        "all": [
+          "!flag.committed",
+          {
+            "any": [
+              "rel.mira.status in closure,tentative",
+              "rel.yuki.status in closure,tentative",
+              "rel.rin.status in closure,tentative"
+            ]
+          }
+        ]
+      },
+      "leaves": [
+        "!flag.committed",
+        "rel.mira.status in closure,tentative",
+        "rel.yuki.status in closure,tentative",
+        "rel.rin.status in closure,tentative"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_bittersweet_closure",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_lost_mira",
+      "order": 10,
+      "priority": 60,
+      "condition": [
+        "flag.lost_mira",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_mira",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_lost_mira",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_lost_yuki",
+      "order": 11,
+      "priority": 60,
+      "condition": [
+        "flag.lost_yuki",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_yuki",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_lost_yuki",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_lost_rin",
+      "order": 12,
+      "priority": 60,
+      "condition": [
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "flag.lost_rin",
+        "!flag.committed"
+      ],
+      "boundaries": [],
+      "reachability": "FIXTURE_CONDITION",
+      "reason": "condition satisfiable on a crafted state; no natural trace reached it",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_lost_rin",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_friendship",
+      "order": 13,
+      "priority": 50,
+      "condition": [
+        "friendsCount >= 2",
+        "!flag.committed"
+      ],
+      "leaves": [
+        "friendsCount >= 2",
+        "!flag.committed"
+      ],
+      "boundaries": [
+        {
+          "leaf": "friendsCount >= 2",
+          "values": [
+            1,
+            2
+          ],
+          "results": [
+            false,
+            true
+          ]
+        }
+      ],
+      "reachability": "NATURAL_ROUTE",
+      "reason": "a recorded 30-day trace ended on this ending",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_friendship",
+      "unknownFlags": []
+    },
+    {
+      "id": "ending_lonely",
+      "order": 14,
+      "priority": 0,
+      "condition": [],
+      "leaves": [],
+      "boundaries": [],
+      "reachability": "NATURAL_ROUTE",
+      "reason": "a recorded 30-day trace ended on this ending",
+      "fixtureSatisfiable": true,
+      "fixtureSelects": "ending_lonely",
+      "unknownFlags": []
+    }
+  ]
+}

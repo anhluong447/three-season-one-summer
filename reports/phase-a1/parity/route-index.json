@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T13:09:04.966Z",
+  "mechanism": "native HeadlessGame and V2 oracle receive the same adaptive command stream; snapshot state and RNG are compared at checkpoints",
+  "routes": [
+    {
+      "id": "mira-romance",
+      "seed": 1234,
+      "strategy": "romance:mira",
+      "commands": 231,
+      "day": 30,
+      "ending": "ending_mira",
+      "affection": {
+        "mira": 100,
+        "yuki": 0,
+        "rin": 0
+      },
+      "flags": [
+        "committed",
+        "ev_rnd_lost_cat",
+        "romance_mira"
+      ],
+      "parity": {
+        "commandsCompared": 231,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "rin-romance",
+      "seed": 2024,
+      "strategy": "romance:rin",
+      "commands": 159,
+      "day": 30,
+      "ending": "ending_rin",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "flags": [
+        "committed",
+        "ev_rnd_lost_cat",
+        "romance_rin"
+      ],
+      "parity": {
+        "commandsCompared": 159,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "yuki-romance",
+      "seed": 4242,
+      "strategy": "romance:yuki",
+      "commands": 190,
+      "day": 30,
+      "ending": "ending_yuki",
+      "affection": {
+        "mira": 0,
+        "yuki": 100,
+        "rin": 0
+      },
+      "flags": [
+        "committed",
+        "ev_rnd_lost_cat",
+        "romance_yuki"
+      ],
+      "parity": {
+        "commandsCompared": 190,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "friendship",
+      "seed": 777,
+      "strategy": "friendship",
+      "commands": 245,
+      "day": 30,
+      "ending": "ending_friendship",
+      "affection": {
+        "mira": 100,
+        "yuki": 98,
+        "rin": 60
+      },
+      "flags": [
+        "ev_rnd_lost_cat"
+      ],
+      "parity": {
+        "commandsCompared": 245,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "lonely",
+      "seed": 99,
+      "strategy": "lonely",
+      "commands": 88,
+      "day": 30,
+      "ending": "ending_lonely",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "flags": [
+        "ev_rnd_lost_cat"
+      ],
+      "parity": {
+        "commandsCompared": 88,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "neglect-adverse",
+      "seed": 31415,
+      "strategy": "adverse:mira",
+      "commands": 123,
+      "day": 30,
+      "ending": "ending_lonely",
+      "affection": {
+        "mira": 100,
+        "yuki": 0,
+        "rin": 0
+      },
+      "flags": [
+        "ev_rnd_lost_cat"
+      ],
+      "parity": {
+        "commandsCompared": 123,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "loss-mira-fixture",
+      "seed": 5150,
+      "strategy": "fixture:lost_to_rival_mira",
+      "commands": 89,
+      "day": 30,
+      "ending": "ending_lost_mira",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "flags": [
+        "ev_lost_to_rival_mira",
+        "ev_rnd_lost_cat",
+        "lost_mira"
+      ],
+      "parity": {
+        "commandsCompared": 89,
+        "ok": true,
+        "firstDifference": null
+      }
+    },
+    {
+      "id": "recovery-mira-fixture",
+      "seed": 6161,
+      "strategy": "fixture:event_reconcile_mira",
+      "commands": 88,
+      "day": 30,
+      "ending": "ending_lonely",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "flags": [
+        "ev_rnd_lost_cat"
+      ],
+      "parity": {
+        "commandsCompared": 88,
+        "ok": true,
+        "firstDifference": null
+      }
+    }
+  ]
+}

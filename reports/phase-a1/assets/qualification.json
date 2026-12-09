@@ -1,0 +1,978 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.07",
+  "generatedAt": "2026-12-09T12:52:41.315Z",
+  "source": "art/manifests/assets.json + reports/phase-a/r03/asset-metrics.json",
+  "policy": {
+    "benchmarkFixture": "triangles > 100000 or runtime bytes > 3 MiB",
+    "stylizationRequired": "max bounds dimension > 10000 units, more than two materials, or transmission/texture-transform extensions",
+    "needsReview": "within the measured kit budget but no human/vision aesthetic approval exists",
+    "aestheticApproval": "NEEDS_REVIEW for every asset; this report cannot and does not approve art"
+  },
+  "counts": {
+    "BENCHMARK_FIXTURE": 4,
+    "NEEDS_REVIEW": 2,
+    "STYLIZATION_REQUIRED": 16
+  },
+  "totals": {
+    "triangles": 1180245,
+    "runtimeBytes": 35310060,
+    "drawCalls": 243,
+    "gpuBytes": 574590538
+  },
+  "assets": [
+    {
+      "id": "coastal.pier.001",
+      "category": "coastal",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "BENCHMARK_FIXTURE",
+      "reasons": [
+        "3500044 bytes exceeds the 3 MiB runtime budget"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 84780,
+        "primitives": 12,
+        "drawCalls": 12,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 3500044,
+        "gpuMemoryEstimateBytes": 35101364,
+        "boundsSize": [
+          101638.40564864874,
+          229412.80139762163,
+          115281.2222031951
+        ],
+        "maxDimension": 229412.80139762163,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 84780,
+        "drawCalls": 12,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "39e540ac7dbced86ec5ed8312a376b31f1f479b3188ee5aeb57e9f53adc0cb93",
+        "runtime": "b68025369fa5ef07acfa74936f230dc40836d2538614a66c617a6d6752ffff73"
+      },
+      "preview": "reports/phase-a/r03/previews/coastal.pier.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "nature.grass.001",
+      "category": "nature",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "NEEDS_REVIEW",
+      "reasons": [
+        "geometry is within the instance budget; aesthetic approval remains human/vision review"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 11116,
+        "primitives": 5,
+        "drawCalls": 5,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 980708,
+        "gpuMemoryEstimateBytes": 16975586,
+        "boundsSize": [
+          7188.909496083856,
+          2373.902370929718,
+          9532.556248560548
+        ],
+        "maxDimension": 9532.556248560548,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 11116,
+        "drawCalls": 5,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "c0b2b447d738fa7c82dec5ea0f6e6fd48f8f2470985a6201da244d6e97e0f3ea",
+        "runtime": "b99fa16b34d4949842d1ebe7a874996aaeb4f8ca2cb662e47da6d39c16a976c4"
+      },
+      "preview": "reports/phase-a/r03/previews/nature.grass.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "nature.rock.001",
+      "category": "nature",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 10495 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 14844,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 1089668,
+        "gpuMemoryEstimateBytes": 17024142,
+        "boundsSize": [
+          5533.745327502489,
+          4709.672707542777,
+          10494.51517225802
+        ],
+        "maxDimension": 10494.51517225802,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 14844,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "c45fafa551e15deb214476afb03b25b1bdf28259418403ac9f76219ec6c63870",
+        "runtime": "e8f49cba51b3fc4b636dd534962d75c3958f43c186737aa083f54a5f8b40b4d4"
+      },
+      "preview": "reports/phase-a/r03/previews/nature.rock.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "nature.tree.001",
+      "category": "nature",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "BENCHMARK_FIXTURE",
+      "reasons": [
+        "150124 triangles exceeds the 100k instance budget"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 150124,
+        "primitives": 2,
+        "drawCalls": 2,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 3655712,
+        "gpuMemoryEstimateBytes": 36550032,
+        "boundsSize": [
+          38702.8919891417,
+          88976.19180580974,
+          31729.691496044397
+        ],
+        "maxDimension": 88976.19180580974,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 150124,
+        "drawCalls": 2,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "2705d3f9dcc839f53b0c540abca5a1bdc68e764e3ea510a9e43e2828ceeb2766",
+        "runtime": "d80f6a96a38578b9585612e5e912924f4214b629b78bc5ab57e05d7622d5e0c5"
+      },
+      "preview": "reports/phase-a/r03/previews/nature.tree.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.bed.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 65591 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 49990,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 1272396,
+        "gpuMemoryEstimateBytes": 18143538,
+        "boundsSize": [
+          29643.560797572136,
+          39365.94413161278,
+          65590.5568677187
+        ],
+        "maxDimension": 65590.5568677187,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 49990,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "ea932041fb208a97d276d657f0c421360b54f09275fdd7ffddfb4d46c016967d",
+        "runtime": "2de1425d025cc67cbed67b701375dc120a471635e8b7366021574b74fb78351e"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.bed.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.books.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "NEEDS_REVIEW",
+      "reasons": [
+        "geometry is within the instance budget; aesthetic approval remains human/vision review"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 67306,
+        "primitives": 40,
+        "drawCalls": 40,
+        "materials": 2,
+        "textures": 5,
+        "runtimeBytes": 976932,
+        "gpuMemoryEstimateBytes": 29839232,
+        "boundsSize": [
+          1267.8130531311035,
+          7779.481331825256,
+          5343.333440795541
+        ],
+        "maxDimension": 7779.481331825256,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 67306,
+        "drawCalls": 40,
+        "textureBindings": 5,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "c23ed4c99c7504d4b56ff82aa2bb47793cf5d32a98af067a553c43a8ddf9f67c",
+        "runtime": "25748105db135f723a913b25afe17ff4fb3f33b60d1e95594d213087616e480c"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.books.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.chair.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 31341 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 724,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 308252,
+        "gpuMemoryEstimateBytes": 16803670,
+        "boundsSize": [
+          14145.414303008816,
+          31341.05013636418,
+          17689.18061531172
+        ],
+        "maxDimension": 31341.05013636418,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 724,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "aec36b121cc88493ee061d1550f234f3545f199c91bb1df40e506b7c9aa8525a",
+        "runtime": "61dc6f892e0b7b584b414e1908070be0b77ea33087a39d003bc1ce10b617ae8b"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.chair.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.chair.002",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 27084 units require an authored unit conversion",
+        "6 materials exceed the two-material kit budget",
+        "KHR_texture_transform must be baked before the Phase B renderer"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 39936,
+        "primitives": 4,
+        "drawCalls": 4,
+        "materials": 6,
+        "textures": 7,
+        "runtimeBytes": 2319172,
+        "gpuMemoryEstimateBytes": 16281711,
+        "boundsSize": [
+          27083.824809223413,
+          20817.94462609291,
+          18685.169336140156
+        ],
+        "maxDimension": 27083.824809223413,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ]
+      },
+      "instance": {
+        "triangles": 39936,
+        "drawCalls": 4,
+        "textureBindings": 7,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "a63564265c581153d4bbd814f3f637e6a0bddca18083d8639a00110fe3b8084b",
+        "runtime": "1d9fbd1e17fdc257acf6fad42df84ed20a8b908d421dbb8debae288e3d03ee78"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.chair.002/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.desk.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 58969 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 952,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 345072,
+        "gpuMemoryEstimateBytes": 16807502,
+        "boundsSize": [
+          58969.063633322716,
+          17983.881737351418,
+          21532.78744995594
+        ],
+        "maxDimension": 58969.063633322716,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 952,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "4ccf7f4a8f6b99e78cf39458a484818c293df1f9bc4469f835956dbca5eb690f",
+        "runtime": "7a0780fa1485065db1b838e28d43455c3c1d443223f655d2a3a3cbbebd4edc8a"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.desk.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.lamp.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 29248 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 24102,
+        "primitives": 2,
+        "drawCalls": 2,
+        "materials": 2,
+        "textures": 3,
+        "runtimeBytes": 1091156,
+        "gpuMemoryEstimateBytes": 17328542,
+        "boundsSize": [
+          6608.88961493969,
+          29248.17477211356,
+          20114.089489877224
+        ],
+        "maxDimension": 29248.17477211356,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 24102,
+        "drawCalls": 2,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "0c01fb6e76b61cd7aceb0ad68ac41834b851e9d13b95ff0b2786630a429d286b",
+        "runtime": "4bdb5f77e3018877475445915a22ed5b583b5fc595e0c59d11c236c2becc8d87"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.lamp.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.plant.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 22975 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 69806,
+        "primitives": 3,
+        "drawCalls": 3,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 1045928,
+        "gpuMemoryEstimateBytes": 34957900,
+        "boundsSize": [
+          22974.812514841557,
+          20728.30537968874,
+          21076.07926827669
+        ],
+        "maxDimension": 22974.812514841557,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 69806,
+        "drawCalls": 3,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "a733584205771e8177c5fd889d55b7dca41d727617a69d256b0619291d51c090",
+        "runtime": "e09b13413b8f81f2ab9e800e68a561703945bf027c24af21650b22b055fb4d2e"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.plant.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.shelf.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 67613 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 10106,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 1365816,
+        "gpuMemoryEstimateBytes": 16979972,
+        "boundsSize": [
+          45020.17867767811,
+          67612.80569857359,
+          19051.760460674763
+        ],
+        "maxDimension": 67612.80569857359,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 10106,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "84d4cf3504d8a7aea8a16320b09ba0d03514df54387f6bb3cbf6cedef7a335c2",
+        "runtime": "0a2f9d0c457f062f0ee76d0daf1df471abd2a3d161490fcb213ae8caf51d952d"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.shelf.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "prop.window.001",
+      "category": "interior",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 68814 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 1104,
+        "primitives": 2,
+        "drawCalls": 2,
+        "materials": 2,
+        "textures": 4,
+        "runtimeBytes": 628720,
+        "gpuMemoryEstimateBytes": 22397774,
+        "boundsSize": [
+          68813.73593640327,
+          60645.93167233467,
+          9828.00513267517
+        ],
+        "maxDimension": 68813.73593640327,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 1104,
+        "drawCalls": 2,
+        "textureBindings": 4,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "2131ca5ce249efcb952b11b4d96b38393e36082979160f0aed99949267e6626e",
+        "runtime": "a2486e5893f6ecd209ac0372692d755c117e4f2f9cc9a9a201aa02050b4e1603"
+      },
+      "preview": "reports/phase-a/r03/previews/prop.window.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.bench.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 38172 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 630,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 953776,
+        "gpuMemoryEstimateBytes": 16795472,
+        "boundsSize": [
+          38171.70615017414,
+          29141.06355011463,
+          16268.43703687191
+        ],
+        "maxDimension": 38171.70615017414,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 630,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "47a62e124fd6aae28262f09bb3dc4e0fd31b9d67f0cf2ad6f95800a21a514030",
+        "runtime": "ce75054dac52e2592ed1487417f6c5cadf834728c1bf37d4253ea58b467d0128"
+      },
+      "preview": "reports/phase-a/r03/previews/street.bench.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.bin.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 29692 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 13960,
+        "primitives": 8,
+        "drawCalls": 8,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 2461020,
+        "gpuMemoryEstimateBytes": 33838092,
+        "boundsSize": [
+          20100.439618509336,
+          29692.14250201494,
+          18227.94761645794
+        ],
+        "maxDimension": 29692.14250201494,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 13960,
+        "drawCalls": 8,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "ea382449684b08d242e13563c94bc1d02de0625b285c81c2e1d0d39c68df0a40",
+        "runtime": "bc98d16c82281b483b8b8a0b67e4b36ae8fc739a60eefaf905c35b315e171cc9"
+      },
+      "preview": "reports/phase-a/r03/previews/street.bin.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.cone.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC-BY-4.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 77422 units require an authored unit conversion",
+        "3 materials exceed the two-material kit budget"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 17224,
+        "primitives": 4,
+        "drawCalls": 4,
+        "materials": 3,
+        "textures": 4,
+        "runtimeBytes": 771860,
+        "gpuMemoryEstimateBytes": 22539432,
+        "boundsSize": [
+          77421.88329327106,
+          17000.44374318674,
+          77421.88329327106
+        ],
+        "maxDimension": 77421.88329327106,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 17224,
+        "drawCalls": 4,
+        "textureBindings": 4,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "262d6aeca12035d39f80ece5e27fbe77c8dcb96362c41db7291085fe972ce37c",
+        "runtime": "3cca859410293f8aa32428790137e22ab89093b941e2f92c453abcfd36404e3b"
+      },
+      "preview": "reports/phase-a/r03/previews/street.cone.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.cooler.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC-BY-4.0",
+      "classification": "BENCHMARK_FIXTURE",
+      "reasons": [
+        "208679 triangles exceeds the 100k instance budget"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 208679,
+        "primitives": 8,
+        "drawCalls": 8,
+        "materials": 6,
+        "textures": 10,
+        "runtimeBytes": 3092820,
+        "gpuMemoryEstimateBytes": 64872143,
+        "boundsSize": [
+          28739.286978708908,
+          71564.4507252574,
+          30168.149597704425
+        ],
+        "maxDimension": 71564.4507252574,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_materials_transmission",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 208679,
+        "drawCalls": 8,
+        "textureBindings": 10,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "d8ae82cd6db707c95d7e2846cc6974192f546b2df4bb9726df8e20e03b4fe0c3",
+        "runtime": "21b09d921b4c41a055f52b7be88b8f55c2c3cf870d95498f5e968580af521277"
+      },
+      "preview": "reports/phase-a/r03/previews/street.cooler.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.fence.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 82668 units require an authored unit conversion",
+        "KHR_texture_transform must be baked before the Phase B renderer"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 89232,
+        "primitives": 26,
+        "drawCalls": 26,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 2413388,
+        "gpuMemoryEstimateBytes": 35898842,
+        "boundsSize": [
+          62717.31288649142,
+          82668.28958702087,
+          36504.02789797634
+        ],
+        "maxDimension": 82668.28958702087,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ]
+      },
+      "instance": {
+        "triangles": 89232,
+        "drawCalls": 26,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "5c8a8d74c57f9fa729ceda35e2df6ac0190fb8342cff437ab63665e140e613fb",
+        "runtime": "ef9220978d758fc5bd1224b6cd439a8a6d2d46cbdcfead86a008a43441d46f72"
+      },
+      "preview": "reports/phase-a/r03/previews/street.fence.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.hydrant.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 26196 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 86316,
+        "primitives": 14,
+        "drawCalls": 14,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 1736888,
+        "gpuMemoryEstimateBytes": 34554426,
+        "boundsSize": [
+          8328.5333999516,
+          26195.775531864536,
+          9296.874100773726
+        ],
+        "maxDimension": 26195.775531864536,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 86316,
+        "drawCalls": 14,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "b84a99d40989afe91a11c4186cb51a505e75462c9e992a9c0a77970142fc6b97",
+        "runtime": "ae7fe09183973c2ce87700d71ff488308ad9c19abe2a912830fdf228b93161dc"
+      },
+      "preview": "reports/phase-a/r03/previews/street.hydrant.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.lamp.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 126826 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 30610,
+        "primitives": 3,
+        "drawCalls": 3,
+        "materials": 2,
+        "textures": 3,
+        "runtimeBytes": 751988,
+        "gpuMemoryEstimateBytes": 17349066,
+        "boundsSize": [
+          23083.99241065979,
+          126826.48881959915,
+          12664.457271575928
+        ],
+        "maxDimension": 126826.48881959915,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 30610,
+        "drawCalls": 3,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "bc0dfedeccf6fd5f3ada82221bd4a8a90fa3eb07fdc26d2c17b6cdfcea443cc3",
+        "runtime": "ec73a5d1ef67017fc261b746e3e4981bb62ef661c361fe7bee020028e17e94e7"
+      },
+      "preview": "reports/phase-a/r03/previews/street.lamp.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.planter.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "STYLIZATION_REQUIRED",
+      "reasons": [
+        "kit bounds 29904 units require an authored unit conversion"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 8094,
+        "primitives": 1,
+        "drawCalls": 1,
+        "materials": 1,
+        "textures": 3,
+        "runtimeBytes": 998984,
+        "gpuMemoryEstimateBytes": 16964248,
+        "boundsSize": [
+          29903.53758391738,
+          13923.71205535531,
+          13555.01705172658
+        ],
+        "maxDimension": 29903.53758391738,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 8094,
+        "drawCalls": 1,
+        "textureBindings": 3,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "4028b71bfb5c0822dd21edd3046948a72b0a628cd8a1d5bb500d44c9668925a0",
+        "runtime": "71fb39733e5ade6c57d1725645d0f2b2cdf4c0a49742d1bf6c5f8e10d44941bc"
+      },
+      "preview": "reports/phase-a/r03/previews/street.planter.001/optimized-study-three-quarter.png"
+    },
+    {
+      "id": "street.pole.001",
+      "category": "street",
+      "status": "approved-for-prototype",
+      "license": "CC0-1.0",
+      "classification": "BENCHMARK_FIXTURE",
+      "reasons": [
+        "200610 triangles exceeds the 100k instance budget"
+      ],
+      "aestheticApproval": "NEEDS_REVIEW",
+      "kit": {
+        "triangles": 200610,
+        "primitives": 103,
+        "drawCalls": 103,
+        "materials": 2,
+        "textures": 6,
+        "runtimeBytes": 3549760,
+        "gpuMemoryEstimateBytes": 36587852,
+        "boundsSize": [
+          47382.53693890199,
+          229369,
+          47382.54347774862
+        ],
+        "maxDimension": 229369,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "instance": {
+        "triangles": 200610,
+        "drawCalls": 103,
+        "textureBindings": 6,
+        "coveredByKit": true,
+        "note": "instance geometry equals kit geometry; only transform differs. Draw calls are per primitive instance."
+      },
+      "sourceHashes": {
+        "source": "2b2ef01a306e8aaea2d300ca694c0533de43a5b1ddae14c141de02bea082c672",
+        "runtime": "b684f7aa988c01a9ec01f9b77a53ae146e5d0e63c33c2e8666213ea63370dd2a"
+      },
+      "preview": "reports/phase-a/r03/previews/street.pole.001/optimized-study-three-quarter.png"
+    }
+  ]
+}

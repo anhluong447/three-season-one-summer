@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.06",
+  "generatedAt": "2026-12-09T13:12:59.462Z",
+  "cycles": 10,
+  "mapChanges": 20,
+  "counters": {
+    "sessions": 1,
+    "saveWriters": 1,
+    "inputListeners": 3,
+    "lifecycleListeners": 5,
+    "viewListeners": 3,
+    "viewSubscriptions": 1,
+    "animationFrames": 1,
+    "timers": 0
+  },
+  "revision": 1566,
+  "checks": [
+    {
+      "name": "first start reaches Home",
+      "status": "PASS"
+    },
+    {
+      "name": "ten start/return cycles reach a playable world",
+      "status": "PASS",
+      "detail": {
+        "cycles": 10
+      }
+    },
+    {
+      "name": "cycles keep one session, one writer and one subscription",
+      "status": "PASS",
+      "detail": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 3,
+        "lifecycleListeners": 5,
+        "viewListeners": 3,
+        "viewSubscriptions": 1,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    },
+    {
+      "name": "twenty authored Home/Town Square changes land on the target map",
+      "status": "PASS",
+      "detail": {
+        "mapChanges": 20
+      }
+    },
+    {
+      "name": "map changes leave one session, one writer, one frame loop and zero timers",
+      "status": "PASS",
+      "detail": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 3,
+        "lifecycleListeners": 5,
+        "viewListeners": 3,
+        "viewSubscriptions": 1,
+        "animationFrames": 1,
+        "timers": 0
+      }
+    },
+    {
+      "name": "the lifecycle run has no page errors",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "errors": []
+}

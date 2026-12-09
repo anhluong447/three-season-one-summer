@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-09T10:58:21.623Z",
+  "startedAt": "2026-12-09T13:09:15.856Z",
   "executablePath": "C:\\Users\\Anh Luong\\.cache\\puppeteer\\chrome\\win64-158.0.8127.91\\chrome-win64\\chrome.exe",
   "checks": [
     {
@@ -96,7 +96,7 @@
       "status": "PASS",
       "detail": {
         "before": 9,
-        "after": 74,
+        "after": 75,
         "counters": {
           "sessions": 1,
           "saveWriters": 1,
@@ -121,7 +121,7 @@
       "status": "PASS",
       "detail": {
         "version": 2,
-        "savedAt": 1796813905055,
+        "savedAt": 1796821759254,
         "name": "Native QA",
         "day": 1,
         "slot": 0,
@@ -166,21 +166,28 @@
       "name": "importing portable JSON resumes the native playthrough without writing a slot",
       "status": "PASS",
       "detail": {
-        "importedHud": "Day 1 · Morning · cloudy · Your Room · $40 · C0 I0 F0 · rev 78"
+        "importedHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 79"
       }
     },
     {
       "name": "walking through the authored Home door changes the map to Town Square",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Morning · cloudy · Town Square · $40 · C0 I0 F0 · rev 190"
+        "hud": "Day 1 · Morning · sunny · Town Square · $40 · C0 I0 F0 · rev 189"
       }
     },
     {
       "name": "an authored cross-map transition reaches the beach",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Morning · cloudy · Beach & Track · $40 · C0 I0 F0 · rev 1013"
+        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1026"
+      }
+    },
+    {
+      "name": "walking to Mira opens her authored social menu",
+      "status": "PASS",
+      "detail": {
+        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1495"
       }
     },
     {
@@ -195,12 +202,17 @@
         {
           "id": "outing:mira_crawl",
           "label": "2Street-food crawl",
-          "disabled": true
+          "disabled": false
         },
         {
           "id": "outing:mira_jog",
           "label": "3Dawn beach jog",
           "disabled": true
+        },
+        {
+          "id": "event:mira_challenge",
+          "label": "4Challenge her to a race",
+          "disabled": false
         }
       ]
     },
@@ -215,13 +227,20 @@
       "name": "clicking a choice dispatches exactly one command",
       "status": "PASS",
       "detail": {
-        "before": 1482,
-        "after": 1483
+        "before": 1498,
+        "after": 1499
       }
     },
     {
       "name": "the choice dialogue settles back into the world",
       "status": "PASS"
+    },
+    {
+      "name": "walking to the authored beach stall opens its menu",
+      "status": "PASS",
+      "detail": {
+        "hud": "Day 1 · Evening · sunny · Beach & Track · $40 · C0 I0 F0 · rev 2044"
+      }
     },
     {
       "name": "the beach stall renders its authored stock with live affordability",
@@ -237,7 +256,7 @@
         },
         {
           "id": "activity:beach_stall_job",
-          "disabled": false
+          "disabled": true
         }
       ]
     },
@@ -245,7 +264,14 @@
       "name": "buying applies the authored price once",
       "status": "PASS",
       "detail": {
-        "shopHud": "Day 1 · Afternoon · cloudy · Beach & Track · $29 · C0 I0 F0 · rev 1920"
+        "shopHud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2045"
+      }
+    },
+    {
+      "name": "walking to the authored fishing rock opens its menu",
+      "status": "PASS",
+      "detail": {
+        "hud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2369"
       }
     },
     {
@@ -253,13 +279,231 @@
       "status": "PASS",
       "detail": {
         "before": "Round 0/4 · 0.0s · Score 0GO!Tier: - · ready",
-        "after": "Round 2/4 · 2.2s · Score 0GO!Tier: - · wait",
+        "after": "Round 2/4 · 1.0s · Score 0GO!Tier: - · wait",
         "frames": 1
       }
     },
     {
       "name": "the minigame settles once and returns to the world",
       "status": "PASS"
+    },
+    {
+      "name": "authored transition reaches riverside",
+      "status": "PASS",
+      "detail": {
+        "target": "riverside",
+        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 3542"
+      }
+    },
+    {
+      "name": "authored transition reaches shrine",
+      "status": "PASS",
+      "detail": {
+        "target": "shrine",
+        "hud": "Day 1 · Night · sunny · Hilltop Shrine · $29 · C0 I0 F0 · rev 4166"
+      }
+    },
+    {
+      "name": "authored transition reaches riverside",
+      "status": "PASS",
+      "detail": {
+        "target": "riverside",
+        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 4212"
+      }
+    },
+    {
+      "name": "authored transition reaches beach",
+      "status": "PASS",
+      "detail": {
+        "target": "beach",
+        "hud": "Day 1 · Night · sunny · Beach & Track · $29 · C0 I0 F0 · rev 4833"
+      }
+    },
+    {
+      "name": "authored transition reaches square",
+      "status": "PASS",
+      "detail": {
+        "target": "square",
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 5023"
+      }
+    },
+    {
+      "name": "authored transition reaches arcade",
+      "status": "PASS",
+      "detail": {
+        "target": "arcade",
+        "hud": "Day 1 · Night · sunny · Arcade & Shops · $29 · C0 I0 F0 · rev 5895"
+      }
+    },
+    {
+      "name": "authored transition reaches city",
+      "status": "PASS",
+      "detail": {
+        "target": "city",
+        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 6729"
+      }
+    },
+    {
+      "name": "authored transition reaches cafe",
+      "status": "PASS",
+      "detail": {
+        "target": "cafe",
+        "hud": "Day 1 · Night · sunny · Seaside Café · $29 · C0 I0 F0 · rev 7563"
+      }
+    },
+    {
+      "name": "authored transition reaches city",
+      "status": "PASS",
+      "detail": {
+        "target": "city",
+        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 7609"
+      }
+    },
+    {
+      "name": "authored transition reaches square",
+      "status": "PASS",
+      "detail": {
+        "target": "square",
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 8229"
+      }
+    },
+    {
+      "name": "authored transition reaches hotel",
+      "status": "PASS",
+      "detail": {
+        "target": "hotel",
+        "hud": "Day 1 · Night · sunny · Hotel Garden & Piano Room · $29 · C0 I0 F0 · rev 8851"
+      }
+    },
+    {
+      "name": "authored transition reaches square",
+      "status": "PASS",
+      "detail": {
+        "target": "square",
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 8897"
+      }
+    },
+    {
+      "name": "authored transition reaches library",
+      "status": "PASS",
+      "detail": {
+        "target": "library",
+        "hud": "Day 1 · Night · sunny · Library & Tea House · $29 · C0 I0 F0 · rev 9517"
+      }
+    },
+    {
+      "name": "the tour visited riverside and shrine",
+      "status": "PASS",
+      "detail": [
+        "beach",
+        "riverside",
+        "shrine",
+        "square",
+        "arcade",
+        "city",
+        "cafe",
+        "hotel",
+        "library"
+      ]
+    },
+    {
+      "name": "the authored bed sleeps to a fresh morning",
+      "status": "PASS"
+    },
+    {
+      "name": "the beach is reachable in the morning",
+      "status": "PASS"
+    },
+    {
+      "name": "the beach heroine menu opens for Mira",
+      "status": "PASS",
+      "detail": {
+        "hud": "Day 2 · Morning · sunny · Beach & Track · $29 · C0 I0 F0 · rev 12251"
+      }
+    },
+    {
+      "name": "the beach menu exposes the authored race event",
+      "status": "PASS"
+    },
+    {
+      "name": "the race minigame opens from the authored event",
+      "status": "PASS",
+      "detail": {
+        "shot": 138330
+      }
+    },
+    {
+      "name": "the race settles back into the world",
+      "status": "PASS"
+    },
+    {
+      "name": "the library is reachable for the quiz",
+      "status": "PASS"
+    },
+    {
+      "name": "the library heroine menu opens for Yuki",
+      "status": "PASS",
+      "detail": {
+        "hud": "Day 2 · Evening · sunny · Library & Tea House · $29 · C0 I0 F0 · rev 15214"
+      }
+    },
+    {
+      "name": "the library menu exposes the authored quiz event",
+      "status": "PASS"
+    },
+    {
+      "name": "the quiz minigame opens from the authored event",
+      "status": "PASS",
+      "detail": {
+        "shot": 147827
+      }
+    },
+    {
+      "name": "the quiz settles back into the world",
+      "status": "PASS"
+    },
+    {
+      "name": "the authored bed sleeps to another morning",
+      "status": "PASS"
+    },
+    {
+      "name": "the home kitchen is reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "the authored kitchen hotspot opens its menu",
+      "status": "PASS"
+    },
+    {
+      "name": "the kitchen exposes an enabled authored cooking activity",
+      "status": "PASS"
+    },
+    {
+      "name": "the cooking minigame opens",
+      "status": "PASS",
+      "detail": {
+        "shot": 141371
+      }
+    },
+    {
+      "name": "cooking settles back into the world",
+      "status": "PASS"
+    },
+    {
+      "name": "every authored map except the evening-gated rooftop was reached through authored transitions",
+      "status": "PASS",
+      "detail": [
+        "beach",
+        "riverside",
+        "shrine",
+        "square",
+        "arcade",
+        "city",
+        "cafe",
+        "hotel",
+        "library",
+        "home"
+      ]
     },
     {
       "name": "the authored ending renders its real title and epilogue from the native engine",
@@ -276,6 +520,275 @@
         "restartPhase": "dialogue",
         "legacyUnchanged": true
       }
+    },
+    {
+      "name": "a malformed import is rejected without changing state",
+      "status": "PASS",
+      "detail": {
+        "before": 19220,
+        "after": 19220
+      }
+    },
+    {
+      "name": "a quota-denied save shows the failure notice",
+      "status": "PASS",
+      "detail": {
+        "quotaNotice": "Could not save (storage unavailable).",
+        "quotaTone": "error"
+      }
+    },
+    {
+      "name": "movement keys do not dispatch while a modal is open",
+      "status": "PASS",
+      "detail": {
+        "before": 19220,
+        "after": 19220
+      }
+    },
+    {
+      "name": "blur and visibility loss keep one writer and no scheduled frames",
+      "status": "PASS",
+      "detail": {
+        "before": 19220,
+        "after": 19220
+      }
+    },
+    {
+      "name": "start/return cycle 1 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 2 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 3 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 4 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 5 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 6 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 7 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 8 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 9 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "start/return cycle 10 reaches the world",
+      "status": "PASS"
+    },
+    {
+      "name": "ten start/return cycles keep one session and one writer",
+      "status": "PASS",
+      "detail": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 3,
+        "lifecycleListeners": 5,
+        "viewListeners": 3,
+        "viewSubscriptions": 1,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    },
+    {
+      "name": "map change 1 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 2 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 3 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 4 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 5 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 6 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 7 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 8 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 9 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 10 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 11 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 12 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 13 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 14 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 15 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 16 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 17 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 18 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 19 reaches square",
+      "status": "PASS"
+    },
+    {
+      "name": "map change 20 reaches home",
+      "status": "PASS"
+    },
+    {
+      "name": "twenty map changes leave one session, one writer and zero frames",
+      "status": "PASS",
+      "detail": {
+        "mapChanges": 20,
+        "counters": {
+          "sessions": 1,
+          "saveWriters": 1,
+          "inputListeners": 3,
+          "lifecycleListeners": 5,
+          "viewListeners": 3,
+          "viewSubscriptions": 1,
+          "animationFrames": 0,
+          "timers": 0
+        }
+      }
+    },
+    {
+      "name": "a second context boots a fresh native runtime with no shared storage",
+      "status": "PASS",
+      "detail": {
+        "storageIsolated": true,
+        "rooftop": true,
+        "piano": true,
+        "errors": [],
+        "fixtureImport": true,
+        "finalMap": "rooftop",
+        "runtime": {
+          "runtime": "native",
+          "disposed": false,
+          "revision": 3260,
+          "counters": {
+            "sessions": 1,
+            "saveWriters": 1,
+            "inputListeners": 3,
+            "lifecycleListeners": 5,
+            "viewListeners": 3,
+            "viewSubscriptions": 1,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "the authored library stairwell reaches the rooftop in the evening",
+      "status": "PASS",
+      "detail": {
+        "storageIsolated": true,
+        "rooftop": true,
+        "piano": true,
+        "errors": [],
+        "fixtureImport": true,
+        "finalMap": "rooftop",
+        "runtime": {
+          "runtime": "native",
+          "disposed": false,
+          "revision": 3260,
+          "counters": {
+            "sessions": 1,
+            "saveWriters": 1,
+            "inputListeners": 3,
+            "lifecycleListeners": 5,
+            "viewListeners": 3,
+            "viewSubscriptions": 1,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "the authored Rin recital opens the piano minigame",
+      "status": "PASS",
+      "detail": {
+        "storageIsolated": true,
+        "rooftop": true,
+        "piano": true,
+        "errors": [],
+        "fixtureImport": true,
+        "finalMap": "rooftop",
+        "runtime": {
+          "runtime": "native",
+          "disposed": false,
+          "revision": 3260,
+          "counters": {
+            "sessions": 1,
+            "saveWriters": 1,
+            "inputListeners": 3,
+            "lifecycleListeners": 5,
+            "viewListeners": 3,
+            "viewSubscriptions": 1,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "the isolated context runs without page errors",
+      "status": "PASS",
+      "detail": []
     },
     {
       "name": "no legacy artifact, shell bridge chunk or legacy script is requested in native mode",
@@ -299,7 +812,7 @@
         "report": {
           "runtime": "native",
           "disposed": true,
-          "revision": 2738,
+          "revision": 20242,
           "counters": {
             "sessions": 0,
             "saveWriters": 0,
@@ -332,22 +845,111 @@
   ],
   "minigameScreenshot": {
     "path": "reports/phase-a1/browser/native-minigame.png",
-    "bytes": 141465,
-    "sha256": "e9c49addae0f993d7ef05fde4665f4d518e63222216805daf910c241f4dcbe74"
+    "bytes": 141326,
+    "sha256": "a76a3b50241d5f281a6afa2392d2fafc0de9046ac399f07a9bf0212b8036a1ef"
+  },
+  "maps": {
+    "visited": [
+      "arcade",
+      "beach",
+      "cafe",
+      "city",
+      "home",
+      "hotel",
+      "library",
+      "riverside",
+      "shrine",
+      "square"
+    ],
+    "screenshots": {
+      "beach": {
+        "path": "reports/phase-a1/browser/screenshots/beach.png",
+        "bytes": 138027,
+        "sha256": "310455a907b822207444d4574f66f3ffe21bb8466d4e909e0585da057a03a920"
+      },
+      "riverside": {
+        "path": "reports/phase-a1/browser/screenshots/riverside.png",
+        "bytes": 128902,
+        "sha256": "80aed7a85613c5be82ef8f4f775b22477e01f5e1f7db5880e2d76be3035733e5"
+      },
+      "shrine": {
+        "path": "reports/phase-a1/browser/screenshots/shrine.png",
+        "bytes": 129842,
+        "sha256": "10db8286a64b64ac00c36fccb643fef3525e97380927be0814e0d77b3324e958"
+      },
+      "square": {
+        "path": "reports/phase-a1/browser/screenshots/square.png",
+        "bytes": 137692,
+        "sha256": "7b1c4c6efb2f9b77e22e8697f92c0a007cbfd6f9076555ab4a5a928fb676df63"
+      },
+      "arcade": {
+        "path": "reports/phase-a1/browser/screenshots/arcade.png",
+        "bytes": 139220,
+        "sha256": "e33c994212c728a85e64fce2a2df13c2c75df0a96017964fcac80090001cb5f4"
+      },
+      "city": {
+        "path": "reports/phase-a1/browser/screenshots/city.png",
+        "bytes": 130379,
+        "sha256": "3126086703d7565be22b9da543eba6382511972baed8c0789722a0b7015f945d"
+      },
+      "cafe": {
+        "path": "reports/phase-a1/browser/screenshots/cafe.png",
+        "bytes": 143334,
+        "sha256": "a05ab6a5ae8f2399fb03cd09d4078fe42e62a433cbecfc96d2f9a8e9175bd05b"
+      },
+      "hotel": {
+        "path": "reports/phase-a1/browser/screenshots/hotel.png",
+        "bytes": 138349,
+        "sha256": "7dcc14c715ea91a817b3ae907e62367bcb76bfad7d00e0694c3a87cbf9c37319"
+      },
+      "library": {
+        "path": "reports/phase-a1/browser/screenshots/library.png",
+        "bytes": 142430,
+        "sha256": "cbf986b0b6eab5e533be3fb945bdd7932f671c2b2a7ebab8c82cf78c46d3c7b8"
+      },
+      "home": {
+        "path": "reports/phase-a1/browser/screenshots/home.png",
+        "bytes": 145907,
+        "sha256": "738ee91c87889c2be3435533aa5c4fd978abb2df49450bed963cdf7bcc069a80"
+      }
+    }
   },
   "endingScreenshot": {
     "path": "reports/phase-a1/browser/native-ending.png",
-    "bytes": 197692,
-    "sha256": "caedb42aad0f8a62a7f89200a8096bc2d953b86e9c10fcd42c72354762970763"
+    "bytes": 197772,
+    "sha256": "fbdf95383966dcb0b563936c556674868c0bd8fe6b8d78cf1d7efdc2db5d8744"
+  },
+  "isolatedContext": {
+    "storageIsolated": true,
+    "rooftop": true,
+    "piano": true,
+    "errors": [],
+    "fixtureImport": true,
+    "finalMap": "rooftop",
+    "runtime": {
+      "runtime": "native",
+      "disposed": false,
+      "revision": 3260,
+      "counters": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 3,
+        "lifecycleListeners": 5,
+        "viewListeners": 3,
+        "viewSubscriptions": 1,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    }
   },
   "screenshot": {
     "path": "reports/phase-a1/browser/native-exploration.png",
-    "bytes": 143932,
-    "sha256": "5d144bb16de934f3fb59176eaec9a29d567a3a4912996b0644f732017b6c0c30"
+    "bytes": 145477,
+    "sha256": "756dc85fef9a92abe00791d6d48bfa1dc5fbe81c89cd09aacc2826dcf27eccb2"
   },
   "revisions": {
     "title": 0,
-    "live": 2738
+    "live": 20242
   },
   "counters": {
     "live": {
@@ -371,33 +973,33 @@
       "timers": 0
     }
   },
-  "finalHud": "Day 1 · Evening · cloudy · Beach & Track · $29 · C0 I0 F0 · rev 2736",
+  "finalHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 20242",
   "requests": [
     {
-      "url": "http://127.0.0.1:63044/",
+      "url": "http://127.0.0.1:53678/",
       "type": "document"
     },
     {
-      "url": "http://127.0.0.1:63044/assets/main-D1lcDkYG.js",
+      "url": "http://127.0.0.1:53678/assets/main-BkP3co9d.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:63044/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "url": "http://127.0.0.1:53678/assets/modulepreload-polyfill-P2Xu9kJm.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:63044/assets/main-B4iVC5Ku.css",
+      "url": "http://127.0.0.1:53678/assets/main-B4iVC5Ku.css",
       "type": "stylesheet"
     },
     {
-      "url": "http://127.0.0.1:63044/assets/createNativeGame-DjOMmaSD.js",
+      "url": "http://127.0.0.1:53678/assets/createNativeGame-Cuj3Kf0h.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:63044/assets/createGame-DxaPsYwB.js",
+      "url": "http://127.0.0.1:53678/assets/createGame-DxaPsYwB.js",
       "type": "script"
     }
   ],
-  "finishedAt": "2026-12-09T10:58:45.698Z",
+  "finishedAt": "2026-12-09T13:12:22.644Z",
   "ok": true
 }

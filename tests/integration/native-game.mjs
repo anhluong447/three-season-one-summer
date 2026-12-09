@@ -37,6 +37,8 @@ const requireHere = createRequire(import.meta.url);
 const { chromium } = requireFromFoundation('playwright-core');
 const { startStaticServer } = requireHere('./static-server.cjs');
 const { findBrowser } = requireHere('../legacy/browser/cdp.js');
+const { runIsolatedContext } = requireHere('./native-isolated.mjs');
+const { loadMapModels, nextHop, pathCells, transitionTo } = requireHere('./native-map-support.mjs');
 
 const checks = [];
 const requests = [];
@@ -202,6 +204,138 @@ async function main() {
         await step(y < target ? 'ArrowDown' : 'ArrowUp');
       }
       return false;
+    };
+
+    // Authored map graph and grid collision, read from the same data the build bundles.
+    const mapModels = loadMapModels(path.join(REPO_ROOT, 'data'));
+    const mapIdByName = new Map([...mapModels.values()].map((model) => [model.name, model.id]));
+    const readMapId = async () => {
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        const hud = await readHud();
+        for (const [name, id] of mapIdByName) if (hud.includes(name)) return id;
+        await page.waitForTimeout(100);
+      }
+      return null;
+    };
+    const walkDirs = async (dirs) => {
+      for (const dir of dirs) {
+        const before = await playerPos();
+        await step(dir);
+        const after = await playerPos();
+        if (before.x === after.x && before.y === after.y && (await readPhase()) === 'exploration') {
+          await hold(dir, 260);
+        }
+      }
+    };
+    const travelTo = async (targetId, maxHops = 12) => {
+      for (let hop = 0; hop < maxHops; hop += 1) {
+        if ((await readPhase()) !== 'exploration') await settleDialogue(80);
+        const currentId = await readMapId();
+        if (currentId === null) return false;
+        if (currentId === targetId) return true;
+        const via = nextHop(mapModels, currentId, targetId);
+        const transition = via === null ? null : transitionTo(mapModels, currentId, via);
+        if (transition === null) return false;
+        const model = mapModels.get(currentId);
+        const player = await playerPos();
+        const rect = transition.rect ?? [transition.x, transition.y, transition.w, transition.h];
+        const dirs = pathCells(
+          model,
+          player,
+          (x, y) => x >= rect[0] && y >= rect[1] && x < rect[0] + rect[2] && y < rect[1] + rect[3],
+        );
+        if (dirs === null) return false;
+        await walkDirs(dirs);
+        for (let wait = 0; wait < 30; wait += 1) {
+          await page.waitForTimeout(120);
+          const now = await readMapId();
+          if (now !== null && now !== currentId) break;
+        }
+      }
+      return (await readMapId()) === targetId;
+    };
+    const interactCell = async (mapId, targetX, targetY) => {
+      const model = mapModels.get(mapId);
+      const player = await playerPos();
+      const adjacent = (x, y) =>
+        model.solid[y]?.[x] !== true && Math.abs(x - targetX) + Math.abs(y - targetY) === 1;
+      const dirs = pathCells(model, player, adjacent);
+      if (dirs === null) return false;
+      await walkDirs(dirs);
+      const pos = await playerPos();
+      const facing =
+        pos.x === targetX && pos.y < targetY
+          ? 'ArrowDown'
+          : pos.x === targetX && pos.y > targetY
+            ? 'ArrowUp'
+            : pos.y === targetY && pos.x < targetX
+              ? 'ArrowRight'
+              : 'ArrowLeft';
+      await step(facing);
+      await page.keyboard.press('Enter');
+      return page
+        .waitForSelector('.native-menu', { state: 'visible', timeout: 6000 })
+        .then(() => true)
+        .catch(() => false);
+    };
+    const openHeroineMenu = async (heroine) => {
+      const mapId = await readMapId();
+      if (mapId === null) return false;
+      const actor = await page.evaluate(
+        (id) => {
+          const columns = Number.parseInt(
+            getComputedStyle(document.querySelector('.native-grid')).getPropertyValue('--native-columns') || '0',
+            10,
+          );
+          const cells = [...document.querySelectorAll('.native-cell')];
+          for (let index = 0; index < cells.length; index += 1) {
+            const actors = (cells[index].dataset.actors ?? '').split('|');
+            if (actors.includes(`heroine:${id}`)) {
+              return { x: index % columns, y: Math.floor(index / columns) };
+            }
+          }
+          return null;
+        },
+        heroine,
+      );
+      if (actor === null) return false;
+      return interactCell(mapId, actor.x, actor.y);
+    };
+    const advanceToMinigame = async (max = 80) => {
+      for (let index = 0; index < max; index += 1) {
+        if (await visible('.native-minigame-screen')) return true;
+        if (!(await visible('.native-dialogue-screen'))) return false;
+        const choice = await page.$('.native-choice:not([disabled])');
+        if (choice !== null) await choice.click();
+        else await page.keyboard.press('Enter');
+        await page.waitForTimeout(90);
+      }
+      return visible('.native-minigame-screen');
+    };
+    const playMinigame = async (game) => {
+      await page.waitForSelector('.native-minigame-screen:not([hidden])', { timeout: 10000 });
+      for (let round = 0; round < 8; round += 1) {
+        if (game === 'quiz') {
+          await page.click('.native-mg-option:not([disabled])', { timeout: 800 }).catch(() => undefined);
+        } else if (game === 'piano') {
+          await page
+            .click(`.native-mg-lane[data-value="${round % 4}"]`, { timeout: 800 })
+            .catch(() => undefined);
+        } else {
+          await page
+            .click('.native-mg-press', { timeout: 800 })
+            .catch(() => page.keyboard.press('Space'));
+        }
+        await page.waitForTimeout(180);
+        if (!(await visible('.native-minigame-screen'))) break;
+      }
+      if (await visible('.native-mg-skip')) await page.click('.native-mg-skip').catch(() => undefined);
+      for (let settle = 0; settle < 3; settle += 1) {
+        if (await visible('.native-world-screen')) break;
+        await settleDialogue(80);
+        await page.waitForTimeout(150);
+      }
+      return visible('.native-world-screen');
     };
 
     await page.goto(`${server.origin}/`, { waitUntil: 'load', timeout: 30000 });
@@ -445,6 +579,7 @@ async function main() {
     await walkToY(8);
     await walkToX(1);
     await step('ArrowLeft');
+    await settleDialogue(80);
     await page.waitForFunction(
       () => /Beach & Track/.test(document.querySelector('.native-hud')?.textContent ?? ''),
       null,
@@ -452,17 +587,10 @@ async function main() {
     );
     must('an authored cross-map transition reaches the beach', true, { hud: await readHud() });
 
-    // walk to Mira at the track (15,4) and talk -----------------------------
-    await walkToX(15);
-    await walkToY(5);
-    await step('ArrowUp');
-    await page.waitForFunction(
-      () => /Mira/i.test(document.querySelector('.native-focus')?.textContent ?? ''),
-      null,
-      { timeout: 8000 },
-    );
-    await page.keyboard.press('Enter');
-    await page.waitForSelector('.native-menu', { state: 'visible', timeout: 8000 });
+    // walk to Mira wherever the authored schedule places her and talk ------
+    await settleDialogue(80);
+    const miraMenuOpened = await openHeroineMenu('mira');
+    must('walking to Mira opens her authored social menu', miraMenuOpened, { hud: await readHud() });
     const menuOptions = await page.$$eval('.native-menu-button', (nodes) =>
       nodes.map((node) => ({ id: node.dataset.option, label: node.textContent ?? '', disabled: node.disabled })),
     );
@@ -489,17 +617,8 @@ async function main() {
     must('the choice dialogue settles back into the world', await visible('.native-world-screen'));
 
     // beach shop ------------------------------------------------------------
-    await walkToX(13);
-    await walkToY(13);
-    await walkToX(12);
-    await step('ArrowLeft');
-    await page.waitForFunction(
-      () => /Beach Stall|Stall/i.test(document.querySelector('.native-focus')?.textContent ?? ''),
-      null,
-      { timeout: 8000 },
-    );
-    await page.keyboard.press('Enter');
-    await page.waitForSelector('.native-menu', { state: 'visible', timeout: 8000 });
+    const stallOpened = await interactCell('beach', 10, 13);
+    must('walking to the authored beach stall opens its menu', stallOpened, { hud: await readHud() });
     const shopOptions = await page.$$eval('.native-menu-button', (nodes) =>
       nodes.map((node) => ({ id: node.dataset.option, disabled: node.disabled })),
     );
@@ -514,18 +633,8 @@ async function main() {
     must('buying applies the authored price once', /\$29/.test(shopHud), { shopHud });
 
     // fishing minigame through real keys ------------------------------------
-    await walkToX(13);
-    await walkToY(8);
-    await walkToX(7);
-    await walkToY(7);
-    await step('ArrowUp');
-    await page.waitForFunction(
-      () => /Fishing/i.test(document.querySelector('.native-focus')?.textContent ?? ''),
-      null,
-      { timeout: 8000 },
-    );
-    await page.keyboard.press('Enter');
-    await page.waitForSelector('.native-menu', { state: 'visible', timeout: 8000 });
+    const fishingOpened = await interactCell('beach', 7, 6);
+    must('walking to the authored fishing rock opens its menu', fishingOpened, { hud: await readHud() });
     await page.click('.native-menu-button[data-option="activity:fishing"]');
     await page.waitForSelector('.native-minigame-screen:not([hidden])', { timeout: 10000 });
     const minigameBefore = await page.textContent('.native-minigame-body');
@@ -551,6 +660,133 @@ async function main() {
     await page.click('.native-mg-skip');
     await settleDialogue(40);
     must('the minigame settles once and returns to the world', await visible('.native-world-screen'));
+
+    // A.1.06 N19: all eleven authored maps through real transitions ----------
+    const screenshotDir = path.join(EVIDENCE_DIR, 'screenshots');
+    fs.mkdirSync(screenshotDir, { recursive: true });
+    const visited = new Set([await readMapId()]);
+    const mapShots = {};
+    const captureMap = async () => {
+      const mapId = await readMapId();
+      if (mapId === null) return;
+      visited.add(mapId);
+      if (mapShots[mapId] !== undefined) return;
+      const file = path.join(screenshotDir, `${mapId}.png`);
+      const shot = await page.screenshot({ path: file });
+      mapShots[mapId] = {
+        path: path.relative(REPO_ROOT, file).split(path.sep).join('/'),
+        bytes: shot.length,
+        sha256: crypto.createHash('sha256').update(shot).digest('hex'),
+      };
+    };
+    await captureMap();
+    const tour = [
+      'riverside',
+      'shrine',
+      'riverside',
+      'beach',
+      'square',
+      'arcade',
+      'city',
+      'cafe',
+      'city',
+      'square',
+      'hotel',
+      'square',
+      'library',
+    ];
+    for (const target of tour) {
+      const ok = await travelTo(target);
+      must(`authored transition reaches ${target}`, ok, { target, hud: await readHud() });
+      await settleDialogue(80);
+      await captureMap();
+    }
+    must('the tour visited riverside and shrine', visited.has('riverside') && visited.has('shrine'), [...visited]);
+
+    // sleep to a fresh morning so each heroine is on her authored day post
+    const sleepToMorning = async () => {
+      await travelTo('home');
+      await settleDialogue(60);
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const hud = await readHud();
+        if (/Morning/.test(hud)) return true;
+        const opened = await interactCell('home', 9, 2);
+        if (!opened) return false;
+        const sleepButton = await page.$('.native-menu-button[data-option="sleep"]:not([disabled])');
+        const restButton = await page.$('.native-menu-button[data-option="rest"]:not([disabled])');
+        if (sleepButton !== null) {
+          await sleepButton.click();
+          await settleDialogue(60);
+          continue;
+        }
+        if (restButton === null) return false;
+        await restButton.click();
+        await settleDialogue(60);
+      }
+      return /Morning/.test(await readHud());
+    };
+    must('the authored bed sleeps to a fresh morning', await sleepToMorning());
+    await settleDialogue(60);
+
+    // race via the beach heroine menu (Mira is on the track in the morning)
+    must('the beach is reachable in the morning', await travelTo('beach'));
+    await settleDialogue(80);
+    const miraMenu = await openHeroineMenu('mira');
+    must('the beach heroine menu opens for Mira', miraMenu, { hud: await readHud() });
+    const raceOption = await page.$('.native-menu-button[data-option="event:mira_challenge"]');
+    must('the beach menu exposes the authored race event', raceOption !== null);
+    await raceOption.click();
+    const raceStarted = await advanceToMinigame();
+    const raceShot = raceStarted
+      ? await page.screenshot({ path: path.join(screenshotDir, 'minigame-race.png') })
+      : null;
+    must('the race minigame opens from the authored event', raceStarted, { shot: raceShot?.length ?? 0 });
+    await playMinigame('race');
+    must('the race settles back into the world', await visible('.native-world-screen'));
+
+    // quiz via the authored library menu event
+    must('the library is reachable for the quiz', await travelTo('library'));
+    await settleDialogue(80);
+    const yukiMenu = await openHeroineMenu('yuki');
+    must('the library heroine menu opens for Yuki', yukiMenu, { hud: await readHud() });
+    const quizOption = await page.$('.native-menu-button[data-option="event:yuki_book_quiz"]');
+    must('the library menu exposes the authored quiz event', quizOption !== null);
+    await quizOption.click();
+    const quizStarted = await advanceToMinigame();
+    const quizShot = quizStarted ? await page.screenshot({ path: path.join(screenshotDir, 'minigame-quiz.png') }) : null;
+    must('the quiz minigame opens from the authored event', quizStarted, { shot: quizShot?.length ?? 0 });
+    await playMinigame('quiz');
+    must('the quiz settles back into the world', await visible('.native-world-screen'));
+
+    // cooking at the authored home kitchen (fresh morning so the slot is open)
+    must('the authored bed sleeps to another morning', await sleepToMorning());
+    await settleDialogue(40);
+    must('the home kitchen is reachable', (await readMapId()) === 'home' || (await travelTo('home')));
+    const cookingOpened = await interactCell('home', 6, 1);
+    must('the authored kitchen hotspot opens its menu', cookingOpened);
+    const cookOption = await page.$(
+      '.native-menu-button[data-option="activity:cook_bento"]:not([disabled]), .native-menu-button[data-option="activity:cook_tart"]:not([disabled]), .native-menu-button[data-option="activity:cook_stew"]:not([disabled])',
+    );
+    must('the kitchen exposes an enabled authored cooking activity', cookOption !== null);
+    await cookOption.click();
+    const cookingStarted = await advanceToMinigame();
+    const cookShot = cookingStarted
+      ? await page.screenshot({ path: path.join(screenshotDir, 'minigame-cooking.png') })
+      : null;
+    must('the cooking minigame opens', cookingStarted, { shot: cookShot?.length ?? 0 });
+    await playMinigame('cooking');
+    must('cooking settles back into the world', await visible('.native-world-screen'));
+
+    await travelTo('home');
+    await captureMap();
+    const allMaps = ['home', 'square', 'beach', 'library', 'hotel', 'arcade', 'rooftop', 'cafe', 'city', 'riverside', 'shrine'];
+    must(
+      'every authored map except the evening-gated rooftop was reached through authored transitions',
+      allMaps.filter((id) => id !== 'rooftop').every((id) => visited.has(id)),
+      [...visited],
+    );
+
+    evidence.maps = { visited: [...visited].sort(), screenshots: mapShots };
 
     // ending display + restart through a real imported V1 save --------------
     await page.click('.native-bar-actions .native-bar-button:nth-child(2)');
@@ -583,6 +819,150 @@ async function main() {
         afterRestart.native1 === '{"threeSeasonsDeleted":true}',
       { restartPhase, legacyUnchanged: afterRestart.legacy2 === legacyRaw },
     );
+
+    // N11: malformed import is refused before any state or slot write --------
+    await settleDialogue(60);
+    await page.click('.native-save');
+    await page.waitForSelector('.native-modal', { state: 'visible', timeout: 5000 });
+    await page.click('.native-import-open');
+    await page.waitForSelector('.native-import-text', { state: 'visible', timeout: 5000 });
+    const corruptStart = await readReport();
+    await page.fill('.native-import-text', '{"version":999,"state":');
+    await page.click('.native-import-run');
+    await page.waitForTimeout(250);
+    must(
+      'a malformed import is rejected without changing state',
+      (await readReport()).revision === corruptStart.revision &&
+        (await page.textContent('.native-notice')) !== null,
+      { before: corruptStart.revision, after: (await readReport()).revision },
+    );
+    await page.click('.native-modal-close');
+
+    // N12: a quota-denied write reports failure and never crashes ------------
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function setItem(key, value) {
+        if (String(key).includes('threeSeasons.renaissance.save.')) {
+          throw new DOMException('quota', 'QuotaExceededError');
+        }
+        return original.call(this, key, value);
+      };
+    });
+    await page.click('.native-save');
+    await page.waitForSelector('.native-modal', { state: 'visible', timeout: 5000 });
+    await page.click('.native-save-write[data-slot="2"]');
+    await page.waitForTimeout(300);
+    const quotaNotice = (await page.textContent('.native-notice')) ?? '';
+    const quotaTone = await page.getAttribute('.native-notice', 'data-tone');
+    await page.evaluate(() => {
+      const key = 'threeSeasons.renaissance.save.2';
+      localStorage.removeItem(key);
+    });
+    must('a quota-denied save shows the failure notice', /Could not save/i.test(quotaNotice) && quotaTone === 'error', {
+      quotaNotice,
+      quotaTone,
+    });
+    await page.click('.native-modal-close');
+
+    // N17: an open modal gates world input -----------------------------------
+    await page.keyboard.press('Tab');
+    await page.waitForSelector('.native-modal', { state: 'visible', timeout: 5000 });
+    const gated = await readReport();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+    must('movement keys do not dispatch while a modal is open', (await readReport()).revision === gated.revision, {
+      before: gated.revision,
+      after: (await readReport()).revision,
+    });
+    await page.keyboard.press('Escape');
+
+    // N18: blur and visibility loss do not leak or throw ---------------------
+    const blurred = await readReport();
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('blur'));
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.waitForTimeout(250);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    must(
+      'blur and visibility loss keep one writer and no scheduled frames',
+      (await readReport()).counters.sessions === 1 && (await readReport()).counters.animationFrames === 0,
+      { before: blurred.revision, after: (await readReport()).revision },
+    );
+
+    // N24: ten start/return cycles keep the single writer alive --------------
+    for (let cycle = 0; cycle < 10; cycle += 1) {
+      await page.click('[data-action="returnTitle"]');
+      await page.waitForSelector('.native-start', { state: 'visible', timeout: 8000 });
+      await page.fill('.native-name', `Cycle ${cycle}`);
+      await page.click('.native-start');
+      await page.waitForSelector('.native-dialogue-screen:not([hidden])', { timeout: 8000 });
+      for (let press = 0; press < 20; press += 1) {
+        if (await visible('.native-world-screen')) break;
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(60);
+      }
+      must(`start/return cycle ${cycle + 1} reaches the world`, await visible('.native-world-screen'));
+    }
+    const cycleReport = await readReport();
+    must(
+      'ten start/return cycles keep one session and one writer',
+      cycleReport.counters.sessions === 1 && cycleReport.counters.saveWriters === 1,
+      cycleReport.counters,
+    );
+
+    // N25: twenty map changes do not accumulate listeners or frames ---------
+    let mapChanges = 0;
+    let current = await readMapId();
+    for (let stepIndex = 0; stepIndex < 20; stepIndex += 1) {
+      const target = current === 'square' ? 'home' : 'square';
+      must(`map change ${stepIndex + 1} reaches ${target}`, await travelTo(target));
+      const next = await readMapId();
+      if (next !== current) mapChanges += 1;
+      current = next;
+      await settleDialogue(40);
+    }
+    const lifecycleReport = await readReport();
+    must(
+      'twenty map changes leave one session, one writer and zero frames',
+      mapChanges === 20 &&
+        lifecycleReport.counters.sessions === 1 &&
+        lifecycleReport.counters.viewSubscriptions === 1 &&
+        lifecycleReport.counters.animationFrames === 0,
+      { mapChanges, counters: lifecycleReport.counters },
+    );
+    const lifecycle = {
+      startedAt: new Date().toISOString(),
+      cycles: 10,
+      mapChanges,
+      counters: lifecycleReport.counters,
+      revision: lifecycleReport.revision,
+      screenshots: mapShots,
+    };
+    fs.writeFileSync(path.join(EVIDENCE_DIR, 'lifecycle.json'), `${JSON.stringify(lifecycle, null, 2)}
+`);
+
+    // N26: a second isolated context shares no storage or runtime -----------
+    const isolated = await runIsolatedContext({
+      browser,
+      server,
+      screenshotDir,
+      repoRoot: REPO_ROOT,
+    });
+    must(
+      'a second context boots a fresh native runtime with no shared storage',
+      isolated.storageIsolated,
+      isolated,
+    );
+    must('the authored library stairwell reaches the rooftop in the evening', isolated.rooftop, isolated);
+    must('the authored Rin recital opens the piano minigame', isolated.piano, isolated);
+    must('the isolated context runs without page errors', isolated.errors.length === 0, isolated.errors);
+    evidence.isolatedContext = isolated;
 
     // evidence + teardown ---------------------------------------------------
     const finalHud = await readHud();

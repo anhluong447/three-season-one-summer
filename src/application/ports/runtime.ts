@@ -148,6 +148,8 @@ export interface WorldProjection {
   readonly actors: readonly WorldActorProjection[];
   /** Collectibles currently pickable on the current map. */
   readonly collectibles: readonly WorldCollectibleProjection[];
+  /** Authored `enter` event waiting for the world to become idle. */
+  readonly pendingEvent: { readonly id: string; readonly heroine: string | null } | null;
 }
 
 export interface MinigameProjection {

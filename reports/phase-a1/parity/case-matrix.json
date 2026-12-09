@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.05",
+  "generatedAt": "2026-12-09T13:09:05.004Z",
+  "cases": [
+    {
+      "id": "C001",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C001"
+    },
+    {
+      "id": "C002",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C002"
+    },
+    {
+      "id": "C003",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C003"
+    },
+    {
+      "id": "C004",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C004"
+    },
+    {
+      "id": "C005",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C005"
+    },
+    {
+      "id": "C006",
+      "status": "PASS",
+      "evidence": "conditions.test.ts; C006 matrix entry"
+    },
+    {
+      "id": "C007",
+      "status": "PASS",
+      "evidence": "effects.test.ts; C007 matrix entry"
+    },
+    {
+      "id": "C008",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C008"
+    },
+    {
+      "id": "C009",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C009"
+    },
+    {
+      "id": "C010",
+      "status": "PASS",
+      "evidence": "economy.test.ts; C010 matrix entry"
+    },
+    {
+      "id": "C011",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C011"
+    },
+    {
+      "id": "C012",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C012"
+    },
+    {
+      "id": "C013",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C013"
+    },
+    {
+      "id": "C014",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C014"
+    },
+    {
+      "id": "C015",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C015/C016"
+    },
+    {
+      "id": "C016",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C015/C016"
+    },
+    {
+      "id": "C017",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C017"
+    },
+    {
+      "id": "C018",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C018"
+    },
+    {
+      "id": "C019",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C019"
+    },
+    {
+      "id": "C020",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C020"
+    },
+    {
+      "id": "C021",
+      "status": "PASS",
+      "evidence": "world.test.ts all authored transitions and collisions"
+    },
+    {
+      "id": "C022",
+      "status": "PASS",
+      "evidence": "world.test.ts focus priority, hotspots, blocked gates"
+    },
+    {
+      "id": "C023",
+      "status": "PASS",
+      "evidence": "collect.test.ts all 23 pickups and rewards"
+    },
+    {
+      "id": "C024",
+      "status": "PASS_WITH_PORT",
+      "evidence": "collect.test.ts metadata + injected capture; canvas capture remains presentation legacy"
+    },
+    {
+      "id": "C025",
+      "status": "PASS",
+      "evidence": "minigames.test.ts race differential"
+    },
+    {
+      "id": "C026",
+      "status": "PASS",
+      "evidence": "minigames.test.ts quiz differential"
+    },
+    {
+      "id": "C027",
+      "status": "PASS",
+      "evidence": "minigames.test.ts piano differential"
+    },
+    {
+      "id": "C028",
+      "status": "PASS",
+      "evidence": "minigames.test.ts fishing differential"
+    },
+    {
+      "id": "C029",
+      "status": "PASS",
+      "evidence": "minigames.test.ts cooking differential"
+    },
+    {
+      "id": "C030",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C030"
+    },
+    {
+      "id": "C031",
+      "status": "PASS",
+      "evidence": "save.test.ts V1 fixtures, slots, list/remove"
+    },
+    {
+      "id": "C032",
+      "status": "PASS",
+      "evidence": "save.test.ts partial/missing fields and forecast rebuild"
+    },
+    {
+      "id": "C033",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C033"
+    },
+    {
+      "id": "C034",
+      "status": "PASS",
+      "evidence": "bridge.test.ts title/HUD/dialogue/menus; native browser E2E title->world path"
+    },
+    {
+      "id": "C035",
+      "status": "PASS",
+      "evidence": "bridge.test.ts modal blocking + lifecycle; native browser E2E keyboard/touch mapping"
+    },
+    {
+      "id": "C036",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C036"
+    },
+    {
+      "id": "C037",
+      "status": "PASS",
+      "evidence": "parity.cases.test.ts C037; parity scenarios 10 seeds x 30 days"
+    }
+  ],
+  "maps": [
+    {
+      "id": "arcade",
+      "name": "Arcade & Shops",
+      "width": 25,
+      "height": 18,
+      "transitions": 3,
+      "hotspots": 5,
+      "ambient": 4,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "beach",
+      "name": "Beach & Track",
+      "width": 25,
+      "height": 18,
+      "transitions": 2,
+      "hotspots": 5,
+      "ambient": 2,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "cafe",
+      "name": "Seaside Café",
+      "width": 18,
+      "height": 14,
+      "transitions": 1,
+      "hotspots": 4,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "city",
+      "name": "Downtown Promenade",
+      "width": 26,
+      "height": 20,
+      "transitions": 4,
+      "hotspots": 4,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "home",
+      "name": "Your Room",
+      "width": 12,
+      "height": 9,
+      "transitions": 1,
+      "hotspots": 3,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel Garden & Piano Room",
+      "width": 25,
+      "height": 18,
+      "transitions": 1,
+      "hotspots": 2,
+      "ambient": 2,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "library",
+      "name": "Library & Tea House",
+      "width": 25,
+      "height": 18,
+      "transitions": 2,
+      "hotspots": 4,
+      "ambient": 3,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "riverside",
+      "name": "Willow Riverbank",
+      "width": 26,
+      "height": 20,
+      "transitions": 3,
+      "hotspots": 6,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "rooftop",
+      "name": "Library Rooftop",
+      "width": 16,
+      "height": 10,
+      "transitions": 1,
+      "hotspots": 1,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "shrine",
+      "name": "Hilltop Shrine",
+      "width": 24,
+      "height": 22,
+      "transitions": 1,
+      "hotspots": 4,
+      "ambient": 0,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    },
+    {
+      "id": "square",
+      "name": "Town Square",
+      "width": 25,
+      "height": 18,
+      "transitions": 7,
+      "hotspots": 4,
+      "ambient": 3,
+      "status": "PASS",
+      "evidence": "tests/data/content/mapCatalog.test.ts (authored rows/solids/spawns/transitions) + native browser E2E"
+    }
+  ],
+  "minigames": [
+    {
+      "id": "cooking",
+      "status": "PASS",
+      "evidence": "tests/application/r02/minigames.test.ts differential + native browser E2E keyboard run"
+    },
+    {
+      "id": "fishing",
+      "status": "PASS",
+      "evidence": "tests/application/r02/minigames.test.ts differential + native browser E2E keyboard run"
+    },
+    {
+      "id": "piano",
+      "status": "PASS",
+      "evidence": "tests/application/r02/minigames.test.ts differential + native browser E2E keyboard run"
+    },
+    {
+      "id": "quiz",
+      "status": "PASS",
+      "evidence": "tests/application/r02/minigames.test.ts differential + native browser E2E keyboard run"
+    },
+    {
+      "id": "race",
+      "status": "PASS",
+      "evidence": "tests/application/r02/minigames.test.ts differential + native browser E2E keyboard run"
+    }
+  ],
+  "opcodes": {
+    "effectCommands": [
+      "aff",
+      "flag",
+      "fx",
+      "give",
+      "inc",
+      "journal",
+      "know",
+      "memory",
+      "money",
+      "promise",
+      "rel",
+      "relstate",
+      "repair",
+      "rival",
+      "rumor",
+      "scar",
+      "stat",
+      "tag",
+      "take",
+      "time",
+      "unflag"
+    ],
+    "effectUses": {
+      "aff": 264,
+      "flag": 59,
+      "fx": 2,
+      "give": 23,
+      "inc": 3,
+      "journal": 3,
+      "know": 18,
+      "memory": 7,
+      "money": 27,
+      "promise": 11,
+      "rel": 86,
+      "relstate": 4,
+      "repair": 3,
+      "rival": 22,
+      "rumor": 3,
+      "scar": 3,
+      "stat": 65,
+      "tag": 310,
+      "take": 2,
+      "time": 6,
+      "unflag": 9
+    },
+    "conditionGrammar": {
+      "comparisons": [
+        ">=",
+        "<=",
+        "==",
+        "!=",
+        ">",
+        "<"
+      ],
+      "membership": [
+        "in",
+        "!in"
+      ],
+      "logical": [
+        "array = AND",
+        "any",
+        "all",
+        "not",
+        "! leaf"
+      ]
+    },
+    "evidence": "tests/application/r02/effects.test.ts; tests/application/r02/conditions.test.ts; content:validate"
+  },
+  "browser": {
+    "native": "reports/phase-a1/browser/native-e2e.json",
+    "legacy": "reports/phase-a1/browser/legacy-e2e.json",
+    "lifecycle": "reports/phase-a1/browser/lifecycle.json"
+  }
+}

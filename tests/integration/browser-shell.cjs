@@ -547,6 +547,27 @@ async function run() {
     };
     ensureDir(EVIDENCE_DIR);
     fs.writeFileSync(path.join(EVIDENCE_DIR, 'browser-shell.json'), JSON.stringify(evidence, null, 2) + '\n', 'utf8');
+    const phaseA1Dir = path.join(REPO_ROOT, 'reports', 'phase-a1', 'browser');
+    ensureDir(phaseA1Dir);
+    fs.writeFileSync(
+      path.join(phaseA1Dir, 'legacy-e2e.json'),
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          milestone: 'A1.06',
+          generatedAt: evidence.generatedAt,
+          route: '/?mode=legacy',
+          status: evidence.status,
+          checks: CHECKS,
+          pageErrors: PAGE_ERRORS,
+          requestsServed: server.requests,
+          source: 'reports/phase-a/r01/bridge/browser-shell.json',
+        },
+        null,
+        2,
+      ) + '\n',
+      'utf8',
+    );
     fs.writeFileSync(
       path.join(EVIDENCE_DIR, 'browser-shell.md'),
       [

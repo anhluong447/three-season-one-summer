@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A1.06",
+  "generatedAt": "2026-12-09T13:08:31.365Z",
+  "route": "/?mode=legacy",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "artifact bytes match generated manifest",
+      "status": "PASS",
+      "detail": {
+        "sha256": "ad8f407189b0f10c40598b4fa57b2db85fef8f02dd7042064e4b6846c1fb5baa",
+        "expected": "ad8f407189b0f10c40598b4fa57b2db85fef8f02dd7042064e4b6846c1fb5baa",
+        "bytes": 5409539
+      }
+    },
+    {
+      "name": "approved working data aggregate",
+      "status": "PASS",
+      "detail": {
+        "aggregate": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e"
+      }
+    },
+    {
+      "name": "legacy artifact boots inside the same-origin frame",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "shell chrome renders and iframe is same-origin",
+      "status": "PASS",
+      "detail": {
+        "hasBar": true,
+        "title": "Three Seasons: One Summer",
+        "overlayHidden": true,
+        "frame": {
+          "src": "http://127.0.0.1:64981/legacy/artifact.html",
+          "origin": "http://127.0.0.1:64981",
+          "topOrigin": "http://127.0.0.1:64981",
+          "focused": true
+        }
+      }
+    },
+    {
+      "name": "shell focuses the game frame after ready",
+      "status": "PASS",
+      "detail": {
+        "src": "http://127.0.0.1:64981/legacy/artifact.html",
+        "origin": "http://127.0.0.1:64981",
+        "topOrigin": "http://127.0.0.1:64981",
+        "focused": true
+      }
+    },
+    {
+      "name": "embedded data is the approved working source",
+      "status": "PASS",
+      "detail": {
+        "tanaka": [
+          "green_tea",
+          "paperback"
+        ],
+        "booth": [
+          "fruit_tart"
+        ],
+        "endings": "[{\"id\":\"ending_damaged_bond_mira\",\"title\":\"The Uneven Pace\",\"cond\":{\"all\":[\"flag.romance_mira\",{\"any\":[\"rel.mira.has_scar.broken_promise\",\"rel.mira.resentment >= 25\",\"rel.mira.trust < 40\"]}]},\"priority\":105,\"bg\":\"beach_sunset\",\"epilogue\":[\"The train pulled out under a gray, drifting drizzle. Mira stood on the platform holding your spare sweater, her expression quiet and guarded. She stayed until the train rounded the cape, but there were no triumphant shouts, no race to the pier's end.\",\"You are together, but the silence between you still remembers the appointments missed and the phone calls left unanswered. When her knee aches before the rain, she still rubs the joint in private before telling you.\",\"Love did not erase the scars of this summer; it only gave you both a reason to keep trying. Every letter from Shiomi Cove is careful, honest, and measured. It is not the breathless fairy tale of July, but it is real, and it is yours to rebuild.\"],\"_k\":\"ending.ending_damaged_bond_mira\"},{\"id\":\"ending_mira\",\"title\":\"The Long Way Round the Pier\",\"cond\":[\"flag.romance_mira\"],\"priority\":100,\"bg\":\"beach_sunset\",\"epilogue\":[\"The ferry left on a bright, windless morning. Mira ran alongside it down the length of the pier, shouting your name and a list of dinner requests, until she ran out of pier. She stopped at the end, both arms in the air, and did not look left behind at all.\",\"Her knee never got better, exactly, but she stopped hiding it. She told her coach in September. She trained the younger runners from the side of the track with a stopwatch and a bag of skewers, and by winter they were the loudest team in the prefecture.\",\"She was afraid of being the one who stayed. Turns out staying is a kind of racing too. Every holiday you took the train back to Shiomi Cove, and every time she was waiting on the platform with her wristband on, pretending she had not been there for an hour.\",\"You never beat her on the long loop. Not once. It turned out she let you tie the first time, on the morning of her last race, and she has never admitted it. You have never asked.\",\"On quiet evenings the two of you sit at Auntie Lan's stall, trading skewers, planning the next trip, and not slowing down for anything. The track is still there. So is she. Right on the finish line, grinning, saying: 'Partner, you are late.'\"],\"_k\":\"ending.ending_mira\"},{\"id\":\"ending_rin\",\"title\":\"Two Cups, No Spare\",\"cond\":[\"flag.romance_rin\"],\"priority\":100,\"bg\":\"hotel_garden\",\"epilogue\":[\"The ferry left on a pale, windless morning. Rin did not come to the pier in a car with a driver. She walked, in sneakers, with a plush grey cat under one arm, and she shouted your name across the water in a voice no one at the Grand Hotel had ever heard.\",\"She never went to the finishing academy. Her mother raised one eyebrow for a full week, signed a new set of papers that said 'on her own terms', and quietly moved a second chair into the garden gazebo. Nobody has ever said who it was for.\",\"The piano room is no longer reserved for recitals. On slow afternoons the lullaby drifts through the open windows, now with the final warm bar, and guests have been known to stop in the lobby and forget their luggage. Baron sleeps on the lid and judges every wrong note.\",\"On Wednesdays and Saturdays, a girl in a grey hoodie and sunglasses haunts the arcade claw machine. She has won exactly one plush cat. She has lost two hundred tokens in pursuit of the second. She calls it an investment, and has never once stopped smiling.\",\"Every holiday you take the train back to Shiomi Cove. The gazebo is set for two, with real cups, never a spare. Rin pours with surgical care, pretends she did not wait at the gate, and says, with all the dignity she has left: 'You are late, {player}. Sit. It is still hot.'\"],\"_k\":\"ending.ending_rin\"},{\"id\":\"ending_yuki\",\"title\":\"The Lighthouse Keeper's Reader\",\"cond\":[\"flag.romance_yuki\"],\"priority\":100,\"bg\":\"rooftop_night\",\"epilogue\":[\"The summer ended the way Yuki said all good books do: slightly too soon, and with the last page held back a moment longer than necessary. The ferry horn was loud, and for once she did not mind. She held your hand through the whole announcement.\",\"She mailed you the finished manuscript in October, in a box far too big for it, with a pressed sea-aster taped inside the lid. The dedication page was one line, in that impossibly neat handwriting: 'For the first reader, who waited.' You read it three times before you reached chapter one.\",\"A small press in the city wrote back in winter. Yuki called you at midnight, whispering, as if the good news might wake the publisher. 'They said yes,' she said. 'Please say something quiet so I know this is real.' You said her name. It was enough.\",\"The library still smells of paper, dust and the sea, in that order. On holidays you take the train back, and the bell over the door gives its one thin note. A cup of sencha is already steeping at the back table, and the chair beside hers is, for the record, not hers anymore.\",\"Some nights you climb the stairs to the rooftop together and say nothing at all, which turns out to be the best thing either of you has ever written. Somewhere out on the dark water, a lighthouse keeps turning. You like to think she wrote it just for you.\"],\"_k\":\"ending.ending_yuki\"},{\"id\":\"ending_nobody\",\"title\":\"The Backdrop\",\"cond\":[\"flag.lost_mira\",\"flag.lost_yuki\",\"flag.lost_rin\"],\"priority\":80,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_nobody\"},{\"id\":\"ending_self_inflicted_loss\",\"title\":\"The Empty Promises\",\"cond\":[\"!flag.committed\",\"flag.lost_mira\",\"rel.mira.resentment >= 40\"],\"priority\":70,\"bg\":\"street_evening\",\"epilogue\":[\"The station clock ticked steadily toward noon. Nobody came to see you off. The platform was completely empty save for the autumn leaves blowing across the concrete.\",\"You cannot blame Kaito, and you cannot blame the town. You remember every promise made in the heat of the afternoon and casually forgotten by evening. You remember the times someone waited by the pier while you were somewhere else.\",\"The train rattled over the coastal tracks. In your pocket was a return ticket you would never use. The hardest lesson of Shiomi Cove was that affection is not a bank account to be spent, and people do not wait forever.\"],\"_k\":\"ending.ending_self_inflicted_loss\"},{\"id\":\"ending_empty_mira_yuki\",\"title\":\"A Summer of Empty Chairs\",\"cond\":[\"flag.lost_mira\",\"flag.lost_yuki\",\"!flag.committed\"],\"priority\":70,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_empty_mira_yuki\"},{\"id\":\"ending_empty_yuki_rin\",\"title\":\"A Summer of Empty Chairs\",\"cond\":[\"flag.lost_yuki\",\"flag.lost_rin\",\"!flag.committed\"],\"priority\":70,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_empty_yuki_rin\"},{\"id\":\"ending_empty_mira_rin\",\"title\":\"A Summer of Empty Chairs\",\"cond\":[\"flag.lost_mira\",\"flag.lost_rin\",\"!flag.committed\"],\"priority\":70,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_empty_mira_rin\"},{\"id\":\"ending_bittersweet_closure\",\"title\":\"The Waves Still Come In\",\"cond\":{\"all\":[\"!flag.committed\",{\"any\":[\"rel.mira.status in closure,tentative\",\"rel.yuki.status in closure,tentative\",\"rel.rin.status in closure,tentative\"]}]},\"priority\":65,\"bg\":\"street_evening\",\"epilogue\":[\"The morning of the thirtieth day was clear and sharp. On the station platform, you met her eyes one last time. There was no theatrical scene, no bitter recriminations, and no hollow rivalry.\",\"You both acknowledged the distance that grew between you with the quiet dignity of adults who tried and understood their limits. She wished you well on your journey back to the city, and for the first time in weeks, her smile was completely genuine.\",\"Some departures are wounds, but this one was a release. You boarded the train with a heart lighter than you expected, carrying the warmth of what was good, and leaving the town without regrets.\"],\"_k\":\"ending.ending_bittersweet_closure\"},{\"id\":\"ending_lost_mira\",\"title\":\"Someone Who Showed Up\",\"cond\":[\"flag.lost_mira\",\"!flag.committed\"],\"priority\":60,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Mira does not even glance your way. She is too busy fixing his collar and laughing at something he whispered.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_lost_mira\"},{\"id\":\"ending_lost_yuki\",\"title\":\"Someone Who Showed Up\",\"cond\":[\"flag.lost_yuki\",\"!flag.committed\"],\"priority\":60,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Yuki holds the manuscript with his name on the first page against her chest and never once lifts her eyes to the crowd.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_lost_yuki\"},{\"id\":\"ending_lost_rin\",\"title\":\"Someone Who Showed Up\",\"cond\":[\"flag.lost_rin\",\"!flag.committed\"],\"priority\":60,\"bg\":\"street_evening\",\"epilogue\":[\"Day 30. You drag a single suitcase onto the Shiomi Cove platform, alone, with the sea wind at your back and nobody to say goodbye.\",\"Then you see them. Kaito stands in the middle of the platform with Mira on one arm, Yuki at his side and Rin leaning on his shoulder, all three clinging to him as if he is the last warm thing in the world. They came to see him off, not you.\",\"Rin's driver waits with an umbrella for him, not for you. She tells Tanabe to carry his bags.\",\"Kaito spots you and walks over, still smiling, and shakes your hand in front of everyone. \\\"Thanks, man. Honestly. For being the backdrop all month. I could not have asked for a better one.\\\"\",\"Their laughter rolls across the platform and drowns out the train whistle as the doors close behind you. You press your forehead to the cold glass and remember every word. The town gets smaller, and it never once looks back.\"],\"_k\":\"ending.ending_lost_rin\"},{\"id\":\"ending_friendship\",\"title\":\"Three Seasons of Friends\",\"cond\":[\"friendsCount >= 2\",\"!flag.committed\"],\"priority\":50,\"bg\":\"beach_sunset\",\"epilogue\":[\"You never said the big words to anyone. Looking back, that was not cowardice. It was a kind of honesty: the summer was too full of people to pour it all into one.\",\"Mira sends you race results with captions in all capitals. Yuki sends you a single page every Sunday, no explanation, and you have learned to read the silence between the lines. Rin sends you photos of cats she has met in hotels on three continents, each one captioned 'Unimpressed.'\",\"{player}, you left Shiomi Cove with a suitcase, a pocket full of sand, and three people who would answer the phone at any hour. Some summers end in a kiss. Yours ended in a group chat that never went quiet.\",\"Next year, the three of them say, you are coming back. You have already checked the train times.\"],\"_k\":\"ending.ending_friendship\"},{\"id\":\"ending_lonely\",\"title\":\"The Quiet Platform\",\"cond\":[],\"priority\":0,\"bg\":\"street_evening\",\"epilogue\":[\"The thirtieth day ended the way a tide does: without fuss, and without asking whether you were ready.\",\"You spent the summer walking past people instead of toward them. The town was kind about it. Nobody blamed you. That was almost the worst part.\",\"On the platform, with your suitcase between your feet, you looked back once at the roofs of Shiomi Cove and understood that a month is long enough to change a life, if you let it.\",\"The train came. You boarded. Somewhere behind you a girl was laughing at the beach, a page was being turned, and a piano stopped, then started again. Next time, you promise yourself, you will knock on the door.\"],\"_k\":\"ending.ending_lonely\"}]",
+        "records": 36
+      }
+    },
+    {
+      "name": "shell status mirrors title screen",
+      "status": "PASS",
+      "detail": {
+        "text": "Title screen · Day 1 · Buổi sáng · Phòng Của Bạn",
+        "phase": "ready",
+        "tone": "ready"
+      }
+    },
+    {
+      "name": "new game is playable through the embedded artifact",
+      "status": "PASS",
+      "detail": {
+        "playerName": "Alex",
+        "day": 1,
+        "slot": 0,
+        "place": "home",
+        "playSlots": 0,
+        "mode": "game",
+        "introPresses": 8
+      }
+    },
+    {
+      "name": "shell status mirrors exploration state",
+      "status": "PASS",
+      "detail": {
+        "text": "Exploring · Day 1 · Buổi sáng · Phòng Của Bạn",
+        "phase": "ready",
+        "tone": "ready"
+      }
+    },
+    {
+      "name": "gameplay keys do not leak while shell chrome is focused",
+      "status": "PASS",
+      "detail": {
+        "focused": "shell-button",
+        "phoneOpened": false
+      }
+    },
+    {
+      "name": "gameplay keys reach the focused iframe",
+      "status": "PASS",
+      "detail": {
+        "iframeFocused": true
+      }
+    },
+    {
+      "name": "fullscreen does not change gameplay state",
+      "status": "PASS",
+      "detail": {
+        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1269610200}",
+        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1269610200}"
+      }
+    },
+    {
+      "name": "shell chrome actions write no storage",
+      "status": "PASS",
+      "detail": {
+        "writesBaseline": {
+          "setItem": 5,
+          "keys": [
+            "__ts_probe",
+            "ts_first_person_2026_v1",
+            "threeSeasons.settings",
+            "ts_fp_repair_v2",
+            "threeSeasons.settings"
+          ]
+        },
+        "writesAfterShellActions": {
+          "setItem": 5,
+          "keys": [
+            "__ts_probe",
+            "ts_first_person_2026_v1",
+            "threeSeasons.settings",
+            "ts_fp_repair_v2",
+            "threeSeasons.settings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "legacy Save API is the only gameplay storage writer",
+      "status": "PASS",
+      "detail": {
+        "writesBaseline": {
+          "setItem": 5,
+          "keys": [
+            "__ts_probe",
+            "ts_first_person_2026_v1",
+            "threeSeasons.settings",
+            "ts_fp_repair_v2",
+            "threeSeasons.settings"
+          ]
+        },
+        "writesAfterSave": {
+          "setItem": 6,
+          "keys": [
+            "__ts_probe",
+            "ts_first_person_2026_v1",
+            "threeSeasons.settings",
+            "ts_fp_repair_v2",
+            "threeSeasons.settings",
+            "threeSeasons.save.1"
+          ]
+        },
+        "saveKey": "threeSeasons.save.1"
+      }
+    },
+    {
+      "name": "reload boots a fresh same-origin runtime and refocuses it",
+      "status": "PASS",
+      "detail": {
+        "focused": true,
+        "origin": "http://127.0.0.1:64981",
+        "topOrigin": "http://127.0.0.1:64981",
+        "titleRows": [
+          "Trò chơi mới",
+          "Tiếp tục",
+          "Tải game",
+          "Cài đặt",
+          "Thoát"
+        ],
+        "storage": {
+          "setItem": 1,
+          "keys": [
+            "__ts_probe"
+          ]
+        },
+        "day": 1,
+        "mode": "title"
+      }
+    },
+    {
+      "name": "reload fetched the artifact again and did not duplicate saves",
+      "status": "PASS",
+      "detail": {
+        "artifactRequestsBefore": 1,
+        "artifactRequestsAfter": 2,
+        "storage": {
+          "setItem": 1,
+          "keys": [
+            "__ts_probe"
+          ]
+        }
+      }
+    },
+    {
+      "name": "shell status mirrors reloaded title",
+      "status": "PASS",
+      "detail": {
+        "text": "Title screen · Day 1 · Buổi sáng · Phòng Của Bạn",
+        "phase": "ready",
+        "tone": "ready"
+      }
+    },
+    {
+      "name": "continued playthrough survives the shell reload",
+      "status": "PASS",
+      "detail": {
+        "day": 1,
+        "place": "home",
+        "name": "Alex"
+      }
+    },
+    {
+      "name": "no external runtime requests",
+      "status": "PASS",
+      "detail": {
+        "externalRequests": [],
+        "sameOriginRequests": 10
+      }
+    },
+    {
+      "name": "no page errors or console errors",
+      "status": "PASS",
+      "detail": {
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "requestsServed": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bytes": 861
+    },
+    {
+      "method": "GET",
+      "path": "/assets/main-BkP3co9d.js",
+      "status": 200,
+      "bytes": 4442
+    },
+    {
+      "method": "GET",
+      "path": "/assets/main-B4iVC5Ku.css",
+      "status": 200,
+      "bytes": 15496
+    },
+    {
+      "method": "GET",
+      "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "status": 200,
+      "bytes": 670
+    },
+    {
+      "method": "GET",
+      "path": "/assets/createShell-BI7bbSPg.js",
+      "status": 200,
+      "bytes": 15532
+    },
+    {
+      "method": "GET",
+      "path": "/assets/createGame-DxaPsYwB.js",
+      "status": 200,
+      "bytes": 12608
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 70
+    },
+    {
+      "method": "GET",
+      "path": "/legacy/artifact.html",
+      "status": 200,
+      "bytes": 5409539
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 70
+    },
+    {
+      "method": "GET",
+      "path": "/legacy/artifact.html",
+      "status": 200,
+      "bytes": 5409539
+    }
+  ],
+  "source": "reports/phase-a/r01/bridge/browser-shell.json"
+}

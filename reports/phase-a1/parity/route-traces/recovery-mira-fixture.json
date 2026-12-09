@@ -1,0 +1,1528 @@
+{
+  "id": "recovery-mira-fixture",
+  "seed": 6161,
+  "strategy": "fixture:event_reconcile_mira",
+  "commands": [
+    {
+      "index": 0,
+      "command": {
+        "type": "event",
+        "id": "event_reconcile_mira"
+      },
+      "day": 1,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 1,
+      "command": {
+        "type": "rest"
+      },
+      "day": 1,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 2,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 2,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 3,
+      "command": {
+        "type": "rest"
+      },
+      "day": 2,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 4,
+      "command": {
+        "type": "rest"
+      },
+      "day": 2,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 5,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 3,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 6,
+      "command": {
+        "type": "rest"
+      },
+      "day": 3,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 7,
+      "command": {
+        "type": "rest"
+      },
+      "day": 3,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 8,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 4,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 9,
+      "command": {
+        "type": "rest"
+      },
+      "day": 4,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 10,
+      "command": {
+        "type": "rest"
+      },
+      "day": 4,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 11,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 5,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 12,
+      "command": {
+        "type": "rest"
+      },
+      "day": 5,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 13,
+      "command": {
+        "type": "rest"
+      },
+      "day": 5,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 14,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 6,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 15,
+      "command": {
+        "type": "rest"
+      },
+      "day": 6,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 16,
+      "command": {
+        "type": "rest"
+      },
+      "day": 6,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 17,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 7,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 18,
+      "command": {
+        "type": "rest"
+      },
+      "day": 7,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 19,
+      "command": {
+        "type": "rest"
+      },
+      "day": 7,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 20,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 8,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 21,
+      "command": {
+        "type": "rest"
+      },
+      "day": 8,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 22,
+      "command": {
+        "type": "rest"
+      },
+      "day": 8,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 23,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 9,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 24,
+      "command": {
+        "type": "rest"
+      },
+      "day": 9,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 25,
+      "command": {
+        "type": "rest"
+      },
+      "day": 9,
+      "slot": 2,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 26,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 10,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 27,
+      "command": {
+        "type": "rest"
+      },
+      "day": 10,
+      "slot": 1,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 28,
+      "command": {
+        "type": "rest"
+      },
+      "day": 10,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 52,
+      "ending": null
+    },
+    {
+      "index": 29,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 11,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 30,
+      "command": {
+        "type": "rest"
+      },
+      "day": 11,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 31,
+      "command": {
+        "type": "rest"
+      },
+      "day": 11,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 32,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 12,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 33,
+      "command": {
+        "type": "rest"
+      },
+      "day": 12,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 34,
+      "command": {
+        "type": "rest"
+      },
+      "day": 12,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 35,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 13,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 36,
+      "command": {
+        "type": "rest"
+      },
+      "day": 13,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 37,
+      "command": {
+        "type": "rest"
+      },
+      "day": 13,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 38,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 14,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 39,
+      "command": {
+        "type": "rest"
+      },
+      "day": 14,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 40,
+      "command": {
+        "type": "rest"
+      },
+      "day": 14,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 41,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 15,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 42,
+      "command": {
+        "type": "rest"
+      },
+      "day": 15,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 43,
+      "command": {
+        "type": "rest"
+      },
+      "day": 15,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 58,
+      "ending": null
+    },
+    {
+      "index": 44,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 16,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 45,
+      "command": {
+        "type": "rest"
+      },
+      "day": 16,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 46,
+      "command": {
+        "type": "rest"
+      },
+      "day": 16,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 47,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 17,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 48,
+      "command": {
+        "type": "rest"
+      },
+      "day": 17,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 49,
+      "command": {
+        "type": "rest"
+      },
+      "day": 17,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 50,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 18,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 51,
+      "command": {
+        "type": "rest"
+      },
+      "day": 18,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 52,
+      "command": {
+        "type": "rest"
+      },
+      "day": 18,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 53,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 19,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 54,
+      "command": {
+        "type": "rest"
+      },
+      "day": 19,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 55,
+      "command": {
+        "type": "rest"
+      },
+      "day": 19,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 56,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 20,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 57,
+      "command": {
+        "type": "rest"
+      },
+      "day": 20,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 58,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 21,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 59,
+      "command": {
+        "type": "rest"
+      },
+      "day": 21,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 60,
+      "command": {
+        "type": "rest"
+      },
+      "day": 21,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 61,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 22,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 62,
+      "command": {
+        "type": "rest"
+      },
+      "day": 22,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 63,
+      "command": {
+        "type": "rest"
+      },
+      "day": 22,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 64,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 23,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 79,
+      "ending": null
+    },
+    {
+      "index": 65,
+      "command": {
+        "type": "rest"
+      },
+      "day": 23,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 66,
+      "command": {
+        "type": "rest"
+      },
+      "day": 23,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 67,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 24,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 68,
+      "command": {
+        "type": "rest"
+      },
+      "day": 24,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 69,
+      "command": {
+        "type": "rest"
+      },
+      "day": 24,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 70,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 25,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 71,
+      "command": {
+        "type": "rest"
+      },
+      "day": 25,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 72,
+      "command": {
+        "type": "rest"
+      },
+      "day": 25,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 91,
+      "ending": null
+    },
+    {
+      "index": 73,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 26,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 74,
+      "command": {
+        "type": "rest"
+      },
+      "day": 26,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 75,
+      "command": {
+        "type": "rest"
+      },
+      "day": 26,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 76,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 27,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 77,
+      "command": {
+        "type": "rest"
+      },
+      "day": 27,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 78,
+      "command": {
+        "type": "rest"
+      },
+      "day": 27,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 79,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 28,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 80,
+      "command": {
+        "type": "rest"
+      },
+      "day": 28,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 81,
+      "command": {
+        "type": "rest"
+      },
+      "day": 28,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 100,
+      "ending": null
+    },
+    {
+      "index": 82,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 29,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": null
+    },
+    {
+      "index": 83,
+      "command": {
+        "type": "rest"
+      },
+      "day": 29,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": null
+    },
+    {
+      "index": 84,
+      "command": {
+        "type": "rest"
+      },
+      "day": 29,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": null
+    },
+    {
+      "index": 85,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 30,
+      "slot": 0,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": null
+    },
+    {
+      "index": 86,
+      "command": {
+        "type": "rest"
+      },
+      "day": 30,
+      "slot": 1,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": null
+    },
+    {
+      "index": 87,
+      "command": {
+        "type": "rest"
+      },
+      "day": 30,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 112,
+      "ending": "ending_lonely"
+    }
+  ],
+  "checkpoints": [
+    {
+      "index": 0,
+      "day": 1,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 10,
+      "day": 4,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 20,
+      "day": 8,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 30,
+      "day": 11,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 40,
+      "day": 14,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 50,
+      "day": 18,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 60,
+      "day": 21,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 70,
+      "day": 25,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 80,
+      "day": 28,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 87,
+      "day": 30,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    }
+  ],
+  "final": {
+    "day": 30,
+    "slot": 2,
+    "map": "beach",
+    "affection": {
+      "mira": 0,
+      "yuki": 0,
+      "rin": 0
+    },
+    "flags": [
+      "beach_seen",
+      "ev_event_reconcile_mira",
+      "ev_group_beach",
+      "ev_group_festival",
+      "ev_group_fireworks",
+      "ev_rnd_bottle",
+      "ev_rnd_found_coins",
+      "ev_rnd_lost_cat",
+      "ev_rnd_street_performer",
+      "ev_rnd_vendor_sample",
+      "festival_seen",
+      "rnd_day"
+    ],
+    "rival": {
+      "mira": {
+        "phase": "dormant",
+        "influence": 0,
+        "daysInPhase": 29
+      },
+      "yuki": {
+        "phase": "dormant",
+        "influence": 0,
+        "daysInPhase": 29
+      },
+      "rin": {
+        "phase": "dormant",
+        "influence": 0,
+        "daysInPhase": 29
+      }
+    },
+    "ending": "ending_lonely",
+    "money": 112
+  },
+  "parity": {
+    "commandsCompared": 88,
+    "ok": true,
+    "firstDifference": null
+  },
+  "mechanism": "native HeadlessGame and V2 oracle in lockstep; FIXTURE route: starts one authored event outside its natural condition to exercise the ending path",
+  "completed": true
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "milestone": "R02",
   "wave": 2,
-  "generatedAt": "2026-12-09T10:58:16.736Z",
+  "generatedAt": "2026-12-09T13:09:06.854Z",
   "oracle": "tests/legacy/oracle.cjs (V2 core in an isolated VM); tests/legacy/minigames/harness.cjs",
   "newEngine": "src/domain/game/engine.ts + src/application/game/headlessGame.ts",
   "comparison": {
@@ -170,7 +170,7 @@
   },
   "coverage": {
     "measured": false,
-    "reason": "No coverage provider is installed in foundation; @vitest/coverage-v8 or c8 is not in package.json. Thresholds were not lowered: statement/branch coverage for critical rule modules is NOT claimed.",
+    "reason": "This R02 parity test does not run a provider. A1.05 installs @vitest/coverage-v8 in foundation and writes reports/phase-a1/parity/coverage-summary.json from npm run test:coverage.",
     "criticalModules": [
       "src/domain/world/gridWorld.ts",
       "src/domain/world/collect.ts",
@@ -314,12 +314,12 @@
       "evidence": "parity.cases.test.ts C033"
     },
     "C034": {
-      "status": "PARTIAL_BROWSER_BLOCKED",
-      "evidence": "bridge.test.ts title/HUD/dialogue/menus; real browser smoke is separate"
+      "status": "PASS",
+      "evidence": "bridge.test.ts title/HUD/dialogue/menus; native browser E2E title->world path"
     },
     "C035": {
-      "status": "PARTIAL_PRESENTATION_LEGACY",
-      "evidence": "bridge.test.ts modal blocking + lifecycle; keyboard/touch mapping stays presentation legacy"
+      "status": "PASS",
+      "evidence": "bridge.test.ts modal blocking + lifecycle; native browser E2E keyboard/touch mapping"
     },
     "C036": {
       "status": "PASS",

@@ -1,0 +1,2902 @@
+{
+  "id": "rin-romance",
+  "seed": 2024,
+  "strategy": "romance:rin",
+  "commands": [
+    {
+      "index": 0,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_home"
+      },
+      "day": 1,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 1,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 1,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 0
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 2,
+      "command": {
+        "type": "event",
+        "id": "rin_first_meeting"
+      },
+      "day": 1,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 5
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 3,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 1,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 4,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 1,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 5,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 1,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 40,
+      "ending": null
+    },
+    {
+      "index": 6,
+      "command": {
+        "type": "rest"
+      },
+      "day": 1,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 52,
+      "ending": null
+    },
+    {
+      "index": 7,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 2,
+      "slot": 0,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 52,
+      "ending": null
+    },
+    {
+      "index": 8,
+      "command": {
+        "type": "rest"
+      },
+      "day": 2,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 52,
+      "ending": null
+    },
+    {
+      "index": 9,
+      "command": {
+        "type": "rest"
+      },
+      "day": 2,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 52,
+      "ending": null
+    },
+    {
+      "index": 10,
+      "command": {
+        "type": "rest"
+      },
+      "day": 2,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 11,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 3,
+      "slot": 0,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 12,
+      "command": {
+        "type": "rest"
+      },
+      "day": 3,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 13,
+      "command": {
+        "type": "rest"
+      },
+      "day": 3,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 9
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 14,
+      "command": {
+        "type": "event",
+        "id": "rin_e1"
+      },
+      "day": 3,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 21
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 15,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 3,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 21
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 16,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 3,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 21
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 17,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 4,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 21
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 18,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 4,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 26
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 19,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 4,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 28
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 20,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 4,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 28
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 21,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 5,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 28
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 22,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 5,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 29
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 23,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 5,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 32
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 24,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 5,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 32
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 25,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 6,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 30
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 26,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 6,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 36
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 27,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 6,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 37
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 28,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 6,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 37
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 29,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 6,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 37
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 30,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 6,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 39
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 31,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 6,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 39
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 32,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 6,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 39
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 33,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 7,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 39
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 34,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 7,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 40
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 35,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 7,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 40
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 36,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 7,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 40
+      },
+      "money": 61,
+      "ending": null
+    },
+    {
+      "index": 37,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 7,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 43
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 38,
+      "command": {
+        "type": "placeAt",
+        "map": "home",
+        "spawn": "from_square"
+      },
+      "day": 7,
+      "slot": 3,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 43
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 39,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 8,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 43
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 40,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_home"
+      },
+      "day": 8,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 43
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 41,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 8,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 43
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 42,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 8,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 44
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 43,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 8,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 44
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 44,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 8,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 44
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 45,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 9,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 44
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 46,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 9,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 45
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 47,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 9,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 59
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 48,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 9,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 59
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 49,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 10,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 59
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 50,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 10,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 60
+      },
+      "money": 70,
+      "ending": null
+    },
+    {
+      "index": 51,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 10,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 63
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 52,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 10,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 63
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 53,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 11,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 63
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 54,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 11,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 64
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 55,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 11,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 67
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 56,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 11,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 67
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 57,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 12,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 82
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 58,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 12,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 89
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 59,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 12,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 91
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 60,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 12,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 94
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 61,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 13,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 94
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 62,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 13,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 99
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 63,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 13,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 64,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 13,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 65,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 14,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 66,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 14,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 67,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 14,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 68,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 14,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 69,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 14,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 70,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 14,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 71,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 14,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 72,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 14,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 73,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 14,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 74,
+      "command": {
+        "type": "placeAt",
+        "map": "home",
+        "spawn": "from_square"
+      },
+      "day": 14,
+      "slot": 3,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 75,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 15,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 76,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_home"
+      },
+      "day": 15,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 77,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 15,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 78,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 15,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 79,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 15,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 80,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 15,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 81,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 16,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 82,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 16,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 83,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 16,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 84,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 16,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 85,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 17,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 86,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 17,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 82,
+      "ending": null
+    },
+    {
+      "index": 87,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 17,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 88,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 17,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 89,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 18,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 90,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 18,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 91,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 18,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 92,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 18,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 93,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 19,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 94,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 19,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 95,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 19,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 96,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 19,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 97,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 20,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 98,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 20,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 99,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_beach"
+      },
+      "day": 20,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 100,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 20,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 101,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 20,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 102,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 20,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 103,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 20,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 104,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 21,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 105,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 21,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 106,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 21,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 107,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 21,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 108,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 21,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 109,
+      "command": {
+        "type": "placeAt",
+        "map": "home",
+        "spawn": "from_square"
+      },
+      "day": 21,
+      "slot": 3,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 110,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 22,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 111,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_home"
+      },
+      "day": 22,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 112,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 22,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 113,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 22,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 114,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 22,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 115,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 22,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 116,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 23,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 117,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 23,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 118,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 23,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 119,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 23,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 120,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 24,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 121,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 24,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 122,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 24,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 123,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 24,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 124,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 24,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 125,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 24,
+      "slot": 3,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 126,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 24,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 127,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 24,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 128,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 25,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 129,
+      "command": {
+        "type": "event",
+        "id": "rin_confession"
+      },
+      "day": 25,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 130,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 25,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 131,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 25,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 132,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 26,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 133,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 26,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 134,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 26,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 135,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 26,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 136,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 27,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 137,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 27,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 138,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 27,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 139,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 27,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 140,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 28,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 141,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 28,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 142,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 28,
+      "slot": 1,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 143,
+      "command": {
+        "type": "placeAt",
+        "map": "arcade",
+        "spawn": "from_square"
+      },
+      "day": 28,
+      "slot": 1,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 94,
+      "ending": null
+    },
+    {
+      "index": 144,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 28,
+      "slot": 2,
+      "map": "arcade",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 145,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_arcade"
+      },
+      "day": 28,
+      "slot": 2,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 146,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 28,
+      "slot": 2,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 147,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 28,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 148,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_hotel"
+      },
+      "day": 28,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 149,
+      "command": {
+        "type": "placeAt",
+        "map": "home",
+        "spawn": "from_square"
+      },
+      "day": 28,
+      "slot": 3,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 150,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 29,
+      "slot": 0,
+      "map": "home",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 151,
+      "command": {
+        "type": "placeAt",
+        "map": "square",
+        "spawn": "from_home"
+      },
+      "day": 29,
+      "slot": 0,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 152,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 29,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 153,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 29,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 106,
+      "ending": null
+    },
+    {
+      "index": 154,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 29,
+      "slot": 3,
+      "map": "square",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 115,
+      "ending": null
+    },
+    {
+      "index": 155,
+      "command": {
+        "type": "placeAt",
+        "map": "hotel",
+        "spawn": "from_square"
+      },
+      "day": 29,
+      "slot": 3,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 115,
+      "ending": null
+    },
+    {
+      "index": 156,
+      "command": {
+        "type": "sleep"
+      },
+      "day": 30,
+      "slot": 0,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 115,
+      "ending": null
+    },
+    {
+      "index": 157,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 30,
+      "slot": 1,
+      "map": "hotel",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 115,
+      "ending": null
+    },
+    {
+      "index": 158,
+      "command": {
+        "type": "talk",
+        "heroine": "rin"
+      },
+      "day": 30,
+      "slot": 2,
+      "map": "beach",
+      "affection": {
+        "mira": 0,
+        "yuki": 0,
+        "rin": 100
+      },
+      "money": 115,
+      "ending": "ending_rin"
+    }
+  ],
+  "checkpoints": [
+    {
+      "index": 0,
+      "day": 1,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 10,
+      "day": 2,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 20,
+      "day": 4,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 30,
+      "day": 6,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 40,
+      "day": 8,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 50,
+      "day": 10,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 60,
+      "day": 12,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 70,
+      "day": 14,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 80,
+      "day": 15,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 90,
+      "day": 18,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 100,
+      "day": 20,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 110,
+      "day": 22,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 120,
+      "day": 24,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 130,
+      "day": 25,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 140,
+      "day": 28,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 150,
+      "day": 29,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    },
+    {
+      "index": 158,
+      "day": 30,
+      "finalHash": "{\"affection\":{\"mira\":0,\"",
+      "parity": true
+    }
+  ],
+  "final": {
+    "day": 30,
+    "slot": 2,
+    "map": "beach",
+    "affection": {
+      "mira": 0,
+      "yuki": 0,
+      "rin": 100
+    },
+    "flags": [
+      "beach_seen",
+      "beach_with_rin",
+      "committed",
+      "ev_group_beach",
+      "ev_group_festival",
+      "ev_group_fireworks",
+      "ev_guard_rin",
+      "ev_rin_confession",
+      "ev_rin_e1",
+      "ev_rin_e2",
+      "ev_rin_e3",
+      "ev_rin_e4",
+      "ev_rin_first_meeting",
+      "ev_rnd_found_coins",
+      "ev_rnd_lost_cat",
+      "ev_rnd_rain_rin",
+      "festival_seen",
+      "festival_with_rin",
+      "knows_family_pressure",
+      "met_rin",
+      "near_rin",
+      "rain_rin",
+      "rin_arc_done",
+      "rin_arcade_secret",
+      "rin_e2_done",
+      "rnd_day",
+      "romance_rin"
+    ],
+    "rival": {
+      "mira": {
+        "phase": "dormant",
+        "influence": 0,
+        "daysInPhase": 29
+      },
+      "yuki": {
+        "phase": "dormant",
+        "influence": 0,
+        "daysInPhase": 29
+      },
+      "rin": {
+        "phase": "courting",
+        "influence": 0,
+        "daysInPhase": 25
+      }
+    },
+    "ending": "ending_rin",
+    "money": 115
+  },
+  "parity": {
+    "commandsCompared": 159,
+    "ok": true,
+    "firstDifference": null
+  },
+  "mechanism": "native HeadlessGame and V2 oracle in lockstep; map entry via the oracle adapter placeAt, every hop an authored map transition",
+  "completed": true
+}
