@@ -22,7 +22,7 @@ same-origin.
 
 | Command | What it does | Exit semantics |
 | --- | --- | --- |
-| `npm run dev` | Vite dev server on `127.0.0.1:5173` (`strictPort`), root `foundation/web`, serving `/` and the legacy route `/legacy/artifact.html` | Vite exits non-zero if the port is taken |
+| `npm run dev` | Vite dev server on `127.0.0.1:5173` (`strictPort`), root `foundation/web`. `/` boots the native runtime; `/?mode=legacy` boots the compatibility shell; `/legacy/artifact.html` is the legacy artifact on its own route | Vite exits non-zero if the port is taken |
 | `npm run build` | production build of every top-level `foundation/web/*.html` (plus `web/assets/*.html`) entry into `foundation/dist/`; refuses to run when `web/index.html` is missing | non-zero on a transform/entry error |
 | `npm run preview` | serves `foundation/dist` on `127.0.0.1:4173` (`strictPort`) | non-zero if the port is taken |
 | `npm run typecheck` | three projects: inner (DOM-free), web (DOM), tools/tests (Node); see §4 | non-zero on any TS error |
@@ -34,7 +34,8 @@ same-origin.
 | `npm run test:unit` | `foundation/tests/presentation` plus repository `tests/{application,data,domain}`; node environment, no browser | non-zero on any failure |
 | `npm run test:assets` | offline asset pipeline suite (`tests/assets`, 6 files / 53 tests): manifest, license, download, GLB, normalize, optimize, credits; no network | non-zero on any failure |
 | `npm run test:legacy` | the R00 `node:test` suite (12 files) plus the save-compatibility script (62 checks) | non-zero on any failure |
-| `npm run test:e2e` | real Chrome run of the compatibility shell against `foundation/dist`; needs a prior `npm run build` | non-zero on any failed check or missing browser |
+| `npm run test:e2e` | real Chrome run of the compatibility shell (route `/?mode=legacy`) against `foundation/dist`; needs a prior `npm run build` | non-zero on any failed check or missing browser |
+| `npm run test:e2e:native` | Playwright run of the native runtime against `foundation/dist`: real typing/clicks/held keys, writer and listener counters, save namespace, teardown; needs a prior `npm run build` | non-zero on any failed check, missing build or missing browser |
 | `npm run assets:verify` | manifest hashes/paths, license gates, scene refs, 300 MiB budget, credits reproducibility, public-model whitelist, Khronos re-validation of promoted GLBs | non-zero on any failure |
 | `npm run content:validate` | `node ../tools/content/validate.js`; 69 data records against the pinned baseline | non-zero on a new/escalated finding or integrity failure |
 | `npm run verify:phase-a` | `typecheck && lint && arch:check && test && test:parity && test:assets && build && test:legacy && content:validate && assets:verify` | first failing step's non-zero exit |
@@ -96,6 +97,8 @@ the commands, not these numbers, are the contract.
 - `npm run build` writes `foundation/dist/` (gitignored, `emptyOutDir: true`).
 - `npm run test:e2e` writes `reports/phase-a/r01/bridge/browser-shell.json`,
   `browser-shell.md` and a screenshot.
+- `npm run test:e2e:native` writes `reports/phase-a1/browser/native-e2e.json` plus
+  `native-title.png` and `native-exploration.png`.
 - `npm run content:validate` rewrites `reports/phase-a/r00/content-validation.{json,md}`.
 - `npm run arch:report` writes `reports/phase-a/r01/architecture.json`.
 - `node web/tools/build-legacy-artifact.mjs` rewrites the composed artifact; use `--check` in a

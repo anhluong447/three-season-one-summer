@@ -265,7 +265,8 @@ async function run() {
     });
 
     const loaded = cdp.waitForEvent('Page.loadEventFired', null, 30000).catch(() => null);
-    await cdp.send('Page.navigate', { url: `${server.origin}/` });
+    // Legacy is an explicit, isolated route; `/` is the native build.
+    await cdp.send('Page.navigate', { url: `${server.origin}/?mode=legacy` });
     await loaded;
 
     const ready = await page.waitFor(

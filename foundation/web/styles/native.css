@@ -1,0 +1,286 @@
+/* Native slice presentation.
+ * Scoped to .native so the legacy compatibility shell keeps its own chrome.
+ * Layout only: the map grid is drawn from authored map rows, no renderer. */
+
+.native {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px clamp(10px, 2vw, 22px) 12px;
+  background: radial-gradient(ellipse at 50% 30%, #213147 0%, #141a26 55%, #090c12 100%);
+  color: #f4efe6;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.native-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(18, 24, 36, 0.92);
+}
+
+.native-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.native-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.native-badge {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #10251f;
+  background: linear-gradient(180deg, #9ff3df, #4fd1c5);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 800;
+}
+
+.native-status {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 12px;
+  color: #b8c4d6;
+}
+
+.native-quit,
+.native-start,
+.native-continue,
+.native-save,
+.native-return,
+.native-choice {
+  font: inherit;
+  font-size: 13px;
+  color: #0b0f17;
+  background: linear-gradient(180deg, #ffe29a, #ffd166);
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.native-quit {
+  background: transparent;
+  color: #f4efe6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.native button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.native-stage {
+  position: relative;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(12, 16, 24, 0.86);
+  overflow: auto;
+  padding: clamp(14px, 3vw, 34px);
+}
+
+.native-screen[hidden] {
+  display: none;
+}
+
+.native-heading {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: -0.01em;
+}
+
+.native-lede {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  color: #b8c4d6;
+  line-height: 1.5;
+}
+
+.native-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa0b8;
+}
+
+.native-name {
+  font: inherit;
+  font-size: 15px;
+  width: min(280px, 100%);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #0b0f17;
+  color: #f4efe6;
+}
+
+.native-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.native-saves {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #b8c4d6;
+}
+
+.native-error {
+  min-height: 1em;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #ff9a8c;
+}
+
+.native-dialogue-screen {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.native-speaker {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9ff3df;
+  min-height: 1em;
+}
+
+.native-text {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 4.8em;
+}
+
+.native-choices {
+  display: grid;
+  gap: 8px;
+  max-width: 60ch;
+}
+
+.native-choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  background: rgba(79, 209, 197, 0.14);
+  color: #f4efe6;
+  border: 1px solid rgba(79, 209, 197, 0.4);
+}
+
+.native-choice-key {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #4fd1c5;
+  color: #0b0f17;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.native-hint,
+.native-foot {
+  font-size: 12px;
+  color: #8fa0b8;
+}
+
+.native-world-screen {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.native-hud {
+  font-size: 13px;
+  color: #d8e2f0;
+}
+
+.native-grid-wrap {
+  overflow: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: #0b0f17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: max-content;
+}
+
+.native-grid {
+  --native-columns: 12;
+  display: grid;
+  grid-template-columns: repeat(var(--native-columns), 22px);
+  gap: 2px;
+}
+
+.native-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #2b3b4e;
+}
+
+.native-cell[data-tile='f'] {
+  background: #2f4257;
+}
+
+.native-cell[data-tile='R'] {
+  background: #46362f;
+}
+
+.native-cell[data-tile='T'] {
+  background: #38402c;
+}
+
+.native-cell[data-tile='b'] {
+  background: #0f1620;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.native-cell[data-tile='d'] {
+  background: #ffd166;
+}
+
+.native-cell.is-player {
+  background: #4fd1c5;
+  box-shadow: 0 0 0 2px #9ff3df, 0 0 12px rgba(79, 209, 197, 0.8);
+}
+
+.native-notice {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 12px;
+  color: #9ff3df;
+}
+
+.native-notice[data-tone='idle'] {
+  color: #8fa0b8;
+}
+
+.native-foot {
+  padding: 6px 4px 0;
+}

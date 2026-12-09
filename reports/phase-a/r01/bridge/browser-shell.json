@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T05:33:29.216Z",
+  "generatedAt": "2026-12-09T10:24:03.694Z",
   "status": "PASS",
   "shell": {
     "dist": "foundation/dist",
-    "artifactSha256": "b5dd7d4cb15f731cf6fff6681209d2a0683c97e6c3a127bdef851b375aec3c98",
-    "artifactBytes": 5410534
+    "artifactSha256": "ad8f407189b0f10c40598b4fa57b2db85fef8f02dd7042064e4b6846c1fb5baa",
+    "artifactBytes": 5409539
   },
   "checks": [
     {
       "name": "artifact bytes match generated manifest",
       "status": "PASS",
       "detail": {
-        "sha256": "b5dd7d4cb15f731cf6fff6681209d2a0683c97e6c3a127bdef851b375aec3c98",
-        "expected": "b5dd7d4cb15f731cf6fff6681209d2a0683c97e6c3a127bdef851b375aec3c98",
-        "bytes": 5410534
+        "sha256": "ad8f407189b0f10c40598b4fa57b2db85fef8f02dd7042064e4b6846c1fb5baa",
+        "expected": "ad8f407189b0f10c40598b4fa57b2db85fef8f02dd7042064e4b6846c1fb5baa",
+        "bytes": 5409539
       }
     },
     {
@@ -37,9 +37,9 @@
         "title": "Three Seasons: One Summer",
         "overlayHidden": true,
         "frame": {
-          "src": "http://127.0.0.1:62680/legacy/artifact.html",
-          "origin": "http://127.0.0.1:62680",
-          "topOrigin": "http://127.0.0.1:62680",
+          "src": "http://127.0.0.1:58530/legacy/artifact.html",
+          "origin": "http://127.0.0.1:58530",
+          "topOrigin": "http://127.0.0.1:58530",
           "focused": true
         }
       }
@@ -48,9 +48,9 @@
       "name": "shell focuses the game frame after ready",
       "status": "PASS",
       "detail": {
-        "src": "http://127.0.0.1:62680/legacy/artifact.html",
-        "origin": "http://127.0.0.1:62680",
-        "topOrigin": "http://127.0.0.1:62680",
+        "src": "http://127.0.0.1:58530/legacy/artifact.html",
+        "origin": "http://127.0.0.1:58530",
+        "topOrigin": "http://127.0.0.1:58530",
         "focused": true
       }
     },
@@ -119,8 +119,8 @@
       "name": "fullscreen does not change gameplay state",
       "status": "PASS",
       "detail": {
-        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1242308389}",
-        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1242308389}"
+        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1259742650}",
+        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1259742650}"
       }
     },
     {
@@ -182,8 +182,8 @@
       "status": "PASS",
       "detail": {
         "focused": true,
-        "origin": "http://127.0.0.1:62680",
-        "topOrigin": "http://127.0.0.1:62680",
+        "origin": "http://127.0.0.1:58530",
+        "topOrigin": "http://127.0.0.1:58530",
         "titleRows": [
           "Trò chơi mới",
           "Tiếp tục",
@@ -238,7 +238,7 @@
       "status": "PASS",
       "detail": {
         "externalRequests": [],
-        "sameOriginRequests": 7
+        "sameOriginRequests": 10
       }
     },
     {
@@ -253,24 +253,40 @@
   "results": {
     "screenshot": {
       "path": "reports/phase-a/r01/bridge/shell-exploration.png",
-      "bytes": 527419
+      "bytes": 527309
     },
     "console": [],
     "requests": [
       {
-        "url": "http://127.0.0.1:62680/",
+        "url": "http://127.0.0.1:58530/?mode=legacy",
         "type": "Document"
       },
       {
-        "url": "http://127.0.0.1:62680/assets/main-D9RYRLHk.js",
+        "url": "http://127.0.0.1:58530/assets/main-BW0xPviQ.js",
         "type": "Script"
       },
       {
-        "url": "http://127.0.0.1:62680/assets/main-J9yX6pdW.css",
+        "url": "http://127.0.0.1:58530/assets/modulepreload-polyfill-P2Xu9kJm.js",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:58530/assets/main-BXuL91V3.css",
         "type": "Stylesheet"
       },
       {
-        "url": "http://127.0.0.1:62680/legacy/artifact.html",
+        "url": "http://127.0.0.1:58530/assets/createShell-qbq-Dj2K.js",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:58530/assets/createGame-DQ6Zgi1_.js",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:58530/favicon.ico",
+        "type": "Other"
+      },
+      {
+        "url": "http://127.0.0.1:58530/legacy/artifact.html",
         "type": "Document"
       },
       {
@@ -302,11 +318,7 @@
         "type": "Image"
       },
       {
-        "url": "http://127.0.0.1:62680/favicon.ico",
-        "type": "Other"
-      },
-      {
-        "url": "http://127.0.0.1:62680/favicon.ico",
+        "url": "http://127.0.0.1:58530/favicon.ico",
         "type": "Other"
       },
       {
@@ -318,7 +330,7 @@
         "type": "Image"
       },
       {
-        "url": "http://127.0.0.1:62680/legacy/artifact.html",
+        "url": "http://127.0.0.1:58530/legacy/artifact.html",
         "type": "Document"
       },
       {
@@ -364,19 +376,35 @@
   "console": [],
   "requests": [
     {
-      "url": "http://127.0.0.1:62680/",
+      "url": "http://127.0.0.1:58530/?mode=legacy",
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:62680/assets/main-D9RYRLHk.js",
+      "url": "http://127.0.0.1:58530/assets/main-BW0xPviQ.js",
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:62680/assets/main-J9yX6pdW.css",
+      "url": "http://127.0.0.1:58530/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:58530/assets/main-BXuL91V3.css",
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:62680/legacy/artifact.html",
+      "url": "http://127.0.0.1:58530/assets/createShell-qbq-Dj2K.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:58530/assets/createGame-DQ6Zgi1_.js",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:58530/favicon.ico",
+      "type": "Other"
+    },
+    {
+      "url": "http://127.0.0.1:58530/legacy/artifact.html",
       "type": "Document"
     },
     {
@@ -408,11 +436,7 @@
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:62680/favicon.ico",
-      "type": "Other"
-    },
-    {
-      "url": "http://127.0.0.1:62680/favicon.ico",
+      "url": "http://127.0.0.1:58530/favicon.ico",
       "type": "Other"
     },
     {
@@ -424,7 +448,7 @@
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:62680/legacy/artifact.html",
+      "url": "http://127.0.0.1:58530/legacy/artifact.html",
       "type": "Document"
     },
     {
@@ -449,25 +473,37 @@
       "method": "GET",
       "path": "/",
       "status": 200,
-      "bytes": 761
+      "bytes": 861
     },
     {
       "method": "GET",
-      "path": "/assets/main-D9RYRLHk.js",
+      "path": "/assets/main-BW0xPviQ.js",
       "status": 200,
-      "bytes": 26066
+      "bytes": 4442
     },
     {
       "method": "GET",
-      "path": "/assets/main-J9yX6pdW.css",
+      "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
       "status": 200,
-      "bytes": 4899
+      "bytes": 670
     },
     {
       "method": "GET",
-      "path": "/legacy/artifact.html",
+      "path": "/assets/main-BXuL91V3.css",
       "status": 200,
-      "bytes": 5410534
+      "bytes": 8574
+    },
+    {
+      "method": "GET",
+      "path": "/assets/createShell-qbq-Dj2K.js",
+      "status": 200,
+      "bytes": 15532
+    },
+    {
+      "method": "GET",
+      "path": "/assets/createGame-DQ6Zgi1_.js",
+      "status": 200,
+      "bytes": 12023
     },
     {
       "method": "GET",
@@ -477,6 +513,12 @@
     },
     {
       "method": "GET",
+      "path": "/legacy/artifact.html",
+      "status": 200,
+      "bytes": 5409539
+    },
+    {
+      "method": "GET",
       "path": "/favicon.ico",
       "status": 200,
       "bytes": 70
@@ -485,7 +527,7 @@
       "method": "GET",
       "path": "/legacy/artifact.html",
       "status": 200,
-      "bytes": 5410534
+      "bytes": 5409539
     }
   ],
   "note": "Checks are natural browser play through the compatibility shell. The artifact is a source composition generated by foundation/web/tools/build-legacy-artifact.mjs, not a hand-edited HTML file."

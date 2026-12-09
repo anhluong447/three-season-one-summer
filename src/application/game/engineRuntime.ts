@@ -237,6 +237,16 @@ export class EngineRuntime {
     return this.#game.latestSave();
   }
 
+  /**
+   * Day-rollover autosave. The engine invokes this from its settlement loop, so
+   * it writes through the same `save` command the player uses: one writer and
+   * one save path, with no second serialization in presentation.
+   */
+  autosaveSlot(): boolean {
+    if (this.#disposed || !this.#started) return false;
+    return this.#game.dispatch({ type: 'save', slot: 'auto' }) === true;
+  }
+
   dispatch(command: GameCommand): RuntimeCommandOutcome {
     if (this.#disposed) return this.refusedOutcome('disposed');
     if (!isCommandRecord(command)) return this.refusedOutcome('invalid-payload');

@@ -4,7 +4,17 @@
   "commandQueryContract": "PARTIAL",
   "legacyActionLedger": "PARTIAL",
   "coreSaveDeletion": "PARTIAL",
-  "coreSaveReason": "Native tombstones and typed removal failures passed in-memory and isolated browser localStorage tests; production save UI is not wired.",
-  "nativeBootstrap": "NOT_STARTED",
-  "checkpointCommit": "NOT_CREATED"
+  "coreSaveReason": "Native tombstones and typed removal failures passed in-memory and isolated browser localStorage tests. Wave 2 wires manual save slots through the native UI; deletion and import UI remain A.1.04.",
+  "nativeBootstrap": "PASS",
+  "nativeBootstrapReason": "src/main.ts boots src/bootstrap/createNativeGame.ts by default; ContentCatalog comes from bundled V2 data, platform clock/RNG/storage are injected, EngineRuntime is the only writer and legacy is the explicit ?mode=legacy route loaded lazily.",
+  "nativeBrowserSlice": "PASS",
+  "nativeBrowserSliceReason": "Real browser slice: typed name + Start, authored intro via Enter, Home movement on authored map rows via held arrows, manual save, reload and Continue. Evidence in reports/phase-a1/browser.",
+  "singleWriterEnforcement": "PASS",
+  "singleWriterEnforcementReason": "Runtime counters prove one session, one save path, one view subscription, one movement frame loop and one listener set; forbidden-import rules and negative fixtures block presentation -> engine, save store and legacy bridge. dispose() leaves every active counter at zero.",
+  "nativeE2E": "PASS",
+  "nativeE2EReason": "test:e2e:native passed 18 checks against the served foundation/dist production build with real Playwright input and no test-hook dispatch.",
+  "legacyFallbackIsolation": "PASS",
+  "legacyFallbackIsolationReason": "test:e2e passed 20 checks on /?mode=legacy; the native run requested no /legacy/ path, artifact.html or createShell chunk and exposed no window.TS or iframe.",
+  "checkpointCommit": "a1-native-slice",
+  "checkpointNote": "Local commit only; not pushed and not merged. The commit SHA is reported in the Wave 2 handoff."
 }

@@ -22,7 +22,6 @@ import type {
   InteractionTarget,
 } from '../../domain/session/contracts';
 import type { GameSession } from '../../application/session/createGame';
-import type { SaveListEntry } from '../../application/save/saveStore';
 import type {
   DialogueProjection,
   MinigameProjection,
@@ -120,7 +119,7 @@ export interface LegacyViewState {
 export interface LegacyUiBridge {
   viewState(): LegacyViewState;
   /** Read-only save-slot listing (`save.list`). */
-  saveList(): readonly SaveListEntry[];
+  saveList(): ReturnType<GameSession['saveList']>;
   dispatch(action: string, payload?: Readonly<Record<string, unknown>>): BridgeResult;
   subscribe(listener: (snapshot: GameSnapshot | null) => void): () => void;
   /** Binds the single session subscription; idempotent. */

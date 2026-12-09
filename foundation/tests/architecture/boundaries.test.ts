@@ -100,6 +100,29 @@ describe('module boundary gate', () => {
     }
   });
 
+  it('rejects presentation imports of engine internals, the save store and legacy mutators', () => {
+    const run = runCheck(path.join(FIXTURES, 'negative-native', 'src'));
+    expect(run.status, run.stdout).toBe(1);
+    expect(run.report).not.toBeNull();
+    const byRule = run.report?.summary.byRule ?? {};
+    expect(byRule.PRESENTATION_ENGINE_IMPORT).toBe(4);
+    expect(byRule.PRESENTATION_SAVE_IMPORT).toBe(1);
+    expect(byRule.PRESENTATION_LEGACY_IMPORT).toBe(1);
+    expect(byRule.LAYER_IMPORT).toBe(1);
+
+    const engineFiles = new Set(
+      (run.report?.violations ?? [])
+        .filter((item) => item.rule === 'PRESENTATION_ENGINE_IMPORT')
+        .map((item) => item.file),
+    );
+    for (const kind of ['valueImport', 'typeImport', 'dynamicImport', 'reexport']) {
+      expect(
+        [...engineFiles].some((file) => file.includes(`presentation/native/${kind}.ts`)),
+        `missing ${kind} in ${[...engineFiles].join(', ')}`,
+      ).toBe(true);
+    }
+  });
+
   it('accepts the clean fixture without violations', () => {
     const run = runCheck(path.join(FIXTURES, 'clean', 'src'));
     expect(run.stderr).toBe('');

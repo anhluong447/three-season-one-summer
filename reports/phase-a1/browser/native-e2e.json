@@ -1,0 +1,369 @@
+{
+  "startedAt": "2026-12-09T10:24:04.587Z",
+  "executablePath": "C:\\Users\\Anh Luong\\.cache\\puppeteer\\chrome\\win64-158.0.8127.91\\chrome-win64\\chrome.exe",
+  "checks": [
+    {
+      "name": "native runtime identity is reported",
+      "status": "PASS",
+      "detail": {
+        "runtime": "native",
+        "disposed": false,
+        "revision": 0,
+        "counters": {
+          "sessions": 1,
+          "saveWriters": 1,
+          "inputListeners": 2,
+          "lifecycleListeners": 4,
+          "viewListeners": 8,
+          "viewSubscriptions": 1,
+          "animationFrames": 0,
+          "timers": 0
+        }
+      }
+    },
+    {
+      "name": "no legacy gameplay script, global or iframe is loaded",
+      "status": "PASS",
+      "detail": {
+        "ts": "undefined",
+        "iframes": 0,
+        "artifactLinks": 0
+      }
+    },
+    {
+      "name": "a native start from real UI reaches the authored intro",
+      "status": "PASS",
+      "detail": {
+        "started": {
+          "runtime": "native",
+          "disposed": false,
+          "revision": 1,
+          "counters": {
+            "sessions": 1,
+            "saveWriters": 1,
+            "inputListeners": 2,
+            "lifecycleListeners": 4,
+            "viewListeners": 8,
+            "viewSubscriptions": 1,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        },
+        "lineText": "The train hisses to a stop. You step onto a small platform that smells of salt and warm metal. Shiomi Cove. Population: not many."
+      }
+    },
+    {
+      "name": "intro dialogue settles into Home exploration",
+      "status": "PASS",
+      "detail": {
+        "presses": 4
+      }
+    },
+    {
+      "name": "Home renders from authored map rows with a player marker",
+      "status": "PASS",
+      "detail": {
+        "report": {
+          "runtime": "native",
+          "disposed": false,
+          "revision": 5,
+          "counters": {
+            "sessions": 1,
+            "saveWriters": 1,
+            "inputListeners": 2,
+            "lifecycleListeners": 4,
+            "viewListeners": 8,
+            "viewSubscriptions": 1,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        },
+        "player": 77,
+        "hud": "Day 1 · Morning · rain · Your Room · $40 · rev 5",
+        "cells": 108
+      }
+    },
+    {
+      "name": "held arrow input moves the native player and advances the revision",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "report": {
+            "runtime": "native",
+            "disposed": false,
+            "revision": 5,
+            "counters": {
+              "sessions": 1,
+              "saveWriters": 1,
+              "inputListeners": 2,
+              "lifecycleListeners": 4,
+              "viewListeners": 8,
+              "viewSubscriptions": 1,
+              "animationFrames": 0,
+              "timers": 0
+            }
+          },
+          "player": 77,
+          "hud": "Day 1 · Morning · rain · Your Room · $40 · rev 5",
+          "cells": 108
+        },
+        "after": {
+          "report": {
+            "runtime": "native",
+            "disposed": false,
+            "revision": 94,
+            "counters": {
+              "sessions": 1,
+              "saveWriters": 1,
+              "inputListeners": 2,
+              "lifecycleListeners": 4,
+              "viewListeners": 8,
+              "viewSubscriptions": 1,
+              "animationFrames": 0,
+              "timers": 0
+            }
+          },
+          "player": 80,
+          "hud": "Day 1 · Morning · rain · Your Room · $40 · rev 94"
+        }
+      }
+    },
+    {
+      "name": "blur releases held movement and stops the frame loop",
+      "status": "PASS",
+      "detail": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 2,
+        "lifecycleListeners": 4,
+        "viewListeners": 8,
+        "viewSubscriptions": 1,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    },
+    {
+      "name": "manual save writes only the native storage namespace",
+      "status": "PASS",
+      "detail": [
+        "threeSeasons.renaissance.save.1"
+      ]
+    },
+    {
+      "name": "every storage write comes from the one native save path",
+      "status": "PASS",
+      "detail": [
+        "threeSeasons.renaissance.save.1"
+      ]
+    },
+    {
+      "name": "save metadata comes from the native snapshot",
+      "status": "PASS",
+      "detail": {
+        "version": 2,
+        "savedAt": 1796811847062,
+        "name": "Native QA",
+        "day": 1,
+        "slot": 0,
+        "place": "Your Room",
+        "hearts": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "one writer, one save path and one listener set while live",
+      "status": "PASS",
+      "detail": {
+        "sessions": 1,
+        "saveWriters": 1,
+        "inputListeners": 2,
+        "lifecycleListeners": 4,
+        "viewListeners": 8,
+        "viewSubscriptions": 1,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    },
+    {
+      "name": "continue is offered from the stored native save",
+      "status": "PASS"
+    },
+    {
+      "name": "continue restores the saved playthrough from the native namespace",
+      "status": "PASS",
+      "detail": {
+        "continuedHud": "Day 1 · Morning · rain · Your Room · $40 · rev 1",
+        "savedMeta": {
+          "version": 2,
+          "savedAt": 1796811847062,
+          "name": "Native QA",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "no legacy artifact, shell bridge chunk or legacy script is requested in native mode",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no external network requests",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no page errors or console errors",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "dispose removes the native surface and reports disposed",
+      "status": "PASS",
+      "detail": {
+        "report": {
+          "runtime": "native",
+          "disposed": true,
+          "revision": 1,
+          "counters": {
+            "sessions": 0,
+            "saveWriters": 0,
+            "inputListeners": 0,
+            "lifecycleListeners": 0,
+            "viewListeners": 0,
+            "viewSubscriptions": 0,
+            "animationFrames": 0,
+            "timers": 0
+          }
+        },
+        "surface": false,
+        "children": 0
+      }
+    },
+    {
+      "name": "zero active listeners, timers, frames and writers after dispose",
+      "status": "PASS",
+      "detail": {
+        "sessions": 0,
+        "saveWriters": 0,
+        "inputListeners": 0,
+        "lifecycleListeners": 0,
+        "viewListeners": 0,
+        "viewSubscriptions": 0,
+        "animationFrames": 0,
+        "timers": 0
+      }
+    }
+  ],
+  "titleScreenshot": {
+    "path": "reports/phase-a1/browser/native-title.png",
+    "bytes": 148135,
+    "sha256": "4da35ac1eee3b08d7131e6a0eeb2520d14a54e8b061e8ac24d01567f789e6617"
+  },
+  "screenshot": {
+    "path": "reports/phase-a1/browser/native-exploration.png",
+    "bytes": 139729,
+    "sha256": "8a3cf909fdf81edd3e963211ef5902bf40aae4e0c92724a1ba9bde4ea79720e8"
+  },
+  "revisions": {
+    "title": 0,
+    "started": 1,
+    "live": 1
+  },
+  "counters": {
+    "live": {
+      "sessions": 1,
+      "saveWriters": 1,
+      "inputListeners": 2,
+      "lifecycleListeners": 4,
+      "viewListeners": 8,
+      "viewSubscriptions": 1,
+      "animationFrames": 0,
+      "timers": 0
+    },
+    "afterDispose": {
+      "sessions": 0,
+      "saveWriters": 0,
+      "inputListeners": 0,
+      "lifecycleListeners": 0,
+      "viewListeners": 0,
+      "viewSubscriptions": 0,
+      "animationFrames": 0,
+      "timers": 0
+    }
+  },
+  "savedMeta": {
+    "version": 2,
+    "savedAt": 1796811847062,
+    "name": "Native QA",
+    "day": 1,
+    "slot": 0,
+    "place": "Your Room",
+    "hearts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "requests": [
+    {
+      "url": "http://127.0.0.1:49460/",
+      "type": "document"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/main-BW0xPviQ.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/main-BXuL91V3.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/createNativeGame-eOmF2ZZb.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/createGame-DQ6Zgi1_.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/",
+      "type": "document"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/main-BW0xPviQ.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/main-BXuL91V3.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/createNativeGame-eOmF2ZZb.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:49460/assets/createGame-DQ6Zgi1_.js",
+      "type": "script"
+    }
+  ],
+  "finishedAt": "2026-12-09T10:24:07.587Z",
+  "ok": true
+}

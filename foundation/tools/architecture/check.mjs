@@ -4,6 +4,10 @@
  *
  * Enforces, on the real resolved graph rather than on a directory listing:
  *   - the layer matrix (LAYER_IMPORT, ESCAPE_SOURCE_ROOT, INNER_EXTERNAL_IMPORT);
+ *   - per-path forbidden imports from rules.json `forbiddenImports` (for
+ *     example presentation -> application engine internals or save store),
+ *     enforced on value imports, type-only imports, dynamic imports and
+ *     re-export chains alike;
  *   - aliases from rules.json, so '@/...' and '@domain/...' resolve to files;
  *   - dynamic `import('...')`, `import type`, and `import('...').Type` edges, so
  *     none of them is a loophole around the matrix;
@@ -284,6 +288,15 @@ function main(argv) {
   const edges = [];
   const sources = new Map();
 
+  const relativePathOf = (absolutePath) =>
+    path.relative(sourceRoot, absolutePath).replace(/\\/g, '/');
+
+  /** `from`/`to` are a layer name or a source-root-relative glob. */
+  const matchesRuleSide = (spec, layer, relativePath) =>
+    spec === layer || globToRegExp(spec).test(relativePath);
+
+  const forbiddenImports = Array.isArray(rules.forbiddenImports) ? rules.forbiddenImports : [];
+
   const violation = (file, sourceFile, node, rule, message, name) => {
     const start = node ? node.getStart(sourceFile) : 0;
     const { line, character } = sourceFile.getLineAndCharacterOfPosition(start);
@@ -357,6 +370,22 @@ function main(argv) {
             record.node,
             rule,
             `${fromLayer} may not import ${toLayer} ("${record.specifier}", ${record.kind}${record.typeOnly ? ', type-only' : ''})`,
+          ),
+        );
+      }
+
+      const fromPath = relativePathOf(file);
+      const toPath = relativePathOf(resolved.file);
+      for (const entry of forbiddenImports) {
+        if (!matchesRuleSide(entry.from, fromLayer, fromPath)) continue;
+        if (!matchesRuleSide(entry.to, toLayer, toPath)) continue;
+        violations.push(
+          violation(
+            file,
+            sourceFile,
+            record.node,
+            entry.rule,
+            `${entry.message} ("${record.specifier}", ${record.kind}${record.typeOnly ? ', type-only' : ''})`,
           ),
         );
       }
