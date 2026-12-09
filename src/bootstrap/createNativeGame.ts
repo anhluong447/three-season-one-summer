@@ -26,12 +26,15 @@ import {
 import { createNativeView, type NativeView } from '../presentation/native/nativeView';
 import type { NativeModel } from '../presentation/native/nativeModel';
 import { INITIAL_NATIVE_MODEL } from '../presentation/native/nativeModel';
+import { createPhotoCapture } from '../presentation/native/photoCapture';
+import { createSettingsStore } from '../presentation/native/nativeSettings';
 import type { FrameScheduler } from '../presentation/native/movementLoop';
 import { createStore, type Store } from '../presentation/ui/store';
 import { loadContent } from '../data/content/catalog';
 import { EngineRuntime } from '../application/game/engineRuntime';
 import { createGame } from '../application/session/createGame';
 import { createBrowserPlatform, type NativePlatform } from '../infrastructure/browser/platform';
+import { downloadSaveJson } from '../infrastructure/browser/download';
 import { readContentFiles } from '../infrastructure/browser/contentFiles';
 
 export interface NativeDiagnostics {
@@ -78,6 +81,9 @@ export function createNativeGame(options: CreateNativeGameOptions): NativeGame {
   const catalog = loadContent(readContentFiles()).catalog;
   const platform = options.platform ?? createBrowserPlatform(win);
   const counters: NativeCounters = createNativeCounters();
+  const settings = createSettingsStore(platform.storage);
+  let latestModel: NativeModel = INITIAL_NATIVE_MODEL;
+  const capture = createPhotoCapture({ window: win, read: () => latestModel });
 
   let runtime: EngineRuntime;
   runtime = new EngineRuntime({
@@ -85,6 +91,7 @@ export function createNativeGame(options: CreateNativeGameOptions): NativeGame {
     now: platform.clock.now,
     random: platform.random.next,
     storage: platform.storage,
+    capture,
     autosave: () => runtime.autosaveSlot(),
   });
   counters.saveWriters = 1;
@@ -97,8 +104,10 @@ export function createNativeGame(options: CreateNativeGameOptions): NativeGame {
     session,
     catalog,
     counters,
+    settings,
     scheduler: createWindowScheduler(win),
     nextSeed: () => options.seed ?? Math.floor(platform.random.next() * 0x7fffffff),
+    onExport: (slot, payload) => downloadSaveJson(win, slot, payload),
   });
 
   const view = createNativeView(options.root, {
@@ -109,12 +118,18 @@ export function createNativeGame(options: CreateNativeGameOptions): NativeGame {
   let lastRevision = 0;
   const unsubscribeView = store.subscribe((state) => {
     lastRevision = state.revision;
+    latestModel = state;
     view.render(state);
   });
   counters.viewSubscriptions = 1;
   view.render(store.get());
 
-  const input: NativeInput = createNativeInput({ window: win, controller, counters });
+  const input: NativeInput = createNativeInput({
+    window: win,
+    controller,
+    counters,
+    readModel: () => store.get(),
+  });
   let lifecycle: NativeLifecycle;
   let disposed = false;
 
@@ -142,6 +157,9 @@ export function createNativeGame(options: CreateNativeGameOptions): NativeGame {
     onPause() {
       input.releaseAll();
       controller.pause();
+    },
+    onResume() {
+      controller.resume();
     },
     onDispose: dispose,
   });

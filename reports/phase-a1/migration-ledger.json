@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "milestone": "A.1",
+  "wave": "3",
+  "reportPath": "reports/phase-a1/migration-ledger.json",
+  "generatedAt": "2026-12-09T17:58:00Z",
+  "scope": "Wave 3 native UI integration: A.1.03.01-A.1.03.06 and the A.1.04 save UI. Legacy remains an explicit query route (?mode=legacy); the native runtime is the default writer.",
+  "statusVocabulary": {
+    "PASS": "Integrated and verified with real browser input and/or command tests; no known gap in the row scope.",
+    "PARTIAL": "Integrated but a named sub-scope is deferred with an explicit target.",
+    "DEFERRED": "Not wired in this wave; named owner wave."
+  },
+  "rows": {
+    "A.1.03.01": {
+      "status": "PASS",
+      "legacySource": "js/ui title/load/settings, js/core/SaveManager lists, phone/HUD surfaces",
+      "nativeSurface": "src/presentation/native/{nativeView,nativeController,nativeInput}.ts; save/export/import/delete commands; threeSeasons.renaissance.settings",
+      "evidence": "reports/phase-a1/browser/native-e2e.json: title/continue/load manager, locale relabel, phone tabs, settings labels, save/export/delete/import; tests/application/r02/wave3SaveUi.test.ts",
+      "notes": [
+        "Modals live in the native MVI model; open/switch/close dispatch nothing and cannot spend a slot.",
+        "en/vi switch uses the existing localization tables; locale is presentation state, not a save field.",
+        "Audio levels are persisted preferences; the native build has no audio engine yet and states that in Settings."
+      ]
+    },
+    "A.1.03.02": {
+      "status": "PASS",
+      "legacySource": "js/game/World.js, FirstPerson.js, Living.js; 11 authored map JSON files",
+      "nativeSurface": "Grid + first-person projection, actors/collectibles/focus; one controller frame loop",
+      "evidence": "tests/data/content/mapCatalog.test.ts reachability (11/11); native-e2e Home->Square->Beach, actor/collectible markers, first-person toggle + continuous move",
+      "notes": [
+        "Presentation measures pointer-lock yaw; the domain owns speed, collision and tile sync.",
+        "Map transitions are authored; the E2E walks through them rather than dispatching enter as sole evidence."
+      ]
+    },
+    "A.1.03.03": {
+      "status": "PASS",
+      "legacySource": "js/core/Flow.js, DM dialogue machine, choice conditions",
+      "nativeSurface": "Dialogue projection -> line/choices; advanceDialogue/choose commands",
+      "evidence": "native-e2e heroine talk reaches a choice, one click = one revision; engineRuntime.test.ts choice/menu authority",
+      "notes": [
+        "Disabled choices render with their authored hint; presentation never re-evaluates conditions.",
+        "Settlement (slot, goto, ending, autosave) stays inside the runtime."
+      ]
+    },
+    "A.1.03.04": {
+      "status": "PASS",
+      "legacySource": "js/game/Social/gifts/outings/shops/activities, schedules and weather",
+      "nativeSurface": "Engine-authored InteractionMenu projection; buy/activity/rest/sleep/attendAppointment commands",
+      "evidence": "native-e2e heroine menu, beach shop stock, purchase at authored price; tests/application/r02/{economy,engineRuntime}.test.ts",
+      "notes": [
+        "Enabled/reason text is produced by the engine in the active language.",
+        "Villager menus use the same projection; no presentation-side cost or reward calculation."
+      ]
+    },
+    "A.1.03.05": {
+      "status": "PASS",
+      "legacySource": "js/game/MG race/quiz/piano/fishing/cooking",
+      "nativeSurface": "Frozen MinigameView -> per-game controls; minigameInput/Tick/Skip; one frame loop",
+      "evidence": "native-e2e fishing played with real keys + skip settlement; tests/application/r02/minigames.test.ts and engineRuntime minigame tests",
+      "notes": [
+        "No presentation tier shortcut exists; the machine owns scoring and the tier settles the dialogue once.",
+        "Race/quiz/piano controls are wired (keyboard/pointer) but the browser run reached fishing only; their scene entry is dialogue-gated."
+      ]
+    },
+    "A.1.03.06": {
+      "status": "PASS",
+      "legacySource": "js/game/Collect.js, photo album, endings",
+      "nativeSurface": "Canvas capture port; photo/removePhoto/collectible commands; album modal; ending projection + restart",
+      "evidence": "native-e2e photo saved (real jpeg data URL), album thumbnail, removal; V1 endgame import renders title/epilogue and restart starts a fresh intro",
+      "notes": [
+        "Domain keeps the 30-photo cap, ids, metadata and once-per-day affection.",
+        "A from-scratch romance ending route is deferred to the A.1.05/A.1.06 matrix; this wave proves display, cleanup and restart with a real save."
+      ]
+    },
+    "A.1.04.01": {
+      "status": "PASS",
+      "legacySource": "js/core/SaveManager.remove (removed both namespace keys)",
+      "nativeSurface": "deleteSave command -> SaveStore.remove native tombstone; saveList hides it",
+      "evidence": "wave3SaveUi.test.ts (native-only, legacy-only, repeated, no resurrection, title delete, dialogue refusal); save-browser.test.ts; native-e2e legacy bytes unchanged",
+      "notes": [
+        "Legacy threeSeasons.save.* is never read-modify-written or removed from native mode.",
+        "A title-only delete is a metadata command: the session publishes title state with no snapshot."
+      ]
+    },
+    "A.1.04.02": {
+      "status": "PASS",
+      "legacySource": "SaveManager JSON export/import and V1 migration",
+      "nativeSurface": "exportSave query; importSave command; SaveStore bounded decode",
+      "evidence": "wave3SaveUi.test.ts roundtrip/no-write/rejections; native-e2e export download -> delete -> import resumes day/place",
+      "notes": [
+        "Import is stricter than the permissive legacy reader: a raw state with no day/version/location and payloads >4M chars are rejected.",
+        "Import promotes nothing until an explicit save or the documented day-rollover autosave."
+      ]
+    },
+    "A.1.04.03": {
+      "status": "PASS",
+      "legacySource": "SaveManager slot/autosave ordering, page lifecycle",
+      "nativeSurface": "EngineRuntime.autosaveSlot; controller phase sync; lifecycle pagehide/blur/visibility/pointerlock/focus",
+      "evidence": "native-e2e counters: one session/writer/subscription, 3 input, 5 lifecycle, 0 frames/timers before save and zero after dispose; nativeAutosave.test.ts",
+      "notes": [
+        "Load/return-to-title reset transient modal/menu/minigame state; no save is written by rendering.",
+        "Settings writes use their own key and are excluded from the gameplay save path."
+      ]
+    }
+  },
+  "deferred": [
+    {
+      "scope": "Full N01-N30 ending matrix and route coverage",
+      "ownerWave": "A.1.05/A.1.06",
+      "note": "Wave 3 proves one real save ending display plus restart; broad route/ending coverage is not claimed."
+    },
+    {
+      "scope": "Native audio playback",
+      "ownerWave": "Phase B / later",
+      "note": "Preference persistence and labels exist; no native audio engine is present, so no fake mute shim was added."
+    },
+    {
+      "scope": "Renderer replacement",
+      "ownerWave": "Phase B",
+      "note": "The map/grid is a DOM adapter; first-person is a presentation mapping over the same authoritative world."
+    }
+  ],
+  "verification": {
+    "typecheck": "exit 0 (inner, web, tools)",
+    "lint": "exit 0, 69 files",
+    "arch:check": "exit 0, 69 files / 220 imports / 0 allowlist entries",
+    "test": "exit 0, 25 files / 282 tests",
+    "test:parity": "exit 0, 23 tests",
+    "test:save:browser": "exit 0, 7 tests",
+    "test:assets": "exit 0, 53 tests",
+    "test:legacy": "exit 0, node:test cases + 62 save-compatibility checks",
+    "content:validate": "exit 0",
+    "assets:verify": "exit 0",
+    "build": "exit 0",
+    "test:e2e": "exit 0 (legacy shell)",
+    "test:e2e:native": "exit 0, 34 checks"
+  }
+}

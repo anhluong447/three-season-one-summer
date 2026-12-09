@@ -21,6 +21,8 @@ export interface FrameScheduler {
 export interface MovementLoop {
   /** Hold a direction, or `null` to drain the in-flight step and stop. */
   hold(direction: GridDirection | null): void;
+  /** Keep one frame per animation frame with no direction (minigame ticks). */
+  run(): void;
   /** Stop immediately (blur, hidden tab, teardown); no phantom frames. */
   pause(): void;
   dispose(): void;
@@ -32,6 +34,8 @@ export interface MovementLoopOptions {
   readonly counters: NativeCounters;
   /** One movement frame; `direction` is null while draining. */
   readonly onFrame: (direction: GridDirection | null, dt: number) => void;
+  /** Called once when a held movement naturally drains and the loop stops. */
+  readonly onIdle?: () => void;
   /** Frames to keep running after the last release (default covers one tile). */
   readonly tailFrames?: number;
   /** Upper bound on frame delta, so a stalled tab cannot teleport the player. */
@@ -51,6 +55,8 @@ export function createMovementLoop(options: MovementLoopOptions): MovementLoop {
   let last = 0;
   let direction: GridDirection | null = null;
   let tail = 0;
+  /** Continuous frames while a minigame is running; no direction is held. */
+  let continuous = false;
   let disposed = false;
 
   const schedule = (): void => {
@@ -74,10 +80,15 @@ export function createMovementLoop(options: MovementLoopOptions): MovementLoop {
     const dt = Math.min(Math.max(Number.isFinite(elapsed) ? elapsed : 0, 0), maxDt);
     last = timestamp;
     options.onFrame(direction, dt);
-    if (direction === null) {
+    if (direction === null && !continuous) {
       tail -= 1;
       if (tail <= 0) {
         stop();
+        try {
+          options.onIdle?.();
+        } catch {
+          // A presentation refresh must never break the frame loop.
+        }
         return;
       }
     }
@@ -87,6 +98,7 @@ export function createMovementLoop(options: MovementLoopOptions): MovementLoop {
   return {
     hold(next) {
       if (disposed) return;
+      continuous = false;
       if (next === null) {
         direction = null;
         if (handle === null) return;
@@ -101,7 +113,19 @@ export function createMovementLoop(options: MovementLoopOptions): MovementLoop {
       }
     },
 
+    run() {
+      if (disposed || continuous) return;
+      continuous = true;
+      direction = null;
+      tail = 0;
+      if (handle === null) {
+        last = scheduler.now();
+        schedule();
+      }
+    },
+
     pause() {
+      continuous = false;
       direction = null;
       tail = 0;
       stop();
@@ -110,6 +134,7 @@ export function createMovementLoop(options: MovementLoopOptions): MovementLoop {
     dispose() {
       if (disposed) return;
       disposed = true;
+      continuous = false;
       direction = null;
       stop();
     },

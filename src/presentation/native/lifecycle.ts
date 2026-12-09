@@ -19,17 +19,24 @@ export interface NativeLifecycleOptions {
   readonly document: Document;
   readonly counters: NativeCounters;
   readonly onPause: () => void;
+  /** Called when the tab becomes visible again; never resumes a disposed game. */
+  readonly onResume?: () => void;
   readonly onDispose: () => void;
 }
 
 export function createNativeLifecycle(options: NativeLifecycleOptions): NativeLifecycle {
   const registry = createListenerRegistry(options.counters, 'lifecycleListeners');
-  const { window: win, document: doc, onPause, onDispose } = options;
+  const { window: win, document: doc, onPause, onResume, onDispose } = options;
   let disposed = false;
 
   const pause = (): void => {
     if (disposed) return;
     onPause();
+  };
+
+  const resume = (): void => {
+    if (disposed) return;
+    onResume?.();
   };
 
   const dispose = (): void => {
@@ -41,8 +48,10 @@ export function createNativeLifecycle(options: NativeLifecycleOptions): NativeLi
 
   registry.on<PageTransitionEvent>(win, 'pagehide', dispose);
   registry.on<Event>(win, 'blur', pause);
+  registry.on<Event>(win, 'focus', resume);
   registry.on<Event>(doc, 'visibilitychange', () => {
     if (doc.visibilityState === 'hidden') pause();
+    else resume();
   });
   registry.on<Event>(doc, 'pointerlockchange', () => {
     if (doc.pointerLockElement === null) pause();

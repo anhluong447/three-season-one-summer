@@ -17,6 +17,7 @@ import type {
   GameStateData,
   GridLocation,
   InteractionMenu,
+  SaveSlot,
   SessionPhase,
 } from '../../domain/session/contracts';
 import type { SaveListEntry } from '../save/saveStore';
@@ -55,6 +56,76 @@ export type WorldFocusProjection =
   | { readonly kind: 'villager'; readonly id: string }
   | { readonly kind: 'hotspot'; readonly hotspotId: string };
 
+/** A heroine or ambient villager currently placed on the authored map. */
+export interface WorldActorProjection {
+  readonly kind: 'heroine' | 'villager';
+  readonly id: string;
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** A collectible visible on the current map (condition already evaluated). */
+export interface WorldCollectibleProjection {
+  readonly id: string;
+  readonly name: string;
+  readonly set: string;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Authored activity with its live availability from the engine. */
+export interface ActivityStatusProjection {
+  readonly id: string;
+  readonly label: string;
+  readonly description: string;
+  readonly enabled: boolean;
+  readonly reason: string | null;
+}
+
+export interface ShopItemProjection {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly price: number;
+  readonly enabled: boolean;
+  readonly reason: string | null;
+}
+
+export interface ShopProjection {
+  readonly id: string;
+  readonly name: string;
+  readonly items: readonly ShopItemProjection[];
+}
+
+export interface AppointmentProjection {
+  readonly promiseId: string;
+  readonly heroineId: string;
+  readonly title: string;
+  readonly description: string;
+  readonly enabled: boolean;
+  readonly reason: string | null;
+}
+
+/**
+ * Read-only authored menus that are not attached to a world hotspot: the
+ * phone/activity list, every shop's live stock and due appointments. Live
+ * enabled/reason values come from the engine; presentation never recomputes
+ * cost, stock or time rules.
+ */
+export interface MenusProjection {
+  readonly activities: readonly ActivityStatusProjection[];
+  readonly shops: readonly ShopProjection[];
+  readonly appointments: readonly AppointmentProjection[];
+}
+
+/** Authored ending text resolved by the engine in the active language. */
+export interface EndingProjection {
+  readonly id: string;
+  readonly title: string;
+  readonly paragraphs: readonly string[];
+}
+
 /** Continuous first-person camera state; presentation-owned yaw/pitch. */
 export interface FirstPersonProjection {
   readonly x: number;
@@ -73,6 +144,10 @@ export interface WorldProjection {
   readonly focus: WorldFocusProjection | null;
   /** Authored menu opened by the last accepted interaction; null when closed. */
   readonly menu: InteractionMenu | null;
+  /** Heroines and ambient villagers placed on the current map. */
+  readonly actors: readonly WorldActorProjection[];
+  /** Collectibles currently pickable on the current map. */
+  readonly collectibles: readonly WorldCollectibleProjection[];
 }
 
 export interface MinigameProjection {
@@ -87,6 +162,8 @@ export interface RuntimeProjection {
   readonly dialogue: DialogueProjection | null;
   readonly world: WorldProjection;
   readonly minigame: MinigameProjection | null;
+  readonly menus: MenusProjection;
+  readonly ending: EndingProjection | null;
 }
 
 export type RuntimeEventListener = (event: GameEvent) => void;
@@ -121,6 +198,11 @@ export interface LegacyRuntime {
   listSaves?(): readonly SaveListEntry[];
   /** Newest playable save by `meta.savedAt`; null when no slot exists. */
   latestSave?(): SaveListEntry | null;
+  /**
+   * Portable save JSON for one slot (native bytes first, then the untouched
+   * legacy copy); null for an empty or tombstoned slot. Read-only.
+   */
+  exportSave?(slot: SaveSlot): string | null;
   subscribe(listener: RuntimeEventListener): Unsubscribe;
   dispose(): void;
 }

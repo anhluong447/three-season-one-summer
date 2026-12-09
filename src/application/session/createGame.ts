@@ -20,6 +20,7 @@ import type {
   GameCommand,
   GameEvent,
   GameSnapshot,
+  SaveSlot,
   SessionPhase,
 } from '../../domain/session/contracts';
 import {
@@ -84,6 +85,11 @@ export interface GameSession {
   saveList(): readonly SaveListEntry[];
   /** Newest playable save by metadata; the Continue target. */
   latestSave(): SaveListEntry | null;
+  /**
+   * Portable save JSON for one slot, or null when the slot is empty or hidden
+   * by a native tombstone. Read-only; legacy bytes are exported untouched.
+   */
+  exportSave(slot: SaveSlot): string | null;
   subscribe(listener: SessionListener): () => void;
   /** Recorded listener/runtime failures; newest last. */
   diagnostics(): readonly SessionDiagnostic[];
@@ -250,11 +256,20 @@ export function createGame(options: CreateGameOptions): GameSession {
       return phase === 'ending' ? null : 'already-started';
     }
     if (phase === null) {
-      return command.type === 'load' || command.type === 'continueGame'
+      return command.type === 'load' ||
+        command.type === 'continueGame' ||
+        command.type === 'deleteSave' ||
+        command.type === 'importSave'
         ? null
         : 'not-started';
     }
-    if (phase === 'ending') return command.type === 'load' ? null : 'ended';
+    if (phase === 'ending') {
+      return command.type === 'load' ||
+        command.type === 'continueGame' ||
+        command.type === 'deleteSave'
+        ? null
+        : 'ended';
+    }
     return commandAllowedInPhase(phase, command.type) ? null : 'wrong-phase';
   }
 
@@ -309,6 +324,25 @@ export function createGame(options: CreateGameOptions): GameSession {
         });
         publish(Object.freeze({ snapshot: null, result: titleResult, events: titleResult.events }));
         return titleResult;
+      }
+
+      // A title-screen save deletion changes storage metadata only; there is no
+      // playthrough snapshot to install, and the runtime stays on title.
+      if (
+        command.type === 'deleteSave' &&
+        (phase === null || phase === 'title')
+      ) {
+        revision += 1;
+        const deleteResult: CommandResult = Object.freeze({
+          status: 'accepted' as const,
+          reason: null,
+          version: revision,
+          events: freezeFacts(outcome.events),
+          effects: freezeFacts(outcome.effects),
+          error: null,
+        });
+        publish(Object.freeze({ snapshot: null, result: deleteResult, events: deleteResult.events }));
+        return deleteResult;
       }
 
       let runtimeSnapshot: unknown;
@@ -407,6 +441,19 @@ export function createGame(options: CreateGameOptions): GameSession {
     return latest;
   }
 
+  function exportSave(slot: SaveSlot): string | null {
+    if (disposed) return null;
+    const read = runtime.exportSave;
+    if (read === undefined) return null;
+    try {
+      const payload = read.call(runtime, slot);
+      return typeof payload === 'string' ? payload : null;
+    } catch (error) {
+      record('runtime-error', `exportSave: ${describeError(error)}`);
+      return null;
+    }
+  }
+
   function subscribe(listener: SessionListener): () => void {
     if (disposed) return () => undefined;
     listeners.add(listener);
@@ -469,6 +516,7 @@ export function createGame(options: CreateGameOptions): GameSession {
     projection,
     saveList,
     latestSave,
+    exportSave,
     subscribe,
     diagnostics,
     dispose,

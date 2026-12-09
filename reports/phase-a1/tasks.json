@@ -15,6 +15,19 @@
   "nativeE2EReason": "test:e2e:native passed 18 checks against the served foundation/dist production build with real Playwright input and no test-hook dispatch.",
   "legacyFallbackIsolation": "PASS",
   "legacyFallbackIsolationReason": "test:e2e passed 20 checks on /?mode=legacy; the native run requested no /legacy/ path, artifact.html or createShell chunk and exposed no window.TS or iframe.",
-  "checkpointCommit": "a1-native-slice",
-  "checkpointNote": "Local commit only; not pushed and not merged. The commit SHA is reported in the Wave 2 handoff."
+  "checkpointCommit": "a1-playable",
+  "checkpointNote": "Local commit only; not pushed and not merged. Exact SHA reported in the Wave 3 handoff.",
+  "nativePlayableIntegration": "PASS",
+  "nativePlayableIntegrationReason": "Wave 3 wires the native UI for title/load, HUD, 11 authored maps, dialogue with choices, authored interaction menus (talk/gift/outing/event/villager/activity/shop/rest/sleep/save), phone/journal/relationships/map/inventory/knowledge modals, five minigames, photos/album, and ending/restart. Browser E2E drives map transitions, a heroine choice, a shop purchase, a fishing machine, photo capture/removal and ending restart with real input.",
+  "nativeSaveUi": "PASS",
+  "nativeSaveUiReason": "Title and in-game save managers expose load/save/delete/export/import. Deletion writes a native tombstone only; a title-only delete is a metadata command with no snapshot. Import loads bounded JSON without writing; promotion happens only on explicit save. Application tests cover tombstone/no-resurrection, title delete, roundtrip, malformed/future import and dialogue-phase refusal; browser E2E covers legacy-byte preservation, export download, delete and import resume.",
+  "nativeLocaleSettings": "PASS",
+  "nativeLocaleSettingsReason": "en/vi relabel the same title/HUD/dialogue/menu labels through the content localization table without dispatching a command (revision unchanged in browser E2E). Text speed, graphics detail, camera preference and audio levels persist under threeSeasons.renaissance.settings, separate from gameplay saves. The native build has no audio engine yet and says so in Settings.",
+  "nativeMinigames": "PASS",
+  "nativeMinigamesReason": "Race/quiz/piano/fishing/cooking all render from the frozen per-game view and dispatch typed minigameInput/minigameTick/minigameSkip; one controller frame loop drives timer ticks and is paused on modal/blur/teardown. Browser E2E drives the fishing machine with real keys and skip settlement; the five machines keep their unit/parity coverage in tests/application/r02/minigames.test.ts.",
+  "nativePhotos": "PASS",
+  "nativePhotosReason": "A real canvas thumbnail port renders the current native map; engine metadata, 30-photo cap, ids and daily affection remain domain-owned. Browser E2E captures, lists the thumbnail, removes it through removePhoto and verifies the album empties.",
+  "nativeEndingRoute": "PARTIAL",
+  "nativeEndingRouteReason": "Authored ending title and epilogue render from the native engine and restart returns to a fresh intro with save bytes intact (browser E2E via a real imported V1 endgame save). A from-scratch romance-ending playthrough belongs to the A.1.05/A.1.06 route matrix and is not claimed here.",
+  "wave": "3"
 }

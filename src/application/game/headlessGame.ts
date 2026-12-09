@@ -274,6 +274,26 @@ export class HeadlessGame {
         if (this.store === null) return false;
         const payload = command['payload'];
         if (typeof payload !== 'string') return false;
+        // Portable import is stricter than the permissive legacy reader: a raw
+        // state with no day/version/location is not a save, it is an empty
+        // object that migration would turn into a default playthrough.
+        let rawState: unknown;
+        try {
+          const parsed: unknown = JSON.parse(payload);
+          rawState =
+            parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
+              ? (parsed as Record<string, unknown>)['state']
+              : null;
+        } catch {
+          return false;
+        }
+        if (rawState === null || typeof rawState !== 'object' || Array.isArray(rawState)) {
+          return false;
+        }
+        const state = rawState as Record<string, unknown>;
+        if (state['day'] === undefined && state['version'] === undefined && state['location'] === undefined) {
+          return false;
+        }
         const imported = this.store.importPayload(payload);
         if (!imported.ok) return false;
         return this.engine.applyLoadedState(imported.state) === null;

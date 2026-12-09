@@ -384,7 +384,18 @@ export type GameCommand =
   | { readonly type: 'collectible'; readonly collectibleId: string }
   | { readonly type: 'photo' }
   | { readonly type: 'removePhoto'; readonly photoId: string }
-  | { readonly type: 'save'; readonly slot: SaveSlot };
+  | { readonly type: 'save'; readonly slot: SaveSlot }
+  /**
+   * Hide a native save slot with a tombstone. Legacy `threeSeasons.save.*`
+   * bytes are never touched; a deleted slot never resurrects the legacy copy.
+   */
+  | { readonly type: 'deleteSave'; readonly slot: SaveSlot }
+  /**
+   * Load bounded portable save JSON into the live playthrough. Nothing is
+   * written: the imported state is promoted only by an explicit save or the
+   * documented day-rollover autosave.
+   */
+  | { readonly type: 'importSave'; readonly payload: string };
 
 export type InteractionMenuKind = 'heroine' | 'villager' | 'hotspot';
 
@@ -421,6 +432,8 @@ export const COMMAND_TYPES = Object.freeze([
   'photo',
   'removePhoto',
   'save',
+  'deleteSave',
+  'importSave',
 ] as const);
 
 export function isGameCommandType(value: unknown): value is GameCommand['type'] {
@@ -468,10 +481,17 @@ const freezeList = <T extends string>(values: readonly T[]): readonly T[] =>
 export const PHASE_COMMAND_ALLOWLIST: Readonly<
   Record<SessionPhase, readonly GameCommand['type'][]>
 > = Object.freeze({
-  title: freezeList(['load', 'continueGame']),
+  title: freezeList<GameCommand['type']>([
+    'load',
+    'continueGame',
+    'deleteSave',
+    'importSave',
+  ]),
   exploration: freezeList<GameCommand['type']>([
     'load',
     'save',
+    'deleteSave',
+    'importSave',
     'returnToTitle',
     'talk',
     'gift',
@@ -498,7 +518,7 @@ export const PHASE_COMMAND_ALLOWLIST: Readonly<
   dialogue: freezeList(['advanceDialogue', 'choose', 'returnToTitle']),
   minigame: freezeList(['minigameInput', 'minigameTick', 'minigameSkip', 'returnToTitle']),
   settling: freezeList([]),
-  ending: freezeList(['load', 'continueGame', 'returnToTitle']),
+  ending: freezeList(['load', 'continueGame', 'returnToTitle', 'deleteSave']),
 });
 
 export function commandAllowedInPhase(

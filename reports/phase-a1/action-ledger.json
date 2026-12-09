@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "milestone": "A.1",
-  "wave": "0-1",
+  "wave": "0-3",
   "task": "A.1.01.01 - audit every legacy action and read, classify READ/COMMAND/VISUAL_ONLY/DEFERRED, record command/query, callbacks, timers, storage and authored opcodes with honest status.",
   "reportPath": "reports/phase-a1/action-ledger.json",
   "generatedAt": "2026-12-09T07:53:25Z",
   "assessmentScope": "Rows are the source audit of baseline revision 676ed766; statuses and line numbers describe that revision, not subsequent Wave 0-1 work.",
   "currentOverrides": {
-    "SAVE-04": "Native deletion now writes a tombstone without removing legacy bytes; in-memory and isolated browser tests passed. No save UI is wired.",
-    "COL-04": "Album removal dispatches removePhoto through the session; photo ids use a persisted counter plus an unambiguous stamp separator. The mutable EngineRuntime game is private.",
-    "MG-01": "minigameInput/minigameTick/minigameSkip drive the authored machine; the tier, score and rewards come from the machine. Projection exposes a frozen per-game view. The facade forwards minigame.press/tick/skip.",
+    "SAVE-04": "Native deletion is exposed in the title and in-game save managers. It writes one native tombstone key; legacy threeSeasons.save.* bytes are never read-modify-written or removed. A new session on the same storage lists nothing and cannot load the hidden legacy copy. Application tests and browser E2E cover native-only, legacy-only, repeated delete and byte equality.",
+    "COL-04": "Album removal dispatches removePhoto through the session; the browser view lists real canvas thumbnails and removes them through that command. Domain keeps the 30-photo cap and ids.",
+    "MG-01": "All five machines are rendered from the frozen per-game view and driven by minigameInput/minigameTick/minigameSkip from real keyboard/pointer UI. No presentation tier shortcut exists; skip is the authored neutral settlement.",
     "MG-03": "Arbitrary tier settlement is gone; machine initialisation commits once (neutral fallback), the race settles its own deadline and cannot be overwritten by skip, and malformed facade payloads are refused. No arbitrary-tier command exists.",
-    "WORLD-05": "Interaction validates focus and opens a typed menu or runs authored hotspot effects. A rejected command keeps the open menu; appointment options carry attendAppointment with enabled/reason.",
+    "WORLD-05": "The authored interaction menu is rendered with enabled/reason per option; selecting one dispatches its typed command or opens the save picker. Modals do not dispatch and do not spend slots.",
     "WORLD-06": "Focus is a projection query (projection().world.focus) and the opened authored menu is projection().world.menu.",
-    "WORLD-02": "moveFirstPerson/setFirstPerson are contract commands; projection().world.fp exposes camera x/z/yaw/pitch while first person is active.",
-    "TITLE-02": "continueGame loads the newest save by meta.savedAt; saveList()/latestSave() are session queries backed by SaveStore.list.",
-    "TITLE-04": "returnToTitle aborts dialogue/minigame without settlement, freezes the world and keeps state plus save slots; the session publishes phase title with no snapshot.",
-    "SAVE-03": "save.list stays READ; the actual frozen listing is exposed by GameSession.saveList() and the facade saveList().",
+    "WORLD-02": "First person is wired: setFirstPerson toggles, moveFirstPerson receives held keys and pointer-lock yaw measured by presentation, and the projection exposes fp x/z/yaw/pitch. The controller keeps one frame loop for grid, FP and minigame ticks.",
+    "TITLE-02": "Continue loads the newest save by meta.savedAt; the title screen enables Continue only when latestSave() exists. Load/delete/export are real title commands; import is allowed on title and exploration.",
+    "TITLE-04": "returnToTitle aborts dialogue/minigame without settlement, closes modal/menu state, freezes the world and keeps in-memory state plus save slots. Restart from an ending starts a fresh authored intro.",
+    "SAVE-03": "The save manager is a read model of GameSession.saveList() plus exportSave(slot); corrupt and legacy rows are shown distinctly. Import/export use bounded JSON through SaveStore; import never writes, promotion happens on explicit save.",
     "SOC-10": "Favor ask remains the authored menu option; the completed flag now gates delivery rewards.",
     "SOC-11": "Favor delivery runs its authored effects once; a second delivery is refused without consuming an item or awarding money/friendship.",
     "SOC-16": "attendAppointment validates acceptance, due day/slot, target event and place; the heroine menu lists it with enabled/reason."
@@ -2728,5 +2728,60 @@
       "toast.show": "UI-05"
     },
     "check": "44/44 bridge keys map to a ledger row; rows without a bridge key are listed in legacyActionsNotInBridgeMap and in the per-area gap rows."
+  },
+  "wave3NativeCoverage": {
+    "scope": "Wave 3 re-verification against the native composition root in this worktree. Production default is native; legacy remains ?mode=legacy. Evidence is reports/phase-a1/browser/native-e2e.json plus the command/test suites named per row.",
+    "rows": {
+      "A.1.03.01": {
+        "status": "PASS",
+        "commandOrQuery": "start/continue/load/save/deleteSave/exportSave/importSave/returnToTitle; snapshot + projection + saveList/exportSave",
+        "note": "Title, in-game HUD, save manager, settings (locale/text speed/graphics/camera/audio levels), and phone/journal/hearts/items/places/knowledge modals. Modals are MVI state: open/switch/close dispatch nothing (browser revision unchanged) and never spend a slot."
+      },
+      "A.1.03.02": {
+        "status": "PASS",
+        "commandOrQuery": "move/setFirstPerson/moveFirstPerson/enter/interact; world projection actors/collectibles/focus",
+        "note": "11 authored maps reachable from the start map through transitions (tests/data/content/mapCatalog.test.ts). Browser E2E crosses Home -> Town Square -> Beach, renders actors/collectibles/focus, and drives the first-person camera on the single frame loop."
+      },
+      "A.1.03.03": {
+        "status": "PASS",
+        "commandOrQuery": "advanceDialogue/choose; dialogue projection",
+        "note": "Dialogue lines render with speaker/name/portrait/bg; choices carry enabled + locked hint; one click dispatches exactly one choose (browser revision +1). Rejected commands keep the authored menu open."
+      },
+      "A.1.03.04": {
+        "status": "PASS",
+        "commandOrQuery": "interact menu -> talk/gift/outing/event/npcChat/npcGift/npcFavor/npcGossip/activity/buy/rest/sleep/attendAppointment",
+        "note": "Menus are engine-authored with live enabled/reason. Browser E2E opens a heroine menu, talks through a choice, opens the beach shop and buys one item at the authored price. Day/slot/weather stay domain-driven."
+      },
+      "A.1.03.05": {
+        "status": "PASS",
+        "commandOrQuery": "minigameInput/minigameTick/minigameSkip + per-game view",
+        "note": "Race/quiz/piano/fishing/cooking render distinct controls and send typed presses; one frame loop ticks the active machine and pauses on blur/exit. Browser E2E plays fishing with real keys and observes machine state change. Unit parity remains tests/application/r02/minigames.test.ts."
+      },
+      "A.1.03.06": {
+        "status": "PASS",
+        "commandOrQuery": "photo/removePhoto/collectible; snapshot.photos/collected/journal; projection ending",
+        "note": "Canvas capture port produces a real thumbnail; album lists it and removal goes through removePhoto. Ending title/epilogue render from the engine and restart returns to a fresh intro with save bytes intact. A from-scratch romance route remains A.1.05/A.1.06 matrix work."
+      },
+      "A.1.04.01": {
+        "status": "PASS",
+        "commandOrQuery": "deleteSave; saveList",
+        "note": "One native tombstone write per delete; legacy bytes untouched; hidden slot cannot resurrect; title-only delete accepted without a playthrough snapshot. Tests: wave3SaveUi.test.ts, save-browser.test.ts, browser E2E."
+      },
+      "A.1.04.02": {
+        "status": "PASS",
+        "commandOrQuery": "importSave/exportSave",
+        "note": "Portable JSON export via read-only query; import is bounded (4M chars pre-check, store byte/depth/shape/version/state probe) and rejects empty/future/malformed payloads without changing state. Import never writes; promotion is explicit save."
+      },
+      "A.1.04.03": {
+        "status": "PASS",
+        "commandOrQuery": "save/deleteSave/importSave/load/continueGame; lifecycle dispose",
+        "note": "One save path (EngineRuntime autosaveSlot), modal/menu state reset on phase change, no duplicate save on render; dispose leaves zero listeners/timers/frames/writers. Evidence: native-e2e.json counters."
+      }
+    }
+  },
+  "wave3Evidence": {
+    "browser": "reports/phase-a1/browser/native-e2e.json (34 checks), native-exploration.png, native-minigame.png, native-ending.png",
+    "unit": "282 unit tests (25 files) including tests/application/r02/wave3SaveUi.test.ts and map reachability",
+    "commands": "typecheck, lint, arch:check, test, test:parity, test:save:browser, test:assets, build, test:legacy, content:validate, assets:verify, test:e2e, test:e2e:native all exit 0"
   }
 }

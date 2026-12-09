@@ -28,10 +28,15 @@ import { inPickupRange } from '../../domain/world/collect';
 import type { ContentCatalog, MapAmbient } from '../../domain/content/types';
 import type {
   DialogueProjection,
+  EndingProjection,
+  MenusProjection,
   MinigameProjection,
   RuntimeCommandOutcome,
   RuntimeProjection,
   RuntimeSnapshot,
+  ShopProjection,
+  WorldActorProjection,
+  WorldCollectibleProjection,
   WorldFocusProjection,
   WorldProjection,
 } from '../ports/runtime';
@@ -50,6 +55,14 @@ export interface EngineRuntimeOptions {
 interface Acceptance {
   readonly accepted: boolean;
   readonly reason?: CommandRejectionCode;
+}
+
+interface AuxProjection {
+  readonly mapId: string;
+  readonly actors: readonly WorldActorProjection[];
+  readonly collectibles: readonly WorldCollectibleProjection[];
+  readonly menus: MenusProjection;
+  readonly ending: EndingProjection | null;
 }
 
 const EMPTY_EVENTS: readonly GameEvent[] = Object.freeze([]);
@@ -181,6 +194,12 @@ export class EngineRuntime {
   readonly #game: HeadlessGame;
   /** Transient authored menu opened by the last accepted interaction. */
   #menu: InteractionMenu | null = null;
+  /**
+   * State-derived projection data that changes only on an accepted command.
+   * First-person frames reuse it instead of re-evaluating every activity,
+   * shop and collectible condition at 60fps.
+   */
+  #aux: AuxProjection | null = null;
   /** A playthrough exists (title only hides it; state is kept, as legacy does). */
   #started = false;
   /** The player is on the title screen while `#started` still holds state. */
@@ -218,10 +237,13 @@ export class EngineRuntime {
 
   projection(): RuntimeProjection | null {
     if (this.#disposed || !this.#started || this.#title) return null;
+    const aux = this.auxProjection();
     return deepFreeze({
       dialogue: this.dialogueProjection(),
-      world: this.worldProjection(),
+      world: this.worldProjection(aux),
       minigame: this.minigameProjection(),
+      menus: aux.menus,
+      ending: aux.ending,
     });
   }
 
@@ -235,6 +257,16 @@ export class EngineRuntime {
   latestSave(): SaveListEntry | null {
     if (this.#disposed) return null;
     return this.#game.latestSave();
+  }
+
+  /**
+   * Portable save JSON for one slot. Read-only: the native record is preferred,
+   * the untouched legacy copy is the fallback, and a tombstoned or empty slot
+   * exports null.
+   */
+  exportSave(slot: SaveSlot): string | null {
+    if (this.#disposed) return null;
+    return this.#game.dispatch({ type: 'exportSave', slot }) as string | null;
   }
 
   /**
@@ -264,7 +296,11 @@ export class EngineRuntime {
     let acceptance: Acceptance;
     try {
       acceptance = this.apply(command);
-      if (acceptance.accepted) this.beginAuthoredMinigame();
+      if (acceptance.accepted) {
+        // Every accepted command may change map, flags, money or menus.
+        this.#aux = null;
+        this.beginAuthoredMinigame();
+      }
     } catch {
       this.#menu = previousMenu;
       return this.refusedOutcome('runtime-error');
@@ -304,9 +340,17 @@ export class EngineRuntime {
       if (!this.#started || this.#title) return null;
       return this.phase() === 'ending' ? null : 'wrong-phase';
     }
-    if (!this.#started || this.#title) return command.type === 'load' ? null : 'not-started';
+    if (!this.#started || this.#title) {
+      return command.type === 'load' ||
+        command.type === 'deleteSave' ||
+        command.type === 'importSave'
+        ? null
+        : 'not-started';
+    }
     const phase = this.phase();
-    if (phase === 'ending') return command.type === 'load' ? null : 'ended';
+    if (phase === 'ending') {
+      return command.type === 'load' || command.type === 'deleteSave' ? null : 'ended';
+    }
     return commandAllowedInPhase(phase, command.type) ? null : 'wrong-phase';
   }
 
@@ -699,6 +743,23 @@ export class EngineRuntime {
         const saved = game.dispatch({ type: 'save', slot: command.slot });
         return saved === true ? accepted() : refused('save-failed');
       }
+      case 'deleteSave': {
+        if (!isSaveSlotValue(command.slot)) return refused('invalid-payload');
+        // The store hides the slot with a native tombstone; legacy bytes stay.
+        const removed = game.dispatch({ type: 'removeSave', slot: command.slot });
+        return removed === true ? accepted() : refused('save-failed');
+      }
+      case 'importSave': {
+        if (!isNonEmptyString(command.payload)) return refused('invalid-payload');
+        // Bound the text before the codec sees it; the store still enforces
+        // its byte/depth/shape limits and the engine probes the destination.
+        if (command.payload.length > 4_000_000) return refused('invalid-payload');
+        const imported = game.dispatch({ type: 'importSave', payload: command.payload });
+        if (imported !== true) return refused('load-failed');
+        this.#started = true;
+        this.#title = false;
+        return accepted();
+      }
       default:
         return refused('invalid-payload');
     }
@@ -895,7 +956,22 @@ export class EngineRuntime {
     };
   }
 
-  private worldProjection(): WorldProjection {
+  private auxProjection(): AuxProjection {
+    const mapId = this.currentMapId();
+    const cached = this.#aux;
+    if (cached !== null && cached.mapId === mapId) return cached;
+    const fresh = {
+      mapId,
+      actors: this.actorProjections(),
+      collectibles: this.collectibleProjections(),
+      menus: this.menusProjection(),
+      ending: this.endingProjection(),
+    };
+    this.#aux = fresh;
+    return fresh;
+  }
+
+  private worldProjection(aux: AuxProjection): WorldProjection {
     const engine = this.#game.engine;
     const fp = engine.world.fp;
     return {
@@ -906,6 +982,138 @@ export class EngineRuntime {
       frozen: engine.world.frozen,
       focus: this.focusProjection(),
       menu: this.#menu,
+      actors: aux.actors,
+      collectibles: aux.collectibles,
+    };
+  }
+
+  private currentMapId(): string {
+    const engine = this.#game.engine;
+    return engine.world.mapId ?? engine.state.location.map;
+  }
+
+  private actorProjections(): WorldActorProjection[] {
+    const engine = this.#game.engine;
+    const catalog = engine.catalog;
+    const mapId = this.currentMapId();
+    const actors: WorldActorProjection[] = [];
+    for (const heroineId of catalog.heroineIds) {
+      const location = engine.locations[heroineId];
+      if (location === undefined || location.map !== mapId) continue;
+      const character = catalog.characters[heroineId];
+      actors.push({
+        kind: 'heroine',
+        id: heroineId,
+        name:
+          character === undefined
+            ? heroineId
+            : catalog.t(character, 'name', character.name ?? heroineId),
+        x: location.x,
+        y: location.y,
+      });
+    }
+    for (const npc of catalog.maps[mapId]?.ambient ?? []) {
+      if (npc.x === undefined || npc.y === undefined) continue;
+      actors.push({
+        kind: 'villager',
+        id: npc.id,
+        name: catalog.t(npc, 'name', npc.name ?? npc.id),
+        x: npc.x,
+        y: npc.y,
+      });
+    }
+    return actors;
+  }
+
+  private collectibleProjections(): WorldCollectibleProjection[] {
+    const engine = this.#game.engine;
+    const state = engine.state;
+    const mapId = this.currentMapId();
+    const visible = engine.collect.visible(
+      { collected: { ...state.collected }, flags: { ...state.flags } },
+      mapId,
+      (condition) => engine.checkCondition(condition),
+    );
+    return visible.map((item) => ({
+      id: item.id,
+      name: item.name ?? item.id,
+      set: item.set ?? '',
+      x: item.x ?? 0,
+      y: item.y ?? 0,
+    }));
+  }
+
+  private menusProjection(): MenusProjection {
+    const engine = this.#game.engine;
+    const catalog = engine.catalog;
+    const localization = catalog.localization;
+    const activities = Object.entries(catalog.activities).map(([id, activity]) => {
+      const status = engine.activityState(id);
+      const reason = status.reason === undefined ? null : status.reason;
+      return {
+        id,
+        label: catalog.t(activity, 'label', activity.label ?? id),
+        description: catalog.t(activity, 'desc', activity.desc ?? ''),
+        enabled: status.enabled,
+        reason: reason === null ? null : localization.get(reason, reason),
+      };
+    });
+    const shops: ShopProjection[] = Object.entries(catalog.shops).map(([id, shop]) => ({
+      id,
+      name: catalog.t(shop, 'name', shop.name ?? id),
+      items: (shop.stock ?? []).flatMap((itemId) => {
+        const item = catalog.items[itemId];
+        if (item === undefined) return [];
+        const price = item.price ?? 0;
+        const affordable = engine.state.money >= price;
+        return [
+          {
+            id: itemId,
+            name: catalog.t(item, 'name', item.name ?? itemId),
+            description: catalog.t(item, 'desc', item.desc ?? ''),
+            price,
+            enabled: affordable,
+            reason: affordable ? null : localization.get('ui.reason.money', 'Not enough coins.'),
+          },
+        ];
+      }),
+    }));
+    const appointments = engine.promise.list('accepted').flatMap((promise) => {
+      const availability = engine.appointmentState(promise.id);
+      if (availability === null) return [];
+      const character = catalog.characters[promise.owner];
+      return [
+        {
+          promiseId: promise.id,
+          heroineId: promise.owner,
+          title: catalog.t(promise, 'title', promise.title ?? promise.id),
+          description:
+            (character === undefined
+              ? promise.owner
+              : catalog.t(character, 'name', character.name ?? promise.owner)) +
+            ' · ' +
+            catalog.t(promise, 'desc', promise.desc ?? ''),
+          enabled: availability.enabled,
+          reason:
+            availability.reason === null
+              ? null
+              : localization.get(availability.reason, availability.reason),
+        },
+      ];
+    });
+    return { activities, shops, appointments };
+  }
+
+  private endingProjection(): EndingProjection | null {
+    const engine = this.#game.engine;
+    const id = engine.state.ending;
+    if (id === null) return null;
+    const ending = engine.getEnding(id);
+    if (ending === null) return { id, title: id, paragraphs: [] };
+    return {
+      id,
+      title: engine.catalog.t(ending, 'title', ending.title ?? id),
+      paragraphs: engine.endingParagraphs(ending),
     };
   }
 

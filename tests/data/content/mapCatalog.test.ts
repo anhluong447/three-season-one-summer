@@ -541,3 +541,27 @@ describe('content validation', () => {
     expect(issues.length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('authored map reachability', () => {
+  it('connects all 11 authored maps from the start map through real transitions', () => {
+    const seen = new Set<string>([START_MAP]);
+    const queue = [START_MAP];
+    while (queue.length > 0) {
+      const current = queue.shift();
+      if (current === undefined) break;
+      for (const transition of catalog.require(current).transitions) {
+        const target = transition.to;
+        if (target === undefined) continue;
+        const destination = catalog.require(target);
+        // Every authored transition must name a spawn the destination defines.
+        expect(destination.spawns?.[transition.spawn ?? 'default'], `${current} -> ${target}`).toBeDefined();
+        if (!seen.has(target)) {
+          seen.add(target);
+          queue.push(target);
+        }
+      }
+    }
+    expect([...seen].sort()).toEqual([...AUTHORED_IDS].sort());
+    expect(seen.size).toBe(11);
+  });
+});
