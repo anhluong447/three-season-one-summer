@@ -1,0 +1,6 @@
+
+> @three-seasons/foundation@0.1.0 lint
+> node tools/lint.mjs
+
+Lint: src (55 files)
+  OK: no explicit any, unsafe casts, ts-ignore or debugger

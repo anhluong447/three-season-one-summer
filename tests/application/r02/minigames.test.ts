@@ -264,3 +264,222 @@ describe('R02.09 minigame differential parity (C025-C029)', () => {
     expect(asMachine.finished).toBe(true);
   });
 });
+
+describe('R02.09 minigame views and input authority', () => {
+  it('exposes a fresh, frozen, useful view for all five machines', () => {
+    const race = new RaceGame({ config: configs['race'], fitness: 0, speed: 1, random: scripted([0.5]) });
+    const raceView = race.view();
+    if (raceView.game !== 'race') throw new Error('race view');
+    expect(raceView.game).toBe('race');
+    expect(raceView.rounds).toBe(3);
+    expect(Object.isFrozen(raceView)).toBe(true);
+    expect(Object.isFrozen(raceView.diffs)).toBe(true);
+    expect(race.view()).not.toBe(raceView);
+
+    const quiz = new QuizGame({ config: configs['quiz'], rounds: 2, random: scripted([0.5]) });
+    const quizView = quiz.view();
+    if (quizView.game !== 'quiz') throw new Error('quiz view');
+    expect(quizView.question).not.toBeNull();
+    expect(quizView.options.length).toBeGreaterThan(0);
+    expect(Object.isFrozen(quizView.options)).toBe(true);
+    const optionCount = quizView.options.length;
+    const options = quizView.options as string[];
+    expect(() => options.push('tampered')).toThrow(TypeError);
+    const quizAgain = quiz.view();
+    if (quizAgain.game !== 'quiz') throw new Error('quiz view');
+    expect(quizAgain.options).toHaveLength(optionCount);
+
+    const piano = new PianoGame({ config: configs['piano'], song: 'lullaby' });
+    const pianoView = piano.view();
+    if (pianoView.game !== 'piano') throw new Error('piano view');
+    expect(pianoView.total).toBe(pianoView.notes.length);
+    expect(pianoView.notes.length).toBeGreaterThan(0);
+    expect(Object.isFrozen(pianoView.notes)).toBe(true);
+    expect(Object.isFrozen(pianoView.notes[0])).toBe(true);
+
+    const fishing = new FishingGame({ config: configs['fishing'], charm: 0, random: scripted([0.5]) });
+    const fishingView = fishing.view();
+    if (fishingView.game !== 'fishing') throw new Error('fishing view');
+    expect(fishingView.casts).toBe(4);
+    expect(fishingView.cast).toBe(0);
+    expect(Object.isFrozen(fishingView)).toBe(true);
+
+    const cooking = new CookingGame({
+      config: configs['cooking'],
+      recipe: 'bento',
+      intellect: 0,
+      random: scripted([0.5]),
+    });
+    const cookingView = cooking.view();
+    if (cookingView.game !== 'cooking') throw new Error('cooking view');
+    expect(cookingView.steps).toBeGreaterThan(0);
+    expect(Object.isFrozen(cookingView)).toBe(true);
+
+    // Mutating a view cannot reach machine state.
+    expect(Reflect.set(fishingView, 'marker', 1)).toBe(false);
+    expect(fishingView.marker).toBe(0);
+  });
+
+  it('measures the race reaction from its own clock, not the caller payload', () => {
+    const build = (): RaceGame =>
+      new RaceGame({ config: configs['race'], fitness: 0, speed: 1, random: scripted(draws(10, 7)) });
+
+    const honest = build();
+    honest.press();
+    honest.update(1.65);
+    honest.press(0, 0);
+    honest.update(1.1);
+    honest.update(1.65);
+    honest.press(0, 0);
+    honest.update(1.1);
+    honest.update(1.65);
+    honest.press(0, 0);
+    honest.update(1.1);
+    honest.update(1.3);
+    expect(honest.finished).toBe(true);
+
+    const forged = build();
+    forged.press();
+    forged.update(1.65);
+    forged.press(0, 0);
+    forged.update(1.1);
+    forged.update(1.65);
+    forged.press(0, 5_000_000);
+    forged.update(1.1);
+    forged.update(1.65);
+    forged.press(0, 0);
+    forged.update(1.1);
+    forged.update(1.3);
+    expect(forged.finished).toBe(true);
+    expect(forged.result()?.score).toBe(honest.result()?.score);
+    expect(forged.result()?.tier).toBe(honest.result()?.tier);
+    expect(forged.result()).toEqual(honest.result());
+  });
+
+  it('keeps the legacy neutral tier when a race is skipped', () => {
+    const race = new RaceGame({ config: configs['race'], fitness: 0, speed: 1, random: scripted([0.5]) });
+    race.press();
+    race.skip();
+    const first = race.result();
+    expect(first?.tier).toBe(1);
+    expect(first?.rewards).toEqual([]);
+    expect(first?.detail['skipped']).toBe(true);
+    expect(Object.isFrozen(first)).toBe(true);
+    expect(Object.isFrozen(first?.rewards)).toBe(true);
+    expect(Object.isFrozen(first?.detail)).toBe(true);
+    race.skip();
+    expect(race.result()).toBe(first);
+  });
+
+  it('ignores an invalid quiz answer without mutating the question', () => {
+    const quiz = new QuizGame({ config: configs['quiz'], rounds: 2, random: scripted([0.5]) });
+    const before = quiz.view();
+    if (before.game !== 'quiz') throw new Error('quiz view');
+    expect(quiz.validPress(99)).toBe(false);
+    expect(quiz.validPress(-1)).toBe(false);
+    expect(quiz.validPress(1.5)).toBe(false);
+    expect(quiz.validPress(undefined)).toBe(false);
+    quiz.press(99);
+    quiz.press(-1);
+    quiz.press(1.5);
+    quiz.press();
+    const after = quiz.view();
+    if (after.game !== 'quiz') throw new Error('quiz view');
+    expect(after.options).toEqual(before.options);
+    expect(after.remaining).toBe(before.remaining);
+    expect(after.locked).toBe(false);
+    expect(after.correct).toBe(0);
+    expect(quiz.validPress(0)).toBe(true);
+    quiz.press(0);
+    const answered = quiz.view();
+    if (answered.game !== 'quiz') throw new Error('quiz view');
+    expect(answered.locked).toBe(true);
+  });
+
+  it('ignores an invalid piano lane without resetting the combo', () => {
+    const piano = new PianoGame({ config: configs['piano'], song: 'lullaby' });
+    const song = (configs['piano'] as {
+      songs: Record<string, { bpm: number; lead: number; notes: number[][] }>;
+    }).songs['lullaby'];
+    if (!song) throw new Error('missing lullaby');
+    const note = song.notes[0];
+    if (!note) throw new Error('missing note');
+    const targetTime = ((note[0] ?? 0) + song.lead) * 60 / song.bpm;
+    const timeOf = (): number => {
+      const view = piano.view();
+      if (view.game !== 'piano') throw new Error('piano view');
+      return view.time;
+    };
+    while (timeOf() < targetTime - 0.005) piano.update(0.005);
+    expect(piano.validPress(note[1] ?? 0)).toBe(true);
+    piano.press(note[1] ?? 0);
+    const hit = piano.view();
+    if (hit.game !== 'piano') throw new Error('piano view');
+    expect(hit.combo).toBe(1);
+    expect(piano.validPress(9)).toBe(false);
+    expect(piano.validPress(-1)).toBe(false);
+    expect(piano.validPress(1.5)).toBe(false);
+    expect(piano.validPress(undefined)).toBe(false);
+    piano.press(9);
+    piano.press(-1);
+    piano.press(1.5);
+    piano.press();
+    const settled = piano.view();
+    if (settled.game !== 'piano') throw new Error('piano view');
+    expect(settled.combo).toBe(1);
+    expect(settled.hits).toBe(1);
+  });
+});
+
+describe('A1-1 race deadline and terminal-result edges', () => {
+  it('reacts at the deadline when one frame crosses GO and the reaction window', () => {
+    const race = new RaceGame({
+      config: configs['race'],
+      fitness: 0,
+      speed: 1,
+      random: scripted([0.5]),
+    });
+    race.press();
+    // GO delay is 1.65 s; a single 5 s frame passes the 1.6 s reaction window.
+    race.update(5);
+    const view = race.view();
+    if (view.game !== 'race') throw new Error('race view');
+    expect(view.state).toBe('between');
+    expect(view.reaction).toBe(1.6);
+    expect(race.finished).toBe(false);
+    race.update(1.1);
+    const next = race.view();
+    if (next.game !== 'race') throw new Error('race view');
+    expect(next.round).toBe(2);
+  });
+
+  it('never replaces a produced result with the neutral skip', () => {
+    const race = new RaceGame({
+      config: configs['race'],
+      fitness: 0,
+      speed: 1,
+      random: scripted(draws(10, 7)),
+    });
+    race.press();
+    race.update(1.65);
+    race.press();
+    race.update(1.1);
+    race.update(1.65);
+    race.press();
+    race.update(1.1);
+    race.update(1.65);
+    race.press();
+    race.update(1.1);
+    const produced = race.result();
+    expect(produced).not.toBeNull();
+    expect(produced?.detail['skipped']).toBeUndefined();
+    expect(race.finished).toBe(false);
+    expect(race.validPress()).toBe(false);
+
+    race.skip();
+    expect(race.result()).toBe(produced);
+    race.update(1.3);
+    expect(race.finished).toBe(true);
+    expect(race.result()).toBe(produced);
+  });
+});

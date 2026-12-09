@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "milestone": "R02",
   "wave": 2,
-  "generatedAt": "2026-12-09T06:12:50.860Z",
+  "generatedAt": "2026-12-09T10:07:01.711Z",
   "oracle": "tests/legacy/oracle.cjs (V2 core in an isolated VM); tests/legacy/minigames/harness.cjs",
   "newEngine": "src/domain/game/engine.ts + src/application/game/headlessGame.ts",
   "comparison": {

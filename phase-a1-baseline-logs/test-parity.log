@@ -1,0 +1,13 @@
+
+> @three-seasons/foundation@0.1.0 test:parity
+> vitest run ../tests/application/r02/parity
+
+
+ RUN  v5.1.2 D:/gem-phase-a1/foundation
+
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  14:28:20
+   Duration  4.62s (tests 96%, import 2%, transform 2%)
+

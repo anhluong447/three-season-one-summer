@@ -1,0 +1,13 @@
+
+> @three-seasons/foundation@0.1.0 test:assets
+> vitest run ../tests/assets
+
+
+ RUN  v5.1.2 D:/gem-phase-a1/foundation
+
+
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  16:28:54
+   Duration  588ms (import 76%, tests 18%, transform 4%, worker 2%)
+

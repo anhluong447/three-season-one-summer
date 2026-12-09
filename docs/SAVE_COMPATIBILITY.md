@@ -84,7 +84,9 @@ Notes:
 
 - `forecast` is an array indexed by day, index 0 unused (a hole live, `null` in JSON), length `days + 1`.
 - `photos` is an append-only array of `{id, day, slot, map, place, who, img}` with the thumbnail as a
-  JPEG data URL, capped at 30 by `Photo.snap()`. No fixture contains a photo (see gaps).
+  JPEG data URL, capped at 30 by `Photo.snap()`. Native capture keeps the legacy timestamp+index
+  shape but advances the index until it is unique across the album, so deletion, recapture under a
+  fixed clock and save/load cannot reuse a live id. No fixture contains a photo (see gaps).
 - `collected` is `{itemId: {day, slot}}`; `knowledge` is `{schedule, bio, gifts}` plus `pull` once a day rolls over.
 - V2 `relationship[h]` = `{trust, security, resentment, commitment, status, scars, lastMeaningfulContactDay, neglectDays, lastRepairedDay}`;
   `rival[h]` = `{phase, interest, influence, intel, strategy, lastActionDay, warningCount, warningDay, confrontationOutcome, daysInPhase}`.
@@ -110,6 +112,10 @@ Notes:
 - Always: `day = max(1, …)`, `slot = clamp(0..3)`, `money = max(0, …)`, stats `clamp(0..10)`, and
   `flags/inventory/journal/stats/affection` defaulted to empty containers. This clamping is a V2-only
   behaviour: a V1 payload with negative money or a stat above the cap is silently repaired on load.
+  The native reader (`src/domain/save/codec.ts` via `decodeEnvelope`) keeps that V1 repair but rejects
+  a *V2* payload whose present `money`, stats, `day` or `slot` would change during repair, because
+  `SaveStore.save` validates the repaired copy and stores the original bytes. It also rejects a
+  present container of the wrong type instead of replacing it. Missing sections still default.
 - Only when `(state.version || 1) < 2`: set `version = 2`, create `promises {byId, history}`,
   `rumors {active, knownByPlayer, history}`, `memories {recorded, scars:{mira,yuki,rin}}`,
   `meaningfulContact {}`, and derive `relationship`/`rival` per heroine from legacy flags.

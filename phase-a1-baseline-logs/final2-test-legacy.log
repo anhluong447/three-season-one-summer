@@ -1,0 +1,302 @@
+
+> @three-seasons/foundation@0.1.0 test:legacy
+> node tools/legacy/run-legacy-tests.ts
+
+test:legacy: 12 node:test files + save compatibility script
+✔ every oracle artifact matches its immutable provenance record (31.3208ms)
+✔ the published artifact is pinned by all three provenance sources (3.099ms)
+✔ a rebuilt artifact fails verification instead of relabelling evidence (19.5169ms)
+✔ an artifact with no provenance record is refused (4.964ms)
+✔ disagreeing provenance sources are a conflict, not a match (14.7634ms)
+✔ runArtifact blocks before a server or browser when the pinned identity differs (13.3137ms)
+✔ a successful 3D draw is recorded as the 3D path (1.2411ms)
+✔ a 3D draw exception that falls back to the first-person canvas is observed (0.4294ms)
+✔ a 3D exception that reaches the flat canvas is observed, not inferred (0.5114ms)
+✔ an explicit flat setting records the flat path without claiming a fallback (0.3799ms)
+✔ a frame without a map is not reported as a renderer path (0.2404ms)
+✔ renderer summary reports the observed path, never the configured prediction (0.32ms)
+✔ probes from before and after a page reload are merged, not discarded (0.6678ms)
+✔ the page probe source is self-contained and refuses without TS.World (0.2239ms)
+✔ C011 current V2: all 30 days × four slots × three weathers, plus anchor conflicts and sightings (133.9777ms)
+✔ C012 current V2: eligible special, story override, unseen talk pool, repeat and idle (23.1179ms)
+✔ C013 current V2: authored rain branch, ignored locked choices, node/choice effects, abort and end (24.6963ms)
+✔ C014 current V2: race request, loss/tie/win result nodes, late duplicate and abort (26.6335ms)
+✔ C015 current V2: trigger/presence/condition/priority, event start versus completion and cooldown (25.9517ms)
+✔ C016 current V2: deterministic event dice, strict chance threshold, reload and daily cap (44.6854ms)
+✔ C017 current V2: dialogue settlement journals before teleport, slot steps, and midnight autosave (41.3986ms)
+✔ C018 current V2: forced event interrupts pending time, remains due on load, starts at exact authored spawn (28.5981ms)
+✔ C019 current V2: activity, shop, outing, rest and sleep gates, costs and elapsed slots (27.5161ms)
+✔ C014/C019 current V2: cooking recipe handoff and tier rewards apply once before settlement (19.4545ms)
+✔ C020 current V2: Gen friendship, same-slot chats, gift guard, favors, gossip, and bond rewards (18.5513ms)
+✔ C033 current V2: actual EN/VI dialogue, text substitution, journal fallback and save metadata (25.6315ms)
+✔ C037 current V2: bounded headless 30-day route with activities, rest, sleep and forced events (153.804ms)
+✔ C001–C004 historical V1: original record count, startup, forecast, midnight and original save writer (343.6915ms)
+✔ C005 historical V1: browser-global pull math at 3/6, -3 decay from day four, contact and lost skip (12.6813ms)
+✔ C037 historical V1: same bounded route reaches day-30 fireworks after V1 rival/loss events (97.8567ms)
+✔ C001 current V2: seeded defaults, normalized names, start spawn and final forecast RNG state (97.7311ms)
+✔ C002 current V2: main.newGame runs actual entry orchestration, unlike Flow.newGame (24.3919ms)
+✔ C003 current V2: exact days 1–31 forecast, forced sunny days and save/load continuation (19.0896ms)
+✔ C004 current V2: four slots, midnight counters and day-31 clock ending (25.9679ms)
+✔ C005 current V2: rivalry attachment gate, talk/gift counterplay, lost skip and no V1 pull counter (31.1382ms)
+✔ C006 current V2: condition grammar, coercion, paths and permissive invalid input (18.5395ms)
+✔ C007 current V2: core effect opcodes in order, warnings and cue requests (50.5742ms)
+✔ C007 current V2: relationship, scars and repair, memories, promises, rival and rumor opcodes (24.0151ms)
+✔ C008 current V2: affection stage/hearts, applied changes, tag rounding and repeat talk (37.1273ms)
+✔ C009 current V2: gift levels, ID/tag precedence, inventory, limit and localized view model (18.9998ms)
+✔ C010 current V2: money/stat limits, negative/zero inventory behavior and journal dedupe (19.0982ms)
+✔ C030 current V2: every authored ending, overlap priority, fallback, and explicit ending (23.9743ms)
+✔ C036 current V2: separate state, VM content, RNG, storage, warning stream and listeners (43.802ms)
+▶ V2 published
+  ✔ C021 grid: all authored transitions in the real World/UI (32.4613ms)
+  ✔ C021 grid: walls, scenery, bounds and bad entry coordinates (16.9731ms)
+  ✔ C021/C022 grid: rooftop gate blocks, warns, then opens (12.6134ms)
+  ✔ C022 grid: hotspot conditions, freeze, confirm and modal (13.3959ms)
+  ✔ C022 grid: entity, hotspot and transition priority (12.6761ms)
+  ✔ C023 grid: pickup conditions, radius, freeze and duplicate guard (10.5666ms)
+  ✔ C021 fp: all authored transitions in the real World/UI (24.7536ms)
+  ✔ C021 fp: walls, scenery, bounds and bad entry coordinates (12.4242ms)
+  ✔ C021/C022 fp: rooftop gate blocks, warns, then opens (21.5011ms)
+  ✔ C022 fp: hotspot conditions, freeze, confirm and modal (10.2347ms)
+  ✔ C022 fp: entity, hotspot and transition priority (12.8009ms)
+  ✔ C023 fp: pickup conditions, radius, freeze and duplicate guard (12.2099ms)
+  ✔ C023: all 23 pickups, thresholds, rewards and save/restore (31.6016ms)
+✔ V2 published (1153.8924ms)
+▶ V1 historical
+  ✔ C021 grid: all authored transitions in the real World/UI (25.3629ms)
+  ✔ C021 grid: walls, scenery, bounds and bad entry coordinates (14.7094ms)
+  ✔ C021/C022 grid: rooftop gate blocks, warns, then opens (9.6238ms)
+  ✔ C022 grid: hotspot conditions, freeze, confirm and modal (8.6773ms)
+  ✔ C022 grid: entity, hotspot and transition priority (8.4951ms)
+  ✔ C023 grid: pickup conditions, radius, freeze and duplicate guard (7.5596ms)
+  ✔ C021 fp: all authored transitions in the real World/UI (12.3006ms)
+  ✔ C021 fp: walls, scenery, bounds and bad entry coordinates (9.3237ms)
+  ✔ C021/C022 fp: rooftop gate blocks, warns, then opens (28.0918ms)
+  ✔ C022 fp: hotspot conditions, freeze, confirm and modal (8.4088ms)
+  ✔ C022 fp: entity, hotspot and transition priority (8.448ms)
+  ✔ C023 fp: pickup conditions, radius, freeze and duplicate guard (7.7359ms)
+  ✔ C023: all 23 pickups, thresholds, rewards and save/restore (17.7082ms)
+✔ V1 historical (377.9143ms)
+✔ C029 cooking: recipe selection, step handoff and marker state machine (66.7717ms)
+✔ C029 cooking: recipe param falls back to the first recipe and selects others by id (50.797ms)
+▶ C029 cooking: perfect, good and miss scoring produce the tier thresholds
+  ✔ four perfect (53.4691ms)
+  ✔ four good (64.0697ms)
+  ✔ two perfect two good (47.8653ms)
+  ✔ one perfect three good (71.2841ms)
+  ✔ two good two miss (50.7579ms)
+✔ C029 cooking: perfect, good and miss scoring produce the tier thresholds (289.1148ms)
+✔ C029 cooking: intellect widens the zone and upgrades good presses to perfect (105.1854ms)
+✔ C029 cooking: zone width is clamped to 0.6 at high intellect (46.9326ms)
+✔ C029 cooking: skip is neutral, destroy stops the step timer (75.6477ms)
+✔ C028 fishing: ready state, cast through the canvas and the 2.15s bite (62.3756ms)
+✔ C028 fishing: early press scares the fish and skips the cast (51.4464ms)
+✔ C028 fishing: a missed bite window loses the fish (53.9547ms)
+✔ C028 fishing: weight roll selects the fish and the reward is granted after finish (65.4792ms)
+▶ C028 fishing: score thresholds ok=2 and great=5
+  ✔ 1 caught -> tier 0 (48.7004ms)
+  ✔ 2 caught -> tier 1 (52.0506ms)
+✔ C028 fishing: score thresholds ok=2 and great=5 (101.6272ms)
+✔ C028 fishing: charm widens the green zone (153.6025ms)
+✔ C028 fishing: skip grants the neutral minnow and cleans up (46.3819ms)
+✔ C028 fishing: destroy cancels the finishing callback without clearing casts (43.197ms)
+✔ C027 piano: song param selects the record, default and unknown fall back to the first song (59.4097ms)
+✔ C027 piano: notes carry the lead-in, presses before the start are ignored (55.1331ms)
+✔ C027 piano: hitting every note scores 100% and the great tier (70.1784ms)
+▶ C027 piano: accuracy tier thresholds at 50% hits and below
+  ✔ 15 of 30 notes -> ok tier (56.1023ms)
+  ✔ 14 of 30 notes -> lose tier (66.8696ms)
+✔ C027 piano: accuracy tier thresholds at 50% hits and below (123.8917ms)
+▶ C027 piano: hit window and perfect window are measured in beats
+  ✔ offset 0 beats -> perfect (50.113ms)
+  ✔ offset 0.119 beats -> perfect (49.2439ms)
+  ✔ offset 0.121 beats -> hit (45.227ms)
+  ✔ offset 0.3199 beats -> hit (52.6821ms)
+  ✔ offset 0.3201 beats -> no hit (43.908ms)
+✔ C027 piano: hit window and perfect window are measured in beats (242.5949ms)
+✔ C027 piano: wrong-lane presses and missed notes reset the combo (84.5831ms)
+✔ C027 piano: canvas clicks map to lanes, destroy cancels the finish callback (39.3278ms)
+✔ C027 piano: skip is neutral and destroys the panel (32.2361ms)
+✔ C026 quiz: first question renders the data set as a shuffled option permutation (61.6338ms)
+✔ C026 quiz: click path marks right/wrong, locks the question and scores (54.7258ms)
+▶ C026 quiz: correct/total mapping produces the documented tiers
+  ✔ Score: 4/4 (75.6879ms)
+  ✔ Score: 3/4 (64.6986ms)
+  ✔ Score: 2/4 (53.1257ms)
+  ✔ Score: 1/4 (48.2637ms)
+  ✔ Score: 0/4 (53.6311ms)
+✔ C026 quiz: correct/total mapping produces the documented tiers (296.9747ms)
+✔ C026 quiz: rounds cap, distinct questions and the 14s per-question timer (46.8563ms)
+▶ C026 quiz: keyboard navigation, confirm and number keys select the real answers
+  ✔ arrow navigation then confirm (57.7744ms)
+  ✔ number key chooses by rendered index (41.5661ms)
+✔ C026 quiz: keyboard navigation, confirm and number keys select the real answers (99.9865ms)
+✔ C026 quiz: skip is neutral and destroy cancels the reveal timer (72.3546ms)
+✔ C025 race: intro waits for a press, GO boundary and round cadence (62.9655ms)
+▶ C025 race: reaction margin decides the tier at the exact thresholds
+  ✔ reaction 0ms -> tier 2 (54.3768ms)
+  ✔ reaction 259ms -> tier 2 (62.1596ms)
+  ✔ reaction 261ms -> tier 1 (55.9287ms)
+  ✔ reaction 419ms -> tier 1 (57.6868ms)
+  ✔ reaction 421ms -> tier 0 (48.965ms)
+  ✔ reaction 1600ms -> tier 0 (49.1058ms)
+✔ C025 race: reaction margin decides the tier at the exact thresholds (329.7334ms)
+✔ C025 race: a tie is not a win but still lands in the ok tier (50.5478ms)
+✔ C025 race: false start charges 0.850s and is logged, not silently retried (53.8384ms)
+✔ C025 race: the 1600ms no-press timeout reacts and loses the round (42.9735ms)
+▶ C025 race: opponent spread and speed param control Mira deterministically
+  ✔ speed 1.25 divides Mira base time (39.6598ms)
+  ✔ high speed clamps Mira at 0.150s when the roll is 0 (37.6949ms)
+  ✔ roll 1 widens Mira to 0.380s (33.0771ms)
+✔ C025 race: opponent spread and speed param control Mira deterministically (111.0371ms)
+✔ C025 race: fitness bonus moves a tie into a great tier (64.7032ms)
+✔ C025 race: skip is neutral, cancels the round timer and destroys the panel (34.4024ms)
+✔ C025 race: stage click and confirm input are equivalent; other actions are ignored (36.9793ms)
+✔ C025-C029 provenance: the tested module is the published MiniGames block in both artifacts (1215.8503ms)
+✔ C025-C029 provenance: the five minigame records are identical in V1, V2 and the checkout (561.3513ms)
+✔ C025-C029 differential: V1 and V2 produce the same minigame outcomes (187.0072ms)
+✔ C025-C029 runner: unknown games warn and resolve the neutral tier (63.619ms)
+✔ C025-C029 runner: every game skip resolves exactly one neutral tier (276.5666ms)
+✔ C025-C029 runner: skipTo is the same neutral exit on a live game (53.1036ms)
+✔ C025-C029 runner: fishing rewards are applied once, by the finish wrapper (47.7345ms)
+✔ C025-C029 runner: each game sets parent.mg and exposes update/press handlers (51.6509ms)
+=== R00.06 save fixtures ===
+V1 fixtures: 14  V2 fixtures: 8
+  ok   manifest and fixture files agree
+  ok   every fixture is deterministic and carries no user data
+  ok   writer fixtures cover manual slots 1-3 and the auto slot
+  ok   V1 restore v1_endgame_slot1
+  ok   V2 reads V1 v1_endgame_slot1
+  ok   V1 round trip v1_endgame_slot1
+  ok   V1 restore v1_fresh_slot1
+  ok   V2 reads V1 v1_fresh_slot1
+  ok   V1 round trip v1_fresh_slot1
+  ok   V1 restore v1_midgame_auto
+  ok   V2 reads V1 v1_midgame_auto
+  ok   V1 round trip v1_midgame_auto
+  ok   V1 restore v1_midgame_slot2
+  ok   V2 reads V1 v1_midgame_slot2
+  ok   V1 round trip v1_midgame_slot2
+  ok   V1 restore v1_removed_slot1
+  ok   V2 reads V1 v1_removed_slot1
+  ok   V1 restore v1_rival_slot3
+  ok   V2 reads V1 v1_rival_slot3
+  ok   V1 round trip v1_rival_slot3
+  ok   V1 restore v1_variant_corrupt_json
+  ok   V2 reads V1 v1_variant_corrupt_json
+  ok   V1 restore v1_variant_invalid_shape
+  ok   V2 reads V1 v1_variant_invalid_shape
+  ok   V1 restore v1_variant_missing_fields
+  ok   V2 reads V1 v1_variant_missing_fields
+  ok   V1 restore v1_variant_missing_meta
+  ok   V2 reads V1 v1_variant_missing_meta
+  ok   V1 restore v1_variant_missing_state
+  ok   V2 reads V1 v1_variant_missing_state
+  ok   V1 restore v1_variant_no_forecast
+  ok   V2 reads V1 v1_variant_no_forecast
+  ok   V1 restore v1_variant_partial_nested
+  ok   V2 reads V1 v1_variant_partial_nested
+  ok   V1 restore v1_variant_unknown_fields
+  ok   V2 reads V1 v1_variant_unknown_fields
+  ok   V2 restore v2_fresh_slot1
+  ok   V2 round trip v2_fresh_slot1
+  ok   V2 restore v2_midgame_auto
+  ok   V2 round trip v2_midgame_auto
+  ok   V2 restore v2_midgame_slot2
+  ok   V2 round trip v2_midgame_slot2
+  ok   V2 restore v2_migrated_v1_fresh
+  ok   migration source v2_migrated_v1_fresh
+  ok   V2 restore v2_migrated_v1_midgame
+  ok   migration source v2_migrated_v1_midgame
+  ok   V2 restore v2_migrated_v1_rival
+  ok   migration source v2_migrated_v1_rival
+  ok   V2 restore v2_removed_slot2
+  ok   V2 restore v2_rival_slot3
+  ok   V2 round trip v2_rival_slot3
+  ok   slot removal clears only the removed slot
+  ok   damaged payloads stay rejected instead of silently normalised
+  ok   tolerated-legacy and rejected-modern shapes are both pinned
+  ok   historical baseline is the same bytes every independent record saw
+  ok   oracle boot blocks are pinned and agree with the shared harness
+  ok   photo capture is still impossible in the Node harness
+  ok   collectibles writer is the pinned artifact block in the session realm
+  ok   no host API is reachable from the fixture session
+  ok   the pre-execution token scan rejects host API use in a pinned block
+  ok   determinism evidence matches the committed fixtures
+  ok   fixtures pin the current V2 source they were generated from
+
+all 62 save-compatibility checks passed
+✔ D:\gem-phase-a1\tests\legacy\save.test.cjs (1482.2874ms)
+ℹ tests 147
+ℹ suites 0
+ℹ pass 147
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2201.4922
+=== R00.06 save fixtures ===
+V1 fixtures: 14  V2 fixtures: 8
+  ok   manifest and fixture files agree
+  ok   every fixture is deterministic and carries no user data
+  ok   writer fixtures cover manual slots 1-3 and the auto slot
+  ok   V1 restore v1_endgame_slot1
+  ok   V2 reads V1 v1_endgame_slot1
+  ok   V1 round trip v1_endgame_slot1
+  ok   V1 restore v1_fresh_slot1
+  ok   V2 reads V1 v1_fresh_slot1
+  ok   V1 round trip v1_fresh_slot1
+  ok   V1 restore v1_midgame_auto
+  ok   V2 reads V1 v1_midgame_auto
+  ok   V1 round trip v1_midgame_auto
+  ok   V1 restore v1_midgame_slot2
+  ok   V2 reads V1 v1_midgame_slot2
+  ok   V1 round trip v1_midgame_slot2
+  ok   V1 restore v1_removed_slot1
+  ok   V2 reads V1 v1_removed_slot1
+  ok   V1 restore v1_rival_slot3
+  ok   V2 reads V1 v1_rival_slot3
+  ok   V1 round trip v1_rival_slot3
+  ok   V1 restore v1_variant_corrupt_json
+  ok   V2 reads V1 v1_variant_corrupt_json
+  ok   V1 restore v1_variant_invalid_shape
+  ok   V2 reads V1 v1_variant_invalid_shape
+  ok   V1 restore v1_variant_missing_fields
+  ok   V2 reads V1 v1_variant_missing_fields
+  ok   V1 restore v1_variant_missing_meta
+  ok   V2 reads V1 v1_variant_missing_meta
+  ok   V1 restore v1_variant_missing_state
+  ok   V2 reads V1 v1_variant_missing_state
+  ok   V1 restore v1_variant_no_forecast
+  ok   V2 reads V1 v1_variant_no_forecast
+  ok   V1 restore v1_variant_partial_nested
+  ok   V2 reads V1 v1_variant_partial_nested
+  ok   V1 restore v1_variant_unknown_fields
+  ok   V2 reads V1 v1_variant_unknown_fields
+  ok   V2 restore v2_fresh_slot1
+  ok   V2 round trip v2_fresh_slot1
+  ok   V2 restore v2_midgame_auto
+  ok   V2 round trip v2_midgame_auto
+  ok   V2 restore v2_midgame_slot2
+  ok   V2 round trip v2_midgame_slot2
+  ok   V2 restore v2_migrated_v1_fresh
+  ok   migration source v2_migrated_v1_fresh
+  ok   V2 restore v2_migrated_v1_midgame
+  ok   migration source v2_migrated_v1_midgame
+  ok   V2 restore v2_migrated_v1_rival
+  ok   migration source v2_migrated_v1_rival
+  ok   V2 restore v2_removed_slot2
+  ok   V2 restore v2_rival_slot3
+  ok   V2 round trip v2_rival_slot3
+  ok   slot removal clears only the removed slot
+  ok   damaged payloads stay rejected instead of silently normalised
+  ok   tolerated-legacy and rejected-modern shapes are both pinned
+  ok   historical baseline is the same bytes every independent record saw
+  ok   oracle boot blocks are pinned and agree with the shared harness
+  ok   photo capture is still impossible in the Node harness
+  ok   collectibles writer is the pinned artifact block in the session realm
+  ok   no host API is reachable from the fixture session
+  ok   the pre-execution token scan rejects host API use in a pinned block
+  ok   determinism evidence matches the committed fixtures
+  ok   fixtures pin the current V2 source they were generated from
+
+all 62 save-compatibility checks passed

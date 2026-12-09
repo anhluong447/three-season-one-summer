@@ -9,26 +9,26 @@
  * layer keeps its dependency rule.
  */
 
-export const SLOT_NAMES = ['morning', 'afternoon', 'evening', 'night'] as const;
+export const SLOT_NAMES = Object.freeze(['morning', 'afternoon', 'evening', 'night'] as const);
 export type SlotName = (typeof SLOT_NAMES)[number];
 
-export const SLOT_INDEXES = [0, 1, 2, 3] as const;
+export const SLOT_INDEXES = Object.freeze([0, 1, 2, 3] as const);
 export type SlotIndex = (typeof SLOT_INDEXES)[number];
 
-export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+export const WEEKDAYS = Object.freeze(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const);
 export type Weekday = (typeof WEEKDAYS)[number];
 
-export const WEATHERS = ['sunny', 'cloudy', 'rain'] as const;
+export const WEATHERS = Object.freeze(['sunny', 'cloudy', 'rain'] as const);
 export type Weather = (typeof WEATHERS)[number];
 
-export const STAT_NAMES = ['charm', 'intellect', 'fitness'] as const;
+export const STAT_NAMES = Object.freeze(['charm', 'intellect', 'fitness'] as const);
 export type StatName = (typeof STAT_NAMES)[number];
 
-export const GRID_DIRECTIONS = ['up', 'down', 'left', 'right'] as const;
+export const GRID_DIRECTIONS = Object.freeze(['up', 'down', 'left', 'right'] as const);
 export type GridDirection = (typeof GRID_DIRECTIONS)[number];
 
 /** Manual slots 1-3 plus the autosave slot, matching `SaveManager.SLOTS`. */
-export const SAVE_SLOTS = ['auto', 1, 2, 3] as const;
+export const SAVE_SLOTS = Object.freeze(['auto', 1, 2, 3] as const);
 export type SaveSlot = (typeof SAVE_SLOTS)[number];
 
 /**
@@ -36,14 +36,14 @@ export type SaveSlot = (typeof SAVE_SLOTS)[number];
  * resolves settlement inside a dispatch and exposes a stable phase afterwards.
  * `title` means no playthrough has started.
  */
-export const SESSION_PHASES = [
+export const SESSION_PHASES = Object.freeze([
   'title',
   'exploration',
   'dialogue',
   'minigame',
   'settling',
   'ending',
-] as const;
+] as const);
 export type SessionPhase = (typeof SESSION_PHASES)[number];
 
 export type RelationshipStatus =
@@ -313,17 +313,34 @@ export type InteractionTarget =
   | { readonly kind: 'hotspot'; readonly hotspotId: string };
 
 /**
- * Actions a session accepts. `start` and `load` boot a playthrough; `save`
- * persists one. The rest mirror legacy Flow/DM entry points.
+ * Actions a session accepts. `start`, `load` and `continueGame` boot a
+ * playthrough; `save` persists one; `returnToTitle` leaves it without
+ * settlement. The rest mirror legacy Flow/DM entry points.
  */
 export type GameCommand =
   | { readonly type: 'start'; readonly playerName: string; readonly seed: number }
   | { readonly type: 'load'; readonly slot: SaveSlot }
+  /** Load the newest existing save (`auto` | 1 | 2 | 3) by metadata. */
+  | { readonly type: 'continueGame' }
+  /**
+   * Leave the playthrough for the title screen. Aborts dialogue/minigame
+   * without settlement, freezes the world and keeps in-memory state and saves.
+   */
+  | { readonly type: 'returnToTitle' }
   | { readonly type: 'advanceDialogue' }
   | { readonly type: 'choose'; readonly optionIndex: number }
   | { readonly type: 'talk'; readonly heroineId: string }
   | { readonly type: 'gift'; readonly heroineId: string; readonly itemId: string }
   | { readonly type: 'outing'; readonly heroineId: string; readonly outingId: string }
+  | { readonly type: 'event'; readonly heroineId: string; readonly eventId: string }
+  | { readonly type: 'npcChat'; readonly villagerId: string }
+  | { readonly type: 'npcGift'; readonly villagerId: string; readonly itemId: string }
+  | {
+      readonly type: 'npcFavor';
+      readonly villagerId: string;
+      readonly action: 'ask' | 'deliver';
+    }
+  | { readonly type: 'npcGossip'; readonly villagerId: string }
   | { readonly type: 'activity'; readonly activityId: string }
   | { readonly type: 'buy'; readonly shopId: string; readonly itemId: string }
   | { readonly type: 'rest' }
@@ -335,16 +352,168 @@ export type GameCommand =
       readonly dt: number;
       readonly direction: GridDirection | null;
     }
+  /**
+   * One first-person frame: held movement keys plus the look delta the
+   * presentation measured. The machine owns speed, collision and tile sync.
+   */
+  | {
+      readonly type: 'moveFirstPerson';
+      readonly dt: number;
+      readonly forward: boolean;
+      readonly backward: boolean;
+      readonly strafeLeft: boolean;
+      readonly strafeRight: boolean;
+      readonly run: boolean;
+      /** Yaw delta in radians; presentation owns pointer sensitivity. */
+      readonly yawDelta: number;
+    }
+  /** Switch the movement/camera model without advancing the clock. */
+  | { readonly type: 'setFirstPerson'; readonly active: boolean }
   | { readonly type: 'interact'; readonly target: InteractionTarget }
-  | { readonly type: 'minigameResult'; readonly tier: 0 | 1 | 2 }
+  /** Attend a due, accepted promise appointment. */
+  | { readonly type: 'attendAppointment'; readonly promiseId: string }
+  | {
+      readonly type: 'minigameInput';
+      /** Machine-specific press value (quiz index, piano lane, race timestamp ms). */
+      readonly value?: number;
+      /** Milliseconds since the race signal, where the machine uses it. */
+      readonly at?: number;
+    }
+  | { readonly type: 'minigameTick'; readonly dt: number }
+  | { readonly type: 'minigameSkip' }
   | { readonly type: 'collectible'; readonly collectibleId: string }
   | { readonly type: 'photo' }
+  | { readonly type: 'removePhoto'; readonly photoId: string }
   | { readonly type: 'save'; readonly slot: SaveSlot };
+
+export type InteractionMenuKind = 'heroine' | 'villager' | 'hotspot';
+
+/** Closed command vocabulary; also the guard for a malformed command object. */
+export const COMMAND_TYPES = Object.freeze([
+  'start',
+  'load',
+  'continueGame',
+  'returnToTitle',
+  'advanceDialogue',
+  'choose',
+  'talk',
+  'gift',
+  'outing',
+  'event',
+  'npcChat',
+  'npcGift',
+  'npcFavor',
+  'npcGossip',
+  'activity',
+  'buy',
+  'rest',
+  'sleep',
+  'enter',
+  'move',
+  'moveFirstPerson',
+  'setFirstPerson',
+  'interact',
+  'attendAppointment',
+  'minigameInput',
+  'minigameTick',
+  'minigameSkip',
+  'collectible',
+  'photo',
+  'removePhoto',
+  'save',
+] as const);
+
+export function isGameCommandType(value: unknown): value is GameCommand['type'] {
+  return typeof value === 'string' && COMMAND_TYPES.some((type) => type === value);
+}
+
+/**
+ * What selecting a menu option does. A real command is the only authority; a
+ * picker means presentation must ask for a target (a save slot) before it can
+ * dispatch, and `deferred` names a legacy option the native contract does not
+ * own yet instead of pretending the selection worked.
+ */
+export type InteractionMenuAction =
+  | { readonly kind: 'command'; readonly command: GameCommand }
+  | { readonly kind: 'picker'; readonly picker: 'save' }
+  | { readonly kind: 'deferred'; readonly reason: string };
+
+export interface InteractionMenuOption {
+  readonly id: string;
+  readonly label: string;
+  readonly description: string;
+  readonly enabled: boolean;
+  /** Localized reason a disabled option cannot be chosen; null when enabled. */
+  readonly reason: string | null;
+  readonly action: InteractionMenuAction;
+}
+
+/** Typed menu for the focused heroine, villager or authored hotspot. */
+export interface InteractionMenu {
+  readonly kind: InteractionMenuKind;
+  readonly targetId: string;
+  readonly title: string;
+  readonly options: readonly InteractionMenuOption[];
+}
+
+const freezeList = <T extends string>(values: readonly T[]): readonly T[] =>
+  Object.freeze(values.slice());
+
+/**
+ * Stable-phase acceptance shared by the session and any runtime: one authority,
+ * so a caller holding the runtime directly cannot bypass session phase rules.
+ * `start` is not listed because it is the only command that leaves `title`;
+ * both the session and `EngineRuntime` handle it before this table.
+ */
+export const PHASE_COMMAND_ALLOWLIST: Readonly<
+  Record<SessionPhase, readonly GameCommand['type'][]>
+> = Object.freeze({
+  title: freezeList(['load', 'continueGame']),
+  exploration: freezeList<GameCommand['type']>([
+    'load',
+    'save',
+    'returnToTitle',
+    'talk',
+    'gift',
+    'outing',
+    'event',
+    'npcChat',
+    'npcGift',
+    'npcFavor',
+    'npcGossip',
+    'activity',
+    'buy',
+    'rest',
+    'sleep',
+    'enter',
+    'move',
+    'moveFirstPerson',
+    'setFirstPerson',
+    'interact',
+    'attendAppointment',
+    'collectible',
+    'photo',
+    'removePhoto',
+  ]),
+  dialogue: freezeList(['advanceDialogue', 'choose', 'returnToTitle']),
+  minigame: freezeList(['minigameInput', 'minigameTick', 'minigameSkip', 'returnToTitle']),
+  settling: freezeList([]),
+  ending: freezeList(['load', 'continueGame', 'returnToTitle']),
+});
+
+export function commandAllowedInPhase(
+  phase: SessionPhase,
+  type: GameCommand['type'],
+): boolean {
+  return PHASE_COMMAND_ALLOWLIST[phase].some((allowed) => allowed === type);
+}
 
 /** Facts a runtime publishes for a dispatch, in emission order. */
 export type GameEvent =
   | { readonly type: 'sessionStarted'; readonly day: number; readonly slot: SlotIndex }
   | { readonly type: 'sessionLoaded'; readonly slot: SaveSlot }
+  /** Left the playthrough for the title; no settlement ran. */
+  | { readonly type: 'returnedToTitle' }
   | {
       readonly type: 'slotAdvanced';
       readonly day: number;
@@ -403,7 +572,9 @@ export type GameEvent =
     }
   | { readonly type: 'memoryRecorded'; readonly memoryId: string }
   | { readonly type: 'collectibleCollected'; readonly collectibleId: string }
-  | { readonly type: 'photoSaved'; readonly photoId: string };
+  | { readonly type: 'menuOpened'; readonly menu: InteractionMenu }
+  | { readonly type: 'photoSaved'; readonly photoId: string }
+  | { readonly type: 'photoRemoved'; readonly photoId: string };
 
 /** Facts the session hands to presentation adapters; they do not mutate state. */
 export type ApplicationEffect =
@@ -415,7 +586,7 @@ export type ApplicationEffect =
     };
 
 /** Closed rejection vocabulary shared by the session and the runtime bridge. */
-export const COMMAND_REJECTION_CODES = [
+export const COMMAND_REJECTION_CODES = Object.freeze([
   'not-started',
   'already-started',
   'wrong-phase',
@@ -431,21 +602,24 @@ export const COMMAND_REJECTION_CODES = [
   'unknown-outing',
   'unknown-shop',
   'unknown-map',
+  'unreachable-map',
   'unknown-hotspot',
   'unknown-dialogue',
   'unknown-event',
+  'unknown-promise',
+  'not-due',
   'unknown-collectible',
+  'unknown-photo',
   'already-collected',
   'not-enough-money',
   'no-such-item',
   'already-gifted',
   'not-present',
-  'minigame-pending',
   'runtime-error',
   'invalid-state',
   'save-failed',
   'load-failed',
-] as const;
+] as const);
 export type CommandRejectionCode = (typeof COMMAND_REJECTION_CODES)[number];
 
 export interface CommandError {

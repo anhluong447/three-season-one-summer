@@ -1,6 +1,13 @@
 /** Cooking: timed sweet-spot steps, ported from `MG.games.cooking`. */
 
-import type { MinigameKind, MinigameMachine, MinigameResult, RandomPort } from './types';
+import type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameView,
+  RandomPort,
+} from './types';
+import { freezeMinigameResult, freezeMinigameView } from './types';
 import { readCookingConfig } from './config';
 
 export interface CookingOptions {
@@ -43,7 +50,13 @@ export class CookingGame implements MinigameMachine {
     this.intellect = options.intellect;
     this.random = options.random;
     if (id === null) {
-      this.outcome = { game: 'cooking', tier: 1, score: 0, rewards: [], detail: { skipped: true } };
+      this.outcome = freezeMinigameResult({
+        game: 'cooking',
+        tier: 1,
+        score: 0,
+        rewards: [],
+        detail: { skipped: true },
+      });
       this.state = 'done';
       this.done = true;
     }
@@ -55,6 +68,27 @@ export class CookingGame implements MinigameMachine {
 
   result(): MinigameResult | null {
     return this.outcome;
+  }
+
+  view(): MinigameView {
+    return freezeMinigameView({
+      game: 'cooking',
+      state: this.state,
+      finished: this.done,
+      result: this.outcome,
+      step: this.index + 1,
+      steps: this.steps.length,
+      timer: Math.max(0, this.timer),
+      marker: this.marker,
+      zoneCenter: this.zoneCenter,
+      zoneWidth: this.zoneWidth,
+      points: this.points,
+    });
+  }
+
+  /** Cooking has one input: the confirm press. */
+  validPress(): boolean {
+    return !this.done;
   }
 
   /** Starting and step timing are one button in the legacy UI. */
@@ -73,7 +107,14 @@ export class CookingGame implements MinigameMachine {
   }
 
   skip(): void {
-    this.outcome = { game: 'cooking', tier: 1, score: 0, rewards: [], detail: { skipped: true } };
+    if (this.done) return;
+    this.outcome = freezeMinigameResult({
+      game: 'cooking',
+      tier: 1,
+      score: 0,
+      rewards: [],
+      detail: { skipped: true },
+    });
     this.state = 'done';
     this.done = true;
   }
@@ -120,13 +161,13 @@ export class CookingGame implements MinigameMachine {
   private end(): void {
     const average = this.steps.length === 0 ? 0 : this.points / this.steps.length;
     const tier = average >= this.cfg.great ? 2 : average >= this.cfg.ok ? 1 : 0;
-    this.outcome = {
+    this.outcome = freezeMinigameResult({
       game: 'cooking',
       tier,
       score: average,
       rewards: [],
       detail: { recipe: this.recipeId, steps: this.steps.length },
-    };
+    });
     this.state = 'done';
     this.timer = 1.5;
   }

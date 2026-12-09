@@ -1,0 +1,14 @@
+
+> @three-seasons/foundation@0.1.0 test:e2e
+> node ../tests/integration/browser-shell.cjs
+
+Error: foundation/dist is missing the built shell or artifact. Run: npm --prefix foundation run build
+    at run (D:\gem-phase-a1\tests\integration\browser-shell.cjs:198:11)
+    at Object.<anonymous> (D:\gem-phase-a1\tests\integration\browser-shell.cjs:573:1)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47

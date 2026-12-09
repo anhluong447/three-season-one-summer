@@ -1,6 +1,13 @@
 /** Fishing: casts, bite window, reel marker and rewards, ported from `MG.games.fishing`. */
 
-import type { MinigameKind, MinigameMachine, MinigameResult, RandomPort } from './types';
+import type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameView,
+  RandomPort,
+} from './types';
+import { freezeMinigameResult, freezeMinigameView } from './types';
 import { readFishingConfig } from './config';
 
 export interface FishingOptions {
@@ -43,6 +50,28 @@ export class FishingGame implements MinigameMachine {
 
   result(): MinigameResult | null {
     return this.outcome;
+  }
+
+  view(): MinigameView {
+    return freezeMinigameView({
+      game: 'fishing',
+      state: this.state,
+      finished: this.done,
+      result: this.outcome,
+      cast: this.cast,
+      casts: this.cfg.casts,
+      timer: Math.max(0, this.timer),
+      marker: this.marker,
+      zoneCenter: this.zoneCenter,
+      zoneWidth: this.zoneWidth,
+      caught: this.caught.length,
+      score: this.score,
+    });
+  }
+
+  /** Fishing has one input: the confirm press. */
+  validPress(): boolean {
+    return !this.done;
   }
 
   /** Skip always awards the minnow, exactly like the legacy link. */
@@ -138,25 +167,25 @@ export class FishingGame implements MinigameMachine {
 
   private end(): void {
     const tier = this.score >= this.cfg.great ? 2 : this.score >= this.cfg.ok ? 1 : 0;
-    this.outcome = {
+    this.outcome = freezeMinigameResult({
       game: 'fishing',
       tier,
       score: this.score,
       rewards: [...this.caught],
       detail: { caught: this.caught.length },
-    };
+    });
     this.state = 'done';
     this.timer = 1.4;
   }
 
   private finish(tier: 0 | 1 | 2): void {
-    this.outcome = {
+    this.outcome = freezeMinigameResult({
       game: 'fishing',
       tier,
       score: this.score,
       rewards: [...this.caught],
       detail: { caught: this.caught.length },
-    };
+    });
     this.state = 'done';
     this.done = true;
   }

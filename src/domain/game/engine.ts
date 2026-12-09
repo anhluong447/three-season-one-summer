@@ -13,6 +13,8 @@ import type {
   DialogueNode,
   EndingRecord,
   EventRecord,
+  MapAmbient,
+  MapHotspot,
   MapRecord,
   OutingRecord,
   VillagerRecord,
@@ -35,8 +37,14 @@ import type {
   SettlementStep,
 } from './types';
 import type { FlagValue } from '../session/state';
+import type {
+  GameCommand,
+  InteractionMenu,
+  InteractionMenuAction,
+  InteractionMenuOption,
+} from '../session/contracts';
 
-import { GameState } from '../session/state';
+import { GameState, type GameStateData, type PromiseRecordData } from '../session/state';
 import { EffectRunner } from '../rules/effects';
 import { checkCondition } from '../rules/conditions';
 import { AffectionService } from '../relationship/affection';
@@ -57,7 +65,7 @@ import {
   refreshNpcs,
   resolvePlace,
 } from '../events/schedule';
-import { cap, clamp, fnv1a, fmt, stableStringify } from '../shared/util';
+import { cap, clamp, fnv1a, fmt, isObj, stableStringify } from '../shared/util';
 import { GridWorld, type WorldSignal } from '../world/gridWorld';
 import {
   CollectService,
@@ -67,6 +75,7 @@ import {
   type CollectionState,
 } from '../world/collect';
 import { createMinigame, type MinigameMachine, type MinigameResult } from '../minigames';
+import { normalizedStateFailure, stateShapeFailure } from '../save/stateShape';
 
 export interface EngineOptions {
   readonly now?: () => number;
@@ -398,6 +407,7 @@ export class GameEngine
     const location = this.state.location;
     this.world.enter(location.map, location.x, location.y, this.directionOf(location.dir));
     this.syncWorldOccupants();
+    this.world.refreshFocus();
     this.emit('reset');
   }
 
@@ -427,6 +437,7 @@ export class GameEngine
     this.world.enter(location.map, location.x, location.y, this.directionOf(location.dir));
     this.syncWorldOccupants();
     this.recordSightings();
+    this.world.refreshFocus();
   }
 
   resetPending(): void {
@@ -460,6 +471,7 @@ export class GameEngine
     this.syncStateLocation();
     this.syncWorldOccupants();
     this.recordSightings();
+    this.world.refreshFocus();
     return true;
   }
 
@@ -597,17 +609,28 @@ export class GameEngine
   }
 
   // ------------------------------------------------------------- minigames
+  /**
+   * Instantiate the machine the accepted dialogue node requests. Machine
+   * creation is a single commit: either the machine is installed, or the node
+   * settles neutrally in the same call. It never throws halfway, so an accepted
+   * command can never leave a `minigame` view without a machine.
+   */
   beginMinigame(): boolean {
     if (this.minigame !== null) return true;
     const view = this.dialogue.view;
     if (!view || view.type !== 'minigame') return false;
-    const machine = createMinigame(view.game, view.params, {
-      configs: this.catalog.minigames,
-      fitness: this.state.stats.fitness || 0,
-      charm: this.state.stats.charm || 0,
-      intellect: this.state.stats.intellect || 0,
-      random: this.random,
-    });
+    let machine: MinigameMachine | null = null;
+    try {
+      machine = createMinigame(view.game, view.params, {
+        configs: this.catalog.minigames,
+        fitness: this.state.stats.fitness || 0,
+        charm: this.state.stats.charm || 0,
+        intellect: this.state.stats.intellect || 0,
+        random: this.random,
+      });
+    } catch {
+      machine = null;
+    }
     if (machine === null) {
       this.warn('unknown minigame ' + view.game);
       this.dialogue.resolveMinigame(1);
@@ -646,17 +669,25 @@ export class GameEngine
 
   // -------------------------------------------------------------- save input
   /**
-   * Load a decoded state into a throwaway GameState first; live state changes
-   * only when the payload is structurally usable.
+   * Probe a decoded state exactly as `applyLoadedState` would accept it, but
+   * without touching live state, RNG, pending effects or the world. The save
+   * store's caller-supplied validator uses this so `list`/`save` agree with
+   * an actual load.
+   */
+  validateLoadedState(raw: unknown): string | null {
+    const probe = this.probeLoadedState(raw);
+    return typeof probe === 'string' ? probe : null;
+  }
+
+  /**
+   * Load a decoded state into a throwaway GameState first and validate the
+   * complete normalized contract there. Live state, RNG, pending effects and
+   * the world are only touched once every rejection path is behind us.
    */
   applyLoadedState(raw: unknown): string | null {
-    const probe = new GameState(this.catalog.config, this.catalog.heroineIds, this.now);
-    probe.deserialize(raw);
-    const normalized = probe.serialize();
-    if (!this.catalog.maps[normalized.location.map]) return 'unknown-map';
-    if (!Number.isFinite(normalized.location.x) || !Number.isFinite(normalized.location.y)) {
-      return 'invalid-location';
-    }
+    const probe = this.probeLoadedState(raw);
+    if (typeof probe === 'string') return probe;
+    const normalized = probe;
     this.state.deserialize(normalized);
     this.pending = { slots: 0, goto: null, ending: null };
     this.lastSettle = [];
@@ -664,13 +695,55 @@ export class GameEngine
     this.lastMinigameResult = null;
     this.dialogue.abort();
     this.refreshNpcs();
-    const location = this.state.location;
-    if (!this.world.enter(location.map, location.x, location.y, this.directionOf(location.dir))) {
-      return 'invalid-location';
-    }
+    const committed = this.state.location;
+    this.world.enter(committed.map, committed.x, committed.y, this.directionOf(committed.dir));
     this.syncStateLocation();
     this.syncWorldOccupants();
+    this.world.refreshFocus();
     return null;
+  }
+
+  /**
+   * Validate the encoded shape before `deserialize` can default or coerce a
+   * typed field, then the normalized shape, then the catalog destination.
+   */
+  private probeLoadedState(raw: unknown): GameStateData | string {
+    if (stateShapeFailure(raw) !== null) return 'invalid-state';
+    let normalized: GameStateData;
+    try {
+      const probe = new GameState(this.catalog.config, this.catalog.heroineIds, this.now);
+      probe.deserialize(raw);
+      normalized = probe.serialize();
+    } catch {
+      return 'invalid-state';
+    }
+    if (normalizedStateFailure(normalized) !== null) return 'invalid-state';
+    const location = normalized.location;
+    const map = this.catalog.maps[location.map];
+    if (map === undefined) return 'unknown-map';
+    if (!Number.isFinite(location.x) || !Number.isFinite(location.y)) {
+      return 'invalid-location';
+    }
+    // `World.enter` recovers through authored spawns when the tile is blocked;
+    // prove it can before committing, so it cannot fail after live state moved.
+    if (!this.canEnterLocation(map, location.x, location.y)) return 'invalid-location';
+    return normalized;
+  }
+
+  /** Pure mirror of `World.enter`'s acceptance test (`free` tile or a spawn). */
+  private canEnterLocation(map: MapRecord, x: number, y: number): boolean {
+    const free =
+      Number.isInteger(x) &&
+      Number.isInteger(y) &&
+      x >= 0 &&
+      y >= 0 &&
+      x < (map.w ?? 0) &&
+      y < (map.h ?? 0) &&
+      map.solid?.[y]?.[x] !== true;
+    if (free) return true;
+    return Object.values(map.spawns ?? {}).some(
+      (point) => Array.isArray(point) && point.length === 2,
+    );
   }
 
   /** `Game.loadSlot`: load, enter, toast, then resume a due forced event. */
@@ -738,6 +811,7 @@ export class GameEngine
     this.syncStateLocation();
     this.syncWorldOccupants();
     this.recordSightings();
+    this.world.refreshFocus();
   }
 
   placeAt(map: string, spawn: string): void {
@@ -851,7 +925,9 @@ export class GameEngine
     const delta = this.affection.giftDelta(level);
     const applied = this.affection.add(heroine, delta, { kind: 'gift' });
     state.knowledge.gifts = state.knowledge.gifts || {};
-    const known = (state.knowledge.gifts[heroine] = state.knowledge.gifts[heroine] || {});
+    const known = isObj(state.knowledge.gifts[heroine])
+      ? state.knowledge.gifts[heroine]
+      : (state.knowledge.gifts[heroine] = {});
     known[itemId] = level;
 
     let line: string;
@@ -1150,7 +1226,10 @@ export class GameEngine
 
   npcFavorDone(id: string): { text: string; notes: string[] } | null {
     const favor = this.villager(id).favor;
-    if (!favor || !this.removeItem(favor.item, 1)) return null;
+    // The completed flag is the reward gate: a second delivery must not run
+    // the authored effects or friendship again.
+    if (!favor || this.state.flags['favor_' + id + '_done']) return null;
+    if (!this.removeItem(favor.item, 1)) return null;
     this.setFlag('favor_' + id + '_done', true);
     this.runEffects(favor.effects);
     return {
@@ -1182,11 +1261,396 @@ export class GameEngine
     return this.catalog.localization.get('villager.' + id + '.gossip.' + result.i, result.g.text);
   }
 
+  // --------------------------------------------------------- villager flows
+  private npcSpeaker(id: string): string {
+    return 'npc:' + this.npcName(id);
+  }
+
+  private startNpcInline(lines: InlineLine[], notes: readonly string[]): boolean {
+    for (const note of notes) this.cue({ type: 'ui.toast', kind: 'save', text: note });
+    return !!this.dialogue.startInline(lines, { kind: 'npc', slotCost: 0 });
+  }
+
+  /** Chat once per slot; the dialogue machine receives the authored line. */
+  startNpcChat(id: string): boolean {
+    const npc = this.ambientNpc(id);
+    if (npc === null || this.dialogue.active) return false;
+    const result = this.npcChat(npc);
+    const lines: InlineLine[] = [{ speaker: this.npcSpeaker(id), text: result.text }];
+    if (result.bond !== null) lines.push({ speaker: this.npcSpeaker(id), text: result.bond });
+    return this.startNpcInline(lines, result.notes);
+  }
+
+  startNpcGift(id: string, itemId: string): boolean {
+    const npc = this.ambientNpc(id);
+    if (npc === null || this.dialogue.active) return false;
+    if (this.catalog.items[itemId] === undefined) return false;
+    if (!this.npcCanGift(id) || (this.state.inventory[itemId] ?? 0) < 1) return false;
+    const result = this.npcGift(npc, itemId);
+    if (result === null) return false;
+    const fallback = result.liked
+      ? 'Oh! This is exactly what I wanted. Thank you!'
+      : 'Oh, for me? How kind. Thank you.';
+    const text = this.catalog.localization.get(
+      'villager.gift.' + (result.liked ? 'like' : 'ok') + '.0',
+      fallback,
+    );
+    return this.startNpcInline([{ speaker: this.npcSpeaker(id), text }], result.notes);
+  }
+
+  startNpcFavor(id: string, action: 'ask' | 'deliver'): boolean {
+    if (this.dialogue.active) return false;
+    if (action === 'ask') {
+      if (this.npcFavor(id) === null) return false;
+      return this.startNpcInline(
+        [{ speaker: this.npcSpeaker(id), text: this.npcFavorAsk(id) }],
+        [],
+      );
+    }
+    const done = this.npcFavorDone(id);
+    if (done === null) return false;
+    return this.startNpcInline(
+      [{ speaker: this.npcSpeaker(id), text: done.text }],
+      done.notes,
+    );
+  }
+
+  startNpcGossip(id: string): boolean {
+    if (this.dialogue.active) return false;
+    const text = this.npcGossipTake(id);
+    if (text === null) return false;
+    return this.startNpcInline([{ speaker: this.npcSpeaker(id), text }], []);
+  }
+
+  /** An authored heroine-menu special event, gated by its own availability. */
+  startSpecialEvent(heroine: string, eventId: string): boolean {
+    const event = this.catalog.eventsById[eventId];
+    if (event === undefined || event.trigger !== 'menu' || event.heroine !== heroine) return false;
+    if (!this.isPresent(heroine) || !this.events.canRun(event, [heroine])) return false;
+    return this.startEvent(event);
+  }
+
   hotspotVisible(hotspot: { cond?: unknown; slots?: readonly string[]; alwaysShow?: boolean }): boolean {
     return (
       this.checkCondition(hotspot.cond) &&
       (!hotspot.slots || hotspot.slots.indexOf(this.state.slotName()) >= 0 || hotspot.alwaysShow === true)
     );
+  }
+
+  // ------------------------------------------------------- interaction menus
+  /**
+   * Typed, authored menu for whatever the crosshair/facing tile focuses. A
+   * heroine or villager always opens a menu; a hotspot opens one only when it
+   * authors `entries` (a hotspot with text/effects is a look, handled by the
+   * runtime). Options carry real session commands, so selecting one never
+   * needs a presentation-side mutation.
+   */
+  interactionMenu(): InteractionMenu | null {
+    const focus = this.world.interact();
+    if (focus === null) return null;
+    if (focus.kind === 'heroine') return this.heroineMenu(focus.id);
+    if (focus.kind === 'villager') return this.villagerMenu(focus.id);
+    return this.hotspotMenu(focus.hotspot);
+  }
+
+  private ui(key: string, fallback: string): string {
+    return this.catalog.localization.get('ui.' + key, fallback);
+  }
+
+  private menuOption(
+    id: string,
+    label: string,
+    description: string,
+    action: InteractionMenuAction,
+    enabled = true,
+    reason: string | null = null,
+  ): InteractionMenuOption {
+    return {
+      id,
+      label,
+      description,
+      enabled,
+      reason: enabled ? null : reason,
+      action,
+    };
+  }
+
+  private commandOption(
+    id: string,
+    label: string,
+    description: string,
+    command: GameCommand,
+    enabled = true,
+    reason: string | null = null,
+  ): InteractionMenuOption {
+    return this.menuOption(
+      id,
+      label,
+      description,
+      { kind: 'command', command },
+      enabled,
+      reason,
+    );
+  }
+
+  private heroineMenu(heroine: string): InteractionMenu | null {
+    const character = this.catalog.characters[heroine];
+    if (character === undefined) return null;
+    const cost = this.ui('costSlot', 'Uses 1 time slot.');
+    const options: InteractionMenuOption[] = [];
+    options.push(
+      this.commandOption(
+        'talk',
+        this.ui('act.talk', 'Talk'),
+        this.hasMarker(heroine)
+          ? this.ui('act.talkEvent', 'She has something to tell you. ') + cost
+          : cost,
+        { type: 'talk', heroineId: heroine },
+      ),
+    );
+    const canGift = this.canGift(heroine);
+    for (const promise of this.promise.list('accepted')) {
+      if (promise.owner !== heroine) continue;
+      const availability = this.appointmentState(promise.id);
+      if (availability === null) continue;
+      options.push(
+        this.commandOption(
+          'appointment:' + promise.id,
+          this.ui('act.attend', 'Attend your appointment'),
+          this.catalog.t(promise, 'title', promise.title ?? promise.id) + ' ' + cost,
+          { type: 'attendAppointment', promiseId: promise.id },
+          availability.enabled,
+          availability.reason === null
+            ? null
+            : this.ui(availability.reason, 'Not available right now.'),
+        ),
+      );
+    }
+    for (const itemId of this.giftableItems()) {
+      const item = this.catalog.items[itemId];
+      if (item === undefined) continue;
+      options.push(
+        this.commandOption(
+          'gift:' + itemId,
+          this.catalog.t(item, 'name', itemId),
+          this.ui('act.giftDesc', 'Free action. One gift per person per day.'),
+          { type: 'gift', heroineId: heroine, itemId },
+          canGift,
+          this.ui('reason.gifted', 'You already gave her something today.'),
+        ),
+      );
+    }
+    for (const status of this.outings(heroine)) {
+      const outing = status.outing;
+      options.push(
+        this.commandOption(
+          'outing:' + outing.id,
+          this.catalog.t(outing, 'label', outing.label ?? outing.id),
+          this.catalog.t(outing, 'desc', outing.desc ?? '') + ' ' + cost,
+          { type: 'outing', heroineId: heroine, outingId: outing.id },
+          status.enabled,
+          status.reason === null
+            ? null
+            : this.catalog.localization.get(status.reason, status.reason),
+        ),
+      );
+    }
+    for (const event of this.specials(heroine)) {
+      options.push(
+        this.commandOption(
+          'event:' + event.id,
+          this.catalog.t(event, 'menuLabel', event.menuLabel ?? event.id),
+          cost,
+          { type: 'event', heroineId: heroine, eventId: event.id },
+        ),
+      );
+    }
+    return {
+      kind: 'heroine',
+      targetId: heroine,
+      title: this.catalog.t(character, 'name', heroine),
+      options,
+    };
+  }
+
+  private villagerMenu(villagerId: string): InteractionMenu | null {
+    const npc = this.ambientNpc(villagerId);
+    if (npc === null) return null;
+    const options: InteractionMenuOption[] = [
+      this.commandOption(
+        'chat',
+        this.ui('act.chat', 'Chat'),
+        this.ui('act.chatDesc', 'Free. Chatting once per time slot builds friendship.'),
+        { type: 'npcChat', villagerId },
+      ),
+    ];
+    const canGift = this.npcCanGift(villagerId);
+    for (const itemId of this.giftableItems()) {
+      const item = this.catalog.items[itemId];
+      if (item === undefined) continue;
+      options.push(
+        this.commandOption(
+          'gift:' + itemId,
+          this.catalog.t(item, 'name', itemId),
+          this.ui('act.villGiftDesc', 'Free. Once per person per day. Favourites mean more.'),
+          { type: 'npcGift', villagerId, itemId },
+          canGift,
+          this.ui('reason.vgifted', 'You already gave them something today.'),
+        ),
+      );
+    }
+    const favor = this.npcFavor(villagerId);
+    if (favor !== null) {
+      const label = favor.has
+        ? this.ui('act.favorDeliver', 'Deliver: {item}').replace(
+            '{item}',
+            this.catalog.itemName(favor.f.item),
+          )
+        : favor.asked
+          ? this.ui('act.favorWants', 'Favor: needs {item}').replace(
+              '{item}',
+              this.catalog.itemName(favor.f.item),
+            )
+          : this.ui('act.favorAsk', 'Ask if they need help');
+      options.push(
+        this.commandOption(
+          favor.has ? 'favor:deliver' : 'favor:ask',
+          label,
+          favor.asked
+            ? this.localizedVillagerLine(villagerId, 'favor.hint', favor.f.hint)
+            : this.ui('act.favorAskDesc', 'Maybe there is something you can do for them.'),
+          { type: 'npcFavor', villagerId, action: favor.has ? 'deliver' : 'ask' },
+        ),
+      );
+    }
+    if ((this.villager(villagerId).gossip ?? []).length > 0) {
+      const available = this.npcGossip(villagerId) !== null;
+      options.push(
+        this.commandOption(
+          'gossip',
+          this.ui('act.gossip', 'Ask for gossip'),
+          this.ui('act.gossipDesc', 'Villagers know things. Get to know them better to hear more.'),
+          { type: 'npcGossip', villagerId },
+          available,
+          this.ui('reason.noGossip', 'Nothing new yet. Befriend them or come back later.'),
+        ),
+      );
+    }
+    return {
+      kind: 'villager',
+      targetId: villagerId,
+      title: this.npcName(villagerId),
+      options,
+    };
+  }
+
+  private localizedVillagerLine(villagerId: string, field: string, fallback?: string): string {
+    return this.catalog.localization.get('villager.' + villagerId + '.' + field, fallback ?? '');
+  }
+
+  private hotspotMenu(hotspot: MapHotspot): InteractionMenu | null {
+    const entries = hotspot.entries ?? [];
+    if (entries.length === 0) return null;
+    const options: InteractionMenuOption[] = [];
+    const cost = this.ui('costSlot', 'Uses 1 time slot.');
+    for (const entry of entries) {
+      const id = entry.id ?? null;
+      if (entry.kind === 'activity') {
+        if (id === null) continue;
+        const activity = this.catalog.activities[id];
+        if (activity === undefined) continue;
+        const status = this.activityState(id);
+        options.push(
+          this.commandOption(
+            'activity:' + id,
+            this.catalog.t(activity, 'label', activity.label ?? id),
+            this.catalog.t(activity, 'desc', activity.desc ?? '') + ' ' + cost,
+            { type: 'activity', activityId: id },
+            status.enabled,
+            status.reason === undefined
+              ? null
+              : this.catalog.localization.get(status.reason, status.reason),
+          ),
+        );
+      } else if (entry.kind === 'shop') {
+        if (id === null) continue;
+        const shop = this.catalog.shops[id];
+        if (shop === undefined) continue;
+        for (const itemId of shop.stock ?? []) {
+          const item = this.catalog.items[itemId];
+          if (item === undefined) continue;
+          const price = item.price ?? 0;
+          options.push(
+            this.commandOption(
+              'buy:' + id + ':' + itemId,
+              this.catalog.t(item, 'name', itemId),
+              this.catalog.t(item, 'desc', '') + ' · ' + price + ' ' + this.ui('hud.coins', 'coins'),
+              { type: 'buy', shopId: id, itemId },
+              this.state.money >= price,
+              this.ui('reason.money', 'Not enough coins.'),
+            ),
+          );
+        }
+      } else if (entry.kind === 'rest') {
+        options.push(
+          this.commandOption(
+            'rest',
+            this.ui('act.rest', 'Rest for a while'),
+            this.ui('act.restDesc', 'Pass one time slot.'),
+            { type: 'rest' },
+          ),
+        );
+      } else if (entry.kind === 'sleep') {
+        const canSleep = this.canSleep();
+        options.push(
+          this.commandOption(
+            'sleep',
+            this.ui('act.sleep', 'Sleep until morning'),
+            this.ui('act.sleepDesc', 'Skip the rest of the day. Autosaves.'),
+            { type: 'sleep' },
+            canSleep,
+            this.ui('reason.tooEarly', 'It is too early to sleep. Come back in the evening.'),
+          ),
+        );
+      } else if (entry.kind === 'save') {
+        options.push(
+          this.menuOption(
+            'save',
+            this.ui('act.save', 'Save game'),
+            this.ui('act.saveDesc', 'Write your progress to a slot.'),
+            { kind: 'picker', picker: 'save' },
+          ),
+        );
+      } else {
+        options.push(
+          this.menuOption(
+            'entry:' + entry.kind,
+            entry.kind,
+            '',
+            { kind: 'deferred', reason: 'not-migrated' },
+            false,
+            this.ui('reasonLocked', 'Not available yet.'),
+          ),
+        );
+      }
+    }
+    if (options.length === 0) return null;
+    return {
+      kind: 'hotspot',
+      targetId: hotspot.id,
+      title: this.catalog.t(hotspot, 'label', hotspot.label ?? hotspot.id),
+      options,
+    };
+  }
+
+  private ambientNpc(id: string): MapAmbient | null {
+    const current = this.catalog.maps[this.world.mapId ?? ''];
+    const found =
+      (current?.ambient ?? []).find((entry) => entry.id === id) ??
+      Object.values(this.catalog.maps)
+        .flatMap((map) => map.ambient ?? [])
+        .find((entry) => entry.id === id);
+    return found ?? null;
   }
 
   knownSchedule(heroine: string): Record<string, { map: string; anchor: string; weather: string }> {
@@ -1238,6 +1702,60 @@ export class GameEngine
       }
     }
     return this.startEvent(step.event);
+  }
+
+  /**
+   * Read-only availability for one appointment: whether attendance would be
+   * accepted right now, and why not. Pure; it never moves the player or starts
+   * the event.
+   */
+  appointmentState(
+    promiseId: string,
+  ): { promise: PromiseRecordData; enabled: boolean; reason: string | null } | null {
+    const promise = this.promise.get(promiseId);
+    if (promise === null || promise.status !== 'accepted') return null;
+    const state = this.state;
+    const currentSlot = state.slotName();
+    if (
+      promise.dueDay !== state.day ||
+      (promise.slots ?? []).indexOf(currentSlot) < 0
+    ) {
+      return { promise, enabled: false, reason: 'ui.reasonTime' };
+    }
+    const event = promise.targetEvent ? this.catalog.eventsById[promise.targetEvent] : undefined;
+    if (
+      !event ||
+      !this.catalog.dialogues[event.dialogue] ||
+      !promise.place ||
+      !this.catalog.maps[promise.place]
+    ) {
+      return { promise, enabled: false, reason: 'ui.reasonUnavailable' };
+    }
+    const previousMap = state.location.map;
+    let ready = false;
+    try {
+      if (promise.place) state.location.map = promise.place;
+      ready = this.events.canRun(event, [promise.owner]);
+    } finally {
+      state.location.map = previousMap;
+    }
+    if (!ready) return { promise, enabled: false, reason: 'ui.reasonUnavailable' };
+    if (this.dialogue.active) return { promise, enabled: false, reason: 'ui.reasonBusy' };
+    return { promise, enabled: true, reason: null };
+  }
+
+  /**
+   * Leave the playthrough for the title screen: abort any dialogue without
+   * settlement, drop the transient machine and freeze the world. Persistent
+   * state and save slots are untouched, matching legacy `Game.toTitle`.
+   */
+  leaveToTitle(): void {
+    this.dialogue.abort();
+    this.minigame = null;
+    this.lastMinigameResult = null;
+    this.world.freeze(true);
+    this.cue({ type: 'world.freeze', frozen: true });
+    this.cue({ type: 'ui.popAll' });
   }
 
   startPromiseAttendance(promiseId: string): boolean {

@@ -280,9 +280,13 @@ export class PromiseService {
       if (promise.dueDay < day) {
         this.miss(promise.id);
       } else if (promise.dueDay === day) {
-        const maxSlotIndex = Math.max(
-          ...(promise.slots ?? []).map((slot) => (SLOT_NAMES as readonly string[]).indexOf(slot)),
-        );
+        // Same rule as `Math.max(...slots)`, without spreading a save-supplied
+        // array: an empty list keeps the legacy `-Infinity` (miss right away).
+        let maxSlotIndex = Number.NEGATIVE_INFINITY;
+        for (const slot of promise.slots ?? []) {
+          const index = (SLOT_NAMES as readonly string[]).indexOf(slot);
+          if (index > maxSlotIndex) maxSlotIndex = index;
+        }
         if (slotIndex > maxSlotIndex) this.miss(promise.id);
       }
     }

@@ -71,8 +71,9 @@ Photos:
 ## 3. Minigames
 
 `src/domain/minigames/` contains one state machine per authored game: `race`, `quiz`, `piano`,
-`fishing`, `cooking`. Each implements `MinigameMachine` (`update`, `press`, `skip`, `result`) and takes
-`config` plus an injected `RandomPort`; there are no timers and no DOM.
+`fishing`, `cooking`. Each implements `MinigameMachine` (`update`, `press`, `skip`, `result`,
+`view`, `validPress`) and takes `config` plus an injected `RandomPort`; there are no timers and no
+DOM.
 
 `createMinigame(game, params, context)` maps a dialogue `minigame` node to a machine, reading
 `fitness`/`charm`/`intellect` from the engine state. Unknown games return `null` and produce a warning,
@@ -83,6 +84,16 @@ returned as item ids in `MinigameResult.rewards`; inventory mutation stays in th
 duplicate-finish and skip behavior are asserted against `tests/legacy/minigames/harness.cjs` by running
 the real `MiniGames.run` and the new machine with the same scripted random draws.
 
+Every machine returns a fresh, deeply frozen `view()` with the fields a view needs: race round,
+phase timer, last machine-measured reaction and diffs; quiz question, option texts, remaining time,
+index and correct count; piano clock, beat, notes plus hit/miss flags, hits and combo; fishing cast,
+timer, marker, zone and caught count; cooking step, timer, marker, zone and points. Results are
+frozen too. `validPress(value)` is the machine's own input authority: a quiz index outside the
+authored option list or a piano lane outside 0-3 is refused, and `press` ignores it without touching
+locked/combo/timer state. A race ignores the caller's timestamp and measures the reaction from the
+accumulated frame time since GO (including the leftover inside the frame that crossed GO). Skip keeps
+the legacy neutral tier (`finish(1)`), including for race.
+
 ## 4. Engine wiring
 
 `GameEngine` (`src/domain/game/engine.ts`) owns `world`, `collect` and an optional `minigame` machine.
@@ -90,9 +101,10 @@ Commands reach it through `HeadlessGame`:
 
 | Area | Commands |
 | --- | --- |
-| World | `enterMap`, `frame`, `frameFirstPerson`, `setFirstPerson`, `interact`, `snapPhoto`, `removePhoto` |
-| Minigames | `minigameBegin`, `minigamePress`, `minigameTick`, `minigameSkip` |
-| Session | existing R02.07 commands, plus `move` (`{dt, direction}`) while exploring |
+| World | `enterMap`, `frame`, `frameFirstPerson`, `setFirstPerson`, `interact`, `interactionMenu`, `snapPhoto`, `removePhoto` |
+| Social | `startNpcChat`, `startNpcGift`, `startNpcFavor`, `startNpcGossip`, `startSpecialEvent` |
+| Minigames | `minigameBegin`, `minigamePress`, `minigameTick`, `minigameSkip`, machine `view()` |
+| Session | existing R02.07 commands, plus `event`/`npcChat`/`npcGift`/`npcFavor`/`npcGossip`, `move` (`{dt, direction}`) while exploring and `minigameInput`/`minigameTick`/`minigameSkip` while a machine runs |
 
 Engine behavior on transitions: the world reports the crossed transition, the engine applies the
 destination spawn immediately, persists the new location, emits `world.transition`/`world.arrived`, and
@@ -100,7 +112,13 @@ refreshes occupants. The legacy UI applies the same destination after its fade; 
 compares `GridWorld` against `World` and the engine wiring is tested separately (see §6).
 
 `placeAt`/`setLocation` re-enter the world with the authored spawn so collision recovery is uniform.
-Freeze is tied to dialogue/minigame/ending phases by the session, not by the world.
+`GridWorld.enter` and `walkable` require integer tile coordinates, so a fractional persisted location
+recovers to the authored spawn like any other unusable cell instead of indexing past the solid grid;
+the load probe mirrors that test before it commits.
+`GridWorld.enter` clears focus and the engine recomputes it after occupant sync, so focus never leaks
+from the previous map. Freeze is tied to dialogue/minigame/ending phases by the session, not by the
+world. The session instantiates a machine when an accepted command enters its authored minigame node;
+the three minigame commands drive the existing machine and its own result supplies tier and rewards.
 
 ## 5. Save integration
 
@@ -115,9 +133,12 @@ first post-load command. Details of the envelope, migration and store live in
   bound probes, hotspot priority/gating, blocked cooldown, first-person differential, engine transition
   application, interact/freeze.
 - `tests/application/r02/collect.test.ts` (5) — all 23 pickups and rewards against the legacy `Collect`
-  VM, radius/freeze/slot behavior, photo subject/metadata/cap, injected capture.
-- `tests/application/r02/minigames.test.ts` (6) — race/quiz/piano/fishing/cooking differential,
-  skip and duplicate-finish.
+  VM, radius/freeze/slot behavior, photo subject/metadata/cap, injected capture. The session command
+  additionally enforces the same authored pickup radius, and the photo id counter is persisted in
+  `flags.photoSeq` so a deleted id never returns after delete or save/load.
+- `tests/application/r02/minigames.test.ts` (11) — race/quiz/piano/fishing/cooking differential,
+  skip and duplicate-finish, frozen per-game views, machine-measured race timing, neutral race skip,
+  and invalid quiz/piano input without mutation.
 - `tests/application/r02/parity/parity.test.ts` (3) — ten 30-day playthroughs and report generation.
 
 Documented differences, none silent:

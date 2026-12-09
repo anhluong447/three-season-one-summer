@@ -1,0 +1,20 @@
+
+> @three-seasons/foundation@0.1.0 typecheck
+> npm run typecheck:inner && npm run typecheck:web && npm run typecheck:tools
+
+
+> @three-seasons/foundation@0.1.0 typecheck:inner
+> tsc -p tsconfig.inner.json
+
+
+> @three-seasons/foundation@0.1.0 typecheck:web
+> tsc -p tsconfig.web.json
+
+
+> @three-seasons/foundation@0.1.0 typecheck:tools
+> tsc -p tsconfig.node.json
+
+../tests/application/r02/save.test.ts(750,25): error TS2345: Argument of type 'import("D:/gem-phase-a1/src/domain/session/state").GameStateData' is not assignable to parameter of type 'import("D:/gem-phase-a1/src/domain/session/contracts").GameStateData'.
+  Types of property 'slot' are incompatible.
+    Type 'number' is not assignable to type '0 | 1 | 2 | 3'.
+../tests/application/r02/save.test.ts(816,11): error TS2571: Object is of type 'unknown'.

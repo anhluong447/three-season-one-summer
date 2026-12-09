@@ -1,0 +1,22 @@
+
+> @three-seasons/foundation@0.1.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.85 kB │ gzip:   0.47 kB
+dist/assets/preview.html                          0.94 kB │ gzip:   0.58 kB
+dist/assets/main-J9yX6pdW.css                     4.89 kB │ gzip:   1.70 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js    0.67 kB │ gzip:   0.38 kB
+dist/assets/main-DBZCjtee.js                     26.73 kB │ gzip:   9.25 kB │ map:   142.06 kB
+dist/assets/assets-preview-D9i2LHqv.js          662.64 kB │ gzip: 167.55 kB │ map: 3,229.36 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 236ms

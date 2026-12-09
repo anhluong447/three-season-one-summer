@@ -1,6 +1,13 @@
 /** Book quiz: question order, scoring and timer, ported from `MG.games.quiz`. */
 
-import type { MinigameKind, MinigameMachine, MinigameResult, RandomPort } from './types';
+import type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameView,
+  RandomPort,
+} from './types';
+import { freezeMinigameResult, freezeMinigameView } from './types';
 import { readQuizConfig } from './config';
 
 export interface QuizOptions {
@@ -54,13 +61,47 @@ export class QuizGame implements MinigameMachine {
     return this.outcome;
   }
 
-  /** `index` -1 is the timed-out path. */
+  view(): MinigameView {
+    const index = this.index >= 0 && this.index < this.pool.length ? this.index : -1;
+    return freezeMinigameView({
+      game: 'quiz',
+      state: this.state,
+      finished: this.done,
+      result: this.outcome,
+      question: index < 0 ? null : this.pool[index]?.q ?? null,
+      options: this.current === null ? [] : this.current.map((option) => option.text),
+      index: this.index,
+      total: this.pool.length,
+      remaining: Math.max(0, this.left),
+      correct: this.correct,
+      locked: this.locked,
+    });
+  }
+
+  /**
+   * Only an in-range option index is an answer. A missing value is a malformed
+   * press (the timer calls `choose(-1)` internally), and any other value is not
+   * an answer: `press` ignores both without touching the question.
+   */
+  validPress(value?: number): boolean {
+    if (value === undefined || !Number.isInteger(value)) return false;
+    return this.current !== null && value >= 0 && value < this.current.length;
+  }
+
   press(index?: number): void {
-    this.choose(index === undefined ? -1 : index);
+    if (!this.validPress(index) || index === undefined) return;
+    this.choose(index);
   }
 
   skip(): void {
-    this.outcome = { game: 'quiz', tier: 1, score: this.correct, rewards: [], detail: { skipped: true } };
+    if (this.done) return;
+    this.outcome = freezeMinigameResult({
+      game: 'quiz',
+      tier: 1,
+      score: this.correct,
+      rewards: [],
+      detail: { skipped: true },
+    });
     this.state = 'done';
     this.done = true;
   }
@@ -116,12 +157,12 @@ export class QuizGame implements MinigameMachine {
 
     this.state = 'done';
     this.timer = 1.5;
-    this.outcome = {
+    this.outcome = freezeMinigameResult({
       game: 'quiz',
       tier,
       score: this.correct,
       rewards: [],
       detail: { total, correct: this.correct },
-    };
+    });
   }
 }

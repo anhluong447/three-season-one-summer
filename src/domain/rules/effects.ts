@@ -9,7 +9,7 @@
 import type { ContentCatalog } from '../content/types';
 import type { GameHost } from '../game/host';
 import type { EffectContext } from '../game/types';
-import { clamp } from '../shared/util';
+import { clamp, isObj } from '../shared/util';
 import { STAT_NAMES } from '../session/state';
 
 export type EffectCommand =
@@ -231,8 +231,9 @@ export class EffectRunner {
         break;
       case 'know': {
         const gifts = (this.state.knowledge.gifts = this.state.knowledge.gifts || {});
-        const perHeroine = (gifts[args[0] ?? ''] = gifts[args[0] ?? ''] || {});
-        perHeroine[args[1] ?? ''] = this.host.affection.giftLevel(args[0] ?? '', args[1] ?? '');
+        const heroine = args[0] ?? '';
+        const known = isObj(gifts[heroine]) ? gifts[heroine] : (gifts[heroine] = {});
+        known[args[1] ?? ''] = this.host.affection.giftLevel(heroine, args[1] ?? '');
         break;
       }
       case 'journal': {

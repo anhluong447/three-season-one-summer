@@ -5,6 +5,12 @@
  * deterministic: contradictory flags are resolved in the source's order, and
  * `lost_*` wins over `romance_*` exactly as shipped. The function mutates the
  * object it is given, like the source, and never invents new heroines.
+ *
+ * Legacy writers stored numbers directly, and older pages tolerated numeric
+ * strings. Coercion therefore reads primitives only: no `Number(object)`, so a
+ * hostile `{"toString": 1, "valueOf": 1}` field can never execute a value hook
+ * or throw out of a load. The codec rejects such typed fields before calling
+ * this function.
  */
 
 type Record_ = Record<string, unknown>;
@@ -15,6 +21,18 @@ function record(value: unknown): Record_ | null {
 
 function number(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+/** Primitive numeric coercion shared with the codec's pre-migration check. */
+export function legacyNumberValue(value: unknown): number | null {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed === '') return null;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
 }
 
 interface RivalPromotion {
@@ -51,16 +69,16 @@ export function migrateSaveState(
   const state = record(raw);
   if (state === null) return { state: null, promoted: false };
 
-  state.day = Math.max(1, Number(state.day) || 1);
-  state.slot = Math.max(0, Math.min(3, Number(state.slot) || 0));
-  state.money = Math.max(0, Number(state.money) || 0);
+  state.day = Math.max(1, legacyNumberValue(state.day) ?? 1);
+  state.slot = Math.max(0, Math.min(3, legacyNumberValue(state.slot) ?? 0));
+  state.money = Math.max(0, legacyNumberValue(state.money) ?? 0);
   state.flags = record(state.flags) ?? {};
   state.inventory = record(state.inventory) ?? {};
   state.journal = Array.isArray(state.journal) ? state.journal : [];
   const stats = record(state.stats) ?? { charm: 0, intellect: 0, fitness: 0 };
   state.stats = stats;
   for (const stat of ['charm', 'intellect', 'fitness']) {
-    stats[stat] = Math.max(0, Math.min(10, Number(stats[stat]) || 0));
+    stats[stat] = Math.max(0, Math.min(10, legacyNumberValue(stats[stat]) ?? 0));
   }
   state.affection = record(state.affection) ?? {};
 

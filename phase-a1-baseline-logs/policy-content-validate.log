@@ -1,0 +1,10 @@
+
+> @three-seasons/foundation@0.1.0 content:validate
+> node ../tools/content/validate.js
+
+Content validation: 0 errors, 3 warnings, 35 info
+Baseline: 48 entries — new 0, escalated 0, resolved 10
+Preserved legacy warnings: 179 (tests/validator.js)
+Wrote:
+  reports/phase-a/r00/content-validation.json
+  reports/phase-a/r00/content-validation.md

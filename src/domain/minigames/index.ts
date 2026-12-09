@@ -7,7 +7,14 @@ import { PianoGame } from './piano';
 import { FishingGame } from './fishing';
 import { CookingGame } from './cooking';
 
-export type { MinigameKind, MinigameMachine, MinigameResult, MinigameTier, RandomPort } from './types';
+export type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameTier,
+  MinigameView,
+  RandomPort,
+} from './types';
 
 export interface MinigameContext {
   /** Raw `catalog.minigames`; each machine reads its own record defensively. */

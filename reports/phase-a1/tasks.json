@@ -1,0 +1,10 @@
+{
+  "baseline": "PASS",
+  "baselineReason": "Fresh checkout with the attributes policy passed legacy, content, assets, build and legacy browser checks; historical artifacts were supplied separately.",
+  "commandQueryContract": "PARTIAL",
+  "legacyActionLedger": "PARTIAL",
+  "coreSaveDeletion": "PARTIAL",
+  "coreSaveReason": "Native tombstones and typed removal failures passed in-memory and isolated browser localStorage tests; production save UI is not wired.",
+  "nativeBootstrap": "NOT_STARTED",
+  "checkpointCommit": "NOT_CREATED"
+}

@@ -1,0 +1,7 @@
+
+> @three-seasons/foundation@0.1.0 arch:check
+> node tools/architecture/check.mjs
+
+Architecture check: src
+  54 files, 150 resolved imports, 0 allowlist entries
+  OK: layer matrix, re-export origins, globals and cycles are clean

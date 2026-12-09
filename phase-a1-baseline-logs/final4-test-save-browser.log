@@ -1,0 +1,13 @@
+
+> @three-seasons/foundation@0.1.0 test:save:browser
+> vitest run ../tests/integration/save-browser.test.ts
+
+
+ RUN  v5.1.2 D:/gem-phase-a1/foundation
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:28:51
+   Duration  1.96s (tests 87%, import 12%)
+

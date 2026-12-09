@@ -828,14 +828,14 @@
   "schemaVersion": 1,
   "milestone": "R00",
   "task": "R00.03 — content validation",
-  "generatedAt": "2026-12-09T06:12:57.303Z",
+  "generatedAt": "2026-12-09T10:04:41.482Z",
   "contentHash": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
   "contentFileCount": 69,
   "repository": {
-    "head": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
-    "branch": "main",
-    "describe": "b449855-dirty",
-    "dataDirty": "M data/dialogue/rival_mira.json\n M data/dialogue/rumors.json\n M data/endings/consequences.json\n M data/villagers.json"
+    "head": "676ed7662afb521b3c098da47e12e95cde1d9db7",
+    "branch": "renaissance/phase-a1",
+    "describe": "676ed76-dirty",
+    "dataDirty": "M data/activities.json\n M data/ambient.json\n M data/art.json\n M data/characters/mira.json\n M data/characters/rin.json\n M data/characters/yuki.json\n M data/collectibles.json\n M data/config.json\n M data/decor.json\n M data/dialogue/group.json\n M data/dialogue/mira_story.json\n M data/dialogue/mira_talk.json\n M data/dialogue/promises.json\n M data/dialogue/random.json\n M data/dialogue/reconciliation.json\n M data/dialogue/rin_story.json\n M data/dialogue/rin_talk.json\n M data/dialogue/rival_mira.json\n M data/dialogue/rival_rin.json\n M data/dialogue/rival_yuki.json\n M data/dialogue/rumors.json\n M data/dialogue/yuki_story.json\n M data/dialogue/yuki_talk.json\n M data/endings/consequences.json\n M data/endings/mira.json\n M data/endings/rin.json\n M data/endings/shared.json\n M data/endings/yuki.json\n M data/events/group.json\n M data/events/mira.json\n M data/events/promises.json\n M data/events/random.json\n M data/events/rin.json\n M data/events/rival.json\n M data/events/rumors.json\n M data/events/yuki.json\n M data/items/gifts.json\n M data/journal.json\n M data/maps/arcade.json\n M data/maps/beach.json\n M data/maps/cafe.json\n M data/maps/city.json\n M data/maps/home.json\n M data/maps/hotel.json\n M data/maps/library.json\n M data/maps/riverside.json\n M data/maps/rooftop.json\n M data/maps/shrine.json\n M data/maps/square.json\n M data/memories.json\n M data/minigames/cooking.json\n M data/minigames/fishing.json\n M data/minigames/piano.json\n M data/minigames/quiz.json\n M data/minigames/race.json\n M data/npc_schedules.json\n M data/promises.json\n M data/relationship_profiles.json\n M data/rival_actions.json\n M data/rumor_templates.json\n M data/schedules/mira.json\n M data/schedules/rin.json\n M data/schedules/yuki.json\n M data/shops.json\n M data/tiles.json\n M data/villager_network.json\n M data/villagers.json"
   },
   "load": {
     "warnings": [],

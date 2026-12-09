@@ -7,7 +7,8 @@
  * future formats and malformed shapes before anything reaches live state.
  */
 
-import { migrateSaveState } from './migrate';
+import { legacyNumberValue, migrateSaveState } from './migrate';
+import { saveContainerFailure, stateShapeFailure } from './stateShape';
 
 export const SAVE_FORMAT_VERSION = 2;
 export const LEGACY_SAVE_PREFIX = 'threeSeasons.save.';
@@ -28,7 +29,9 @@ export type SaveFailure =
   | 'missing-state'
   | 'invalid-meta'
   | 'future-version'
-  | 'invalid-shape';
+  | 'invalid-shape'
+  | 'unknown-map'
+  | 'blocked-location';
 
 export interface SaveMeta {
   version: number;
@@ -64,6 +67,45 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function number(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+const LEGACY_NUMERIC_KEYS = ['day', 'slot', 'money'] as const;
+const LEGACY_STAT_KEYS = ['charm', 'intellect', 'fitness'] as const;
+
+/**
+ * V1 migration reads these shallow scalars with `legacyNumberValue`, so a typed
+ * value (an object such as `{"toString":1,"valueOf":1}`, an array, a boolean)
+ * could only be silently defaulted. Reject it before coercion instead of
+ * invoking a conversion hook or discarding supplied data. Container types are
+ * checked separately by `saveContainerFailure`.
+ */
+function legacyFieldFailure(state: Record<string, unknown>): SaveFailure | null {
+  if (state['version'] !== undefined && legacyNumberValue(state['version']) === null) return 'invalid-shape';
+  for (const key of LEGACY_NUMERIC_KEYS) {
+    if (state[key] !== undefined && legacyNumberValue(state[key]) === null) return 'invalid-shape';
+  }
+  const stats = state['stats'];
+  if (isRecord(stats)) {
+    for (const key of LEGACY_STAT_KEYS) {
+      if (stats[key] !== undefined && legacyNumberValue(stats[key]) === null) return 'invalid-shape';
+    }
+  }
+  // V1 promotion deletes or overwrites selected flags (`romance_*` on `lost_*`,
+  // `near_*`/`rival_*` in several branches) before the post-migration walk. A
+  // malformed supplied flag value has to be rejected while it is still visible;
+  // otherwise migration silently discards authored data.
+  const flags = state['flags'];
+  if (isRecord(flags)) {
+    for (const key of Object.keys(flags)) {
+      const value = flags[key];
+      const primitive =
+        typeof value === 'boolean' ||
+        typeof value === 'string' ||
+        (typeof value === 'number' && Number.isFinite(value));
+      if (!primitive) return 'invalid-shape';
+    }
+  }
+  return null;
 }
 
 /** Walks depth and rejects keys that could pollute a prototype. */
@@ -150,11 +192,27 @@ export function decodeEnvelope(
   const rawMeta = parsed['meta'];
   if (rawMeta !== undefined && !isRecord(rawMeta)) return { ok: false, reason: 'invalid-meta' };
 
-  const version = number(rawState['version'], 1);
+  const version = legacyNumberValue(rawState['version']) ?? 1;
   if (version > SAVE_FORMAT_VERSION) return { ok: false, reason: 'future-version' };
 
-  const migration = migrateSaveState(rawState, { heroineIds: options.heroineIds });
+  // V2 fields are validated on the encoded form, before migration can clamp,
+  // default or coerce them. V1 keeps the shipped coercion for legacy scalars
+  // but never accepts a present container migration would replace.
+  if (version >= SAVE_FORMAT_VERSION) {
+    if (stateShapeFailure(rawState) !== null) return { ok: false, reason: 'invalid-shape' };
+  } else {
+    if (saveContainerFailure(rawState) !== null) return { ok: false, reason: 'invalid-shape' };
+    if (legacyFieldFailure(rawState) !== null) return { ok: false, reason: 'invalid-shape' };
+  }
+
+  let migration: ReturnType<typeof migrateSaveState>;
+  try {
+    migration = migrateSaveState(rawState, { heroineIds: options.heroineIds });
+  } catch {
+    return { ok: false, reason: 'invalid-shape' };
+  }
   if (migration.state === null) return { ok: false, reason: 'invalid-shape' };
+  if (stateShapeFailure(migration.state) !== null) return { ok: false, reason: 'invalid-shape' };
 
   const metaSource = rawMeta ?? {};
   const meta = createSaveMeta({
@@ -173,25 +231,4 @@ export function decodeEnvelope(
     flowLocation: parsed['flowLocation'] ?? null,
   };
   return { ok: true, envelope, state: migration.state, promoted: migration.promoted };
-}
-
-/** Structural checks the session expects before it commits loaded state. */
-export function isLoadableState(state: Record<string, unknown>): boolean {
-  // Missing fields are defaulted by the state codec, exactly like legacy
-  // `GameState.deserialize`; only present-but-invalid values are rejected.
-  const location = state['location'];
-  if (location !== undefined) {
-    if (!isRecord(location)) return false;
-    const map = location['map'];
-    const x = location['x'];
-    const y = location['y'];
-    if (map !== undefined && typeof map !== 'string') return false;
-    if (x !== undefined && (typeof x !== 'number' || !Number.isFinite(x))) return false;
-    if (y !== undefined && (typeof y !== 'number' || !Number.isFinite(y))) return false;
-  }
-  const day = state['day'];
-  if (day !== undefined && (typeof day !== 'number' || !Number.isFinite(day) || day < 1)) return false;
-  const slot = state['slot'];
-  if (slot !== undefined && (typeof slot !== 'number' || !Number.isInteger(slot) || slot < 0 || slot > 3)) return false;
-  return true;
 }

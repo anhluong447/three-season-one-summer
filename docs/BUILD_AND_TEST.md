@@ -38,6 +38,7 @@ same-origin.
 | `npm run assets:verify` | manifest hashes/paths, license gates, scene refs, 300 MiB budget, credits reproducibility, public-model whitelist, Khronos re-validation of promoted GLBs | non-zero on any failure |
 | `npm run content:validate` | `node ../tools/content/validate.js`; 69 data records against the pinned baseline | non-zero on a new/escalated finding or integrity failure |
 | `npm run verify:phase-a` | `typecheck && lint && arch:check && test && test:parity && test:assets && build && test:legacy && content:validate && assets:verify` | first failing step's non-zero exit |
+| `npm run test:save:browser` | real `SaveStore` against isolated browser `localStorage`; requires installed Edge or `TS_BROWSER_EXE` | non-zero on a failed check or missing browser |
 
 `verify:phase-a` deliberately excludes `test:e2e` and Playwright preview capture: the browser is a
 host capability, not a source dependency, so a machine without a browser can still prove the

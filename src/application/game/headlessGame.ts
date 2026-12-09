@@ -14,7 +14,7 @@ import type { GameStateData } from '@domain/session/state';
 import type { GridDirection } from '@domain/world/coordinates';
 import { GameEngine } from '@domain/game/engine';
 import { createSaveMeta, type SaveMeta, type SaveSlot } from '@domain/save/codec';
-import { SaveStore, type StoragePort } from '../save/saveStore';
+import { SaveStore, type SaveListEntry, type StoragePort } from '../save/saveStore';
 
 export interface HeadlessGameOptions {
   readonly now?: () => number;
@@ -101,6 +101,14 @@ export class HeadlessGame {
         : new SaveStore({
             storage: options.storage,
             heroineIds: catalog.heroineIds,
+            // The store has no catalog; hand it the engine's own probe so a
+            // listed or written slot is exactly one `applyLoadedState` accepts.
+            validateState: (state) => {
+              const failure = this.engine.validateLoadedState(state);
+              if (failure === null) return null;
+              if (failure === 'unknown-map') return 'unknown-map';
+              return failure === 'invalid-location' ? 'blocked-location' : 'invalid-shape';
+            },
             ...(options.maxSaveBytes === undefined ? {} : { maxBytes: options.maxSaveBytes }),
           });
   }
@@ -255,8 +263,7 @@ export class HeadlessGame {
       case 'removeSave': {
         const slot = command['slot'];
         if (this.store === null || !isSaveSlot(slot)) return false;
-        this.store.remove(slot);
-        return true;
+        return this.store.remove(slot).ok;
       }
       case 'exportSave': {
         const slot = command['slot'];
@@ -284,6 +291,34 @@ export class HeadlessGame {
       default:
         throw new Error(`Unknown command: ${command.type}`);
     }
+  }
+
+  /** Read-only slot listing for the save/load and Continue surfaces. */
+  listSaves(): readonly SaveListEntry[] {
+    if (this.disposed || this.store === null) return Object.freeze([]);
+    return Object.freeze(this.store.list());
+  }
+
+  /** Newest playable save by metadata; the legacy Continue rule. */
+  latestSave(): SaveListEntry | null {
+    if (this.disposed || this.store === null) return null;
+    let latest: SaveListEntry | null = null;
+    for (const entry of this.store.list()) {
+      if (!entry.exists) continue;
+      if (
+        latest === null ||
+        (entry.meta?.savedAt ?? 0) > (latest.meta?.savedAt ?? 0)
+      ) {
+        latest = entry;
+      }
+    }
+    return latest;
+  }
+
+  /** Abort dialogue without settlement and leave the world frozen. */
+  leaveToTitle(): void {
+    if (this.disposed) return;
+    this.engine.leaveToTitle();
   }
 
   private meta(): SaveMeta {

@@ -1,0 +1,24 @@
+{
+  "revision": "676ed7662afb521b3c098da47e12e95cde1d9db7",
+  "publishedRevision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "status": "PASS",
+  "workingDataAggregateSha256": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+  "verificationWorktree": "D:/gem-a1-pristine",
+  "preparation": "npm ci in foundation and tools/migration; copied hash-verified historical source artifacts; built legacy artifact; normalized two strings files to the fixture-pinned CRLF representation",
+  "commands": [
+    {"script":"typecheck","exit":0,"seconds":6},
+    {"script":"lint","exit":0,"seconds":1},
+    {"script":"arch:check","exit":0,"seconds":1},
+    {"script":"test","exit":0,"seconds":11},
+    {"script":"test:parity","exit":0,"seconds":6},
+    {"script":"test:assets","exit":0,"seconds":2},
+    {"script":"build","exit":0,"seconds":1},
+    {"script":"test:legacy","initialExit":1,"preparedExit":0},
+    {"script":"content:validate","exit":0,"seconds":2},
+    {"script":"assets:verify","exit":0,"seconds":2},
+    {"script":"test:e2e","initialExit":1,"preparedExit":0},
+    {"script":"assets:preview -- --id prop.bed.001","preparedExit":0,"captures":1}
+  ],
+  "logs": "../../phase-a1-baseline-logs/",
+  "limitations": ["Fresh checkout verification required the separately preserved, hash-verified historical V1 source artifacts; those are not available from Git alone.", "Native browser qualification was not run in this wave."]
+}

@@ -1,0 +1,26 @@
+
+> @three-seasons/foundation@0.1.0 test:e2e
+> node ../tests/integration/browser-shell.cjs
+
+PASS artifact bytes match generated manifest
+PASS approved working data aggregate
+PASS legacy artifact boots inside the same-origin frame
+PASS shell chrome renders and iframe is same-origin
+PASS shell focuses the game frame after ready
+PASS embedded data is the approved working source
+PASS shell status mirrors title screen
+PASS new game is playable through the embedded artifact
+PASS shell status mirrors exploration state
+PASS gameplay keys do not leak while shell chrome is focused
+PASS gameplay keys reach the focused iframe
+PASS fullscreen does not change gameplay state
+PASS shell chrome actions write no storage
+PASS legacy Save API is the only gameplay storage writer
+PASS reload boots a fresh same-origin runtime and refocuses it
+PASS reload fetched the artifact again and did not duplicate saves
+PASS shell status mirrors reloaded title
+PASS continued playthrough survives the shell reload
+PASS no external runtime requests
+PASS no page errors or console errors
+
+Evidence: reports/phase-a/r01/bridge/browser-shell.json

@@ -1,0 +1,21 @@
+
+> @three-seasons/foundation@0.1.0 content:validate
+> node ../tools/content/validate.js
+
+Content validation: 67 errors, 3 warnings, 35 info
+Baseline: 48 entries — new 0, escalated 0, resolved 10
+  SOURCE data/activities.json: expected baseline SHA-256 8b4114e02e0198949abbdef84a5ce6a5f819480bbee1fb5b91f35493ab90cbb6, found 4832a1fe3f74376fb1dbd1c0da63366471394e23884a19fdd3a68602fae604db
+  SOURCE data/ambient.json: expected baseline SHA-256 dfdbc8f2a767c36430c1f2005c36646a94c6ac06ca147c805c53921c1dbb139f, found 92ef8eba2b5de67b67229ca5f517853735a09a81da67bc6dd2e19f34d3e2b307
+  SOURCE data/art.json: expected baseline SHA-256 df5e7e4efc0a4c45504dc535b0b70f9c237c1a5d164e2bd932223166fe6c0898, found a5a579da9541b01dbc85d527580349da69ead364c249e6798bdaddd04d38982e
+  SOURCE data/characters/mira.json: expected baseline SHA-256 38d909164fd9cc7de7ea77d4f936179cc1dd1a423ee4824f1010a17c70975569, found 5f6023e600ba899e8de435dec9cd569feab69ef0104dae9e70bf491aa5b5c623
+  SOURCE data/characters/rin.json: expected baseline SHA-256 84f035a2f1040dcb09e11775a25ea4ce0ec3fa215aa3e62c5d26c1c873de7b05, found f25031c9e9338ef1ce59527eb1899720b3f7525484c9ee284937414df15a942a
+  SOURCE data/characters/yuki.json: expected baseline SHA-256 f9efabb6fdbfa58986d4e3e3a95e98787d2ce145493d1a3339af0a13809471f5, found 8cfae4bd8267f78d0173aec084f353a0194c347f017b8987fa0af0d3c53e8c99
+  SOURCE data/collectibles.json: expected baseline SHA-256 a1291353ec04d5d3677da270afb681917b860d160623a3ce51ffb239d250fb91, found 578862db7e04633dc6d1ec439cd7da893e3f00364641d037bdef8de1b2182031
+  SOURCE data/config.json: expected baseline SHA-256 5332594a1c3aba2faa93b638c8e3a51eb256d445e16fb89b0390f9b3c4fccff0, found 77ffaf1ce438666cd9b72393e53643ef72efb8deb1dcb1b590da80e68e0af05b
+  SOURCE data/decor.json: expected baseline SHA-256 4871662b40d30bb51c4150b164333998db3f5297022e7d13f986cdaacd3f1fb4, found d4382cc07217ba30d4b35e6adcd6e8a431b28ed732d81b8f640ba83da5837736
+  SOURCE data/dialogue/group.json: expected baseline SHA-256 0640bfd1f6d18c615793b0664970c648986755dd164fc3a2334983f5914aea08, found 7af47adf5a6592c8bdc9ef1980b95ef7e3ea52c785a7f1576e98b40015849a40
+Preserved legacy warnings: 179 (tests/validator.js)
+Wrote:
+  reports/phase-a/r00/content-validation.json
+  reports/phase-a/r00/content-validation.md
+Source integrity failed. The warnings baseline cannot waive these failures.

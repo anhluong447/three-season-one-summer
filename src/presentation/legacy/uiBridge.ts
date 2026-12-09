@@ -2,19 +2,32 @@
  * Legacy UI → MVI bridge.
  *
  * Legacy views keep their DOM and keyboard handling; every user action is
- * classified here and either read from the session snapshot or translated into
- * exactly one authoritative command. No view receives a mutable game object.
+ * classified here and either read from the session snapshot/projection or
+ * translated into exactly one authoritative command. No view receives a mutable
+ * game object.
  *
  * Classes:
- *   READ         pure snapshot projection; never dispatches.
- *   COMMAND      translated into one session command (or one world/album input
- *                on the same engine writer).
+ *   READ         pure snapshot/projection read; never dispatches.
+ *   COMMAND      translated into one session command.
  *   VISUAL_ONLY  presentation settings or local overlays; never touches state.
  *   DEFERRED     not migrated yet; refused instead of silently writing.
  */
 
-import type { CommandResult, GameCommand, GameSnapshot, GridDirection as ContractDirection } from '../../domain/session/contracts';
+import type {
+  CommandResult,
+  GameCommand,
+  GameSnapshot,
+  GridDirection as ContractDirection,
+  InteractionMenu,
+  InteractionTarget,
+} from '../../domain/session/contracts';
 import type { GameSession } from '../../application/session/createGame';
+import type { SaveListEntry } from '../../application/save/saveStore';
+import type {
+  DialogueProjection,
+  MinigameProjection,
+  WorldProjection,
+} from '../../application/ports/runtime';
 
 export type LegacyActionClass = 'READ' | 'COMMAND' | 'VISUAL_ONLY' | 'DEFERRED';
 
@@ -31,20 +44,35 @@ export interface LegacyActionSpec {
 export const LEGACY_ACTIONS: Readonly<Record<string, LegacyActionSpec>> = Object.freeze({
   'title.newGame': { className: 'COMMAND', command: 'start' },
   'title.load': { className: 'COMMAND', command: 'load' },
-  'title.toTitle': { className: 'DEFERRED', note: 'the command contract has no return-to-title; reload starts a fresh session' },
+  'title.continue': { className: 'COMMAND', command: 'continueGame' },
+  'title.toTitle': { className: 'COMMAND', command: 'returnToTitle' },
   'save.write': { className: 'COMMAND', command: 'save' },
   'save.load': { className: 'COMMAND', command: 'load' },
   'save.list': { className: 'READ' },
   'save.remove': { className: 'DEFERRED', note: 'slot deletion is a store operation outside the closed command contract' },
-  'world.move': { className: 'COMMAND', command: 'world.frame' },
+  'world.move': { className: 'COMMAND', command: 'move' },
+  'world.fpMove': { className: 'COMMAND', command: 'moveFirstPerson' },
+  'world.fpMode': { className: 'COMMAND', command: 'setFirstPerson' },
   'world.enter': { className: 'COMMAND', command: 'enter' },
   'world.interact': { className: 'COMMAND', command: 'interact' },
+  'world.appointment': { className: 'COMMAND', command: 'attendAppointment' },
   'world.photo': { className: 'COMMAND', command: 'photo' },
-  'album.remove': { className: 'COMMAND', command: 'album.remove' },
+  'album.remove': { className: 'COMMAND', command: 'removePhoto' },
   'dialogue.advance': { className: 'COMMAND', command: 'advanceDialogue' },
   'dialogue.choose': { className: 'COMMAND', command: 'choose' },
-  'dialogue.minigameResult': { className: 'COMMAND', command: 'minigameResult' },
+  'dialogue.minigameResult': {
+    className: 'DEFERRED',
+    note: 'tier derives from the native machine; there is no arbitrary-tier command',
+  },
+  'minigame.press': { className: 'COMMAND', command: 'minigameInput' },
+  'minigame.tick': { className: 'COMMAND', command: 'minigameTick' },
+  'minigame.skip': { className: 'COMMAND', command: 'minigameSkip' },
   'talk.start': { className: 'COMMAND', command: 'talk' },
+  'event.start': { className: 'COMMAND', command: 'event' },
+  'villager.chat': { className: 'COMMAND', command: 'npcChat' },
+  'villager.gift': { className: 'COMMAND', command: 'npcGift' },
+  'villager.favor': { className: 'COMMAND', command: 'npcFavor' },
+  'villager.gossip': { className: 'COMMAND', command: 'npcGossip' },
   'gift.give': { className: 'COMMAND', command: 'gift' },
   'outing.start': { className: 'COMMAND', command: 'outing' },
   'activity.start': { className: 'COMMAND', command: 'activity' },
@@ -63,13 +91,8 @@ export const LEGACY_ACTIONS: Readonly<Record<string, LegacyActionSpec>> = Object
   'toast.show': { className: 'VISUAL_ONLY' },
 });
 
-export interface AlbumPort {
-  remove(id: string): boolean;
-}
-
 export interface LegacyUiBridgeOptions {
   readonly session: GameSession;
-  readonly album?: AlbumPort;
 }
 
 export interface BridgeResult {
@@ -87,11 +110,17 @@ export interface LegacyViewState {
   readonly slot: number | null;
   readonly mapId: string | null;
   readonly money: number | null;
-  readonly dialogue: { readonly id: string | null; readonly kind: string | null } | null;
+  readonly dialogue: DialogueProjection | null;
+  readonly minigame: MinigameProjection | null;
+  readonly world: WorldProjection | null;
+  /** Authored menu opened by the last accepted interaction; null when closed. */
+  readonly menu: InteractionMenu | null;
 }
 
 export interface LegacyUiBridge {
   viewState(): LegacyViewState;
+  /** Read-only save-slot listing (`save.list`). */
+  saveList(): readonly SaveListEntry[];
   dispatch(action: string, payload?: Readonly<Record<string, unknown>>): BridgeResult;
   subscribe(listener: (snapshot: GameSnapshot | null) => void): () => void;
   /** Binds the single session subscription; idempotent. */
@@ -102,7 +131,7 @@ export interface LegacyUiBridge {
 
 function stringOf(payload: Readonly<Record<string, unknown>>, key: string): string | null {
   const value = payload[key];
-  return typeof value === 'string' ? value : null;
+  return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
 function numberOf(payload: Readonly<Record<string, unknown>>, key: string): number | null {
@@ -120,10 +149,41 @@ function directionOf(value: unknown): ContractDirection | null {
   return value === 'up' || value === 'down' || value === 'left' || value === 'right' ? value : null;
 }
 
+/** A supplied first-person flag must be boolean or absent; never coerced. */
+function flagOf(payload: Readonly<Record<string, unknown>>, key: string): boolean | null {
+  const value = payload[key];
+  if (value === undefined) return false;
+  return typeof value === 'boolean' ? value : null;
+}
+
+function isPayload(value: unknown): value is Readonly<Record<string, unknown>> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/**
+ * `world.interact` names the entity under the crosshair: an adjacent heroine,
+ * an ambient villager or a hotspot. Without a kind the legacy payload is a
+ * hotspot.
+ */
+function interactionOf(payload: Readonly<Record<string, unknown>>): InteractionTarget | null {
+  const kind = payload['kind'];
+  if (kind === 'heroine') {
+    const heroineId = stringOf(payload, 'heroineId');
+    return heroineId === null ? null : { kind: 'heroine', heroineId };
+  }
+  if (kind === 'villager') {
+    const villagerId = stringOf(payload, 'villagerId');
+    return villagerId === null ? null : { kind: 'villager', villagerId };
+  }
+  if (kind !== undefined && kind !== 'hotspot') return null;
+  const hotspotId = stringOf(payload, 'hotspotId');
+  return hotspotId === null ? null : { kind: 'hotspot', hotspotId };
+}
+
 const PHASE_INPUT_ALLOWED = new Set(['exploration']);
 
 export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBridge {
-  const { session, album } = options;
+  const { session } = options;
   const listeners = new Set<(snapshot: GameSnapshot | null) => void>();
   let disposed = false;
   let connected = false;
@@ -131,6 +191,7 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
 
   const viewState = (): LegacyViewState => {
     const snapshot = session.getSnapshot();
+    const projection = session.projection();
     const phase = snapshot?.phase ?? 'title';
     return {
       phase,
@@ -138,9 +199,12 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
       inputBlocked: !PHASE_INPUT_ALLOWED.has(phase),
       day: snapshot?.day ?? null,
       slot: snapshot?.slot ?? null,
-      mapId: snapshot?.location.map ?? null,
+      mapId: snapshot?.location.map ?? projection?.world.mapId ?? null,
       money: snapshot?.money ?? null,
-      dialogue: phase === 'dialogue' ? { id: null, kind: null } : null,
+      dialogue: projection?.dialogue ?? null,
+      minigame: projection?.minigame ?? null,
+      world: projection?.world ?? null,
+      menu: projection?.world.menu ?? null,
     };
   };
 
@@ -151,14 +215,62 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
     reason,
   });
 
-  const commandFor = (action: string, payload: Readonly<Record<string, unknown>>): GameCommand | null => {
+  const commandFor = (
+    action: string,
+    payload: Readonly<Record<string, unknown>>,
+  ): GameCommand | null => {
     switch (action) {
       case 'title.newGame':
-        return { type: 'start', playerName: stringOf(payload, 'name') ?? 'Alex', seed: numberOf(payload, 'seed') ?? 0 };
+        return {
+          type: 'start',
+          playerName: stringOf(payload, 'name') ?? 'Alex',
+          seed: numberOf(payload, 'seed') ?? 0,
+        };
       case 'title.load':
       case 'save.load': {
         const slot = slotOf(payload);
         return slot === null ? null : { type: 'load', slot };
+      }
+      case 'title.continue':
+        return { type: 'continueGame' };
+      case 'title.toTitle':
+        return { type: 'returnToTitle' };
+      case 'world.fpMove': {
+        const dt = numberOf(payload, 'dt');
+        if (dt === null || dt < 0) return null;
+        const forward = flagOf(payload, 'forward');
+        const backward = flagOf(payload, 'backward');
+        const strafeLeft = flagOf(payload, 'strafeLeft');
+        const strafeRight = flagOf(payload, 'strafeRight');
+        const run = flagOf(payload, 'run');
+        const yawDelta = numberOf(payload, 'yawDelta') ?? 0;
+        if (
+          forward === null ||
+          backward === null ||
+          strafeLeft === null ||
+          strafeRight === null ||
+          run === null
+        ) {
+          return null;
+        }
+        return {
+          type: 'moveFirstPerson',
+          dt,
+          forward,
+          backward,
+          strafeLeft,
+          strafeRight,
+          run,
+          yawDelta,
+        };
+      }
+      case 'world.fpMode': {
+        const active = flagOf(payload, 'active');
+        return active === null ? null : { type: 'setFirstPerson', active };
+      }
+      case 'world.appointment': {
+        const promiseId = stringOf(payload, 'promiseId') ?? stringOf(payload, 'id');
+        return promiseId === null ? null : { type: 'attendAppointment', promiseId };
       }
       case 'save.write': {
         const slot = slotOf(payload);
@@ -166,29 +278,72 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
       }
       case 'world.enter': {
         const mapId = stringOf(payload, 'mapId');
-        const spawn = stringOf(payload, 'spawn');
-        return mapId === null || spawn === null ? null : { type: 'enter', mapId, spawn };
+        if (mapId === null) return null;
+        return { type: 'enter', mapId, spawn: stringOf(payload, 'spawn') ?? 'default' };
       }
       case 'world.interact': {
-        const hotspotId = stringOf(payload, 'hotspotId');
-        return hotspotId === null ? null : { type: 'interact', target: { kind: 'hotspot', hotspotId } };
+        const target = interactionOf(payload);
+        return target === null ? null : { type: 'interact', target };
       }
       case 'world.photo':
         return { type: 'photo' };
+      case 'album.remove': {
+        const photoId = stringOf(payload, 'id') ?? stringOf(payload, 'photoId');
+        return photoId === null ? null : { type: 'removePhoto', photoId };
+      }
       case 'dialogue.advance':
         return { type: 'advanceDialogue' };
       case 'dialogue.choose': {
         const index = numberOf(payload, 'index');
         return index === null ? null : { type: 'choose', optionIndex: index };
       }
-      case 'dialogue.minigameResult': {
-        const tier = numberOf(payload, 'tier');
-        if (tier !== 0 && tier !== 1 && tier !== 2) return null;
-        return { type: 'minigameResult', tier };
+      case 'dialogue.minigameResult':
+        // The native machine owns the tier; presentation cannot submit one.
+        return null;
+      case 'minigame.press': {
+        const value = numberOf(payload, 'value');
+        const at = numberOf(payload, 'at');
+        return {
+          type: 'minigameInput',
+          ...(value === null ? {} : { value }),
+          ...(at === null ? {} : { at }),
+        };
       }
+      case 'minigame.tick':
+        return { type: 'minigameTick', dt: numberOf(payload, 'dt') ?? 0.05 };
+      case 'minigame.skip':
+        return { type: 'minigameSkip' };
       case 'talk.start': {
         const heroineId = stringOf(payload, 'heroineId');
         return heroineId === null ? null : { type: 'talk', heroineId };
+      }
+      case 'event.start': {
+        const heroineId = stringOf(payload, 'heroineId');
+        const eventId = stringOf(payload, 'eventId');
+        return heroineId === null || eventId === null ? null : { type: 'event', heroineId, eventId };
+      }
+      case 'villager.chat': {
+        const villagerId = stringOf(payload, 'villagerId');
+        return villagerId === null ? null : { type: 'npcChat', villagerId };
+      }
+      case 'villager.gift': {
+        const villagerId = stringOf(payload, 'villagerId');
+        const itemId = stringOf(payload, 'itemId');
+        return villagerId === null || itemId === null
+          ? null
+          : { type: 'npcGift', villagerId, itemId };
+      }
+      case 'villager.favor': {
+        const villagerId = stringOf(payload, 'villagerId');
+        const action =
+          payload['action'] === 'deliver' ? 'deliver' : payload['action'] === 'ask' ? 'ask' : null;
+        return villagerId === null || action === null
+          ? null
+          : { type: 'npcFavor', villagerId, action };
+      }
+      case 'villager.gossip': {
+        const villagerId = stringOf(payload, 'villagerId');
+        return villagerId === null ? null : { type: 'npcGossip', villagerId };
       }
       case 'gift.give': {
         const heroineId = stringOf(payload, 'heroineId');
@@ -198,7 +353,9 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
       case 'outing.start': {
         const heroineId = stringOf(payload, 'heroineId');
         const outingId = stringOf(payload, 'outingId');
-        return heroineId === null || outingId === null ? null : { type: 'outing', heroineId, outingId };
+        return heroineId === null || outingId === null
+          ? null
+          : { type: 'outing', heroineId, outingId };
       }
       case 'activity.start': {
         const activityId = stringOf(payload, 'activityId');
@@ -232,23 +389,18 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
     if (spec.className === 'DEFERRED') {
       return refuse('DEFERRED', spec.note ?? 'not-migrated');
     }
-    if (action === 'world.move') {
+    // A malformed payload must be refused before any field is dereferenced.
+    if (!isPayload(payload)) return refuse('COMMAND', 'invalid-payload');
+    if (action === 'world.move' || action === 'world.fpMove') {
       if (viewState().inputBlocked) return refuse('COMMAND', 'modal');
-      const move: GameCommand = {
+    }
+    if (action === 'world.move') {
+      const result = session.dispatch({
         type: 'move',
         dt: numberOf(payload, 'dt') ?? 0.05,
         direction: directionOf(payload['dir']),
-      };
-      const result = session.dispatch(move);
+      });
       return { className: 'COMMAND', dispatched: true, result, reason: result.reason };
-    }
-    if (action === 'album.remove') {
-      if (album === undefined) return refuse('COMMAND', 'no-album-port');
-      const id = stringOf(payload, 'id');
-      if (id === null) return refuse('COMMAND', 'invalid-payload');
-      return album.remove(id)
-        ? { className: 'COMMAND', dispatched: true, result: null, reason: null }
-        : refuse('COMMAND', 'unknown-photo');
     }
     const command = commandFor(action, payload);
     if (command === null) return refuse('COMMAND', 'invalid-payload');
@@ -272,6 +424,7 @@ export function createLegacyUiBridge(options: LegacyUiBridgeOptions): LegacyUiBr
 
   return {
     viewState,
+    saveList: () => (disposed ? Object.freeze([]) : session.saveList()),
     dispatch,
     connect,
     subscribe(listener) {

@@ -1,0 +1,13 @@
+
+> @three-seasons/foundation@0.1.0 assets:verify
+> node tools/assets/cli.ts verify
+
+PASS manifest: 22 entries, hashes and paths verified
+PASS scenes: 2 validated
+PASS source budget: 88.4 MiB / 300.0 MiB
+PASS credits: reproducible
+PASS preview run: captured
+PASS preview repeat capture: stable
+PASS promoted GLBs re-read and validated: 22
+PASS candidates: 38
+assets:verify PASS

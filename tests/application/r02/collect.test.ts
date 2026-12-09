@@ -179,7 +179,7 @@ describe('R02.09 photo metadata and capture port (C024)', () => {
       now: 1700000000123,
     });
     expect(first.photo).toEqual({
-      id: '1230',
+      id: '123-0',
       day: 2,
       slot: 1,
       map: 'home',
@@ -207,6 +207,63 @@ describe('R02.09 photo metadata and capture port (C024)', () => {
     if (id === undefined) throw new Error('album empty');
     expect(removePhoto(state, id)).toBe(true);
     expect(removePhoto(state, id)).toBe(false);
+  });
+
+  it('photo ids separate the stamp from the counter and survive clock edges', () => {
+    const state: { photos: { id: string }[]; flags: Record<string, boolean | number | string> } = {
+      photos: [],
+      flags: {},
+    };
+    // `12` + `3` and `1` + `23` used to produce the same id.
+    const a = recordPhoto({
+      state,
+      mapId: 'home',
+      place: 'Your Room',
+      who: null,
+      image: 'x',
+      day: 2,
+      slot: 1,
+      now: 12,
+    });
+    const b = recordPhoto({
+      state,
+      mapId: 'home',
+      place: 'Your Room',
+      who: null,
+      image: 'x',
+      day: 2,
+      slot: 1,
+      now: 1,
+    });
+    expect(a.photo.id).not.toBe(b.photo.id);
+    expect(a.photo.id).toBe('12-0');
+    expect(b.photo.id).toBe('1-1');
+
+    // A non-finite or full-period clock stamp cannot collide or name a NaN id.
+    const c = recordPhoto({
+      state,
+      mapId: 'home',
+      place: 'Your Room',
+      who: null,
+      image: 'x',
+      day: 2,
+      slot: 1,
+      now: 1_000_000_000,
+    });
+    const d = recordPhoto({
+      state,
+      mapId: 'home',
+      place: 'Your Room',
+      who: null,
+      image: 'x',
+      day: 2,
+      slot: 1,
+      now: Number.NaN,
+    });
+    expect(c.photo.id).toBe('0-2');
+    expect(d.photo.id).toBe('0-3');
+    expect(new Set(state.photos.map((photo) => photo.id)).size).toBe(state.photos.length);
+    expect(state.photos.every((photo) => !photo.id.includes('NaN'))).toBe(true);
   });
 
   it('engine capture failure saves nothing; success writes one album record', () => {

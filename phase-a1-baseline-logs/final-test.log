@@ -1,0 +1,30 @@
+
+> @three-seasons/foundation@0.1.0 test
+> npm run test:architecture && npm run test:unit
+
+
+> @three-seasons/foundation@0.1.0 test:architecture
+> vitest run tests/architecture
+
+
+ RUN  v5.1.2 D:/gem-phase-a1/foundation
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  15:09:28
+   Duration  3.46s (tests 99%)
+
+
+> @three-seasons/foundation@0.1.0 test:unit
+> vitest run tests/application tests/data tests/domain tests/presentation
+
+
+ RUN  v5.1.2 D:/gem-phase-a1/foundation
+
+
+ Test Files  21 passed (21)
+      Tests  212 passed (212)
+   Start at  15:09:32
+   Duration  5.44s (tests 78%, transform 13%, import 8%, worker 1%)
+

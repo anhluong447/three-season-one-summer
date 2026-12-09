@@ -1,0 +1,16 @@
+
+> @three-seasons/foundation@0.1.0 typecheck
+> npm run typecheck:inner && npm run typecheck:web && npm run typecheck:tools
+
+
+> @three-seasons/foundation@0.1.0 typecheck:inner
+> tsc -p tsconfig.inner.json
+
+
+> @three-seasons/foundation@0.1.0 typecheck:web
+> tsc -p tsconfig.web.json
+
+
+> @three-seasons/foundation@0.1.0 typecheck:tools
+> tsc -p tsconfig.node.json
+

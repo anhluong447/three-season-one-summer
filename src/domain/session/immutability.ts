@@ -25,6 +25,7 @@ import type {
   RumorRecord,
   ScheduleSighting,
 } from './contracts';
+import { deepClone } from '../shared/util';
 
 function cloneRecord<T>(source: Readonly<Record<string, T>>, clone: (value: T) => T): Record<string, T> {
   const out: Record<string, T> = {};
@@ -191,11 +192,25 @@ function cloneSighting(sighting: ScheduleSighting): ScheduleSighting {
   return { map: sighting.map, anchor: sighting.anchor, weather: sighting.weather };
 }
 
+/**
+ * V1 saves can hold a bare numeric gift level (`{mira: 2}`); it must survive
+ * into the snapshot verbatim instead of being spread into `{}` and lost.
+ */
+function cloneGiftKnowledge(gifts: KnowledgeState['gifts']): KnowledgeState['gifts'] {
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(gifts)) {
+    const value: unknown = gifts[key];
+    if (value === undefined) continue;
+    out[key] = value !== null && typeof value === 'object' ? deepClone(value) : value;
+  }
+  return out as KnowledgeState['gifts'];
+}
+
 function cloneKnowledge(knowledge: KnowledgeState): KnowledgeState {
   return {
     schedule: cloneRecord(knowledge.schedule, (entries) => cloneRecord(entries, cloneSighting)),
     bio: { ...knowledge.bio },
-    gifts: cloneRecord(knowledge.gifts, (entries) => ({ ...entries })),
+    gifts: cloneGiftKnowledge(knowledge.gifts),
   };
 }
 

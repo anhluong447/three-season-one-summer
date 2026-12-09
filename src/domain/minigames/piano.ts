@@ -1,6 +1,12 @@
 /** Four-lane rhythm game, ported from `MG.games.piano`. */
 
-import type { MinigameKind, MinigameMachine, MinigameResult } from './types';
+import type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameView,
+} from './types';
+import { freezeMinigameResult, freezeMinigameView } from './types';
 import { readPianoConfig } from './config';
 
 export interface PianoOptions {
@@ -46,7 +52,13 @@ export class PianoGame implements MinigameMachine {
     this.total = this.notes.length;
     this.endBeat = (this.notes[this.notes.length - 1]?.beat ?? 0) + 2;
     if (!song) {
-      this.outcome = { game: 'piano', tier: 1, score: 0, rewards: [], detail: { skipped: true } };
+      this.outcome = freezeMinigameResult({
+        game: 'piano',
+        tier: 1,
+        score: 0,
+        rewards: [],
+        detail: { skipped: true },
+      });
       this.state = 'done';
       this.done = true;
     }
@@ -64,9 +76,35 @@ export class PianoGame implements MinigameMachine {
     return (Math.max(0, this.time) * this.bpm) / 60;
   }
 
+  view(): MinigameView {
+    return freezeMinigameView({
+      game: 'piano',
+      state: this.state,
+      finished: this.done,
+      result: this.outcome,
+      time: this.time,
+      beat: this.beatNow(),
+      notes: this.notes.map((note) => ({
+        beat: note.beat,
+        lane: note.lane,
+        hit: note.hit,
+        miss: note.miss,
+      })),
+      hits: this.hits,
+      total: this.total,
+      combo: this.combo,
+      bestCombo: this.bestCombo,
+    });
+  }
+
+  /** Lane 0-3, integer. Anything else is not an input at all. */
+  validPress(value?: number): boolean {
+    return !this.done && Number.isInteger(value) && value !== undefined && value >= 0 && value <= 3;
+  }
+
   /** Lane 0-3. */
   press(lane?: number): void {
-    if (this.done || this.over || this.time < 0 || lane === undefined) return;
+    if (!this.validPress(lane) || this.over || this.time < 0 || lane === undefined) return;
     const beat = this.beatNow();
     let best: Note | null = null;
     for (const note of this.notes) {
@@ -85,7 +123,14 @@ export class PianoGame implements MinigameMachine {
   }
 
   skip(): void {
-    this.outcome = { game: 'piano', tier: 1, score: 0, rewards: [], detail: { skipped: true } };
+    if (this.done) return;
+    this.outcome = freezeMinigameResult({
+      game: 'piano',
+      tier: 1,
+      score: 0,
+      rewards: [],
+      detail: { skipped: true },
+    });
     this.state = 'done';
     this.done = true;
   }
@@ -111,13 +156,13 @@ export class PianoGame implements MinigameMachine {
       this.over = true;
       const accuracy = this.total === 0 ? 0 : this.hits / this.total;
       const tier = accuracy >= this.tierRules.great ? 2 : accuracy >= this.tierRules.ok ? 1 : 0;
-      this.outcome = {
+      this.outcome = freezeMinigameResult({
         game: 'piano',
         tier,
         score: accuracy,
         rewards: [],
         detail: { hits: this.hits, total: this.total, bestCombo: this.bestCombo },
-      };
+      });
       this.state = 'done';
       this.timer = 1.5;
     }

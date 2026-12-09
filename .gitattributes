@@ -1,0 +1,18 @@
+# Reproducible checkout bytes.
+#
+# `core.autocrlf=true` on Windows rewrote the working tree while the index kept
+# LF blobs, so a checkout did not reproduce the committed bytes. The default is
+# now explicit: text files normalize to LF in the repository and on checkout.
+* text=auto eol=lf
+
+# Byte-exact artifacts. index.html is a mixed-EOL legacy artifact and the V2
+# gameplay oracle (blob 32c8d9dc7d29d9635b5ec831a923d66d0db69f3c); three.min.js
+# ships minified CRLF code. Neither may be normalized, converted or diffed as
+# text.
+index.html -text
+vendor/three.min.js -text
+
+# Vietnamese and UI string catalogs are authored and served with CRLF; the
+# committed blobs are LF and must check out as CRLF.
+data/strings/ui.json text eol=crlf
+data/strings/vi.json text eol=crlf

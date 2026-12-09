@@ -1,0 +1,240 @@
+
+> @three-seasons/foundation@0.1.0 test:legacy
+> node tools/legacy/run-legacy-tests.ts
+
+test:legacy: 12 node:test files + save compatibility script
+✖ every oracle artifact matches its immutable provenance record (14.3004ms)
+✔ the published artifact is pinned by all three provenance sources (3.1492ms)
+✔ a rebuilt artifact fails verification instead of relabelling evidence (12.5194ms)
+✔ an artifact with no provenance record is refused (3.4543ms)
+✔ disagreeing provenance sources are a conflict, not a match (12.9406ms)
+✔ runArtifact blocks before a server or browser when the pinned identity differs (13.2197ms)
+✔ a successful 3D draw is recorded as the 3D path (1.1365ms)
+✔ a 3D draw exception that falls back to the first-person canvas is observed (0.3826ms)
+✔ a 3D exception that reaches the flat canvas is observed, not inferred (0.4519ms)
+✔ an explicit flat setting records the flat path without claiming a fallback (0.3348ms)
+✔ a frame without a map is not reported as a renderer path (0.2071ms)
+✔ renderer summary reports the observed path, never the configured prediction (0.2671ms)
+✔ probes from before and after a page reload are merged, not discarded (0.5184ms)
+✔ the page probe source is self-contained and refuses without TS.World (0.636ms)
+✔ C011 current V2: all 30 days × four slots × three weathers, plus anchor conflicts and sightings (126.2558ms)
+✔ C012 current V2: eligible special, story override, unseen talk pool, repeat and idle (20.3219ms)
+✔ C013 current V2: authored rain branch, ignored locked choices, node/choice effects, abort and end (21.575ms)
+✔ C014 current V2: race request, loss/tie/win result nodes, late duplicate and abort (22.5819ms)
+✔ C015 current V2: trigger/presence/condition/priority, event start versus completion and cooldown (20.0773ms)
+✔ C016 current V2: deterministic event dice, strict chance threshold, reload and daily cap (15.3002ms)
+✔ C017 current V2: dialogue settlement journals before teleport, slot steps, and midnight autosave (20.8438ms)
+✔ C018 current V2: forced event interrupts pending time, remains due on load, starts at exact authored spawn (13.1107ms)
+✔ C019 current V2: activity, shop, outing, rest and sleep gates, costs and elapsed slots (14.009ms)
+✔ C014/C019 current V2: cooking recipe handoff and tier rewards apply once before settlement (15.6285ms)
+✔ C020 current V2: Gen friendship, same-slot chats, gift guard, favors, gossip, and bond rewards (13.9787ms)
+✔ C033 current V2: actual EN/VI dialogue, text substitution, journal fallback and save metadata (16.9806ms)
+✔ C037 current V2: bounded headless 30-day route with activities, rest, sleep and forced events (123.5706ms)
+﹣ C001–C004 historical V1: original record count, startup, forecast, midnight and original save writer (1.2873ms) # Historical V1 artifact unavailable: Three Seasons_ One Summer.html.pre_overhaul_bak
+﹣ C005 historical V1: browser-global pull math at 3/6, -3 decay from day four, contact and lost skip (0.2427ms) # Historical V1 artifact unavailable: Three Seasons_ One Summer.html.pre_overhaul_bak
+﹣ C037 historical V1: same bounded route reaches day-30 fireworks after V1 rival/loss events (0.1261ms) # Historical V1 artifact unavailable: Three Seasons_ One Summer.html.pre_overhaul_bak
+✔ C001 current V2: seeded defaults, normalized names, start spawn and final forecast RNG state (91.7657ms)
+✔ C002 current V2: main.newGame runs actual entry orchestration, unlike Flow.newGame (25.0962ms)
+✔ C003 current V2: exact days 1–31 forecast, forced sunny days and save/load continuation (20.4135ms)
+✔ C004 current V2: four slots, midnight counters and day-31 clock ending (22.0803ms)
+✔ C005 current V2: rivalry attachment gate, talk/gift counterplay, lost skip and no V1 pull counter (22.976ms)
+✔ C006 current V2: condition grammar, coercion, paths and permissive invalid input (16.0954ms)
+✔ C007 current V2: core effect opcodes in order, warnings and cue requests (14.6568ms)
+✔ C007 current V2: relationship, scars and repair, memories, promises, rival and rumor opcodes (21.7243ms)
+✔ C008 current V2: affection stage/hearts, applied changes, tag rounding and repeat talk (14.3513ms)
+✔ C009 current V2: gift levels, ID/tag precedence, inventory, limit and localized view model (16.4319ms)
+✔ C010 current V2: money/stat limits, negative/zero inventory behavior and journal dedupe (14.6978ms)
+✔ C030 current V2: every authored ending, overlap priority, fallback, and explicit ending (17.2789ms)
+✔ C036 current V2: separate state, VM content, RNG, storage, warning stream and listeners (41.9062ms)
+✖ V2 published (116.719ms)
+﹣ V1 historical (0.1793ms) # pinned V1 backup absent
+✔ C029 cooking: recipe selection, step handoff and marker state machine (60.6103ms)
+✔ C029 cooking: recipe param falls back to the first recipe and selects others by id (45.8894ms)
+▶ C029 cooking: perfect, good and miss scoring produce the tier thresholds
+  ✔ four perfect (47.1107ms)
+  ✔ four good (46.1301ms)
+  ✔ two perfect two good (38.7776ms)
+  ✔ one perfect three good (35.5456ms)
+  ✔ two good two miss (39.0661ms)
+✔ C029 cooking: perfect, good and miss scoring produce the tier thresholds (207.9152ms)
+✔ C029 cooking: intellect widens the zone and upgrades good presses to perfect (92.2129ms)
+✔ C029 cooking: zone width is clamped to 0.6 at high intellect (38.5003ms)
+✔ C029 cooking: skip is neutral, destroy stops the step timer (58.6142ms)
+✔ C028 fishing: ready state, cast through the canvas and the 2.15s bite (59.2973ms)
+✔ C028 fishing: early press scares the fish and skips the cast (48.2148ms)
+✔ C028 fishing: a missed bite window loses the fish (45.1772ms)
+✔ C028 fishing: weight roll selects the fish and the reward is granted after finish (49.2885ms)
+▶ C028 fishing: score thresholds ok=2 and great=5
+  ✔ 1 caught -> tier 0 (36.3216ms)
+  ✔ 2 caught -> tier 1 (38.2378ms)
+✔ C028 fishing: score thresholds ok=2 and great=5 (75.3591ms)
+✔ C028 fishing: charm widens the green zone (128.7183ms)
+✔ C028 fishing: skip grants the neutral minnow and cleans up (37.5681ms)
+✔ C028 fishing: destroy cancels the finishing callback without clearing casts (29.5102ms)
+✔ C027 piano: song param selects the record, default and unknown fall back to the first song (62.2186ms)
+✔ C027 piano: notes carry the lead-in, presses before the start are ignored (44.7233ms)
+✔ C027 piano: hitting every note scores 100% and the great tier (46.0366ms)
+▶ C027 piano: accuracy tier thresholds at 50% hits and below
+  ✔ 15 of 30 notes -> ok tier (43.289ms)
+  ✔ 14 of 30 notes -> lose tier (34.0143ms)
+✔ C027 piano: accuracy tier thresholds at 50% hits and below (78.0105ms)
+▶ C027 piano: hit window and perfect window are measured in beats
+  ✔ offset 0 beats -> perfect (38.578ms)
+  ✔ offset 0.119 beats -> perfect (44.9705ms)
+  ✔ offset 0.121 beats -> hit (41.2234ms)
+  ✔ offset 0.3199 beats -> hit (47.1855ms)
+  ✔ offset 0.3201 beats -> no hit (34.3668ms)
+✔ C027 piano: hit window and perfect window are measured in beats (207.3957ms)
+✔ C027 piano: wrong-lane presses and missed notes reset the combo (59.2981ms)
+✔ C027 piano: canvas clicks map to lanes, destroy cancels the finish callback (26.078ms)
+✔ C027 piano: skip is neutral and destroys the panel (23.5689ms)
+✔ C026 quiz: first question renders the data set as a shuffled option permutation (64.0116ms)
+✔ C026 quiz: click path marks right/wrong, locks the question and scores (45.1304ms)
+▶ C026 quiz: correct/total mapping produces the documented tiers
+  ✔ Score: 4/4 (46.7617ms)
+  ✔ Score: 3/4 (42.8196ms)
+  ✔ Score: 2/4 (36.7709ms)
+  ✔ Score: 1/4 (38.7695ms)
+  ✔ Score: 0/4 (44.6389ms)
+✔ C026 quiz: correct/total mapping produces the documented tiers (211.2277ms)
+✔ C026 quiz: rounds cap, distinct questions and the 14s per-question timer (42.6408ms)
+▶ C026 quiz: keyboard navigation, confirm and number keys select the real answers
+  ✔ arrow navigation then confirm (50.148ms)
+  ✔ number key chooses by rendered index (34.438ms)
+✔ C026 quiz: keyboard navigation, confirm and number keys select the real answers (85.1781ms)
+✔ C026 quiz: skip is neutral and destroy cancels the reveal timer (57.4773ms)
+✔ C025 race: intro waits for a press, GO boundary and round cadence (61.7695ms)
+▶ C025 race: reaction margin decides the tier at the exact thresholds
+  ✔ reaction 0ms -> tier 2 (45.3637ms)
+  ✔ reaction 259ms -> tier 2 (46.9961ms)
+  ✔ reaction 261ms -> tier 1 (39.9526ms)
+  ✔ reaction 419ms -> tier 1 (33.9181ms)
+  ✔ reaction 421ms -> tier 0 (43.3499ms)
+  ✔ reaction 1600ms -> tier 0 (40.847ms)
+✔ C025 race: reaction margin decides the tier at the exact thresholds (251.7457ms)
+✔ C025 race: a tie is not a win but still lands in the ok tier (41.3354ms)
+✔ C025 race: false start charges 0.850s and is logged, not silently retried (49.7137ms)
+✔ C025 race: the 1600ms no-press timeout reacts and loses the round (28.0159ms)
+▶ C025 race: opponent spread and speed param control Mira deterministically
+  ✔ speed 1.25 divides Mira base time (29.1707ms)
+  ✔ high speed clamps Mira at 0.150s when the roll is 0 (26.3591ms)
+  ✔ roll 1 widens Mira to 0.380s (25.2524ms)
+✔ C025 race: opponent spread and speed param control Mira deterministically (81.2418ms)
+✔ C025 race: fitness bonus moves a tie into a great tier (50.1587ms)
+✔ C025 race: skip is neutral, cancels the round timer and destroys the panel (23.0402ms)
+✔ C025 race: stage click and confirm input are equivalent; other actions are ignored (23.217ms)
+✖ C025-C029 provenance: the tested module is the published MiniGames block in both artifacts (10.419ms)
+✖ C025-C029 provenance: the five minigame records are identical in V1, V2 and the checkout (3.1852ms)
+✖ C025-C029 differential: V1 and V2 produce the same minigame outcomes (227.5227ms)
+✔ C025-C029 runner: unknown games warn and resolve the neutral tier (58.0171ms)
+✔ C025-C029 runner: every game skip resolves exactly one neutral tier (207.2416ms)
+✔ C025-C029 runner: skipTo is the same neutral exit on a live game (42.4807ms)
+✔ C025-C029 runner: fishing rewards are applied once, by the finish wrapper (42.8751ms)
+✔ C025-C029 runner: each game sets parent.mg and exposes update/press handlers (41.4367ms)
+Error: ENOENT: no such file or directory, open 'D:\gem-phase-a1\Three Seasons_ One Summer.html.pre_overhaul_bak'
+    at Object.openSync (node:fs:560:18)
+    at Object.openSync (C:\Users\ANHLUO~1\AppData\Local\Temp\omp-touch-hook\22qy05noutvz8\_omp_touch.cjs:120:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.loadLegacyArtifact (D:\gem-phase-a1\tests\legacy\generate-fixtures.cjs:263:18)
+    at run (D:\gem-phase-a1\tests\legacy\save.test.cjs:71:9)
+    at Object.<anonymous> (D:\gem-phase-a1\tests\legacy\save.test.cjs:424:3)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+✖ D:\gem-phase-a1\tests\legacy\save.test.cjs (102.9212ms)
+ℹ tests 121
+ℹ suites 0
+ℹ pass 111
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 798.5455
+
+✖ failing tests:
+
+test at tests\legacy\browser\oracle.test.cjs:24:1
+✖ every oracle artifact matches its immutable provenance record (14.3004ms)
+  Error: ENOENT: no such file or directory, stat 'D:\gem-phase-a1\Three Seasons_ One Summer.html'
+      at Object.statSync (node:fs:1725:25)
+      at verifyArtifact (D:\gem-phase-a1\tests\legacy\browser\provenance.js:165:19)
+      at TestContext.<anonymous> (D:\gem-phase-a1\tests\legacy\browser\oracle.test.cjs:32:17)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'stat',
+    path: 'D:\\gem-phase-a1\\Three Seasons_ One Summer.html'
+  }
+
+test at tests\legacy\core.world.test.cjs:509:3
+✖ V2 published (116.719ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'parse5' imported from D:\gem-phase-a1\tools\migration\extract-legacy.mjs
+      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+      at packageResolve (node:internal/modules/esm/resolve:768:81)
+      at moduleResolve (node:internal/modules/esm/resolve:859:18)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+      at #resolve (node:internal/modules/esm/loader:701:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:160:33) {
+    code: 'ERR_MODULE_NOT_FOUND'
+  }
+
+test at tests\legacy\minigames\minigames.revisions.test.cjs:22:1
+✖ C025-C029 provenance: the tested module is the published MiniGames block in both artifacts (10.419ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'parse5' imported from D:\gem-phase-a1\tools\migration\extract-legacy.mjs
+      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+      at packageResolve (node:internal/modules/esm/resolve:768:81)
+      at moduleResolve (node:internal/modules/esm/resolve:859:18)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+      at #resolve (node:internal/modules/esm/loader:701:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:160:33) {
+    code: 'ERR_MODULE_NOT_FOUND'
+  }
+
+test at tests\legacy\minigames\minigames.revisions.test.cjs:34:1
+✖ C025-C029 provenance: the five minigame records are identical in V1, V2 and the checkout (3.1852ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'parse5' imported from D:\gem-phase-a1\tools\migration\extract-legacy.mjs
+      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+      at packageResolve (node:internal/modules/esm/resolve:768:81)
+      at moduleResolve (node:internal/modules/esm/resolve:859:18)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+      at #resolve (node:internal/modules/esm/loader:701:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:160:33) {
+    code: 'ERR_MODULE_NOT_FOUND'
+  }
+
+test at tests\legacy\minigames\minigames.revisions.test.cjs:148:1
+✖ C025-C029 differential: V1 and V2 produce the same minigame outcomes (227.5227ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'parse5' imported from D:\gem-phase-a1\tools\migration\extract-legacy.mjs
+      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+      at packageResolve (node:internal/modules/esm/resolve:768:81)
+      at moduleResolve (node:internal/modules/esm/resolve:859:18)
+      at defaultResolve (node:internal/modules/esm/resolve:991:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+      at #resolve (node:internal/modules/esm/loader:701:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:160:33) {
+    code: 'ERR_MODULE_NOT_FOUND'
+  }
+
+test at tests\legacy\save.test.cjs:1:1
+✖ D:\gem-phase-a1\tests\legacy\save.test.cjs (102.9212ms)
+  'test failed'
+node --test: exit 1

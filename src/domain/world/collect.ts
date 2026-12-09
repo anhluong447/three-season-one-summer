@@ -170,15 +170,29 @@ export class CollectService {
     checkCondition: (condition: unknown) => boolean,
     firstPerson: boolean,
   ): PickupOutcome[] {
-    const radius = firstPerson ? FP_PICKUP_RADIUS : GRID_PICKUP_RADIUS;
     const outcomes: PickupOutcome[] = [];
     for (const item of this.visible(state, mapId, checkCondition)) {
-      const dx = (item.x ?? 0) + 0.5 - center.x;
-      const dy = (item.y ?? 0) + 0.5 - center.y;
-      if (Math.hypot(dx, dy) < radius) outcomes.push(this.pickup(state, item, day, slot));
+      if (!inPickupRange(item, center, firstPerson)) continue;
+      outcomes.push(this.pickup(state, item, day, slot));
     }
     return outcomes;
   }
+}
+
+/**
+ * Legacy `Collect.update` radius test. The authored item position is tile
+ * based; the caller supplies the tile-centred player position (or the
+ * continuous first-person position).
+ */
+export function inPickupRange(
+  item: CollectibleItem,
+  center: { x: number; y: number },
+  firstPerson: boolean,
+): boolean {
+  const radius = firstPerson ? FP_PICKUP_RADIUS : GRID_PICKUP_RADIUS;
+  const dx = (item.x ?? 0) + 0.5 - center.x;
+  const dy = (item.y ?? 0) + 0.5 - center.y;
+  return Math.hypot(dx, dy) < radius;
 }
 
 export interface PhotoSubjectOptions {
@@ -218,13 +232,33 @@ export function photoSubject(options: PhotoSubjectOptions): string | null {
 }
 
 /**
- * Append one album record. The record ID mirrors the legacy timestamp plus
- * album length; the caller passes the injected clock value.
+ * Append one album record. The record ID is a non-negative millisecond stamp
+ * plus a persisted counter (`flags.photoSeq`), separated so the two parts can
+ * never be re-read ambiguously (`12`+`3` vs `1`+`23`). The counter never moves
+ * backwards when a photo is deleted and travels with the save, so a deleted id
+ * cannot come back after delete/recapture or after save/load. The uniqueness
+ * loop still guards ids written by older builds that never stored a counter.
  */
 export function recordPhoto(input: PhotoInput): PhotoOutcome {
   const photos = input.state.photos as PhotoRecordShape[];
+  const stamp = Number.isFinite(input.now)
+    ? Math.abs(Math.trunc(input.now)) % 1e9
+    : 0;
+  const base = String(stamp);
+  const stored = input.state.flags['photoSeq'];
+  const start =
+    typeof stored === 'number' && Number.isFinite(stored) && stored >= 0
+      ? Math.floor(stored)
+      : photos.length;
+  let counter = start;
+  let id = base + '-' + String(counter);
+  while (photos.some((photo) => photo.id === id)) {
+    counter += 1;
+    id = base + '-' + String(counter);
+  }
+  input.state.flags['photoSeq'] = counter + 1;
   const photo: PhotoRecordShape = {
-    id: String(input.now % 1e9) + String(photos.length),
+    id,
     day: input.day,
     slot: input.slot,
     map: input.mapId,

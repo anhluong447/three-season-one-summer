@@ -1,0 +1,12 @@
+{
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "architecture": "x64",
+  "node": "24.14.1",
+  "npm": "11.11.0",
+  "memoryBytes": 34111545344,
+  "logicalCpus": 16,
+  "diskAvailableAtPreflight": "21 GiB",
+  "browser": "Legacy E2E passed; single asset preview reported browser 160.0.4443.8. WebGL backend was not independently measured in this wave.",
+  "network": "npm ci succeeded; offline play not verified"
+}

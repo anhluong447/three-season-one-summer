@@ -1,6 +1,6 @@
 # R02 parity report
 
-- Generated: 2026-12-09T06:12:50.860Z
+- Generated: 2026-12-09T10:07:01.711Z
 - Scenarios: 10/10 passed
 - Coverage: not measured (no provider installed); thresholds not lowered
 - Browser smoke: NOT_RUN_BY_PARITY

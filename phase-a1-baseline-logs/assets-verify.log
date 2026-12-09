@@ -1,0 +1,30 @@
+
+> @three-seasons/foundation@0.1.0 assets:verify
+> node tools/assets/cli.ts verify
+
+PASS scenes: 2 validated
+PASS source budget: 88.5 MiB / 300.0 MiB
+PASS preview run: captured
+PASS preview repeat capture: stable
+PASS promoted GLBs re-read and validated: 22
+PASS candidates: 38
+FAIL SOURCE_HASH_MISMATCH /assets/coastal.pier.001/source/sourceFiles: hash mismatch modular_wooden_pier_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/nature.grass.001/source/sourceFiles: hash mismatch weed_plant_02_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/nature.rock.001/source/sourceFiles: hash mismatch rock_07_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/nature.tree.001/source/sourceFiles: hash mismatch quiver_tree_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.bed.001/source/sourceFiles: hash mismatch old_bed_frame_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.books.001/source/sourceFiles: hash mismatch book_encyclopedia_set_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.chair.001/source/sourceFiles: hash mismatch painted_wooden_chair_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.desk.001/source/sourceFiles: hash mismatch WoodenTable_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.lamp.001/source/sourceFiles: hash mismatch desk_lamp_arm_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.plant.001/source/sourceFiles: hash mismatch potted_plant_02_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.shelf.001/source/sourceFiles: hash mismatch wooden_bookshelf_worn_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/prop.window.001/source/sourceFiles: hash mismatch rollershutter_window_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.bench.001/source/sourceFiles: hash mismatch painted_wooden_bench_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.bin.001/source/sourceFiles: hash mismatch metal_trash_can_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.fence.001/source/sourceFiles: hash mismatch modular_chainlink_fence_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.hydrant.001/source/sourceFiles: hash mismatch fire_hydrant_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.lamp.001/source/sourceFiles: hash mismatch street_lamp_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.planter.001/source/sourceFiles: hash mismatch planter_box_01_1k.gltf
+FAIL SOURCE_HASH_MISMATCH /assets/street.pole.001/source/sourceFiles: hash mismatch modular_electricity_poles_1k.gltf
+FAIL docs/CREDITS.md is stale; run assets:report

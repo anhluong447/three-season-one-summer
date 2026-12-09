@@ -24,14 +24,18 @@ import type {
 } from '../../domain/session/contracts';
 import {
   GRID_DIRECTIONS,
+  commandAllowedInPhase,
   isCommandRejectionCode,
+  isGameCommandType,
   isSessionPhase,
   isSlotIndex,
 } from '../../domain/session/contracts';
 import { cloneGameState, deepFreezeGameState } from '../../domain/session/immutability';
+import type { SaveListEntry } from '../save/saveStore';
 import type {
   LegacyRuntime,
   RuntimeCommandOutcome,
+  RuntimeProjection,
   RuntimeSnapshot,
 } from '../ports/runtime';
 
@@ -70,6 +74,16 @@ export interface GameSession {
   readonly sessionId: string;
   dispatch(command: GameCommand): CommandResult;
   getSnapshot(): GameSnapshot | null;
+  /**
+   * Read-only transient view (dialogue, world, minigame) supplied by a runtime
+   * that implements `projection`; null before start, after dispose, or when the
+   * runtime has no projection surface.
+   */
+  projection(): RuntimeProjection | null;
+  /** Read-only save-slot listing; empty when the runtime exposes no store. */
+  saveList(): readonly SaveListEntry[];
+  /** Newest playable save by metadata; the Continue target. */
+  latestSave(): SaveListEntry | null;
   subscribe(listener: SessionListener): () => void;
   /** Recorded listener/runtime failures; newest last. */
   diagnostics(): readonly SessionDiagnostic[];
@@ -78,34 +92,44 @@ export interface GameSession {
 
 const EMPTY_EVENTS: readonly GameEvent[] = Object.freeze([]);
 const EMPTY_EFFECTS: readonly ApplicationEffect[] = Object.freeze([]);
+const EMPTY_SAVES: readonly SaveListEntry[] = Object.freeze([]);
 
 /**
- * Command types each stable phase accepts. `start` and `ending` are handled
- * separately because start is the only command that leaves `title`.
+ * Deep copy then deep freeze one published fact. Runtimes may reuse or expose
+ * their own event objects, so the session never hands the original to
+ * listeners: the first observer cannot mutate what the second one sees.
  */
-const PHASE_COMMANDS: Readonly<Record<SessionPhase, readonly GameCommand['type'][]>> = {
-  title: ['load'],
-  exploration: [
-    'load',
-    'save',
-    'talk',
-    'gift',
-    'outing',
-    'activity',
-    'buy',
-    'rest',
-    'sleep',
-    'enter',
-    'move',
-    'interact',
-    'collectible',
-    'photo',
-  ],
-  dialogue: ['advanceDialogue', 'choose'],
-  minigame: ['minigameResult'],
-  settling: [],
-  ending: ['load'],
-};
+function cloneFact<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((entry) => cloneFact(entry)) as T;
+  }
+  if (value !== null && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(value)) {
+      out[key] = cloneFact((value as Record<string, unknown>)[key]);
+    }
+    return out as T;
+  }
+  return value;
+}
+
+function deepFreezeFact<T>(value: T): T {
+  if (Array.isArray(value)) {
+    for (const entry of value) deepFreezeFact(entry);
+    Object.freeze(value);
+    return value;
+  }
+  if (value !== null && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    for (const key of Object.keys(record)) deepFreezeFact(record[key]);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function freezeFacts<T>(values: readonly T[]): readonly T[] {
+  return Object.freeze(values.map((value) => deepFreezeFact(cloneFact(value))));
+}
 
 let sessionSequence = 0;
 
@@ -117,6 +141,12 @@ function describeError(error: unknown): string {
 
 function isRecord(value: unknown): value is object {
   return value !== null && typeof value === 'object';
+}
+
+/** A malformed command object is rejected; it must never be dereferenced. */
+function isCommandRecord(value: unknown): value is GameCommand {
+  if (!isRecord(value) || Array.isArray(value)) return false;
+  return isGameCommandType(Reflect.get(value, 'type'));
 }
 
 function isValidRuntimeSnapshot(value: unknown): value is RuntimeSnapshot {
@@ -204,14 +234,14 @@ export function createGame(options: CreateGameOptions): GameSession {
 
   function rejected(code: CommandRejectionCode, detail: string | null): CommandResult {
     const error: CommandError | null = detail === null ? null : { message: detail };
-    return {
-      status: 'rejected',
+    return Object.freeze({
+      status: 'rejected' as const,
       reason: code,
       version: revision,
       events: EMPTY_EVENTS,
       effects: EMPTY_EFFECTS,
       error,
-    };
+    });
   }
 
   function rejectionFor(command: GameCommand): CommandRejectionCode | null {
@@ -219,15 +249,19 @@ export function createGame(options: CreateGameOptions): GameSession {
       if (phase === null || phase === 'title') return null;
       return phase === 'ending' ? null : 'already-started';
     }
-    if (phase === null) return command.type === 'load' ? null : 'not-started';
+    if (phase === null) {
+      return command.type === 'load' || command.type === 'continueGame'
+        ? null
+        : 'not-started';
+    }
     if (phase === 'ending') return command.type === 'load' ? null : 'ended';
-    const allowed = PHASE_COMMANDS[phase];
-    return allowed.some((type) => type === command.type) ? null : 'wrong-phase';
+    return commandAllowedInPhase(phase, command.type) ? null : 'wrong-phase';
   }
 
   function dispatch(command: GameCommand): CommandResult {
     if (disposed) return rejected('disposed', null);
     if (dispatching) return rejected('reentrant-dispatch', null);
+    if (!isCommandRecord(command)) return rejected('invalid-payload', null);
 
     const phaseRejection = rejectionFor(command);
     if (phaseRejection !== null) return rejected(phaseRejection, null);
@@ -240,14 +274,14 @@ export function createGame(options: CreateGameOptions): GameSession {
       } catch (error) {
         const message = `${command.type}: ${describeError(error)}`;
         record('runtime-error', message);
-        return {
-          status: 'rejected',
+        return Object.freeze({
+          status: 'rejected' as const,
           reason: 'runtime-error',
           version: revision,
           events: EMPTY_EVENTS,
           effects: EMPTY_EFFECTS,
           error: { message },
-        };
+        });
       }
 
       if (!isValidOutcome(outcome)) {
@@ -257,6 +291,24 @@ export function createGame(options: CreateGameOptions): GameSession {
       }
       if (!outcome.accepted) {
         return rejected(outcome.reason ?? 'invalid-payload', null);
+      }
+
+      if (command.type === 'returnToTitle') {
+        // The playthrough is kept in the runtime; the session publishes the
+        // title state with no snapshot, exactly like a fresh page.
+        revision += 1;
+        phase = 'title';
+        snapshot = null;
+        const titleResult: CommandResult = Object.freeze({
+          status: 'accepted' as const,
+          reason: null,
+          version: revision,
+          events: freezeFacts(outcome.events),
+          effects: freezeFacts(outcome.effects),
+          error: null,
+        });
+        publish(Object.freeze({ snapshot: null, result: titleResult, events: titleResult.events }));
+        return titleResult;
       }
 
       let runtimeSnapshot: unknown;
@@ -286,15 +338,15 @@ export function createGame(options: CreateGameOptions): GameSession {
       phase = runtimeSnapshot.phase;
       snapshot = nextSnapshot;
 
-      const result: CommandResult = {
-        status: 'accepted',
+      const result: CommandResult = Object.freeze({
+        status: 'accepted' as const,
         reason: null,
         version: revision,
-        events: Object.freeze(outcome.events.slice()),
-        effects: Object.freeze(outcome.effects.slice()),
+        events: freezeFacts(outcome.events),
+        effects: freezeFacts(outcome.effects),
         error: null,
-      };
-      publish({ snapshot, result, events: result.events });
+      });
+      publish(Object.freeze({ snapshot, result, events: result.events }));
       return result;
     } finally {
       dispatching = false;
@@ -303,6 +355,56 @@ export function createGame(options: CreateGameOptions): GameSession {
 
   function getSnapshot(): GameSnapshot | null {
     return snapshot;
+  }
+
+  function projection(): RuntimeProjection | null {
+    if (disposed) return null;
+    const read = runtime.projection;
+    if (read === undefined) return null;
+    try {
+      return read.call(runtime) ?? null;
+    } catch (error) {
+      record('runtime-error', `projection: ${describeError(error)}`);
+      return null;
+    }
+  }
+
+  function saveList(): readonly SaveListEntry[] {
+    if (disposed) return EMPTY_SAVES;
+    const read = runtime.listSaves;
+    if (read === undefined) return EMPTY_SAVES;
+    try {
+      const list = read.call(runtime);
+      if (!Array.isArray(list)) return EMPTY_SAVES;
+      return Object.freeze(list.map((entry) => deepFreezeFact(cloneFact(entry))));
+    } catch (error) {
+      record('runtime-error', `listSaves: ${describeError(error)}`);
+      return EMPTY_SAVES;
+    }
+  }
+
+  function latestSave(): SaveListEntry | null {
+    if (disposed) return null;
+    const read = runtime.latestSave;
+    if (read !== undefined) {
+      try {
+        const entry = read.call(runtime);
+        return entry === null || entry === undefined
+          ? null
+          : deepFreezeFact(cloneFact(entry));
+      } catch (error) {
+        record('runtime-error', `latestSave: ${describeError(error)}`);
+        return null;
+      }
+    }
+    let latest: SaveListEntry | null = null;
+    for (const entry of saveList()) {
+      if (!entry.exists) continue;
+      if (latest === null || (entry.meta?.savedAt ?? 0) > (latest.meta?.savedAt ?? 0)) {
+        latest = entry;
+      }
+    }
+    return latest;
   }
 
   function subscribe(listener: SessionListener): () => void {
@@ -334,7 +436,7 @@ export function createGame(options: CreateGameOptions): GameSession {
     try {
       return runtime.subscribe((event) => {
         if (disposed) return;
-        publish({ snapshot, result: null, events: Object.freeze([event]) });
+        publish(Object.freeze({ snapshot, result: null, events: freezeFacts([event]) }));
       });
     } catch (error) {
       record('runtime-error', `subscribe: ${describeError(error)}`);
@@ -364,6 +466,9 @@ export function createGame(options: CreateGameOptions): GameSession {
     sessionId,
     dispatch,
     getSnapshot,
+    projection,
+    saveList,
+    latestSave,
     subscribe,
     diagnostics,
     dispose,

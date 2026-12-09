@@ -162,6 +162,11 @@ export interface MapSpawn {
   readonly [key: string]: readonly [number, number];
 }
 
+export interface MapHotspotEntry {
+  readonly kind: string;
+  readonly id?: string | null;
+}
+
 export interface MapHotspot extends Localizable {
   id: string;
   label?: string;
@@ -176,6 +181,11 @@ export interface MapHotspot extends Localizable {
   w?: number;
   h?: number;
   rect?: readonly number[];
+  /** Authored menu actions; an empty list is signage. */
+  entries?: readonly MapHotspotEntry[];
+  effects?: StringList;
+  icon?: string;
+  model?: string;
 }
 
 export interface AmbientLine {

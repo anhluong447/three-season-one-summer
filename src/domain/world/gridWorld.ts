@@ -160,8 +160,17 @@ export class GridWorld {
     }
     this.map = map;
     this.mapId = mapId;
+    // A tile coordinate is an integer cell. A fractional position (for example
+    // a hand-edited save) must recover through the spawn path instead of
+    // indexing past `solid` and landing inside a wall.
     const free = (xx: number, yy: number): boolean =>
-      xx >= 0 && yy >= 0 && xx < (map.w ?? 0) && yy < (map.h ?? 0) && map.solid?.[yy]?.[xx] !== true;
+      Number.isInteger(xx) &&
+      Number.isInteger(yy) &&
+      xx >= 0 &&
+      yy >= 0 &&
+      xx < (map.w ?? 0) &&
+      yy < (map.h ?? 0) &&
+      map.solid?.[yy]?.[xx] !== true;
     if (!free(x, y)) {
       const spawns: Record<string, { x: number; y: number }> = {};
       for (const [key, point] of Object.entries(map.spawns ?? {})) {
@@ -178,6 +187,8 @@ export class GridWorld {
     this.playerState = { x, y, fx: x, fy: y, dir: isDirection(dir) ? dir : 'down', moving: false, t: 0 };
     this.syncLocation();
     this.resetFp();
+    // A previous map's focus must never survive entry into a new map.
+    this.focus = null;
     return true;
   }
 
@@ -195,6 +206,12 @@ export class GridWorld {
     };
     this.syncLocation();
     this.resetFp();
+    this.focus = null;
+  }
+
+  /** Recompute focus after occupants for a newly entered map are synced. */
+  refreshFocus(): void {
+    this.focus = this.frozen || this.playerState.moving ? null : this.findFocus();
   }
 
   freeze(frozen: boolean): void {
@@ -236,6 +253,7 @@ export class GridWorld {
   walkable(x: number, y: number): boolean {
     const map = this.map;
     if (!map) return false;
+    if (!Number.isInteger(x) || !Number.isInteger(y)) return false;
     if (x < 0 || y < 0 || x >= (map.w ?? 0) || y >= (map.h ?? 0)) return false;
     if (map.solid?.[y]?.[x] === true) return false;
     return this.entityAt(x, y) === null;

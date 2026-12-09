@@ -530,13 +530,12 @@ export class FakeRuntime implements LegacyRuntime {
           : refused('unknown-hotspot');
       }
 
-      case 'minigameResult': {
+      case 'minigameInput':
+      case 'minigameTick':
+      case 'minigameSkip': {
         if (this.phase !== 'minigame') return refused('wrong-phase');
-        if (command.tier !== 0 && command.tier !== 1 && command.tier !== 2) {
-          return refused('invalid-option');
-        }
         this.phase = 'dialogue';
-        this.dialogueId = `minigame_result_${command.tier}`;
+        this.dialogueId = 'minigame_result_1';
         return accepted([
           { type: 'dialogueStarted', dialogueId: this.dialogueId, kind: 'activity' },
         ]);

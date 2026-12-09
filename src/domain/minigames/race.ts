@@ -1,6 +1,13 @@
 /** Race minigame: reaction duel, ported from `MG.games.race`. */
 
-import type { MinigameKind, MinigameMachine, MinigameResult, RandomPort } from './types';
+import type {
+  MinigameKind,
+  MinigameMachine,
+  MinigameResult,
+  MinigameView,
+  RandomPort,
+} from './types';
+import { freezeMinigameResult, freezeMinigameView } from './types';
 import { readRaceConfig } from './config';
 
 export interface RaceOptions {
@@ -9,6 +16,9 @@ export interface RaceOptions {
   readonly speed: number;
   readonly random: RandomPort;
 }
+
+/** Legacy `setTimeout(() => react(null), 1600)`: the false-start ceiling. */
+const GO_WINDOW_SECONDS = 1.6;
 
 export class RaceGame implements MinigameMachine {
   readonly game: MinigameKind = 'race';
@@ -21,6 +31,7 @@ export class RaceGame implements MinigameMachine {
   private timer = 0;
   private early = false;
   private readonly diffs: number[] = [];
+  private reaction: number | null = null;
   private outcome: MinigameResult | null = null;
   private done = false;
 
@@ -39,16 +50,54 @@ export class RaceGame implements MinigameMachine {
     return this.outcome;
   }
 
-  press(_value?: number, at?: number): void {
+  /**
+   * A race press carries no payload: the machine itself measures the reaction
+   * from the accumulated frame time since GO. `at` is deliberately ignored so a
+   * caller cannot submit a faster split than the simulation produced. Once the
+   * final result exists the press is a no-op.
+   */
+  validPress(): boolean {
+    return !this.done && this.outcome === null;
+  }
+
+  view(): MinigameView {
+    return freezeMinigameView({
+      game: 'race',
+      state: this.state,
+      finished: this.done,
+      result: this.outcome,
+      round: this.round,
+      rounds: this.cfg.rounds,
+      timer: Math.max(0, this.timer),
+      reaction: this.reaction,
+      diffs: this.diffs.slice(),
+    });
+  }
+
+  press(_value?: number, _at?: number): void {
+    if (this.done || this.outcome !== null) return;
     if (this.state === 'intro') this.begin();
     else if (this.state === 'wait') this.react(null);
-    else if (this.state === 'go') this.react(at ?? null);
+    else if (this.state === 'go') {
+      const elapsed = Math.min(GO_WINDOW_SECONDS, Math.max(0, GO_WINDOW_SECONDS - this.timer));
+      this.react(elapsed);
+    }
   }
 
   skip(): void {
-    // Legacy offers no skip; a neutral tier is never invented.
-    this.outcome = { game: 'race', tier: 0, score: 0, rewards: [], detail: { rounds: this.round, skipped: true } };
+    // Never replace a result the machine already produced; only a live race
+    // can be settled neutrally.
+    if (this.done || this.outcome !== null) return;
+    // Legacy's skip link calls `finish(1)`: the neutral tier, no rewards.
+    this.outcome = freezeMinigameResult({
+      game: 'race',
+      tier: 1,
+      score: 0,
+      rewards: [],
+      detail: { rounds: this.round, skipped: true },
+    });
     this.state = 'done';
+    this.timer = 0;
     this.done = true;
   }
 
@@ -57,10 +106,22 @@ export class RaceGame implements MinigameMachine {
     this.timer -= dt;
     if (this.timer > 0) return;
     if (this.state === 'wait') {
+      // Preserve the part of the frame that elapsed after the GO signal; the
+      // legacy UI's GO timestamp behaves the same way. If the frame also
+      // crossed the reaction deadline, settle it now instead of waiting for a
+      // tick that may never arrive.
+      const leftover = Math.max(0, -this.timer);
+      if (leftover >= GO_WINDOW_SECONDS) {
+        this.state = 'go';
+        this.timer = 0;
+        this.react(GO_WINDOW_SECONDS);
+        return;
+      }
       this.state = 'go';
-      this.timer = 1.6;
+      this.timer = Math.max(0, GO_WINDOW_SECONDS - leftover);
     } else if (this.state === 'go') {
-      this.react(null);
+      // The GO timeout is a 1.6 s reaction, exactly like the legacy timer.
+      this.react(GO_WINDOW_SECONDS);
     } else if (this.state === 'between') {
       if (this.round >= this.cfg.rounds) this.end();
       else this.begin();
@@ -72,19 +133,21 @@ export class RaceGame implements MinigameMachine {
   private begin(): void {
     this.round += 1;
     this.early = false;
+    this.reaction = null;
     this.state = 'wait';
     const [low, high] = this.cfg.goDelayRange;
     this.timer = low + this.random() * (high - low);
   }
 
-  private react(atMs: number | null): void {
+  /** `elapsed` is the machine's own clock; null means a false start. */
+  private react(elapsed: number | null): void {
     if (this.state !== 'go' && this.state !== 'wait') return;
     const fit = this.fitness * this.cfg.fitnessBonusPerPoint;
-    const you =
-      this.state === 'wait'
-        ? Math.max(0.12, 0.6 + this.cfg.falseStartPenalty - fit)
-        : Math.max(0.12, (atMs === null ? 1.6 : atMs / 1000) - fit);
+    const seconds =
+      this.state === 'wait' ? 0.6 + this.cfg.falseStartPenalty : elapsed ?? GO_WINDOW_SECONDS;
+    const you = Math.max(0.12, seconds - fit);
     this.early = this.state === 'wait';
+    this.reaction = you;
     const mira = Math.max(
       0.15,
       this.cfg.miraBase / this.speed + (this.random() - 0.5) * 2 * this.cfg.miraSpread,
@@ -95,15 +158,18 @@ export class RaceGame implements MinigameMachine {
   }
 
   private end(): void {
-    const average = this.diffs.length === 0 ? 0 : this.diffs.reduce((sum, value) => sum + value, 0) / this.diffs.length;
+    const average =
+      this.diffs.length === 0
+        ? 0
+        : this.diffs.reduce((sum, value) => sum + value, 0) / this.diffs.length;
     const tier = average >= this.cfg.greatMargin ? 2 : average >= -this.cfg.okMargin ? 1 : 0;
-    this.outcome = {
+    this.outcome = freezeMinigameResult({
       game: 'race',
       tier,
       score: average,
       rewards: [],
       detail: { rounds: this.round, earlyStart: this.early },
-    };
+    });
     this.state = 'done';
     this.timer = 1.3;
   }

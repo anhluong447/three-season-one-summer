@@ -301,14 +301,14 @@ describe('phase gating', () => {
     expect(snapshotOf(session).ending).toBeNull();
   });
 
-  it('requires a minigame result once a minigame phase is active', () => {
+  it('requires minigame input, tick or skip once a minigame phase is active', () => {
     const { session } = boot();
     const activity = session.dispatch({ type: 'activity', activityId: 'fishing' });
     expect(activity.status).toBe('accepted');
     expect(snapshotOf(session).phase).toBe('minigame');
 
     expect(session.dispatch({ type: 'talk', heroineId: 'mira' }).reason).toBe('wrong-phase');
-    const resolved = session.dispatch({ type: 'minigameResult', tier: 2 });
+    const resolved = session.dispatch({ type: 'minigameSkip' });
     expect(resolved.status).toBe('accepted');
     expect(snapshotOf(session).phase).toBe('dialogue');
   });
@@ -368,6 +368,29 @@ describe('port failures', () => {
 });
 
 describe('listener ordering and failures', () => {
+  it('installs each snapshot before notifying listeners', () => {
+    const runtime = new FakeRuntime();
+    const session = createGame({ runtime, sessionId: 'install-order' });
+    const observations: { revision: number; live: boolean; phase: string | null }[] = [];
+    session.subscribe((update) => {
+      const live = session.getSnapshot();
+      observations.push({
+        revision: update.snapshot?.revision ?? -1,
+        live: live === update.snapshot,
+        phase: live?.phase ?? null,
+      });
+    });
+
+    session.dispatch({ type: 'start', playerName: 'Alex', seed: 7 });
+    session.dispatch({ type: 'talk', heroineId: 'mira' });
+
+    expect(observations).toEqual([
+      { revision: 1, live: true, phase: 'exploration' },
+      { revision: 2, live: true, phase: 'dialogue' },
+    ]);
+    expect(session.getSnapshot()?.revision).toBe(2);
+  });
+
   it('rejects commands issued re-entrantly from a listener', () => {
     const { runtime, session } = boot();
     const nestedResults: CommandResult[] = [];
