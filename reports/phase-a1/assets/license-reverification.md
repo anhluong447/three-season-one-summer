@@ -1,6 +1,6 @@
 # A.1.07 license re-verification
 
-Generated 2026-12-09T12:52:41.318Z. Practical screening record, not a legal opinion.
+Generated 2026-12-09T13:21:22.163Z. Practical screening record, not a legal opinion.
 
 `npm run assets:verify` was run after this audit; its result is recorded in
 `reports/phase-a1/wave04-checkpoint.md`. The authoritative registry remains

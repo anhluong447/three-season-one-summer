@@ -1,6 +1,6 @@
 # A.1.07 asset budget — kit vs instance
 
-Generated 2026-12-09T12:52:41.316Z from the authored manifest and R03 measurements.
+Generated 2026-12-09T13:21:22.162Z from the authored manifest and R03 measurements.
 
 A kit is one runtime GLB. An instance reuses that geometry with a transform; its cost is
 `triangles = kit triangles` and `draw calls = kit primitives` per placed instance. The
