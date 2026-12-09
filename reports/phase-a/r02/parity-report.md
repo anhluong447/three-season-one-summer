@@ -1,6 +1,6 @@
 # R02 parity report
 
-- Generated: 2026-12-09T13:09:06.854Z
+- Generated: 2026-12-09T14:31:42.976Z
 - Scenarios: 10/10 passed
 - Coverage: see reports/phase-a1/parity/coverage-summary.json (npm run test:coverage)
 - Browser smoke: NOT_RUN_BY_PARITY

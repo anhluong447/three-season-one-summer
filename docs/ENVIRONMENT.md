@@ -14,7 +14,7 @@ Audited: 2026-12-09 (Windows 11 10.0.26300, x64, Git Bash). Baseline revision: `
 | Git / Git LFS | 2.53.0.windows.2 / 3.7.1 | `core.autocrlf=true`, so checked-out text is CRLF |
 | Python | 3.12 | only needed by legacy helper scripts (`tools/build.py`, `tools/extract.py`) |
 
-There is currently **no lockfile and no `node_modules`**. Until one is committed, `npm install` is the only way to add dependencies; afterwards use `npm ci`. Do not add a second package manager.
+Both lockfiles are committed: `foundation/package-lock.json` (app, toolchain, tests, asset pipeline) and `tools/migration/package-lock.json` (R00 extraction tooling, `parse5`). Install with `npm ci` in each directory; `node_modules/` is gitignored in both, so a clean checkout must run both installs before `npm run verify:core`. Do not add a second package manager.
 
 Do not run `node tests/run_all.js` in this worktree: it can rewrite the user's `docs/BALANCE.md`. Do not run `node tools/build.js` here: it can overwrite untracked HTML artifacts. Use a separate worktree for those commands.
 

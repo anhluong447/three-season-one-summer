@@ -36,6 +36,14 @@ function readMode(search: string): RuntimeMode {
   return new URLSearchParams(search).get('mode') === 'legacy' ? 'legacy' : 'native';
 }
 
+/** Fixed new-game seed for deterministic browser runs (`/?seed=15`); absent means platform RNG. */
+function readSeed(search: string): number | undefined {
+  const raw = new URLSearchParams(search).get('seed');
+  if (raw === null) return undefined;
+  const value = Number.parseInt(raw, 10);
+  return Number.isInteger(value) ? value : undefined;
+}
+
 function readArtifactUrl(doc: Document): string {
   const meta = doc.querySelector('meta[name="legacy-artifact"]');
   const content = meta?.getAttribute('content');
@@ -82,7 +90,8 @@ let shell: Shell | null = null;
 async function bootNative(root: HTMLElement): Promise<void> {
   const { createNativeGame } = await import('./bootstrap/createNativeGame');
   root.className = 'native';
-  const game = createNativeGame({ root, document });
+  const seed = readSeed(window.location.search);
+  const game = createNativeGame(seed === undefined ? { root, document } : { root, document, seed });
   nativeGame = game;
   window.__TS_NATIVE__ = {
     runtime: 'native',

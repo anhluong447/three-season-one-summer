@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T13:09:04.966Z",
+  "generatedAt": "2026-12-09T14:31:40.031Z",
   "mechanism": "native HeadlessGame and V2 oracle receive the same adaptive command stream; snapshot state and RNG are compared at checkpoints",
   "routes": [
     {

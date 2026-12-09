@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "kind": "clean-checkout-reproduction",
+  "milestone": "A.1.08.01",
+  "generatedAt": "2026-12-09T13:32:13.631Z",
+  "host": {
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "node": "v24.14.1",
+    "npm": "11.11.0"
+  },
+  "worktree": {
+    "path": "D:/gem-phase-a1-clean",
+    "createdWith": "git worktree add --detach /d/gem-phase-a1-clean HEAD",
+    "branch": "detached HEAD",
+    "commit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
+    "tree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "trackedFiles": 909,
+    "statusAtStart": [],
+    "cleanAtStart": true
+  },
+  "prerequisites": [
+    {
+      "id": "npm-ci-foundation",
+      "cwd": "foundation",
+      "command": "npm ci",
+      "exitCode": 0,
+      "seconds": 4,
+      "lockfileUnchanged": true,
+      "note": "88 packages from package-lock.json"
+    },
+    {
+      "id": "npm-ci-migration",
+      "cwd": "tools/migration",
+      "command": "npm ci",
+      "exitCode": 0,
+      "seconds": 2,
+      "lockfileUnchanged": true,
+      "note": "2 packages (parse5 8.0.0); test:legacy imports tools/migration/extract-legacy.mjs"
+    },
+    {
+      "id": "historical-artifacts",
+      "command": "cp <repo>/\"Three Seasons_ One Summer.html\" . ; cp <repo>/\"Three Seasons_ One Summer.html.pre_overhaul_bak\" .",
+      "note": "Both files are untracked and matched by .gitignore, so a bare checkout lacks them. Bytes were copied from the main worktree unchanged and re-hashed in the clean worktree.",
+      "files": [
+        {
+          "path": "Three Seasons_ One Summer.html",
+          "bytes": 5407915,
+          "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+          "pinnedBy": "reports/phase-a/r00/source-manifest.provenance.json (published V2 artifact)"
+        },
+        {
+          "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+          "bytes": 1761090,
+          "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+          "pinnedBy": "tests/legacy/oracle.cjs HISTORICAL_SHA256"
+        }
+      ]
+    }
+  ],
+  "verifyCore": {
+    "command": "npm run verify:core",
+    "profile": "core",
+    "exitCode": 0,
+    "elapsedMs": 45964,
+    "evidenceCopiedFrom": "reports/phase-a1/verification/core.json",
+    "evidenceSha256": "9386d05eec32e04698496a3820126555db5dec58d2d3586d849f401212d99e91",
+    "steps": [
+      {
+        "id": "typecheck",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 7750
+      },
+      {
+        "id": "lint",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 915
+      },
+      {
+        "id": "arch:check",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1158
+      },
+      {
+        "id": "test",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 14599
+      },
+      {
+        "id": "test:parity",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 6990
+      },
+      {
+        "id": "test:legacy",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 4753
+      },
+      {
+        "id": "content:validate",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1624
+      },
+      {
+        "id": "test:save:browser",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 2994
+      },
+      {
+        "id": "test:assets",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1985
+      },
+      {
+        "id": "verify:assets",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 2225
+      },
+      {
+        "id": "build",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 963
+      }
+    ],
+    "gates": [
+      {
+        "id": "A1-0",
+        "status": "PASS",
+        "reason": "2 step(s) passed: test:legacy, content:validate"
+      },
+      {
+        "id": "A1-1",
+        "status": "PASS",
+        "reason": "4 step(s) passed: typecheck, lint, test, test:legacy"
+      },
+      {
+        "id": "A1-2",
+        "status": "PASS",
+        "reason": "2 step(s) passed: arch:check, build"
+      },
+      {
+        "id": "A1-3",
+        "status": "PASS",
+        "reason": "1 step(s) passed: test"
+      },
+      {
+        "id": "A1-4",
+        "status": "PASS",
+        "reason": "1 step(s) passed: test:save:browser"
+      },
+      {
+        "id": "A1-5",
+        "status": "PASS",
+        "reason": "1 step(s) passed: test:parity"
+      },
+      {
+        "id": "A1-6",
+        "status": "NOT_RUN",
+        "reason": "no executed step maps to this gate in the current profile"
+      },
+      {
+        "id": "A1-7",
+        "status": "PASS",
+        "reason": "2 step(s) passed: test:assets, verify:assets; 22 assets classified against 22 manifest entries; aestheticApproval NEEDS_REVIEW is not a mechanical PASS"
+      },
+      {
+        "id": "A1-8",
+        "status": "NOT_RUN",
+        "reason": "no clean-checkout evidence recorded; run the A.1.08.01 procedure"
+      }
+    ],
+    "assets": {
+      "measured": true,
+      "total": 22,
+      "manifestTotal": 22,
+      "classifications": {
+        "BENCHMARK_FIXTURE": 4,
+        "NEEDS_REVIEW": 2,
+        "STYLIZATION_REQUIRED": 16
+      },
+      "aestheticApproval": "NEEDS_REVIEW",
+      "status": "PASS",
+      "reason": "22 assets classified against 22 manifest entries; aestheticApproval NEEDS_REVIEW is not a mechanical PASS"
+    },
+    "coverage": "not measured in the core profile",
+    "result": {
+      "status": "PASS",
+      "exitCode": 0,
+      "reason": "every mandatory step passed with fresh evidence"
+    }
+  },
+  "worksOutOfTheBox": false,
+  "outOfBoxFailure": {
+    "attempted": true,
+    "note": "A fresh worktree with only foundation npm ci and no historical artifacts failed test:legacy (exit 1). Recorded because it defines the reproduction prerequisites above.",
+    "failedStep": "test:legacy",
+    "failingTests": [
+      "every oracle artifact matches its immutable provenance record (ENOENT: \"Three Seasons_ One Summer.html\")",
+      "V2 published",
+      "C025-C029 provenance: the tested module is the published MiniGames block in both artifacts (ERR_MODULE_NOT_FOUND: parse5)",
+      "C025-C029 provenance: the five minigame records are identical in V1, V2 and the checkout (ERR_MODULE_NOT_FOUND: parse5)",
+      "C025-C029 differential: V1 and V2 produce the same minigame outcomes (ERR_MODULE_NOT_FOUND: parse5)",
+      "tests/legacy/save.test.cjs (test failed)"
+    ]
+  },
+  "cleanup": {
+    "removed": true,
+    "command": "git worktree remove --force /d/gem-phase-a1-clean && git worktree prune",
+    "directoryAbsent": true
+  },
+  "result": {
+    "status": "PASS",
+    "exitCode": 0,
+    "reason": "fresh worktree at 593a94eb5a77c6238803c7a28c77fbce8f2e743f reproduced verify:core PASS with both lockfile-pinned installs and the two pinned untracked historical artifacts; the worktree was removed afterwards"
+  }
+}

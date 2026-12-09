@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "kind": "verification-aggregate",
+  "profile": "phase-a1",
+  "command": "npm run verify:phase-a1",
+  "generatedAt": "2026-12-09T14:35:24.605Z",
+  "startedAt": "2026-12-09T14:30:30.275Z",
+  "elapsedMs": 294330,
+  "repository": {
+    "root": "D:\\gem-phase-a1",
+    "branch": "renaissance/phase-a1",
+    "commit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
+    "tree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "clean": false,
+    "dirty": [
+      "MM docs/BUILD_AND_TEST.md",
+      "M  docs/ENVIRONMENT.md",
+      "A  docs/PHASE_B_HANDOFF.md",
+      "A  docs/ROLLBACK.md",
+      "MM reports/phase-a/r00/content-validation.json",
+      "MM reports/phase-a/r00/content-validation.md",
+      "MM reports/phase-a/r01/bridge/browser-shell.json",
+      "MM reports/phase-a/r01/bridge/browser-shell.md",
+      "MM reports/phase-a/r01/bridge/shell-exploration.png",
+      "MM reports/phase-a/r02/parity-report.json",
+      "MM reports/phase-a/r02/parity-report.md",
+      "MM reports/phase-a1/assets/asset-budget.md",
+      "MM reports/phase-a1/assets/license-reverification.md",
+      "MM reports/phase-a1/assets/qualification.json",
+      "MM reports/phase-a1/browser/legacy-e2e.json",
+      "MM reports/phase-a1/browser/lifecycle.json",
+      "MM reports/phase-a1/browser/native-e2e.json",
+      "MM reports/phase-a1/browser/native-ending.png",
+      "MM reports/phase-a1/browser/native-exploration.png",
+      "MM reports/phase-a1/browser/native-minigame.png",
+      "MM reports/phase-a1/browser/screenshots/arcade.png",
+      "MM reports/phase-a1/browser/screenshots/beach.png",
+      "MM reports/phase-a1/browser/screenshots/cafe.png",
+      "MM reports/phase-a1/browser/screenshots/city.png",
+      "MM reports/phase-a1/browser/screenshots/home.png",
+      "MM reports/phase-a1/browser/screenshots/hotel.png",
+      "MM reports/phase-a1/browser/screenshots/isolated-world.png",
+      "MM reports/phase-a1/browser/screenshots/library.png",
+      "MM reports/phase-a1/browser/screenshots/minigame-cooking.png",
+      "MM reports/phase-a1/browser/screenshots/minigame-piano.png",
+      "MM reports/phase-a1/browser/screenshots/minigame-quiz.png",
+      "MM reports/phase-a1/browser/screenshots/minigame-race.png",
+      "MM reports/phase-a1/browser/screenshots/riverside.png",
+      "MM reports/phase-a1/browser/screenshots/rooftop.png",
+      "MM reports/phase-a1/browser/screenshots/shrine.png",
+      "MM reports/phase-a1/browser/screenshots/square.png",
+      "AM reports/phase-a1/final.json",
+      "AM reports/phase-a1/final.md",
+      "MM reports/phase-a1/parity/case-matrix.json",
+      "MM reports/phase-a1/parity/coverage-summary.json",
+      "MM reports/phase-a1/parity/ending-inventory.json",
+      "MM reports/phase-a1/parity/route-index.json",
+      "A  reports/phase-a1/verification/clean-checkout.json",
+      "AM reports/phase-a1/verification/clean-checkout.md",
+      "A  reports/phase-a1/verification/clean-checkout/tier-a-core.json",
+      "A  reports/phase-a1/verification/clean-checkout/tier-b-core.json",
+      "A  reports/phase-a1/verification/core.json",
+      "A  reports/phase-a1/verification/core.md",
+      "AM reports/phase-a1/verification/phase-a1.json",
+      "AM reports/phase-a1/verification/phase-a1.md",
+      " M src/main.ts",
+      " M tests/integration/native-game.mjs"
+    ]
+  },
+  "environment": {
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "cpus": 16,
+    "memoryBytes": 34111545344,
+    "browserExecutable": null
+  },
+  "steps": [
+    {
+      "id": "typecheck",
+      "gates": [
+        "A1-1"
+      ],
+      "note": "inner, web and tools TypeScript projects",
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:30:30.275Z",
+      "finishedAt": "2026-12-09T14:30:40.758Z",
+      "elapsedMs": 10483,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "lint",
+      "gates": [
+        "A1-1"
+      ],
+      "note": "AST hygiene gate",
+      "command": "npm run lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:30:40.759Z",
+      "finishedAt": "2026-12-09T14:30:41.952Z",
+      "elapsedMs": 1193,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "arch:check",
+      "gates": [
+        "A1-2"
+      ],
+      "note": "module boundary matrix and allowlist",
+      "command": "npm run arch:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:30:41.952Z",
+      "finishedAt": "2026-12-09T14:30:43.505Z",
+      "elapsedMs": 1553,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "test",
+      "gates": [
+        "A1-1",
+        "A1-3"
+      ],
+      "note": "architecture negative fixtures and unit suites",
+      "command": "npm run test",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:30:43.505Z",
+      "finishedAt": "2026-12-09T14:31:01.975Z",
+      "elapsedMs": 18470,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "test:parity",
+      "gates": [
+        "A1-5"
+      ],
+      "note": "native vs V2 oracle differential",
+      "command": "npm run test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:01.975Z",
+      "finishedAt": "2026-12-09T14:31:10.971Z",
+      "elapsedMs": 8996,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "test:legacy",
+      "gates": [
+        "A1-0",
+        "A1-1"
+      ],
+      "note": "R00 node:test suite plus save compatibility",
+      "command": "npm run test:legacy",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:10.971Z",
+      "finishedAt": "2026-12-09T14:31:16.854Z",
+      "elapsedMs": 5883,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "content:validate",
+      "gates": [
+        "A1-0"
+      ],
+      "note": "69 authored records against pinned baseline",
+      "command": "npm run content:validate",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:16.855Z",
+      "finishedAt": "2026-12-09T14:31:18.737Z",
+      "elapsedMs": 1882,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "test:save:browser",
+      "gates": [
+        "A1-4"
+      ],
+      "note": "real browser SaveStore deletion, needs Chrome/Edge",
+      "command": "npm run test:save:browser",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:18.737Z",
+      "finishedAt": "2026-12-09T14:31:23.281Z",
+      "elapsedMs": 4544,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "test:assets",
+      "gates": [
+        "A1-7"
+      ],
+      "note": "offline asset pipeline suite",
+      "command": "npm run test:assets",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:23.281Z",
+      "finishedAt": "2026-12-09T14:31:26.082Z",
+      "elapsedMs": 2801,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "verify:assets",
+      "gates": [
+        "A1-7"
+      ],
+      "note": "assets:verify plus preview and qualification evidence",
+      "command": "npm run verify:assets",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:26.083Z",
+      "finishedAt": "2026-12-09T14:31:29.010Z",
+      "elapsedMs": 2927,
+      "evidence": [
+        {
+          "path": "reports/phase-a1/assets/qualification.json",
+          "exists": true,
+          "bytes": 32422,
+          "sha256": "099b4c7c8a9353f54c627f414678f6829e6a970f52ae5bd90fb4887ec10ffa3b",
+          "modifiedAt": "2026-12-09T14:31:27.330Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "build",
+      "gates": [
+        "A1-2"
+      ],
+      "note": "production build served by the browser suites",
+      "command": "npm run build",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:29.012Z",
+      "finishedAt": "2026-12-09T14:31:30.284Z",
+      "elapsedMs": 1272,
+      "evidence": [
+        {
+          "path": "foundation/dist/index.html",
+          "exists": true,
+          "bytes": 861,
+          "sha256": "1419aca929a56681fca4b02478a230e5dd68061b5ceffbb64da4089b40ca4614",
+          "modifiedAt": "2026-12-09T14:31:30.195Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "test:coverage",
+      "gates": [
+        "A1-5"
+      ],
+      "note": "v8 coverage over src/domain and src/application",
+      "command": "npm run test:coverage",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:30.286Z",
+      "finishedAt": "2026-12-09T14:31:43.718Z",
+      "elapsedMs": 13432,
+      "evidence": [
+        {
+          "path": "reports/phase-a1/parity/coverage-summary.json",
+          "exists": true,
+          "bytes": 9029,
+          "sha256": "b694ff1ea2af91ebf3e973e95b86f4de377c9f8fb17ccab799d8fe963b4c92e3",
+          "modifiedAt": "2026-12-09T14:31:43.688Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "test:e2e:legacy",
+      "gates": [
+        "A1-6"
+      ],
+      "note": "compatibility shell in a real browser",
+      "command": "npm run test:e2e:legacy",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:43.720Z",
+      "finishedAt": "2026-12-09T14:31:53.952Z",
+      "elapsedMs": 10232,
+      "evidence": [
+        {
+          "path": "reports/phase-a1/browser/legacy-e2e.json",
+          "exists": true,
+          "bytes": 24521,
+          "sha256": "0cb011bf34e7cdbcf45c4f610350befaa94f5539ad6ebf9de5373af3126381bc",
+          "modifiedAt": "2026-12-09T14:31:53.896Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "test:e2e:native",
+      "gates": [
+        "A1-3",
+        "A1-6"
+      ],
+      "note": "served production native build, real input",
+      "command": "npm run test:e2e:native",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:31:53.954Z",
+      "finishedAt": "2026-12-09T14:35:08.514Z",
+      "elapsedMs": 194560,
+      "evidence": [
+        {
+          "path": "reports/phase-a1/browser/native-e2e.json",
+          "exists": true,
+          "bytes": 28028,
+          "sha256": "a64a6f313766dcc221bbbaaa9da3b09c86302776ef7bc72f68fdd7310978a009",
+          "modifiedAt": "2026-12-09T14:35:08.478Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "test:lifecycle",
+      "gates": [
+        "A1-6"
+      ],
+      "note": "start/return cycles, map changes, teardown",
+      "command": "npm run test:lifecycle",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T14:35:08.516Z",
+      "finishedAt": "2026-12-09T14:35:24.598Z",
+      "elapsedMs": 16082,
+      "evidence": [
+        {
+          "path": "reports/phase-a1/browser/lifecycle.json",
+          "exists": true,
+          "bytes": 1632,
+          "sha256": "501763fece89b20bf8074d3ff07a3ef471774ca9624fcc71472c0e4cf5234c62",
+          "modifiedAt": "2026-12-09T14:35:24.349Z",
+          "fresh": true
+        }
+      ],
+      "reason": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "A1-0",
+      "name": "Baseline, content and scope",
+      "status": "PASS",
+      "evidence": [],
+      "reason": "2 step(s) passed: test:legacy, content:validate"
+    },
+    {
+      "id": "A1-1",
+      "name": "Command/query contract and validation",
+      "status": "PASS",
+      "evidence": [],
+      "reason": "4 step(s) passed: typecheck, lint, test, test:legacy"
+    },
+    {
+      "id": "A1-2",
+      "name": "Native runtime, single writer, isolated fallback",
+      "status": "PASS",
+      "evidence": [
+        "foundation/dist/index.html"
+      ],
+      "reason": "2 step(s) passed: arch:check, build"
+    },
+    {
+      "id": "A1-3",
+      "name": "Playability (features, maps, minigames, locale, ending)",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/browser/native-e2e.json"
+      ],
+      "reason": "2 step(s) passed: test, test:e2e:native"
+    },
+    {
+      "id": "A1-4",
+      "name": "Save safety, migration and deletion",
+      "status": "PASS",
+      "evidence": [],
+      "reason": "1 step(s) passed: test:save:browser"
+    },
+    {
+      "id": "A1-5",
+      "name": "Parity, route qualification and coverage",
+      "status": "PARTIAL",
+      "evidence": [
+        "reports/phase-a1/parity/coverage-summary.json"
+      ],
+      "reason": "2 step(s) passed: test:parity, test:coverage; coverage statements 80.92% (target 90%), branches 67.55% (target 85%); coverage statements 80.92% (target 90%), branches 67.55% (target 85%)"
+    },
+    {
+      "id": "A1-6",
+      "name": "Browser E2E, lifecycle and network isolation",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/browser/legacy-e2e.json",
+        "reports/phase-a1/browser/native-e2e.json",
+        "reports/phase-a1/browser/lifecycle.json"
+      ],
+      "reason": "3 step(s) passed: test:e2e:legacy, test:e2e:native, test:lifecycle"
+    },
+    {
+      "id": "A1-7",
+      "name": "Asset qualification and 11-map gap plan",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/assets/qualification.json"
+      ],
+      "reason": "2 step(s) passed: test:assets, verify:assets; 22 assets classified against 22 manifest entries; aestheticApproval NEEDS_REVIEW is not a mechanical PASS"
+    },
+    {
+      "id": "A1-8",
+      "name": "Clean checkout reproduction and strict aggregate",
+      "status": "PASS",
+      "evidence": [
+        "reports\\phase-a1\\verification\\clean-checkout.json"
+      ],
+      "reason": "clean checkout PASS; tested unknown, HEAD 593a94eb5a77c6238803c7a28c77fbce8f2e743f"
+    }
+  ],
+  "coverage": {
+    "path": "reports\\phase-a1\\parity\\coverage-summary.json",
+    "measured": true,
+    "totals": {
+      "statements": 80.92,
+      "branches": 67.55,
+      "functions": 89.27,
+      "lines": 85.71
+    },
+    "targets": {
+      "statements": 90,
+      "branches": 85
+    },
+    "status": "PARTIAL",
+    "reason": "statements 80.92% (target 90%), branches 67.55% (target 85%)"
+  },
+  "assets": {
+    "measured": true,
+    "total": 22,
+    "manifestTotal": 22,
+    "classifications": {
+      "BENCHMARK_FIXTURE": 4,
+      "NEEDS_REVIEW": 2,
+      "STYLIZATION_REQUIRED": 16
+    },
+    "aestheticApproval": "NEEDS_REVIEW",
+    "status": "PASS",
+    "reason": "22 assets classified against 22 manifest entries; aestheticApproval NEEDS_REVIEW is not a mechanical PASS"
+  },
+  "cleanCheckout": {
+    "path": "reports\\phase-a1\\verification\\clean-checkout.json",
+    "present": true,
+    "testedCommit": null,
+    "headCommit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
+    "status": "PASS",
+    "reason": "clean checkout PASS; tested unknown, HEAD 593a94eb5a77c6238803c7a28c77fbce8f2e743f"
+  },
+  "result": {
+    "status": "FAIL",
+    "exitCode": 1,
+    "reason": "coverage below target: statements 80.92% (target 90%), branches 67.55% (target 85%)"
+  }
+}

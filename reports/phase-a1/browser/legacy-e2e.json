@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "milestone": "A1.06",
-  "generatedAt": "2026-12-09T13:08:31.365Z",
+  "generatedAt": "2026-12-09T14:31:53.841Z",
   "route": "/?mode=legacy",
   "status": "PASS",
   "checks": [
@@ -34,9 +34,9 @@
         "title": "Three Seasons: One Summer",
         "overlayHidden": true,
         "frame": {
-          "src": "http://127.0.0.1:64981/legacy/artifact.html",
-          "origin": "http://127.0.0.1:64981",
-          "topOrigin": "http://127.0.0.1:64981",
+          "src": "http://127.0.0.1:61435/legacy/artifact.html",
+          "origin": "http://127.0.0.1:61435",
+          "topOrigin": "http://127.0.0.1:61435",
           "focused": true
         }
       }
@@ -45,9 +45,9 @@
       "name": "shell focuses the game frame after ready",
       "status": "PASS",
       "detail": {
-        "src": "http://127.0.0.1:64981/legacy/artifact.html",
-        "origin": "http://127.0.0.1:64981",
-        "topOrigin": "http://127.0.0.1:64981",
+        "src": "http://127.0.0.1:61435/legacy/artifact.html",
+        "origin": "http://127.0.0.1:61435",
+        "topOrigin": "http://127.0.0.1:61435",
         "focused": true
       }
     },
@@ -116,8 +116,8 @@
       "name": "fullscreen does not change gameplay state",
       "status": "PASS",
       "detail": {
-        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1269610200}",
-        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1269610200}"
+        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1274611733}",
+        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1274611733}"
       }
     },
     {
@@ -179,8 +179,8 @@
       "status": "PASS",
       "detail": {
         "focused": true,
-        "origin": "http://127.0.0.1:64981",
-        "topOrigin": "http://127.0.0.1:64981",
+        "origin": "http://127.0.0.1:61435",
+        "topOrigin": "http://127.0.0.1:61435",
         "titleRows": [
           "Trò chơi mới",
           "Tiếp tục",
@@ -257,21 +257,21 @@
     },
     {
       "method": "GET",
-      "path": "/assets/main-BkP3co9d.js",
+      "path": "/assets/main-B4D4nJbR.js",
       "status": 200,
-      "bytes": 4442
-    },
-    {
-      "method": "GET",
-      "path": "/assets/main-B4iVC5Ku.css",
-      "status": 200,
-      "bytes": 15496
+      "bytes": 4644
     },
     {
       "method": "GET",
       "path": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
       "status": 200,
       "bytes": 670
+    },
+    {
+      "method": "GET",
+      "path": "/assets/main-B4iVC5Ku.css",
+      "status": 200,
+      "bytes": 15496
     },
     {
       "method": "GET",

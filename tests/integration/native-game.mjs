@@ -83,6 +83,10 @@ async function main() {
   const legacyRaw = fixtureRaw('v2', 'v2_fresh_slot1');
   const legacyKey = 'threeSeasons.save.2';
   const endgameRaw = fixtureRaw('v1', 'v1_endgame_slot1');
+  // Fixed new-game seed: days 1-3 forecast sunny, so the authored heroine schedules the suite
+  // asserts (Mira on the beach afternoon/morning, Yuki in the library) hold instead of depending on
+  // the platform RNG. The same seed also feeds `/?seed=` on the served build.
+  const newGameSeed = 15;
   const server = await startStaticServer(DIST);
   let browser = null;
   const evidence = { startedAt: new Date().toISOString(), executablePath, checks };
@@ -254,15 +258,36 @@ async function main() {
       }
       return (await readMapId()) === targetId;
     };
+    let lastInteract = null;
     const interactCell = async (mapId, targetX, targetY) => {
       const model = mapModels.get(mapId);
-      const player = await playerPos();
       const adjacent = (x, y) =>
         model.solid[y]?.[x] !== true && Math.abs(x - targetX) + Math.abs(y - targetY) === 1;
-      const dirs = pathCells(model, player, adjacent);
-      if (dirs === null) return false;
-      await walkDirs(dirs);
+      lastInteract = {
+        mapId,
+        target: { x: targetX, y: targetY },
+        player: await playerPos(),
+        path: null,
+        reached: false,
+        phase: null,
+        menu: false,
+      };
+      for (let attempt = 0; attempt < 4; attempt += 1) {
+        const player = await playerPos();
+        if (adjacent(player.x, player.y)) break;
+        const dirs = pathCells(model, player, adjacent);
+        if (dirs === null) {
+          lastInteract.path = 'no-adjacent-path';
+          return false;
+        }
+        lastInteract.path = 'walked';
+        await walkDirs(dirs);
+        await page.waitForTimeout(60);
+      }
       const pos = await playerPos();
+      lastInteract.player = pos;
+      lastInteract.reached = adjacent(pos.x, pos.y);
+      if (!lastInteract.reached) return false;
       const facing =
         pos.x === targetX && pos.y < targetY
           ? 'ArrowDown'
@@ -271,16 +296,25 @@ async function main() {
             : pos.y === targetY && pos.x < targetX
               ? 'ArrowRight'
               : 'ArrowLeft';
-      await step(facing);
-      await page.keyboard.press('Enter');
-      return page
-        .waitForSelector('.native-menu', { state: 'visible', timeout: 6000 })
-        .then(() => true)
-        .catch(() => false);
+      lastInteract.phase = await readPhase();
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        await step(facing);
+        await page.keyboard.press('Enter');
+        const opened = await page
+          .waitForSelector('.native-menu', { state: 'visible', timeout: 3000 })
+          .then(() => true)
+          .catch(() => false);
+        if (opened) {
+          lastInteract.menu = true;
+          return true;
+        }
+      }
+      return false;
     };
     const openHeroineMenu = async (heroine) => {
       const mapId = await readMapId();
-      if (mapId === null) return false;
+      const probe = { heroine, mapId, actor: null, ok: false, interact: null };
+      if (mapId === null) return probe;
       const actor = await page.evaluate(
         (id) => {
           const columns = Number.parseInt(
@@ -298,8 +332,11 @@ async function main() {
         },
         heroine,
       );
-      if (actor === null) return false;
-      return interactCell(mapId, actor.x, actor.y);
+      if (actor === null) return probe;
+      probe.actor = actor;
+      probe.ok = await interactCell(mapId, actor.x, actor.y);
+      probe.interact = lastInteract;
+      return probe;
     };
     const advanceToMinigame = async (max = 80) => {
       for (let index = 0; index < max; index += 1) {
@@ -338,7 +375,7 @@ async function main() {
       return visible('.native-world-screen');
     };
 
-    await page.goto(`${server.origin}/`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${server.origin}/?seed=${String(newGameSeed)}`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForSelector('.native-start', { state: 'visible', timeout: 20000 });
 
     const booted = await readReport();
@@ -589,8 +626,11 @@ async function main() {
 
     // walk to Mira wherever the authored schedule places her and talk ------
     await settleDialogue(80);
-    const miraMenuOpened = await openHeroineMenu('mira');
-    must('walking to Mira opens her authored social menu', miraMenuOpened, { hud: await readHud() });
+    const miraProbe = await openHeroineMenu('mira');
+    must('walking to Mira opens her authored social menu', miraProbe.ok, {
+      hud: await readHud(),
+      probe: miraProbe,
+    });
     const menuOptions = await page.$$eval('.native-menu-button', (nodes) =>
       nodes.map((node) => ({ id: node.dataset.option, label: node.textContent ?? '', disabled: node.disabled })),
     );
@@ -732,7 +772,7 @@ async function main() {
     must('the beach is reachable in the morning', await travelTo('beach'));
     await settleDialogue(80);
     const miraMenu = await openHeroineMenu('mira');
-    must('the beach heroine menu opens for Mira', miraMenu, { hud: await readHud() });
+    must('the beach heroine menu opens for Mira', miraMenu.ok, { hud: await readHud(), probe: miraMenu });
     const raceOption = await page.$('.native-menu-button[data-option="event:mira_challenge"]');
     must('the beach menu exposes the authored race event', raceOption !== null);
     await raceOption.click();
@@ -748,7 +788,7 @@ async function main() {
     must('the library is reachable for the quiz', await travelTo('library'));
     await settleDialogue(80);
     const yukiMenu = await openHeroineMenu('yuki');
-    must('the library heroine menu opens for Yuki', yukiMenu, { hud: await readHud() });
+    must('the library heroine menu opens for Yuki', yukiMenu.ok, { hud: await readHud(), probe: yukiMenu });
     const quizOption = await page.$('.native-menu-button[data-option="event:yuki_book_quiz"]');
     must('the library menu exposes the authored quiz event', quizOption !== null);
     await quizOption.click();

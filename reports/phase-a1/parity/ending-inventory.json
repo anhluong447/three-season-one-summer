@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "milestone": "A1.05",
-  "generatedAt": "2026-12-09T13:09:04.986Z",
+  "generatedAt": "2026-12-09T14:31:40.057Z",
   "source": "data/endings/*.json loaded through src/data/content/catalog.ts",
   "selectionRule": "catalog sorts endings by priority descending (stable), then evaluateEnding returns the first matching condition; the last entry is the fallback when nothing matches",
   "fallback": "ending_lonely",

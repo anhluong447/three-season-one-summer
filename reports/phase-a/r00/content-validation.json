@@ -828,13 +828,13 @@
   "schemaVersion": 1,
   "milestone": "R00",
   "task": "R00.03 — content validation",
-  "generatedAt": "2026-12-09T13:07:32.422Z",
+  "generatedAt": "2026-12-09T14:31:18.377Z",
   "contentHash": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
   "contentFileCount": 69,
   "repository": {
-    "head": "0063eacd3cade4875f066ea8f2d31e699c1e20c9",
+    "head": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
     "branch": "renaissance/phase-a1",
-    "describe": "0063eac-dirty",
+    "describe": "593a94e-dirty",
     "dataDirty": ""
   },
   "load": {

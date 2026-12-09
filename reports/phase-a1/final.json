@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "kind": "phase-a1-final",
+  "milestone": "A.1.08.04",
+  "generatedAt": "2026-12-09T14:36:26.020Z",
+  "repository": {
+    "branch": "renaissance/phase-a1",
+    "headCommit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
+    "headTree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "localOnly": true,
+    "pushed": false,
+    "mergedToMain": false
+  },
+  "status": {
+    "overall": "A1_INCOMPLETE",
+    "qualifiers": [
+      "NATIVE_CORE_QUALIFIED",
+      "ASSET_PIPELINE_READY",
+      "VISUAL_REVIEW_PENDING"
+    ],
+    "reason": "A1-5 coverage is below the declared targets (80.92% statements vs 90%, 67.55% branches vs 85%), so verify:phase-a1 exits 1; every other A1 gate passes and no asset has aesthetic approval.",
+    "section72Labels": [
+      "CORE_READY",
+      "ASSET_PIPELINE_READY",
+      "VISUAL_REVIEW_PENDING"
+    ]
+  },
+  "gates": [
+    {
+      "id": "A1-0",
+      "name": "Baseline, content and scope",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a/r00/content-validation.json",
+        "reports/phase-a/r00/source-manifest.provenance.json"
+      ],
+      "note": "content:validate: 0 errors, 3 baselined warnings, 35 info; baseline 48 entries, new 0, escalated 0, resolved 10; test:legacy 147 cases."
+    },
+    {
+      "id": "A1-1",
+      "name": "Command/query contract and validation",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/verification/phase-a1.json"
+      ],
+      "note": "typecheck (inner/web/tools), lint (69 files), test:architecture 13 tests + test:unit 283 tests."
+    },
+    {
+      "id": "A1-2",
+      "name": "Native runtime, single writer, isolated fallback",
+      "status": "PASS",
+      "evidence": [
+        "foundation/dist/index.html",
+        "reports/phase-a1/browser/native-e2e.json"
+      ],
+      "note": "arch:check 69 files / 220 resolved imports / 0 allowlist entries; single-writer counters asserted in native E2E and lifecycle."
+    },
+    {
+      "id": "A1-3",
+      "name": "Playability (features, maps, minigames, locale, ending)",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/browser/native-e2e.json",
+        "reports/phase-a1/parity/case-matrix.json"
+      ],
+      "note": "native E2E 109 checks: 11 maps, 5 minigames, EN/VI locale, save/import/delete, ending."
+    },
+    {
+      "id": "A1-4",
+      "name": "Save safety, migration and deletion",
+      "status": "PASS",
+      "evidence": [
+        "tests/integration/save-browser.test.ts",
+        "reports/phase-a1/browser/native-e2e.json"
+      ],
+      "note": "7 browser SaveStore tests plus 62 save-compatibility checks; tombstones never remove legacy bytes; bounded import writes nothing before validation. Production UI quota/denied paths only partly covered (A1-SAVE-01)."
+    },
+    {
+      "id": "A1-5",
+      "name": "Parity, route qualification and coverage",
+      "status": "PARTIAL",
+      "evidence": [
+        "reports/phase-a1/parity/coverage-summary.json",
+        "reports/phase-a1/parity/ending-inventory.json",
+        "reports/phase-a1/parity/route-index.json"
+      ],
+      "note": "test:parity 24 tests pass (C001-C037, eight 30-day traces, 15 endings, 11 maps, 5 minigames); coverage 80.92% statements / 67.55% branches against 90% / 85% targets."
+    },
+    {
+      "id": "A1-6",
+      "name": "Browser E2E, lifecycle and network isolation",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/browser/legacy-e2e.json",
+        "reports/phase-a1/browser/lifecycle.json"
+      ],
+      "note": "legacy E2E 20 checks with 0 page errors; lifecycle 6 checks over 10 start/return cycles and 20 map changes; native runs from the served build with no CDN."
+    },
+    {
+      "id": "A1-7",
+      "name": "Asset qualification and 11-map gap plan",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/assets/qualification.json",
+        "reports/phase-a1/assets/phase-b-gaps.md"
+      ],
+      "note": "22 assets classified against 22 manifest entries: 4 BENCHMARK_FIXTURE, 16 STYLIZATION_REQUIRED, 2 NEEDS_REVIEW; aestheticApproval NEEDS_REVIEW for all."
+    },
+    {
+      "id": "A1-8",
+      "name": "Clean checkout reproduction and strict aggregate",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/verification/clean-checkout.json"
+      ],
+      "note": "Fresh detached worktree at 593a94e reproduced verify:core PASS (exit 0) and was removed; see cleanCheckout.prerequisites."
+    }
+  ],
+  "gaGates": [
+    {
+      "id": "G-A0",
+      "name": "Source preservation",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a/r00/source-manifest.provenance.json",
+        "tests/legacy"
+      ],
+      "note": "Pinned legacy bytes and manifest; 147 node:test cases; no authored content rewritten."
+    },
+    {
+      "id": "G-A1",
+      "name": "Architecture",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a/r01/architecture.json"
+      ],
+      "note": "arch:check 0 violations, 0 allowlist entries; 13 negative fixture tests."
+    },
+    {
+      "id": "G-A2",
+      "name": "Content",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a/r00/content-validation.json"
+      ],
+      "note": "0 errors, 3 baselined warnings, 35 info."
+    },
+    {
+      "id": "G-A3",
+      "name": "Gameplay",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/parity/route-traces"
+      ],
+      "note": "24 parity tests, C001-C037, 10 deterministic 30-day playthroughs matching the oracle."
+    },
+    {
+      "id": "G-A4",
+      "name": "Save",
+      "status": "PARTIAL",
+      "evidence": [
+        "tests/integration/save-browser.test.ts"
+      ],
+      "note": "V1 fixtures load, RNG/event continuation and tombstone deletion proven; production UI quota/denied paths partly covered (A1-SAVE-01)."
+    },
+    {
+      "id": "G-A5",
+      "name": "UI/runtime",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/browser"
+      ],
+      "note": "Native E2E, legacy E2E and lifecycle ran in a real browser against the served build."
+    },
+    {
+      "id": "G-A6",
+      "name": "Asset provenance",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/assets/license-reverification.md"
+      ],
+      "note": "38 candidates, license gates and credits reproducibility verified; no secrets or account flows."
+    },
+    {
+      "id": "G-A7",
+      "name": "Asset runtime",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/assets/qualification.json"
+      ],
+      "note": "22 promoted GLBs re-read and validated; 2 scene studies validated; preview captures use the SwiftShader decoder path only."
+    },
+    {
+      "id": "G-A8",
+      "name": "Art coherence",
+      "status": "NEEDS_REVIEW",
+      "evidence": [
+        "reports/phase-a1/assets/style-review.md",
+        "reports/phase-a1/assets/asset-budget.md"
+      ],
+      "note": "Contact sheets and budgets exist; no human aesthetic signoff, every asset stays NEEDS_REVIEW."
+    },
+    {
+      "id": "G-A9",
+      "name": "Build",
+      "status": "PASS",
+      "evidence": [
+        "reports/phase-a1/verification/clean-checkout.json"
+      ],
+      "note": "npm ci from two lockfiles, production build, static same-origin serve, no runtime CDN; clean checkout reproduced."
+    },
+    {
+      "id": "G-A10",
+      "name": "Handoff",
+      "status": "PASS",
+      "evidence": [
+        "docs/PHASE_B_HANDOFF.md",
+        "docs/ROLLBACK.md",
+        "reports/phase-a1/final.md",
+        "docs/BUILD_AND_TEST.md"
+      ],
+      "note": "Contracts, rollback, commands and known blockers documented; ADRs and migration ledgers exist under docs/adr and reports/phase-a1."
+    }
+  ],
+  "tests": {
+    "vitest": {
+      "architecture": {
+        "files": 1,
+        "tests": 13
+      },
+      "unit": {
+        "files": 26,
+        "tests": 283
+      },
+      "parity": {
+        "files": 3,
+        "tests": 24
+      },
+      "saveBrowser": {
+        "files": 1,
+        "tests": 7
+      },
+      "assets": {
+        "files": 6,
+        "tests": 53
+      },
+      "total": 380
+    },
+    "nodeTest": {
+      "files": 12,
+      "tests": 147,
+      "fail": 0,
+      "skipped": 0
+    },
+    "saveCompatibilityChecks": 62,
+    "browser": {
+      "legacyE2E": 20,
+      "nativeE2E": 109,
+      "lifecycle": 6,
+      "lifecycleCycles": 10,
+      "lifecycleMapChanges": 20
+    },
+    "contentValidation": {
+      "errors": 0,
+      "warnings": 3,
+      "info": 35,
+      "baselineEntries": 48,
+      "new": 0,
+      "escalated": 0,
+      "resolved": 10
+    },
+    "totalAutomatedCases": 724
+  },
+  "coverage": {
+    "path": "reports/phase-a1/parity/coverage-summary.json",
+    "files": 42,
+    "totals": {
+      "statements": 80.92,
+      "branches": 67.55,
+      "functions": 89.27,
+      "lines": 85.71
+    },
+    "targets": {
+      "statements": 90,
+      "branches": 85
+    },
+    "status": "PARTIAL",
+    "note": "Measured with @vitest/coverage-v8 over src/domain + src/application; no threshold was lowered."
+  },
+  "saveSafety": {
+    "namespaces": [
+      "threeSeasons.renaissance.save.<slot>",
+      "threeSeasons.save.<slot> (legacy, read-only fallback)"
+    ],
+    "proven": [
+      "native tombstones hide deleted slots without touching legacy bytes",
+      "bounded decodeEnvelope rejects oversize, depth and test-limit payloads before writing",
+      "V1 to V2 promotion is verbatim and idempotent",
+      "import resumes the session without writing a slot",
+      "export reads from the read-only query"
+    ],
+    "partial": "A1-SAVE-01: production UI quota/denied paths are only partly covered."
+  },
+  "assets": {
+    "manifest": "art/manifests/assets.json",
+    "total": 22,
+    "manifestTotal": 22,
+    "classifications": {
+      "BENCHMARK_FIXTURE": 4,
+      "STYLIZATION_REQUIRED": 16,
+      "NEEDS_REVIEW": 2
+    },
+    "aestheticApproval": "NEEDS_REVIEW",
+    "sourcePayload": "88.4 MiB / 300 MiB",
+    "candidates": 38,
+    "promotedGlbsVerified": 22,
+    "sceneStudies": 2,
+    "gapPlan": "reports/phase-a1/assets/phase-b-gaps.md"
+  },
+  "cleanCheckout": {
+    "path": "reports/phase-a1/verification/clean-checkout.json",
+    "commit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
+    "tree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "status": "PASS",
+    "exitCode": 0,
+    "worktreeRemoved": true,
+    "prerequisites": [
+      "npm ci in foundation",
+      "npm ci in tools/migration (parse5 for tests/legacy/minigames)",
+      "copy the two pinned untracked artifacts: Three Seasons_ One Summer.html (sha256 575ef2f3...) and Three Seasons_ One Summer.html.pre_overhaul_bak (sha256 a5e89196...)"
+    ]
+  },
+  "verification": {
+    "core": {
+      "command": "npm run verify:core",
+      "result": "PASS",
+      "evidence": "reports/phase-a1/verification/core.json"
+    },
+    "phaseA1": {
+      "command": "npm run verify:phase-a1",
+      "exitCode": 1,
+      "result": "FAIL",
+      "reason": "coverage below target: statements 80.92% (target 90%), branches 67.55% (target 85%)",
+      "evidence": "reports/phase-a1/verification/phase-a1.json"
+    },
+    "steps": {
+      "typecheck": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 10483
+      },
+      "lint": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1193
+      },
+      "arch:check": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1553
+      },
+      "test": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 18470
+      },
+      "test:parity": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 8996
+      },
+      "test:legacy": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 5883
+      },
+      "content:validate": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1882
+      },
+      "test:save:browser": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 4544
+      },
+      "test:assets": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 2801
+      },
+      "verify:assets": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 2927
+      },
+      "build": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1272
+      },
+      "test:coverage": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 13432
+      },
+      "test:e2e:legacy": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 10232
+      },
+      "test:e2e:native": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 194560
+      },
+      "test:lifecycle": {
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 16082
+      }
+    },
+    "elapsedMs": 294330
+  },
+  "knownGaps": [
+    {
+      "id": "A1-COV-01",
+      "severity": "high",
+      "item": "Coverage 80.92% statements / 67.55% branches is below the declared 90% / 85% targets; A1-5 is PARTIAL and verify:phase-a1 exits 1."
+    },
+    {
+      "id": "A1-QUAL-01",
+      "severity": "high",
+      "item": "No aesthetic approval on any of the 22 assets; 16 require stylization, 4 are benchmark fixtures, 2 need review. Mass environment production waits for vertical-slice signoff."
+    },
+    {
+      "id": "A1-SAVE-01",
+      "severity": "medium",
+      "item": "Production UI quota/denied paths partly covered; save safety is proven in-memory and in isolated browser localStorage."
+    },
+    {
+      "id": "A1-REPRO-01",
+      "severity": "medium",
+      "item": "A bare git clone cannot pass test:legacy: tools/migration needs its own npm ci and two untracked, gitignored historical artifacts must be supplied; their hashes are pinned and verified."
+    },
+    {
+      "id": "A1-CONTENT-01",
+      "severity": "medium",
+      "item": "10 of 15 endings are reachable only through crafted fixture conditions; no natural 30-day route reached the rival lost_* endings."
+    },
+    {
+      "id": "A1-CONTENT-02",
+      "severity": "low",
+      "item": "Piano is entered from a V1 fixture save carrying the authored rin_e1 event; minigame input and settlement are real UI, the route precondition is not natural."
+    },
+    {
+      "id": "A1-RENDER-01",
+      "severity": "medium",
+      "item": "No 3D renderer, audio engine or character visual adapter; the native world is a DOM grid."
+    },
+    {
+      "id": "A1-PERF-01",
+      "severity": "low",
+      "item": "No GPU/FPS measurement; preview captures prove decoder compatibility only."
+    },
+    {
+      "id": "A1-DOCS-01",
+      "severity": "low",
+      "item": "ROLLBACK.md lists the handoff checkpoint as a1-handoff without a hash because the hash depends on the commit that contains it."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "A1-E2E-FLAKE-01",
+      "item": "test:e2e:native failed twice at \"walking to Mira opens her authored social menu\" with \"Day 1 - Afternoon - rain\" and passed on other runs. Root cause: the browser start drew its new-game seed from the platform RNG, so weather varied; data/npc_schedules.json moves Mira to the cafe (afternoon) and arcade (morning) when it rains, while the suite assumed her dry-weather beach posts. Fixed by wiring the existing tests-only seed option to /?seed=<n> in src/main.ts and pinning seed=15 in the E2E (days 1-3 sunny); the suite then passes the afternoon social menu, morning beach race and library quiz deterministically. The harness also re-plans interaction paths from the live position and reports a probe on failure. No assertion was weakened or skipped."
+    }
+  ],
+  "evidence": {
+    "verification": [
+      "reports/phase-a1/verification/core.json",
+      "reports/phase-a1/verification/phase-a1.json",
+      "reports/phase-a1/verification/clean-checkout.json"
+    ],
+    "parity": "reports/phase-a1/parity/",
+    "browser": "reports/phase-a1/browser/",
+    "assets": "reports/phase-a1/assets/",
+    "docs": [
+      "docs/PHASE_B_HANDOFF.md",
+      "docs/ROLLBACK.md",
+      "docs/BUILD_AND_TEST.md"
+    ]
+  },
+  "reproduction": [
+    "cd foundation && npm ci",
+    "cd tools/migration && npm ci",
+    "supply the two pinned historical artifacts (see cleanCheckout.prerequisites)",
+    "cd foundation && npm run verify:core        # exit 0",
+    "cd foundation && npm run verify:phase-a1    # exit 1 on coverage only",
+    "the native browser E2E opens /?seed=15 (fixed new-game seed, days 1-3 sunny)",
+    "cd foundation && npm run build && npm run preview -> http://127.0.0.1:4173/ (native), /?mode=legacy, /legacy/artifact.html"
+  ]
+}
