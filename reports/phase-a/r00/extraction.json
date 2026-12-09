@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00.02 — recover source from the HTML artifact",
+  "generatedAt": "2026-12-09T02:57:11.592Z",
+  "html": {
+    "path": "index.html",
+    "bytes": 5409153,
+    "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+    "lineEndings": "CRLF",
+    "scriptBlocks": 40,
+    "comments": 2
+  },
+  "scripts": {
+    "byKind": {
+      "embedded-art": 1,
+      "data-bundle": 1,
+      "core-module": 20,
+      "game-module": 18
+    },
+    "blocks": [
+      {
+        "index": 0,
+        "kind": "embedded-art",
+        "sourcePath": "js/game/EmbeddedArt.js",
+        "src": null,
+        "offset": 35545,
+        "bytes": 622188,
+        "sha256": "78ced7e9290ab8268856d440e1265135d6dffa7c8771ed1918c427df99deebd6"
+      },
+      {
+        "index": 1,
+        "kind": "data-bundle",
+        "sourcePath": null,
+        "src": null,
+        "offset": 657751,
+        "bytes": 750739,
+        "sha256": "07adfc427dd61b6c971051e8d92732718fc178f163d02e8fb812668165d1b8c9",
+        "records": 69
+      },
+      {
+        "index": 2,
+        "kind": "core-module",
+        "sourcePath": "js/core/util.js",
+        "src": null,
+        "offset": 1331811,
+        "bytes": 3223,
+        "sha256": "b60114c3434cb0c8cc0ad1d228493b49a47acfd9438eecd87e00bbbcf47c0d5f",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 3,
+        "kind": "core-module",
+        "sourcePath": "js/core/Strings.js",
+        "src": null,
+        "offset": 1335050,
+        "bytes": 1930,
+        "sha256": "bb6ea1b9fbf6a7b9b8ed525aebab44d991a99441f760a074bb03b9d12ea335a8",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 4,
+        "kind": "core-module",
+        "sourcePath": "js/core/Conditions.js",
+        "src": null,
+        "offset": 1336996,
+        "bytes": 5081,
+        "sha256": "f8b3957d53a5397aa77415cdc3cabdec51d451c8cbc1d3943920d438167e575d",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 5,
+        "kind": "core-module",
+        "sourcePath": "js/core/DataStore.js",
+        "src": null,
+        "offset": 1342093,
+        "bytes": 9916,
+        "sha256": "8de0d026137b3a1e326dc5b9e7ec56b2103befa4d8e90c5728ac529fe8056cc8",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 6,
+        "kind": "core-module",
+        "sourcePath": "js/core/GameState.js",
+        "src": null,
+        "offset": 1352025,
+        "bytes": 14031,
+        "sha256": "acff2cdece88f56e4c7a231aa3159731fe13751b3cf9bc4a21f7fb3eeb4a07a1",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 7,
+        "kind": "core-module",
+        "sourcePath": "js/core/AffectionManager.js",
+        "src": null,
+        "offset": 1366072,
+        "bytes": 3414,
+        "sha256": "dbfe855708809ad422659a38ff488c6107ed3f42025df112f6fac5fd21570e84",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 8,
+        "kind": "core-module",
+        "sourcePath": "js/core/RelationshipManager.js",
+        "src": null,
+        "offset": 1369502,
+        "bytes": 9020,
+        "sha256": "bd4983251ab46e7c28e31987007a7f206025c6e09518e27c87c501ef4f12a1f8",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 9,
+        "kind": "core-module",
+        "sourcePath": "js/core/PromiseManager.js",
+        "src": null,
+        "offset": 1378438,
+        "bytes": 10943,
+        "sha256": "12d5db51b7d3cc069374c9b15658bc9b512574090a9c297b8bcfd270e9cb9ac9",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 10,
+        "kind": "core-module",
+        "sourcePath": "js/core/RivalManager.js",
+        "src": null,
+        "offset": 1389308,
+        "bytes": 16731,
+        "sha256": "1a26622749d37770fe60f608c72aedef48b051b995a57a845fba5f7f621246b5",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 11,
+        "kind": "core-module",
+        "sourcePath": "js/core/RumorManager.js",
+        "src": null,
+        "offset": 1406020,
+        "bytes": 6922,
+        "sha256": "72b89c1da150007f95ee363d95310325425fca71beef6d4f0c081a86b394fda8",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 12,
+        "kind": "core-module",
+        "sourcePath": "js/core/MemoryManager.js",
+        "src": null,
+        "offset": 1412901,
+        "bytes": 7107,
+        "sha256": "07d06477a93a635599d652468a12a96226c20d8486f1ce8927bad93dbd7fae3e",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 13,
+        "kind": "core-module",
+        "sourcePath": "js/core/WorldTick.js",
+        "src": null,
+        "offset": 1419994,
+        "bytes": 4241,
+        "sha256": "dea757771ab39a0c7f16aab965d3fd60f3c46c2453b69ba3a34fa3699c811385",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 14,
+        "kind": "core-module",
+        "sourcePath": "js/core/NPCScheduleManager.js",
+        "src": null,
+        "offset": 1424251,
+        "bytes": 1708,
+        "sha256": "3cbec13d5cca0bda4c2e84644e3983fa628ca3834f6e24603850444fbb9d94e9",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 15,
+        "kind": "core-module",
+        "sourcePath": "js/core/Effects.js",
+        "src": null,
+        "offset": 1425975,
+        "bytes": 8122,
+        "sha256": "c83f71ab9e7ab33d721090cdc7bb6630745ab1c6c827bf801a2d95568b7c606a",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 16,
+        "kind": "core-module",
+        "sourcePath": "js/core/DialogueManager.js",
+        "src": null,
+        "offset": 1434113,
+        "bytes": 9090,
+        "sha256": "72efa597d864a2c39c9cffd5140f4180b29ebd2c86a77568365419a9be225967",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 17,
+        "kind": "core-module",
+        "sourcePath": "js/core/EventManager.js",
+        "src": null,
+        "offset": 1443219,
+        "bytes": 3857,
+        "sha256": "2f8b52b8f13b7e7f81057618809a91b99945ef2731a641ad10bcc9cbd744046b",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 18,
+        "kind": "core-module",
+        "sourcePath": "js/core/SaveManager.js",
+        "src": null,
+        "offset": 1447092,
+        "bytes": 7332,
+        "sha256": "949a42509ce39852aa7937a1122d644fa524decf731683a0d74eda4bbefd8459",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 19,
+        "kind": "core-module",
+        "sourcePath": "js/core/EndingManager.js",
+        "src": null,
+        "offset": 1454440,
+        "bytes": 934,
+        "sha256": "1d88a7e222f5ff2bcd05f3643d5de526884677ae8cfc1a20fb26585b20abe18e",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 20,
+        "kind": "core-module",
+        "sourcePath": "js/core/AudioManager.js",
+        "src": null,
+        "offset": 1455390,
+        "bytes": 26538,
+        "sha256": "e1648ea51b9178c9a6ac069cda13f4a2386812f86f84f16e1855055a391b18c9",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 21,
+        "kind": "core-module",
+        "sourcePath": "js/core/Flow.js",
+        "src": null,
+        "offset": 1481944,
+        "bytes": 25128,
+        "sha256": "e1f268cc8b0dde9a8b10e98a23ad1a545ce3ad18425e1cd076b8d31ec59ae3bd",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 22,
+        "kind": "game-module",
+        "sourcePath": "js/game/Art.js",
+        "src": null,
+        "offset": 1507112,
+        "bytes": 91566,
+        "sha256": "7d181b762fd1dd2dce8896891b1bd0fe090beec8782c6bfb69e2fdbd59ca2658",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 23,
+        "kind": "game-module",
+        "sourcePath": "js/game/Anime.js",
+        "src": null,
+        "offset": 1598689,
+        "bytes": 44519,
+        "sha256": "2dbda53b868144b098c38baa2795b9568931b9a2ef317055d7af378277890aaf",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 24,
+        "kind": "game-module",
+        "sourcePath": "vendor/three.min.js",
+        "src": null,
+        "offset": 1643224,
+        "bytes": 603477,
+        "sha256": "03e5e22f4dfc2b4a6c1167c5ba120341db97ee259a7958f99f2221ebb74cad55",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 25,
+        "kind": "game-module",
+        "sourcePath": "js/game/Render25.js",
+        "src": null,
+        "offset": 2246719,
+        "bytes": 53799,
+        "sha256": "f54bf033fd321f9558824ae4f6973193ef559d087968a93036c6b0abc987b48c",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 26,
+        "kind": "game-module",
+        "sourcePath": "js/game/Models.js",
+        "src": null,
+        "offset": 2300534,
+        "bytes": 49269,
+        "sha256": "cb828ae0e63a5b179e20f960638ace2f0505600a9ea3aa303ca13d4da6f8f23b",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 27,
+        "kind": "game-module",
+        "sourcePath": "js/game/Render3D.js",
+        "src": null,
+        "offset": 2349743,
+        "bytes": 38210,
+        "sha256": "a40bc1b1dd75081f64f51694dfb2a56ad143046c2995214f96202eb823f592ff",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 28,
+        "kind": "game-module",
+        "sourcePath": "js/game/FirstPerson.js",
+        "src": null,
+        "offset": 2387909,
+        "bytes": 8760,
+        "sha256": "4dfad4b0ca4e739fead967ab65c740cbc861046b46b3eb881ecd2b0fc4886dd2",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 29,
+        "kind": "game-module",
+        "sourcePath": "js/game/Living.js",
+        "src": null,
+        "offset": 2396685,
+        "bytes": 12014,
+        "sha256": "398839973d79dd4072b4f2548ec294119644ddf9666143f0aa84b424547fe687",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 30,
+        "kind": "game-module",
+        "sourcePath": "js/game/Collect.js",
+        "src": null,
+        "offset": 2408715,
+        "bytes": 6491,
+        "sha256": "b11c4bf02ff60df984bdf6712af3e12d908e8cc3c9ce984dddcd136fdd712c49",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 31,
+        "kind": "game-module",
+        "sourcePath": "js/game/FX.js",
+        "src": null,
+        "offset": 2415211,
+        "bytes": 3174,
+        "sha256": "cbd64a7ef49c0eaabd68eff7431555d79f979914a00a2be13b687a46c2e5b3ed",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 32,
+        "kind": "game-module",
+        "sourcePath": "js/game/Input.js",
+        "src": null,
+        "offset": 2418401,
+        "bytes": 3962,
+        "sha256": "fd8c86fff8430dae39250ee6fe4afdd54c17fca3a1c708ae05c015d231038e40",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 33,
+        "kind": "game-module",
+        "sourcePath": "js/game/RenderFP.js",
+        "src": null,
+        "offset": 2422379,
+        "bytes": 31877,
+        "sha256": "8bdf0ad28012e73542a6b115a82b8ca724c59af095efdbfe52e82425ef9ceebc",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 34,
+        "kind": "game-module",
+        "sourcePath": "js/game/World.js",
+        "src": null,
+        "offset": 2454210,
+        "bytes": 19813,
+        "sha256": "f82082f5ab4a40931d7ab3769171333c4c5f8df11f0ac04c9e576dcf7fd15c68",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 35,
+        "kind": "game-module",
+        "sourcePath": "js/game/UI.js",
+        "src": null,
+        "offset": 2473976,
+        "bytes": 23172,
+        "sha256": "bda89500bd6c7d4b4f99bcdc280b253e692889b230fe34ae5ce91e888b8fe877",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 36,
+        "kind": "game-module",
+        "sourcePath": "js/game/Screens.js",
+        "src": null,
+        "offset": 2497140,
+        "bytes": 51843,
+        "sha256": "b57b7781c3b1511fa7a48a68abb010f12b0bd38620692c3931421102f198f9a4",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 37,
+        "kind": "game-module",
+        "sourcePath": "js/game/MiniGames.js",
+        "src": null,
+        "offset": 2548801,
+        "bytes": 23636,
+        "sha256": "a13f6d6edb36ba9d9d542aad236af93387e678f43c788ef48ffaaf57ae483f06",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 38,
+        "kind": "game-module",
+        "sourcePath": "js/main.js",
+        "src": null,
+        "offset": 2572421,
+        "bytes": 5447,
+        "sha256": "ca4727a72b5e9d99c80fcb82341ff47da666832d6b0f120e08f118564bbd6def",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      },
+      {
+        "index": 39,
+        "kind": "game-module",
+        "sourcePath": "js/game/ExpressionPortraits.js",
+        "src": null,
+        "offset": 2577884,
+        "bytes": 2753599,
+        "sha256": "0e246e7e217aa4688aeacde310704b121efa81bc6f3b604c22348e8e462aa42e",
+        "matchesSource": false,
+        "matchesSourceNormalized": false
+      }
+    ]
+  },
+  "data": {
+    "recordCount": 69,
+    "semanticEqual": true,
+    "missing": [],
+    "extra": [],
+    "differing": [],
+    "bundleHash": "2d7a0a11580ac589669e545eb4aa11c987d2c3bfbed0b5f29206cbb735797376",
+    "diskHash": "7509729575f6b95bcbc8e06c6d39a9b58fd68cee3007b5dcac22d4a66474ba9e",
+    "effectiveOrder": [
+      "activities.json",
+      "ambient.json",
+      "art.json",
+      "characters/mira.json",
+      "characters/rin.json",
+      "characters/yuki.json",
+      "collectibles.json",
+      "config.json",
+      "decor.json",
+      "dialogue/group.json",
+      "dialogue/mira_story.json",
+      "dialogue/mira_talk.json",
+      "dialogue/promises.json",
+      "dialogue/random.json",
+      "dialogue/reconciliation.json",
+      "dialogue/rin_story.json",
+      "dialogue/rin_talk.json",
+      "dialogue/rival_mira.json",
+      "dialogue/rival_rin.json",
+      "dialogue/rival_yuki.json",
+      "dialogue/rumors.json",
+      "dialogue/yuki_story.json",
+      "dialogue/yuki_talk.json",
+      "endings/consequences.json",
+      "endings/mira.json",
+      "endings/rin.json",
+      "endings/shared.json",
+      "endings/yuki.json",
+      "events/group.json",
+      "events/mira.json",
+      "events/promises.json",
+      "events/random.json",
+      "events/rin.json",
+      "events/rival.json",
+      "events/rumors.json",
+      "events/yuki.json",
+      "items/gifts.json",
+      "journal.json",
+      "maps/arcade.json",
+      "maps/beach.json",
+      "maps/cafe.json",
+      "maps/city.json",
+      "maps/home.json",
+      "maps/hotel.json",
+      "maps/library.json",
+      "maps/riverside.json",
+      "maps/rooftop.json",
+      "maps/shrine.json",
+      "maps/square.json",
+      "memories.json",
+      "minigames/cooking.json",
+      "minigames/fishing.json",
+      "minigames/piano.json",
+      "minigames/quiz.json",
+      "minigames/race.json",
+      "npc_schedules.json",
+      "promises.json",
+      "relationship_profiles.json",
+      "rival_actions.json",
+      "rumor_templates.json",
+      "schedules/mira.json",
+      "schedules/rin.json",
+      "schedules/yuki.json",
+      "shops.json",
+      "strings/ui.json",
+      "strings/vi.json",
+      "tiles.json",
+      "villager_network.json",
+      "villagers.json"
+    ],
+    "bundleOrder": [
+      "activities.json",
+      "ambient.json",
+      "art.json",
+      "characters/mira.json",
+      "characters/rin.json",
+      "characters/yuki.json",
+      "collectibles.json",
+      "config.json",
+      "decor.json",
+      "dialogue/group.json",
+      "dialogue/mira_story.json",
+      "dialogue/mira_talk.json",
+      "dialogue/promises.json",
+      "dialogue/random.json",
+      "dialogue/reconciliation.json",
+      "dialogue/rin_story.json",
+      "dialogue/rin_talk.json",
+      "dialogue/rival_mira.json",
+      "dialogue/rival_rin.json",
+      "dialogue/rival_yuki.json",
+      "dialogue/rumors.json",
+      "dialogue/yuki_story.json",
+      "dialogue/yuki_talk.json",
+      "endings/consequences.json",
+      "endings/mira.json",
+      "endings/rin.json",
+      "endings/shared.json",
+      "endings/yuki.json",
+      "events/group.json",
+      "events/mira.json",
+      "events/promises.json",
+      "events/random.json",
+      "events/rin.json",
+      "events/rival.json",
+      "events/rumors.json",
+      "events/yuki.json",
+      "items/gifts.json",
+      "journal.json",
+      "maps/arcade.json",
+      "maps/beach.json",
+      "maps/cafe.json",
+      "maps/city.json",
+      "maps/home.json",
+      "maps/hotel.json",
+      "maps/library.json",
+      "maps/riverside.json",
+      "maps/rooftop.json",
+      "maps/shrine.json",
+      "maps/square.json",
+      "memories.json",
+      "minigames/cooking.json",
+      "minigames/fishing.json",
+      "minigames/piano.json",
+      "minigames/quiz.json",
+      "minigames/race.json",
+      "npc_schedules.json",
+      "promises.json",
+      "relationship_profiles.json",
+      "rival_actions.json",
+      "rumor_templates.json",
+      "schedules/mira.json",
+      "schedules/rin.json",
+      "schedules/yuki.json",
+      "shops.json",
+      "strings/ui.json",
+      "strings/vi.json",
+      "tiles.json",
+      "villager_network.json",
+      "villagers.json"
+    ],
+    "orderDiffersFromEffective": false
+  },
+  "roundTrip": {
+    "byteIdentical": false,
+    "normalizedIdentical": false,
+    "recomposedBytes": 5410497,
+    "reasons": [
+      "recomposed document differs beyond line endings"
+    ]
+  },
+  "recovered": null,
+  "issues": [
+    {
+      "severity": "error",
+      "where": "js/core/util.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/Strings.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/Conditions.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/DataStore.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/GameState.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/AffectionManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/RelationshipManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/PromiseManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/RivalManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/RumorManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/MemoryManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/WorldTick.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/NPCScheduleManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/Effects.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/DialogueManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/EventManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/SaveManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/EndingManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/AudioManager.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/core/Flow.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Art.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Anime.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "vendor/three.min.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Render25.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Models.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Render3D.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/FirstPerson.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Living.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Collect.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/FX.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Input.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/RenderFP.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/World.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/UI.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/Screens.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/MiniGames.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/main.js",
+      "message": "bundled script differs from source file"
+    },
+    {
+      "severity": "error",
+      "where": "js/game/ExpressionPortraits.js",
+      "message": "bundled script differs from source file"
+    }
+  ],
+  "verdict": "FAIL"
+}

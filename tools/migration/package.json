@@ -1,0 +1,10 @@
+{
+  "name": "three-seasons-legacy-audit",
+  "private": true,
+  "scripts": {
+    "test": "node --test audit-legacy.test.mjs"
+  },
+  "dependencies": {
+    "parse5": "8.0.0"
+  }
+}

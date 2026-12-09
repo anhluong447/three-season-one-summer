@@ -1,0 +1,1963 @@
+{
+  "version": 1,
+  "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "sourceTree": {
+    "scope": [
+      "index.html",
+      "js",
+      "data",
+      "vendor",
+      "tools",
+      "tests",
+      "README.md",
+      "LICENSE"
+    ],
+    "sha256": "0c96ffe3b1c7d452117764f2f2d46d027d83d7f91a85f9e3b23376dbea2b40b8",
+    "algorithm": "SHA-256 over Git-tree-order lines: <mode> <blob SHA-256> <path> LF; sizes/hashes are raw bytes",
+    "checkoutMatchesPinnedSource": false,
+    "checkoutChangedFiles": [
+      "tools/build.js"
+    ],
+    "checkoutExtraJson": [],
+    "files": [
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "object": "970a35a605e2991ad7b7e3f51cbd39fa925655a9",
+        "bytes": 1062,
+        "sha256": "ab0a32de105729cc83a5c93c3fea195d91d8ecdc1ebd82d1c6f7f53111a79192",
+        "checkout": {
+          "bytes": 1083,
+          "sha256": "60fc9f34288bfbfa2b44664009d9119fa5823ed5cd0f3b1ab6ebec1b2071d3ff",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "object": "88d4819d38ced946880865c21476340d460803f6",
+        "bytes": 8534,
+        "sha256": "81c8954170775df72a841c5445fb85d5a3a12ad709fda691a8bb1622bae41527",
+        "checkout": {
+          "bytes": 8719,
+          "sha256": "b5288704745606994e571f9846115bca80f1ebe5e36a12fd9c3af55b7737909b",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "data/activities.json",
+        "mode": "100644",
+        "object": "dfc3fbd90ef8f0d63067d01b9a031a9f6196b3f0",
+        "bytes": 8692,
+        "sha256": "8b4114e02e0198949abbdef84a5ce6a5f819480bbee1fb5b91f35493ab90cbb6",
+        "checkout": {
+          "bytes": 8692,
+          "sha256": "8b4114e02e0198949abbdef84a5ce6a5f819480bbee1fb5b91f35493ab90cbb6",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/ambient.json",
+        "mode": "100644",
+        "object": "4e483f952faa8e4d7c4db5acbf053becaf0c8f7d",
+        "bytes": 2520,
+        "sha256": "dfdbc8f2a767c36430c1f2005c36646a94c6ac06ca147c805c53921c1dbb139f",
+        "checkout": {
+          "bytes": 2520,
+          "sha256": "dfdbc8f2a767c36430c1f2005c36646a94c6ac06ca147c805c53921c1dbb139f",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/art.json",
+        "mode": "100644",
+        "object": "f4cdb90825ad155a46e7c3fbb9c1891f0d38ed6e",
+        "bytes": 3555,
+        "sha256": "df5e7e4efc0a4c45504dc535b0b70f9c237c1a5d164e2bd932223166fe6c0898",
+        "checkout": {
+          "bytes": 3555,
+          "sha256": "df5e7e4efc0a4c45504dc535b0b70f9c237c1a5d164e2bd932223166fe6c0898",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/characters/mira.json",
+        "mode": "100644",
+        "object": "b7936e4a9e9b8e44adbf25aef92be0015d218d0c",
+        "bytes": 5253,
+        "sha256": "38d909164fd9cc7de7ea77d4f936179cc1dd1a423ee4824f1010a17c70975569",
+        "checkout": {
+          "bytes": 5253,
+          "sha256": "38d909164fd9cc7de7ea77d4f936179cc1dd1a423ee4824f1010a17c70975569",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/characters/rin.json",
+        "mode": "100644",
+        "object": "e67a96090595381c2a122b0c7e9d0cc7d6b6de02",
+        "bytes": 5832,
+        "sha256": "84f035a2f1040dcb09e11775a25ea4ce0ec3fa215aa3e62c5d26c1c873de7b05",
+        "checkout": {
+          "bytes": 5832,
+          "sha256": "84f035a2f1040dcb09e11775a25ea4ce0ec3fa215aa3e62c5d26c1c873de7b05",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/characters/yuki.json",
+        "mode": "100644",
+        "object": "b6f8bb1fadd92484ffdfc6f9a3d976603a2897a2",
+        "bytes": 5402,
+        "sha256": "f9efabb6fdbfa58986d4e3e3a95e98787d2ce145493d1a3339af0a13809471f5",
+        "checkout": {
+          "bytes": 5402,
+          "sha256": "f9efabb6fdbfa58986d4e3e3a95e98787d2ce145493d1a3339af0a13809471f5",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/collectibles.json",
+        "mode": "100644",
+        "object": "4f0e9262c78ce2852617ce8809e58e527ca7712b",
+        "bytes": 7594,
+        "sha256": "a1291353ec04d5d3677da270afb681917b860d160623a3ce51ffb239d250fb91",
+        "checkout": {
+          "bytes": 7594,
+          "sha256": "a1291353ec04d5d3677da270afb681917b860d160623a3ce51ffb239d250fb91",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/config.json",
+        "mode": "100644",
+        "object": "ef8bd3e9dcbb1c22dbcbf0a8154589d2b6bf2d4f",
+        "bytes": 742,
+        "sha256": "5332594a1c3aba2faa93b638c8e3a51eb256d445e16fb89b0390f9b3c4fccff0",
+        "checkout": {
+          "bytes": 742,
+          "sha256": "5332594a1c3aba2faa93b638c8e3a51eb256d445e16fb89b0390f9b3c4fccff0",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/decor.json",
+        "mode": "100644",
+        "object": "cf008c80e0d5af4eb4ab91976060a1ce9b393a9f",
+        "bytes": 16142,
+        "sha256": "4871662b40d30bb51c4150b164333998db3f5297022e7d13f986cdaacd3f1fb4",
+        "checkout": {
+          "bytes": 16142,
+          "sha256": "4871662b40d30bb51c4150b164333998db3f5297022e7d13f986cdaacd3f1fb4",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/group.json",
+        "mode": "100644",
+        "object": "f1f1165b834c6286942963706f256c54450cd0ff",
+        "bytes": 36063,
+        "sha256": "0640bfd1f6d18c615793b0664970c648986755dd164fc3a2334983f5914aea08",
+        "checkout": {
+          "bytes": 36063,
+          "sha256": "0640bfd1f6d18c615793b0664970c648986755dd164fc3a2334983f5914aea08",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/mira_story.json",
+        "mode": "100644",
+        "object": "68604f015cf89457dfc3ddb4418937b58bab152c",
+        "bytes": 56978,
+        "sha256": "0eb2f67b1dfb60e59801faf1f8d0df74e0968834b7915abe5a9b2cf46a9b2061",
+        "checkout": {
+          "bytes": 56978,
+          "sha256": "0eb2f67b1dfb60e59801faf1f8d0df74e0968834b7915abe5a9b2cf46a9b2061",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/mira_talk.json",
+        "mode": "100644",
+        "object": "9107d1a198ce942d2ca85755c8fc2c631f3a47b7",
+        "bytes": 34169,
+        "sha256": "3a9be2e70d000d5849ade75bd14feb6ee523e500a1a602076b4e54970a74cae4",
+        "checkout": {
+          "bytes": 34169,
+          "sha256": "3a9be2e70d000d5849ade75bd14feb6ee523e500a1a602076b4e54970a74cae4",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/promises.json",
+        "mode": "100644",
+        "object": "db3f447aba6f47afa9bd0e84ec8d3638b8fd81ab",
+        "bytes": 9704,
+        "sha256": "5896c6f0ce302e6a0436fdc2a097a80615b47670c38eebb1366fca27136be152",
+        "checkout": {
+          "bytes": 9704,
+          "sha256": "5896c6f0ce302e6a0436fdc2a097a80615b47670c38eebb1366fca27136be152",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/random.json",
+        "mode": "100644",
+        "object": "e8def498b5009b722c50f7219ab60b9fecc20936",
+        "bytes": 9350,
+        "sha256": "57446028a571f6eaa66486fcf5056de630af0a9e7b95a434872948f16957ceb6",
+        "checkout": {
+          "bytes": 9350,
+          "sha256": "57446028a571f6eaa66486fcf5056de630af0a9e7b95a434872948f16957ceb6",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/reconciliation.json",
+        "mode": "100644",
+        "object": "0ed1cebd76f7d85137c75cc2a2fbf984cf5cbe21",
+        "bytes": 6555,
+        "sha256": "7bd9d15d35188ab575bbb760b1b50f3f29b04ea2c6e39e9e9f0c7b6bb6e2d593",
+        "checkout": {
+          "bytes": 6555,
+          "sha256": "7bd9d15d35188ab575bbb760b1b50f3f29b04ea2c6e39e9e9f0c7b6bb6e2d593",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rin_story.json",
+        "mode": "100644",
+        "object": "6d93d3fd0ac5a45796cb606597e66ee454d9ec87",
+        "bytes": 52978,
+        "sha256": "345b8e1a7f913680c452d977146dc14609e879c191e9a46d484db33ede7a4482",
+        "checkout": {
+          "bytes": 52978,
+          "sha256": "345b8e1a7f913680c452d977146dc14609e879c191e9a46d484db33ede7a4482",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rin_talk.json",
+        "mode": "100644",
+        "object": "a0a265e725bbb0404751e67164644008f35ff344",
+        "bytes": 33349,
+        "sha256": "7c23d575af6f3aa0b564456377bc6af7af5c05c5d4dc11f869cd2b91a78263d1",
+        "checkout": {
+          "bytes": 33349,
+          "sha256": "7c23d575af6f3aa0b564456377bc6af7af5c05c5d4dc11f869cd2b91a78263d1",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rival_mira.json",
+        "mode": "100644",
+        "object": "9632f43a5f30e8bc9d767c6a07e538fb4e682886",
+        "bytes": 5034,
+        "sha256": "ef1aa55104ee49661679377d331163c926f3854dc02c8b89aab564c861ea65be",
+        "checkout": {
+          "bytes": 5034,
+          "sha256": "ef1aa55104ee49661679377d331163c926f3854dc02c8b89aab564c861ea65be",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rival_rin.json",
+        "mode": "100644",
+        "object": "2fe534f02f333fba8dca40405eea58931baddc12",
+        "bytes": 5228,
+        "sha256": "8e7c73f5994cf3b5abb0352f5cbf799cdac90e1b1f85b1bff7f6a7f406dcf866",
+        "checkout": {
+          "bytes": 5228,
+          "sha256": "8e7c73f5994cf3b5abb0352f5cbf799cdac90e1b1f85b1bff7f6a7f406dcf866",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rival_yuki.json",
+        "mode": "100644",
+        "object": "e105b4d3b5963e18d32bf6018c2e21f3d0491d0b",
+        "bytes": 5316,
+        "sha256": "9250a98fb8cfda86fd48349ce0a9425ca549afdd3333c3036275dd66b7cace58",
+        "checkout": {
+          "bytes": 5316,
+          "sha256": "9250a98fb8cfda86fd48349ce0a9425ca549afdd3333c3036275dd66b7cace58",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/rumors.json",
+        "mode": "100644",
+        "object": "6f90967a52847564600995b43f5fafa7fdddae42",
+        "bytes": 3733,
+        "sha256": "e49408639d19969be9fc674506a019d7eef0259e3c7a016d2b12cab0e2e95a0f",
+        "checkout": {
+          "bytes": 3733,
+          "sha256": "e49408639d19969be9fc674506a019d7eef0259e3c7a016d2b12cab0e2e95a0f",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/yuki_story.json",
+        "mode": "100644",
+        "object": "9d718244d90f383d67689f8aa2f32f425e0189d3",
+        "bytes": 54699,
+        "sha256": "7a02101b5a8ba7aefeaa04f42f613c4266158e9c99ad6ea1f3603d0fa0e30f2d",
+        "checkout": {
+          "bytes": 54699,
+          "sha256": "7a02101b5a8ba7aefeaa04f42f613c4266158e9c99ad6ea1f3603d0fa0e30f2d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/dialogue/yuki_talk.json",
+        "mode": "100644",
+        "object": "92fe15ceb553513f5fdf32d1f00448a518a9daa0",
+        "bytes": 32119,
+        "sha256": "0ec4fa2eb459598bd550544e8b4b682949fc3ea0788f9231ed0ff895266eb51a",
+        "checkout": {
+          "bytes": 32119,
+          "sha256": "0ec4fa2eb459598bd550544e8b4b682949fc3ea0788f9231ed0ff895266eb51a",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/endings/consequences.json",
+        "mode": "100644",
+        "object": "81a1aee2bb16f5c2e4f451cb9c4ef1dc0ad79705",
+        "bytes": 3226,
+        "sha256": "5fd28a45ec73cf82d747193baa69083737989deac3fe0d746dfcec025523ae20",
+        "checkout": {
+          "bytes": 3226,
+          "sha256": "5fd28a45ec73cf82d747193baa69083737989deac3fe0d746dfcec025523ae20",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/endings/mira.json",
+        "mode": "100644",
+        "object": "ad16fc37a8fcfc8e14449a3ba780bb5c4ebf3771",
+        "bytes": 1396,
+        "sha256": "0ce277a04e2281b04a63442e8824eae1ecbcc2bc68afda6fea1f2d574e3235ae",
+        "checkout": {
+          "bytes": 1396,
+          "sha256": "0ce277a04e2281b04a63442e8824eae1ecbcc2bc68afda6fea1f2d574e3235ae",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/endings/rin.json",
+        "mode": "100644",
+        "object": "14e2c5c93e9273f89af3e508129d820a44e33c40",
+        "bytes": 1491,
+        "sha256": "7bcd9073c838ce1e98a72c40b6e8300b0f786f0956830ab1a4cc6b77dac97b8c",
+        "checkout": {
+          "bytes": 1491,
+          "sha256": "7bcd9073c838ce1e98a72c40b6e8300b0f786f0956830ab1a4cc6b77dac97b8c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/endings/shared.json",
+        "mode": "100644",
+        "object": "71e9d7571ef9abe808dc1f1047327caf88070661",
+        "bytes": 9589,
+        "sha256": "a4f6549c24e4bb928bd11b2296c3a983ff1cdd4520f18a7550f95abc69faf161",
+        "checkout": {
+          "bytes": 9589,
+          "sha256": "a4f6549c24e4bb928bd11b2296c3a983ff1cdd4520f18a7550f95abc69faf161",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/endings/yuki.json",
+        "mode": "100644",
+        "object": "fccc9b82fd83f543e3ee46579dda68476ce68b0f",
+        "bytes": 1526,
+        "sha256": "e181f9e2693370c7781e4d6d28961be19007e50e450d992f54a63e067667489e",
+        "checkout": {
+          "bytes": 1526,
+          "sha256": "e181f9e2693370c7781e4d6d28961be19007e50e450d992f54a63e067667489e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/group.json",
+        "mode": "100644",
+        "object": "f7e0dc2fb582498520675decc42d1f287d44bdeb",
+        "bytes": 9952,
+        "sha256": "3fa0ff9649193b4efa1cd6a3dda03f00487b1b02a826ef39e2f0f23ab81fc685",
+        "checkout": {
+          "bytes": 9952,
+          "sha256": "3fa0ff9649193b4efa1cd6a3dda03f00487b1b02a826ef39e2f0f23ab81fc685",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/mira.json",
+        "mode": "100644",
+        "object": "49e921c2b742f71afce90c4035aff14872142e00",
+        "bytes": 3672,
+        "sha256": "ea8b4631ed3d4b6d05edd9578a8a7ae338fab34dfd68a3c6405d20d098488fd4",
+        "checkout": {
+          "bytes": 3672,
+          "sha256": "ea8b4631ed3d4b6d05edd9578a8a7ae338fab34dfd68a3c6405d20d098488fd4",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/promises.json",
+        "mode": "100644",
+        "object": "48c736052ce7095d34817d6a8986a227afef185b",
+        "bytes": 3277,
+        "sha256": "c5c0dbb6ce1b9f694ec2efb8cf2086a839fa8a9afc80ff63b98d6db3c0625a55",
+        "checkout": {
+          "bytes": 3277,
+          "sha256": "c5c0dbb6ce1b9f694ec2efb8cf2086a839fa8a9afc80ff63b98d6db3c0625a55",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/random.json",
+        "mode": "100644",
+        "object": "e564eb179d9349dee849e3d00356f64b437928f5",
+        "bytes": 2444,
+        "sha256": "03f915671b5fd7b887e4aa156c00e883e1f613535e68560f03c101d3e747f4bb",
+        "checkout": {
+          "bytes": 2444,
+          "sha256": "03f915671b5fd7b887e4aa156c00e883e1f613535e68560f03c101d3e747f4bb",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/rin.json",
+        "mode": "100644",
+        "object": "de988bf680b8ba7f7e1b05f8fe70c4cc66d0fb64",
+        "bytes": 3886,
+        "sha256": "2d86012464f1577c73daabea2eeae6a9cedaf1c5cc5305859b17fa623dd05f12",
+        "checkout": {
+          "bytes": 3886,
+          "sha256": "2d86012464f1577c73daabea2eeae6a9cedaf1c5cc5305859b17fa623dd05f12",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/rival.json",
+        "mode": "100644",
+        "object": "958dba26d67a894ccafe63447fa7a460033f0c29",
+        "bytes": 1111,
+        "sha256": "707e6ae5305eddff5f15d82fad3a62d3eac3bae94e22f77f106ea2d16bbf0615",
+        "checkout": {
+          "bytes": 1111,
+          "sha256": "707e6ae5305eddff5f15d82fad3a62d3eac3bae94e22f77f106ea2d16bbf0615",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/rumors.json",
+        "mode": "100644",
+        "object": "0767cec5a6093637e8b72a516302e72c2b624461",
+        "bytes": 2145,
+        "sha256": "d9a86e2902415504edbac5d2d7b623596911b39769e3fcdf1ef95b1590f7932b",
+        "checkout": {
+          "bytes": 2145,
+          "sha256": "d9a86e2902415504edbac5d2d7b623596911b39769e3fcdf1ef95b1590f7932b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/events/yuki.json",
+        "mode": "100644",
+        "object": "6ba643a2d1ff599b4ad31348622510b7be6e43bd",
+        "bytes": 3705,
+        "sha256": "11bacf35d739f15ef996967f484695b5706222eaa4b39b59d560c784b5905953",
+        "checkout": {
+          "bytes": 3705,
+          "sha256": "11bacf35d739f15ef996967f484695b5706222eaa4b39b59d560c784b5905953",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/items/gifts.json",
+        "mode": "100644",
+        "object": "287f42388f5774f3bb749423777260155b3ac25e",
+        "bytes": 5532,
+        "sha256": "48d26f97ceea52833c9ae921601da99bbf0385ee996860da9fb4c69c101d0c33",
+        "checkout": {
+          "bytes": 5532,
+          "sha256": "48d26f97ceea52833c9ae921601da99bbf0385ee996860da9fb4c69c101d0c33",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/journal.json",
+        "mode": "100644",
+        "object": "eb40580606cf531950d953612962e92cd865add9",
+        "bytes": 1253,
+        "sha256": "033d3750b7c2287c806b64c883be2e4083a2b92392c7c93433834ba6685f7626",
+        "checkout": {
+          "bytes": 1253,
+          "sha256": "033d3750b7c2287c806b64c883be2e4083a2b92392c7c93433834ba6685f7626",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/arcade.json",
+        "mode": "100644",
+        "object": "976b3c50b690895fac536ad06937a990b3923bbb",
+        "bytes": 4341,
+        "sha256": "9357b962db2847c277b66cb915cf07d33f1ea09815a97b47586afbcc45e7139d",
+        "checkout": {
+          "bytes": 4341,
+          "sha256": "9357b962db2847c277b66cb915cf07d33f1ea09815a97b47586afbcc45e7139d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/beach.json",
+        "mode": "100644",
+        "object": "8b49f82a97848bd3a3664530efd2e5c426001dc9",
+        "bytes": 3487,
+        "sha256": "e31e897533b5e65065445a362276fc614415f3070d80f50390cc14971f5f6d33",
+        "checkout": {
+          "bytes": 3487,
+          "sha256": "e31e897533b5e65065445a362276fc614415f3070d80f50390cc14971f5f6d33",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/cafe.json",
+        "mode": "100644",
+        "object": "5cf591168ce924cf8df645554b26a81e4998fb54",
+        "bytes": 1862,
+        "sha256": "3d9afbbf1cb9acb848b1fc07b5ddbb408a3ac06e1f734d0e85a95f02c67875bd",
+        "checkout": {
+          "bytes": 1862,
+          "sha256": "3d9afbbf1cb9acb848b1fc07b5ddbb408a3ac06e1f734d0e85a95f02c67875bd",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/city.json",
+        "mode": "100644",
+        "object": "b0e0e550d31670a9c4e9c46d654e7ea28312e180",
+        "bytes": 2473,
+        "sha256": "88df173929085ca3f5a475bb7663727c892308735c0caa066884c8b8aa3ade1b",
+        "checkout": {
+          "bytes": 2473,
+          "sha256": "88df173929085ca3f5a475bb7663727c892308735c0caa066884c8b8aa3ade1b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/home.json",
+        "mode": "100644",
+        "object": "88b449a5921935a5aecfe4fd76070a9221f2ac46",
+        "bytes": 1684,
+        "sha256": "f1ee66484d6c5a59169141acb03ea92c21db03f63221f1640e441993f833f04c",
+        "checkout": {
+          "bytes": 1684,
+          "sha256": "f1ee66484d6c5a59169141acb03ea92c21db03f63221f1640e441993f833f04c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/hotel.json",
+        "mode": "100644",
+        "object": "3805018e774f30dc864da394701f0b265d341fb4",
+        "bytes": 2492,
+        "sha256": "8e63cbbf1d4260457affb6f95820fa6aec33cd4c31e21b4aa4ead82f709f7477",
+        "checkout": {
+          "bytes": 2492,
+          "sha256": "8e63cbbf1d4260457affb6f95820fa6aec33cd4c31e21b4aa4ead82f709f7477",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/library.json",
+        "mode": "100644",
+        "object": "443988c56ce95d21cb2111725e30bf51f28603b9",
+        "bytes": 3916,
+        "sha256": "339aada1c92da4c86d2b41a5a970f48f382bb473ed76207b4874e43129ecd833",
+        "checkout": {
+          "bytes": 3916,
+          "sha256": "339aada1c92da4c86d2b41a5a970f48f382bb473ed76207b4874e43129ecd833",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/riverside.json",
+        "mode": "100644",
+        "object": "d8c18b8c7fb01d30163912b5548535f16cc671f4",
+        "bytes": 2998,
+        "sha256": "2300c39cb857bffbcf763d8d222bc062a459173eee3d628da2453bfd8a40d37d",
+        "checkout": {
+          "bytes": 2998,
+          "sha256": "2300c39cb857bffbcf763d8d222bc062a459173eee3d628da2453bfd8a40d37d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/rooftop.json",
+        "mode": "100644",
+        "object": "4acd953cf4124d89d727185d1e54bcbda7ae159c",
+        "bytes": 1014,
+        "sha256": "6a33eb48af769c0929f017cc2dc394b8ee4d8c666ac376f46a70b27e551c9bbc",
+        "checkout": {
+          "bytes": 1014,
+          "sha256": "6a33eb48af769c0929f017cc2dc394b8ee4d8c666ac376f46a70b27e551c9bbc",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/shrine.json",
+        "mode": "100644",
+        "object": "58b04194051f6099aaf41b6f6835abbcd0ebaa25",
+        "bytes": 2280,
+        "sha256": "d436ce83532d625047a73ff86c5651a820936faef5898df5346f0324fd371d3b",
+        "checkout": {
+          "bytes": 2280,
+          "sha256": "d436ce83532d625047a73ff86c5651a820936faef5898df5346f0324fd371d3b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/maps/square.json",
+        "mode": "100644",
+        "object": "a8de4e28bdd265fd8d21373e08208d69b21cc8e2",
+        "bytes": 5096,
+        "sha256": "6165f7b056fc405725db24ffc98b1ec77fe9e4292b6349fc61fda75290181e59",
+        "checkout": {
+          "bytes": 5096,
+          "sha256": "6165f7b056fc405725db24ffc98b1ec77fe9e4292b6349fc61fda75290181e59",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/memories.json",
+        "mode": "100644",
+        "object": "140f4a690f47858a199daa056ac36dd8b8795d82",
+        "bytes": 5620,
+        "sha256": "c040e3ecf07f200dd5e244b5a65303ed2eae11b022ac45d1984d097b059d1dab",
+        "checkout": {
+          "bytes": 5620,
+          "sha256": "c040e3ecf07f200dd5e244b5a65303ed2eae11b022ac45d1984d097b059d1dab",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/minigames/cooking.json",
+        "mode": "100644",
+        "object": "bdd279d03d8d6735244824c683118cd5a8ce437f",
+        "bytes": 2077,
+        "sha256": "ffb8c90be4442776fdefdcc456343eba02eaea434da29f5b01a471bb676e64c6",
+        "checkout": {
+          "bytes": 2077,
+          "sha256": "ffb8c90be4442776fdefdcc456343eba02eaea434da29f5b01a471bb676e64c6",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/minigames/fishing.json",
+        "mode": "100644",
+        "object": "670d172dcaae6a99065e6390f5b82e198e0b5f3a",
+        "bytes": 817,
+        "sha256": "a5cfcff03fca92ace5d20a317c35dcf86f2061adf6d079f25d8b1afd60a81fef",
+        "checkout": {
+          "bytes": 817,
+          "sha256": "a5cfcff03fca92ace5d20a317c35dcf86f2061adf6d079f25d8b1afd60a81fef",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/minigames/piano.json",
+        "mode": "100644",
+        "object": "56ec31c99ae1faee6e65d9caf47e21da7ef70e39",
+        "bytes": 4999,
+        "sha256": "7a8e482387a8b5afe1bb173418044df2f5da16a3edfde6654749b5755144ee8b",
+        "checkout": {
+          "bytes": 4999,
+          "sha256": "7a8e482387a8b5afe1bb173418044df2f5da16a3edfde6654749b5755144ee8b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/minigames/quiz.json",
+        "mode": "100644",
+        "object": "2082b4e2d00fb140b4f2add72f7a46c9238f88c6",
+        "bytes": 3568,
+        "sha256": "d4da18a1a8b236e35b40b9f86a4f24c4faa30e5c55bdb41dafc1bb693e5c4a00",
+        "checkout": {
+          "bytes": 3568,
+          "sha256": "d4da18a1a8b236e35b40b9f86a4f24c4faa30e5c55bdb41dafc1bb693e5c4a00",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/minigames/race.json",
+        "mode": "100644",
+        "object": "74f298a98fa296d6ef1ff441fbd77a9bc380e680",
+        "bytes": 534,
+        "sha256": "7deb67fd4f9ed3884b7341c3778003290296210de0d3eaa914a155b5233f1a81",
+        "checkout": {
+          "bytes": 534,
+          "sha256": "7deb67fd4f9ed3884b7341c3778003290296210de0d3eaa914a155b5233f1a81",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/npc_schedules.json",
+        "mode": "100644",
+        "object": "6a9ea1fa97c1d8915fd6980e322eb2f5dfaaeedd",
+        "bytes": 26401,
+        "sha256": "a573a79c9a9734e3a26c7fafea3e42ee8bdd20692b03a65f73326cda30808239",
+        "checkout": {
+          "bytes": 26401,
+          "sha256": "a573a79c9a9734e3a26c7fafea3e42ee8bdd20692b03a65f73326cda30808239",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/promises.json",
+        "mode": "100644",
+        "object": "972209d4b9bc9e8cbc72662d7b606934c5d276cb",
+        "bytes": 5565,
+        "sha256": "92c4374e3d38783415bf02fc8b7ca236546a68a421a422635b488db4de58b5c0",
+        "checkout": {
+          "bytes": 5565,
+          "sha256": "92c4374e3d38783415bf02fc8b7ca236546a68a421a422635b488db4de58b5c0",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/relationship_profiles.json",
+        "mode": "100644",
+        "object": "a3bb4996cac56c838ec79f662d7e3530842f10f2",
+        "bytes": 2798,
+        "sha256": "4d03bb964b6469d3d018b84308e8bda65a764c56d36a77f56329552c60403fb8",
+        "checkout": {
+          "bytes": 2798,
+          "sha256": "4d03bb964b6469d3d018b84308e8bda65a764c56d36a77f56329552c60403fb8",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/rival_actions.json",
+        "mode": "100644",
+        "object": "16c95045092e4414cc844364a03eb8f63482d0f3",
+        "bytes": 4196,
+        "sha256": "382003eb683ac0a1e5f89fc4eca2436128b95b0235e1dcf5b8a55babce1ebac2",
+        "checkout": {
+          "bytes": 4196,
+          "sha256": "382003eb683ac0a1e5f89fc4eca2436128b95b0235e1dcf5b8a55babce1ebac2",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/rumor_templates.json",
+        "mode": "100644",
+        "object": "7d64be5b40a2b1246c4e5ffad55a7842e672910e",
+        "bytes": 1554,
+        "sha256": "707e181581e6a572f5e7c386d8f6e6789345f2101f1a2e41a4fcd0d2ad19dc7c",
+        "checkout": {
+          "bytes": 1554,
+          "sha256": "707e181581e6a572f5e7c386d8f6e6789345f2101f1a2e41a4fcd0d2ad19dc7c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/schedules/mira.json",
+        "mode": "100644",
+        "object": "d3bfcc55f3c72b8692ce82fc133b7d6dd83a6b8c",
+        "bytes": 1599,
+        "sha256": "42b75155c0e5a2f569395f89557acc1c2550439cdeb62a588007357ece4031fd",
+        "checkout": {
+          "bytes": 1599,
+          "sha256": "42b75155c0e5a2f569395f89557acc1c2550439cdeb62a588007357ece4031fd",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/schedules/rin.json",
+        "mode": "100644",
+        "object": "7f7b2f49cd29dc3aa96e3fc5f124bac9bdb7d5ef",
+        "bytes": 1975,
+        "sha256": "c5dd4aa04dc07e1c1343398a9985b81793e3745979ff726b941420903540fd86",
+        "checkout": {
+          "bytes": 1975,
+          "sha256": "c5dd4aa04dc07e1c1343398a9985b81793e3745979ff726b941420903540fd86",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/schedules/yuki.json",
+        "mode": "100644",
+        "object": "5fc69ea92b7571ea3751ce18f68fdc2c0bd0124e",
+        "bytes": 1351,
+        "sha256": "d78b2a8a648ac27ae3bff854ffdc1af372d810ad74809e2927027320983809e1",
+        "checkout": {
+          "bytes": 1351,
+          "sha256": "d78b2a8a648ac27ae3bff854ffdc1af372d810ad74809e2927027320983809e1",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/shops.json",
+        "mode": "100644",
+        "object": "aa97af7c0b5361861cf1f1a406e84412005145ae",
+        "bytes": 1254,
+        "sha256": "69195ebb4ca2c4c0faaef35bd0e1658b7b0d29b5ebe6755fdacb294d28e11992",
+        "checkout": {
+          "bytes": 1254,
+          "sha256": "69195ebb4ca2c4c0faaef35bd0e1658b7b0d29b5ebe6755fdacb294d28e11992",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/strings/ui.json",
+        "mode": "100644",
+        "object": "4ff1e568f87dedaee079e58da28e80a70c591f57",
+        "bytes": 10202,
+        "sha256": "503695eb70b3787a580af53f51900a13bef2c1ec04dca1fd28ff571664baebb8",
+        "checkout": {
+          "bytes": 10420,
+          "sha256": "ad16d5841ad8ca11e8fc396f5613be7eb945f200ca507662b1b516359f2198c5",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "data/strings/vi.json",
+        "mode": "100644",
+        "object": "940655343077b3c914b70ecfc6a3b2308156dbc9",
+        "bytes": 358130,
+        "sha256": "0eb02436b0d6e7809dd335331ed5fb34c1dac1df182c049abed9faa7fbcd8f01",
+        "checkout": {
+          "bytes": 360307,
+          "sha256": "e7688315de88204e92d3c770c94cf638df263002e1453da335aa2520e7f86f89",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "data/tiles.json",
+        "mode": "100644",
+        "object": "d6a717d766794edd0b513607ece1dccab861bd80",
+        "bytes": 2013,
+        "sha256": "9bfdc221bbc648dff1bc01c3e3a1b9bdf40ad162ad5694ef508330689940563b",
+        "checkout": {
+          "bytes": 2013,
+          "sha256": "9bfdc221bbc648dff1bc01c3e3a1b9bdf40ad162ad5694ef508330689940563b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/villager_network.json",
+        "mode": "100644",
+        "object": "676a6b2db9dd8f1d5366c044a30eeeda06ca8026",
+        "bytes": 630,
+        "sha256": "5be19f7468fb20ce3b187bf309493b1356b05e7dfbc29b279a136c253c88e03c",
+        "checkout": {
+          "bytes": 630,
+          "sha256": "5be19f7468fb20ce3b187bf309493b1356b05e7dfbc29b279a136c253c88e03c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "data/villagers.json",
+        "mode": "100644",
+        "object": "538480e81241d365c254187cd51a111c41b7bb00",
+        "bytes": 13897,
+        "sha256": "12da005834c0dcdafee0bea011f5172d00e05c060a1fc235f589414aa03aabcd",
+        "checkout": {
+          "bytes": 13897,
+          "sha256": "12da005834c0dcdafee0bea011f5172d00e05c060a1fc235f589414aa03aabcd",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "index.html",
+        "mode": "100644",
+        "object": "32c8d9dc7d29d9635b5ec831a923d66d0db69f3c",
+        "bytes": 5409153,
+        "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+        "checkout": {
+          "bytes": 5409153,
+          "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/AffectionManager.js",
+        "mode": "100644",
+        "object": "b8bc508943587ff72c4db13936a4abb446b3a870",
+        "bytes": 3379,
+        "sha256": "ed7915797f66bd811ae76f04c80d0a24eb03ef73ade7c56212ea7d3cfac0ed88",
+        "checkout": {
+          "bytes": 3379,
+          "sha256": "ed7915797f66bd811ae76f04c80d0a24eb03ef73ade7c56212ea7d3cfac0ed88",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/AudioManager.js",
+        "mode": "100644",
+        "object": "908eeeeb7a04aa01b8df2f07ec602170162802cf",
+        "bytes": 26507,
+        "sha256": "7bdb3b700d8c8465ae0b8148dc91633641238086b8d984377f72fc1ab48a3096",
+        "checkout": {
+          "bytes": 26507,
+          "sha256": "7bdb3b700d8c8465ae0b8148dc91633641238086b8d984377f72fc1ab48a3096",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/Conditions.js",
+        "mode": "100644",
+        "object": "82d2d04316b7c915c8ad4836edf4f14b1e36693a",
+        "bytes": 5052,
+        "sha256": "3192e86b982f655530d7f98d65e08fbe6b4287f65660b9a6ef7de9e142a5e00b",
+        "checkout": {
+          "bytes": 5052,
+          "sha256": "3192e86b982f655530d7f98d65e08fbe6b4287f65660b9a6ef7de9e142a5e00b",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/DataStore.js",
+        "mode": "100644",
+        "object": "3c166c4c792067c8ceddfcb29368e8152db154ef",
+        "bytes": 9888,
+        "sha256": "c7ce55e1ebdbf1fd430f3c717874feb280b2ea6675b2b5e5d9adf51c29c181e6",
+        "checkout": {
+          "bytes": 9888,
+          "sha256": "c7ce55e1ebdbf1fd430f3c717874feb280b2ea6675b2b5e5d9adf51c29c181e6",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/DialogueManager.js",
+        "mode": "100644",
+        "object": "fc42d58e97ce3973e92a18ca35345d93dc8aa6e7",
+        "bytes": 9056,
+        "sha256": "c4253c8484a26b7e0337d994c5c56a72304d7ad05dadff2c5889fdebc6acf15a",
+        "checkout": {
+          "bytes": 9056,
+          "sha256": "c4253c8484a26b7e0337d994c5c56a72304d7ad05dadff2c5889fdebc6acf15a",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/Effects.js",
+        "mode": "100644",
+        "object": "b45fd6b225b69d0bbc4d0aa35f0a3ba6d934a7e4",
+        "bytes": 8096,
+        "sha256": "620a8742c67e25ae7711edd0cb797771e86a67ac42756c4a5b5a4bc7484d765e",
+        "checkout": {
+          "bytes": 8096,
+          "sha256": "620a8742c67e25ae7711edd0cb797771e86a67ac42756c4a5b5a4bc7484d765e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/EndingManager.js",
+        "mode": "100644",
+        "object": "a4d39b9a0711d90e2586e9e7a6e2389e603c43df",
+        "bytes": 902,
+        "sha256": "d5d2c84d79c52ba25fd4cd178436b83e1139436865507ad9012be73488097936",
+        "checkout": {
+          "bytes": 902,
+          "sha256": "d5d2c84d79c52ba25fd4cd178436b83e1139436865507ad9012be73488097936",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/EventManager.js",
+        "mode": "100644",
+        "object": "79d53a4d567ed687a5d717fbc2b967497a6ab510",
+        "bytes": 3826,
+        "sha256": "f03b58f9f5a6aed1731d76062e8c2c0bd518553eb2b980c21a9ca77ce43659f8",
+        "checkout": {
+          "bytes": 3826,
+          "sha256": "f03b58f9f5a6aed1731d76062e8c2c0bd518553eb2b980c21a9ca77ce43659f8",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/Flow.js",
+        "mode": "100644",
+        "object": "52e1f6095c6f1d3fd0a1ae0014caf975ad79f99f",
+        "bytes": 25105,
+        "sha256": "be456f6ec565c7aa012d22ea850b1b6494db70c7bc3a042ac34762ab8b5c3c6c",
+        "checkout": {
+          "bytes": 25105,
+          "sha256": "be456f6ec565c7aa012d22ea850b1b6494db70c7bc3a042ac34762ab8b5c3c6c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/GameState.js",
+        "mode": "100644",
+        "object": "6db410fa62a25439ddf77837092c8bd164c19b0e",
+        "bytes": 14003,
+        "sha256": "b943e34a8920fe05e29b874682e42dfa06c892159338548703749d573d77f594",
+        "checkout": {
+          "bytes": 14003,
+          "sha256": "b943e34a8920fe05e29b874682e42dfa06c892159338548703749d573d77f594",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/MemoryManager.js",
+        "mode": "100644",
+        "object": "a123e09efcdd2d1eac4df18c0b509355d5d49cc3",
+        "bytes": 7075,
+        "sha256": "c9f3dcaf753f3cff2b277cf95a57e78742ede0357cfa91a479c374ebe770b8c7",
+        "checkout": {
+          "bytes": 7075,
+          "sha256": "c9f3dcaf753f3cff2b277cf95a57e78742ede0357cfa91a479c374ebe770b8c7",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/NPCScheduleManager.js",
+        "mode": "100644",
+        "object": "af4fdd1725253666d3a325147fa7a7f5b7fa4262",
+        "bytes": 1671,
+        "sha256": "b4ff3743a2d38ebc01898463c81a7687d328aeb3007dc50b53b7f52ddfbaa565",
+        "checkout": {
+          "bytes": 1671,
+          "sha256": "b4ff3743a2d38ebc01898463c81a7687d328aeb3007dc50b53b7f52ddfbaa565",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/PromiseManager.js",
+        "mode": "100644",
+        "object": "0e6428613c91290d470351051eee3d7e18d08aa4",
+        "bytes": 10910,
+        "sha256": "4e5111ed467a2e5247cd2c57cdc23d5c302ae68518f6de96fae3d0a1a096a1bf",
+        "checkout": {
+          "bytes": 10910,
+          "sha256": "4e5111ed467a2e5247cd2c57cdc23d5c302ae68518f6de96fae3d0a1a096a1bf",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/RelationshipManager.js",
+        "mode": "100644",
+        "object": "46ba3ca973260cd7781fcf5204c9640e90ec4e32",
+        "bytes": 8982,
+        "sha256": "987b4cb50fcf71930dc56d46a88859c22c3f7df22cb4a35270cce2a294a48226",
+        "checkout": {
+          "bytes": 8982,
+          "sha256": "987b4cb50fcf71930dc56d46a88859c22c3f7df22cb4a35270cce2a294a48226",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/RivalManager.js",
+        "mode": "100644",
+        "object": "0129be0327b06acaa91c9ad273ebe1aab6375348",
+        "bytes": 16700,
+        "sha256": "029da5aef0747c62330dcbf81ab1d9d4a7edab12ed7a31097aeaf4e61dc2cb33",
+        "checkout": {
+          "bytes": 16700,
+          "sha256": "029da5aef0747c62330dcbf81ab1d9d4a7edab12ed7a31097aeaf4e61dc2cb33",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/RumorManager.js",
+        "mode": "100644",
+        "object": "a67c7b7998a86f27794c03e3ca92584633eff501",
+        "bytes": 6891,
+        "sha256": "9d6b1f3bea281c1033dcad00a433a0ff1610638756fcf339f05c5d7629a6051a",
+        "checkout": {
+          "bytes": 6891,
+          "sha256": "9d6b1f3bea281c1033dcad00a433a0ff1610638756fcf339f05c5d7629a6051a",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/SaveManager.js",
+        "mode": "100644",
+        "object": "298335f373e7e7b102607a78bb82d1457666fd5f",
+        "bytes": 7302,
+        "sha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+        "checkout": {
+          "bytes": 7302,
+          "sha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/Strings.js",
+        "mode": "100644",
+        "object": "fdce40f6a3cc5ecc8ac7ab930a4cdafc7ef91062",
+        "bytes": 1904,
+        "sha256": "83926ceb0c9f778af07fd9c93e49109a68e60f37346ef46dcb81e8a7dbfda977",
+        "checkout": {
+          "bytes": 1904,
+          "sha256": "83926ceb0c9f778af07fd9c93e49109a68e60f37346ef46dcb81e8a7dbfda977",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/WorldTick.js",
+        "mode": "100644",
+        "object": "801ed6e8f940c752c0790aa37c6f3dce5bd5d375",
+        "bytes": 4213,
+        "sha256": "2a311120ccfaa1a40b8f324a795a80a8d275c3c1a0a63bd306c4d18add1c8e99",
+        "checkout": {
+          "bytes": 4213,
+          "sha256": "2a311120ccfaa1a40b8f324a795a80a8d275c3c1a0a63bd306c4d18add1c8e99",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/core/util.js",
+        "mode": "100644",
+        "object": "27010fbe16411ee9a4a475fb430ead82c42c54b1",
+        "bytes": 3200,
+        "sha256": "f4c7a4ab96622a2f7431e94cc827c2ff70b34702742ee2938ad63e994498b56c",
+        "checkout": {
+          "bytes": 3200,
+          "sha256": "f4c7a4ab96622a2f7431e94cc827c2ff70b34702742ee2938ad63e994498b56c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Anime.js",
+        "mode": "100644",
+        "object": "f19869955919e22297b2ff9c7584a9da4303bb1d",
+        "bytes": 44495,
+        "sha256": "f9dde3081399d4176c1654bb924998f0cbf8e9a86cc00f0c9ecba2153206cbe2",
+        "checkout": {
+          "bytes": 44495,
+          "sha256": "f9dde3081399d4176c1654bb924998f0cbf8e9a86cc00f0c9ecba2153206cbe2",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Art.js",
+        "mode": "100644",
+        "object": "8bca9b3dd9651182163835468e81107ee127ce5c",
+        "bytes": 91544,
+        "sha256": "48f06af4c167904d0318cc69351960865ec193a4095f2107e6f71efb8a722c46",
+        "checkout": {
+          "bytes": 91544,
+          "sha256": "48f06af4c167904d0318cc69351960865ec193a4095f2107e6f71efb8a722c46",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Collect.js",
+        "mode": "100644",
+        "object": "26d60fa4479dd76b40af6772bcc3f736e7a19cbf",
+        "bytes": 6465,
+        "sha256": "08d38cdab8eb044e7bcb9fa385d320d0f2998cd8d140613ae3128378416d767e",
+        "checkout": {
+          "bytes": 6465,
+          "sha256": "08d38cdab8eb044e7bcb9fa385d320d0f2998cd8d140613ae3128378416d767e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/EmbeddedArt.js",
+        "mode": "100644",
+        "object": "580e6c8d6db953e63df280718c5078b8979cde56",
+        "bytes": 622187,
+        "sha256": "0d2d0f99b380f3344891671c0b8f96a339afb3f05d1188ee14d95adf1cfbcc98",
+        "checkout": {
+          "bytes": 622187,
+          "sha256": "0d2d0f99b380f3344891671c0b8f96a339afb3f05d1188ee14d95adf1cfbcc98",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/ExpressionPortraits.js",
+        "mode": "100644",
+        "object": "758e13300cb7b6641fedee5b1d7a8a8d25ef1bc7",
+        "bytes": 2753561,
+        "sha256": "21468afaa3b21b558e6c41a07c8219ba8fc8a97890a7c18948367712dc9b386e",
+        "checkout": {
+          "bytes": 2753561,
+          "sha256": "21468afaa3b21b558e6c41a07c8219ba8fc8a97890a7c18948367712dc9b386e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/FX.js",
+        "mode": "100644",
+        "object": "d15a30495e1daf06db43b485075988f9a845c2f1",
+        "bytes": 3153,
+        "sha256": "2a39e9b0f74db716e5582514256c67de1a30a6074bc881f5e8bc15f4e10380c3",
+        "checkout": {
+          "bytes": 3153,
+          "sha256": "2a39e9b0f74db716e5582514256c67de1a30a6074bc881f5e8bc15f4e10380c3",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/FirstPerson.js",
+        "mode": "100644",
+        "object": "5369663b60d829d18e066d21ef8b8f520de0704a",
+        "bytes": 8730,
+        "sha256": "db5005dcccf34e3728ec75be6431d6d983837c92bd03187ceebad2016e3a763a",
+        "checkout": {
+          "bytes": 8730,
+          "sha256": "db5005dcccf34e3728ec75be6431d6d983837c92bd03187ceebad2016e3a763a",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Input.js",
+        "mode": "100644",
+        "object": "65db703f79ccf52d11388fb398c2f86a78ce7d31",
+        "bytes": 3938,
+        "sha256": "9f3a83a8729bdbaae837b50a431ed15c18da0b4e9ce12c2ccda32d5b248d2a49",
+        "checkout": {
+          "bytes": 3938,
+          "sha256": "9f3a83a8729bdbaae837b50a431ed15c18da0b4e9ce12c2ccda32d5b248d2a49",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Living.js",
+        "mode": "100644",
+        "object": "0474317f34624bf23fb53b0d172340433d8cbb37",
+        "bytes": 11989,
+        "sha256": "de3614c599538f7c0057424ff3c095128956e4dcb85efce0f3441693c3536ba2",
+        "checkout": {
+          "bytes": 11989,
+          "sha256": "de3614c599538f7c0057424ff3c095128956e4dcb85efce0f3441693c3536ba2",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/MiniGames.js",
+        "mode": "100644",
+        "object": "334e2bf7f351441b4083cebb6160bdde8c1cbcf1",
+        "bytes": 23608,
+        "sha256": "37da8f0609510843ea80dfcafddbdcc3c2a2e831dc283444bdd0ccbda5f9fabd",
+        "checkout": {
+          "bytes": 23608,
+          "sha256": "37da8f0609510843ea80dfcafddbdcc3c2a2e831dc283444bdd0ccbda5f9fabd",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Models.js",
+        "mode": "100644",
+        "object": "62d698a695536189e8e2ede6f64cb2742d1dd063",
+        "bytes": 49244,
+        "sha256": "3e39e44905990081b70b5329dc161d494295d54c88e789c7ad2b53fa8251ff78",
+        "checkout": {
+          "bytes": 49244,
+          "sha256": "3e39e44905990081b70b5329dc161d494295d54c88e789c7ad2b53fa8251ff78",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Render25.js",
+        "mode": "100644",
+        "object": "f1b27ec9573548cf2400a771108eee90d174637a",
+        "bytes": 53772,
+        "sha256": "66d174401ec173138ea358db52c54fa8ddcdf37088a0116a5d49f97297a8b2d0",
+        "checkout": {
+          "bytes": 53772,
+          "sha256": "66d174401ec173138ea358db52c54fa8ddcdf37088a0116a5d49f97297a8b2d0",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Render3D.js",
+        "mode": "100644",
+        "object": "e796da113ab8b0c73b8559321df4f114eaeaae7b",
+        "bytes": 38183,
+        "sha256": "53b340912ebecc6332d900bf690661c6d2a2e4494ba058d3e9f127fa9f505c52",
+        "checkout": {
+          "bytes": 38761,
+          "sha256": "f2d9b3adfb0ff81bca9286e8e5ad959c02e6e86449cc160d29ecda91404d6bd0",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "js/game/RenderFP.js",
+        "mode": "100644",
+        "object": "4a6fd02b1b09ecd722994078ae395ee3868821f6",
+        "bytes": 31850,
+        "sha256": "84ac2c99c512357b6edf179ee999ea7f8e16672bdedb9568998b3d51f631c4de",
+        "checkout": {
+          "bytes": 31850,
+          "sha256": "84ac2c99c512357b6edf179ee999ea7f8e16672bdedb9568998b3d51f631c4de",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/Screens.js",
+        "mode": "100644",
+        "object": "dc5636a817a6edfc03794abf4b0043fac4fe3d86",
+        "bytes": 51817,
+        "sha256": "75c34073144e16237b01ddcacf77a802e312318b46f8c937b68690a8b4ae8d81",
+        "checkout": {
+          "bytes": 51817,
+          "sha256": "75c34073144e16237b01ddcacf77a802e312318b46f8c937b68690a8b4ae8d81",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/game/UI.js",
+        "mode": "100644",
+        "object": "f36febd3a99698b3191e95fb5cbcedfd57df4194",
+        "bytes": 23151,
+        "sha256": "242f8af8e0bdb37a07f7202a223e757c1268e964470067d7e3dd34297809721f",
+        "checkout": {
+          "bytes": 23572,
+          "sha256": "621274a90b2346d0cf889501ac13ffd80a9cc41c3c6595a21bbae8509db38d33",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "js/game/World.js",
+        "mode": "100644",
+        "object": "8a35b47fea74381f7aaac48488f083311743fa03",
+        "bytes": 19789,
+        "sha256": "b938555f235faf1f4562df1c76a1ba27b9a3dba2e471348378835d715a0266a9",
+        "checkout": {
+          "bytes": 19789,
+          "sha256": "b938555f235faf1f4562df1c76a1ba27b9a3dba2e471348378835d715a0266a9",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "js/main.js",
+        "mode": "100644",
+        "object": "bbb10cbd1c83a28123cf64dbeb74ef42a471fadf",
+        "bytes": 5429,
+        "sha256": "51c12233148c52a0278304b0fafde123fe02067babc4de1bab49f8eef4fd80ca",
+        "checkout": {
+          "bytes": 5429,
+          "sha256": "51c12233148c52a0278304b0fafde123fe02067babc4de1bab49f8eef4fd80ca",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/balance_sim.js",
+        "mode": "100644",
+        "object": "362c0baf02278c15b49e1407d0b26c38beec1ce5",
+        "bytes": 14006,
+        "sha256": "6c62e58214a079f7511247b634914d07fa20ab47211224548031ec8f1531f58f",
+        "checkout": {
+          "bytes": 14006,
+          "sha256": "6c62e58214a079f7511247b634914d07fa20ab47211224548031ec8f1531f58f",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/defects_regression.test.js",
+        "mode": "100644",
+        "object": "d9346f2256903b4589aa2c64a2ed5e41c686fe55",
+        "bytes": 32647,
+        "sha256": "0e9c9427398ec93950537cce10671a5d34f83bf06ecc893aa94c85ceceb3bdd8",
+        "checkout": {
+          "bytes": 32647,
+          "sha256": "0e9c9427398ec93950537cce10671a5d34f83bf06ecc893aa94c85ceceb3bdd8",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/fixtures/legacy_saves.json",
+        "mode": "100644",
+        "object": "6e9fe48e1139f937fe19446c633ff02c2b798a82",
+        "bytes": 4023,
+        "sha256": "ecff1d1d902b29ea4e50a2bdb0f72d703edf6172c50dbe732e293aae77805c2e",
+        "checkout": {
+          "bytes": 4023,
+          "sha256": "ecff1d1d902b29ea4e50a2bdb0f72d703edf6172c50dbe732e293aae77805c2e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/harness.js",
+        "mode": "100644",
+        "object": "9631107b3192e1cc8935a51de4d9f679d5f9260a",
+        "bytes": 4881,
+        "sha256": "fd035e7a968b8a63829d95ce3263b567e7323a1546afbba23234e9c11780c322",
+        "checkout": {
+          "bytes": 4881,
+          "sha256": "fd035e7a968b8a63829d95ce3263b567e7323a1546afbba23234e9c11780c322",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/legacy_migration_fixtures.test.js",
+        "mode": "100644",
+        "object": "81ad86897e92d75846dc1766b97da81ca30f9695",
+        "bytes": 11248,
+        "sha256": "dc82b30b591607d4e3ef2837df14d8290008f964192e29cf985eaf9914e1628d",
+        "checkout": {
+          "bytes": 11248,
+          "sha256": "dc82b30b591607d4e3ef2837df14d8290008f964192e29cf985eaf9914e1628d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p0_baseline.test.js",
+        "mode": "100644",
+        "object": "cd7b497b43063517db3f063f75ac9a5124855c7c",
+        "bytes": 3259,
+        "sha256": "8bbe3f735a820164c106a488dd1f63718e3db427bbb715bfd63506d342aaf645",
+        "checkout": {
+          "bytes": 3259,
+          "sha256": "8bbe3f735a820164c106a488dd1f63718e3db427bbb715bfd63506d342aaf645",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p0_reproduce_defects.test.js",
+        "mode": "100644",
+        "object": "a631fe0804b998d93c2dc804b83dd60ce3176553",
+        "bytes": 3086,
+        "sha256": "e4765e57f8e1bd7c2a191f951096d4c8f0f1e685a1fa09c9dc2788350eadbc16",
+        "checkout": {
+          "bytes": 3086,
+          "sha256": "e4765e57f8e1bd7c2a191f951096d4c8f0f1e685a1fa09c9dc2788350eadbc16",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p1_rivalry.test.js",
+        "mode": "100644",
+        "object": "6334af14a39ba8969e6c7e6a1d0ce5b4c5b56dcf",
+        "bytes": 7478,
+        "sha256": "e5463168af2ac8d7cca3d103fcecb7aeebd02cf20373dd9271f95b48acfb25f5",
+        "checkout": {
+          "bytes": 7478,
+          "sha256": "e5463168af2ac8d7cca3d103fcecb7aeebd02cf20373dd9271f95b48acfb25f5",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p2_p3_psychology_promises.test.js",
+        "mode": "100644",
+        "object": "9568d1c6ba4ee225d5d8eadc66c32c9278101ce4",
+        "bytes": 7473,
+        "sha256": "18ac1f2329c359e9aa4a1e44af230a248ca25eb938f822431220b41fbb26f995",
+        "checkout": {
+          "bytes": 7473,
+          "sha256": "18ac1f2329c359e9aa4a1e44af230a248ca25eb938f822431220b41fbb26f995",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p4_kaito_planner.test.js",
+        "mode": "100644",
+        "object": "8546707350866446c68ecc804abb11071465a2f8",
+        "bytes": 10004,
+        "sha256": "8136e9433ef234ee8e6ebdad4869f387c50f8a20a7ce2db1ed0c58113b1c77bc",
+        "checkout": {
+          "bytes": 10004,
+          "sha256": "8136e9433ef234ee8e6ebdad4869f387c50f8a20a7ce2db1ed0c58113b1c77bc",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/p5_p6_rumors_reconciliation.test.js",
+        "mode": "100644",
+        "object": "cfe0d5925601505d8f9738a0f48959b5daf3f8de",
+        "bytes": 9280,
+        "sha256": "be8bad91f0108df8c60bc27bef09249397e13accbae71999a2fac05d869579ef",
+        "checkout": {
+          "bytes": 9280,
+          "sha256": "be8bad91f0108df8c60bc27bef09249397e13accbae71999a2fac05d869579ef",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/playtest_fixes.test.js",
+        "mode": "100644",
+        "object": "7badfce492676383de611b9afd1bf66b5c8d9cf9",
+        "bytes": 23289,
+        "sha256": "899c99f1613435cc7154cba31c19f2932f928621c502875751fa17db95e09432",
+        "checkout": {
+          "bytes": 23289,
+          "sha256": "899c99f1613435cc7154cba31c19f2932f928621c502875751fa17db95e09432",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/run_all.js",
+        "mode": "100644",
+        "object": "0c3ef85169b799e57a7751096e0feae7ef99188c",
+        "bytes": 1410,
+        "sha256": "5e14539521cbd03d0c5530eaaece4bbbe586e0e87ff7d1dc73bbfb804be757dd",
+        "checkout": {
+          "bytes": 1410,
+          "sha256": "5e14539521cbd03d0c5530eaaece4bbbe586e0e87ff7d1dc73bbfb804be757dd",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tests/validator.js",
+        "mode": "100644",
+        "object": "43aed7ed590750753dc2ad916af52453579cde39",
+        "bytes": 12741,
+        "sha256": "496fe39c26a0c8aef7dc8d4a06af0495b007bb77aad2cdb3319f9a7e44d9c625",
+        "checkout": {
+          "bytes": 12741,
+          "sha256": "496fe39c26a0c8aef7dc8d4a06af0495b007bb77aad2cdb3319f9a7e44d9c625",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/add_villager_names.js",
+        "mode": "100644",
+        "object": "2cdf20145e59360627631dd8184a367996a9d2ae",
+        "bytes": 1056,
+        "sha256": "3f2e57eda36a0d18a6b70ffdb2393d27bf14b26211b21b903f2442dc75b15f4e",
+        "checkout": {
+          "bytes": 1056,
+          "sha256": "3f2e57eda36a0d18a6b70ffdb2393d27bf14b26211b21b903f2442dc75b15f4e",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/build.js",
+        "mode": "100644",
+        "object": "da5305380849cdd4b1d823033828e87fb50b847c",
+        "bytes": 2555,
+        "sha256": "18fc6aaf70347c0ff3b0e9dfd6c3f34bced1da0bb206e8e053167581db062a8f",
+        "checkout": {
+          "bytes": 3023,
+          "sha256": "c87b1a2baf5a2ea77b05d858aad086ece488d7a681248fa299181452ec34fab4",
+          "comparison": "different"
+        }
+      },
+      {
+        "path": "tools/build.py",
+        "mode": "100644",
+        "object": "4bd27319cbcaf15f3ecd02abf70e0851d535cfd5",
+        "bytes": 2975,
+        "sha256": "f95012e786a7bc154bfa51fa218e27e7844e129fdb3d2fab30820d93f583962c",
+        "checkout": {
+          "bytes": 2975,
+          "sha256": "f95012e786a7bc154bfa51fa218e27e7844e129fdb3d2fab30820d93f583962c",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/build_new_maps.js",
+        "mode": "100644",
+        "object": "ee7ef0cb2f5405ad3d736e942447cb2278091dd3",
+        "bytes": 11665,
+        "sha256": "65b016e4a999aecc08c3f2005a75ff46c542e9f349940803daf7ae45bc531c58",
+        "checkout": {
+          "bytes": 11665,
+          "sha256": "65b016e4a999aecc08c3f2005a75ff46c542e9f349940803daf7ae45bc531c58",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/clean_square_decor.js",
+        "mode": "100644",
+        "object": "0e1200fe26686c545d83391d815ace90db97f4e3",
+        "bytes": 495,
+        "sha256": "5a07d18176560b665564dc4fe6bc4f904c3d653c06e2e3e3e8a3a969dcf827e3",
+        "checkout": {
+          "bytes": 495,
+          "sha256": "5a07d18176560b665564dc4fe6bc4f904c3d653c06e2e3e3e8a3a969dcf827e3",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/extract.py",
+        "mode": "100644",
+        "object": "bcd8d05af4555d445dcf5fbe616c99e5762a1af1",
+        "bytes": 2434,
+        "sha256": "bf6b5d90ed0ab525476bca560fe3487f2a7b7ba78e649a251c60ba21d0edd9b5",
+        "checkout": {
+          "bytes": 2434,
+          "sha256": "bf6b5d90ed0ab525476bca560fe3487f2a7b7ba78e649a251c60ba21d0edd9b5",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/fix_city_promenade.js",
+        "mode": "100644",
+        "object": "3e15d408fcf23a984f3cdb3ce4647ffbc4d95b40",
+        "bytes": 2710,
+        "sha256": "c33d7828bca731271aba5bebbdd2834a9d4309dea91f281559c01a0b8b6e4abf",
+        "checkout": {
+          "bytes": 2710,
+          "sha256": "c33d7828bca731271aba5bebbdd2834a9d4309dea91f281559c01a0b8b6e4abf",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/fix_schedule_coords.js",
+        "mode": "100644",
+        "object": "45c45c11590ef36926788fe0713c174a600e9e66",
+        "bytes": 1872,
+        "sha256": "59b7d9ac524bb4b9b8b0c6fde951b06e83cebb19f2b1bee9ee34fdc3497f195d",
+        "checkout": {
+          "bytes": 1872,
+          "sha256": "59b7d9ac524bb4b9b8b0c6fde951b06e83cebb19f2b1bee9ee34fdc3497f195d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/footer.html",
+        "mode": "100644",
+        "object": "308b1d01b6ca1e7ab1b1fa896e6a8497bbcd1a37",
+        "bytes": 16,
+        "sha256": "02ed54edc42fbbbc36988b2a184b67e49568be4807832538ba9b7edda53744d8",
+        "checkout": {
+          "bytes": 16,
+          "sha256": "02ed54edc42fbbbc36988b2a184b67e49568be4807832538ba9b7edda53744d8",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/header.html",
+        "mode": "100644",
+        "object": "ef910c7aa94cf9f9129d3e5cbd5813a83e7b933e",
+        "bytes": 35545,
+        "sha256": "e602afc0cd25b22243ea633d46af2c743796202a64fd8a6417805b0014a0812b",
+        "checkout": {
+          "bytes": 35892,
+          "sha256": "4c534005c08d943add1f8da43213f529f2061a172ad8434afe58bbcd420a6923",
+          "comparison": "line-endings-only"
+        }
+      },
+      {
+        "path": "tools/modules.json",
+        "mode": "100644",
+        "object": "0f00fac8556d2b4a28a57a433f6b7663b0193cca",
+        "bytes": 993,
+        "sha256": "447e54483b8a9b41b55aa7783600c3a24a575333007be9d1ae1ec1d8bc9f2b3d",
+        "checkout": {
+          "bytes": 993,
+          "sha256": "447e54483b8a9b41b55aa7783600c3a24a575333007be9d1ae1ec1d8bc9f2b3d",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_all_map_connections.js",
+        "mode": "100644",
+        "object": "22c9b7743d4a25d7618ad3efa0be0867c1126711",
+        "bytes": 8645,
+        "sha256": "828ddb2607cb5d8c220dac9fe200522929983271ca02f07177d970a573109e89",
+        "checkout": {
+          "bytes": 8645,
+          "sha256": "828ddb2607cb5d8c220dac9fe200522929983271ca02f07177d970a573109e89",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_anime_proportional.js",
+        "mode": "100644",
+        "object": "cb08b61278eb271a13e02d0d405ee1915f05a572",
+        "bytes": 20608,
+        "sha256": "afafa7afef56a39ecf8b8153ddcba20e71d0af0417b583f6b89655a60d3be4d2",
+        "checkout": {
+          "bytes": 20608,
+          "sha256": "afafa7afef56a39ecf8b8153ddcba20e71d0af0417b583f6b89655a60d3be4d2",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_renderers.js",
+        "mode": "100644",
+        "object": "a76d87782bd3493f275344052c5cd3929087c347",
+        "bytes": 4388,
+        "sha256": "c5d03b4770e524812fd13e9fe2ebed6b8093836e2c47d1b145501e4fa9eed3ee",
+        "checkout": {
+          "bytes": 4388,
+          "sha256": "c5d03b4770e524812fd13e9fe2ebed6b8093836e2c47d1b145501e4fa9eed3ee",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_renderfp_scale.js",
+        "mode": "100644",
+        "object": "7cb5da093310af234ffc6825f44b080690f6e929",
+        "bytes": 4164,
+        "sha256": "d820b0681f93926cf50a47a23400ba02fe0e995b7733d2c6607847c6e11dc0d3",
+        "checkout": {
+          "bytes": 4164,
+          "sha256": "d820b0681f93926cf50a47a23400ba02fe0e995b7733d2c6607847c6e11dc0d3",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_villagers_json.js",
+        "mode": "100644",
+        "object": "5601eae6100596a8957a1c38b4cdf385bc89ad21",
+        "bytes": 768,
+        "sha256": "7ea28cfe7a9a6b1ce54df402af9c27905666357e9e535462144cf739be73453f",
+        "checkout": {
+          "bytes": 768,
+          "sha256": "7ea28cfe7a9a6b1ce54df402af9c27905666357e9e535462144cf739be73453f",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/patch_world_and_strings.js",
+        "mode": "100644",
+        "object": "d5dca5922bc086f4964ee9f60e6dec7d0bad44b9",
+        "bytes": 8702,
+        "sha256": "e4eb3ea6704add34df6a54d3830af9507e43dead846a45af7e87e1ca3cc55e74",
+        "checkout": {
+          "bytes": 8702,
+          "sha256": "e4eb3ea6704add34df6a54d3830af9507e43dead846a45af7e87e1ca3cc55e74",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/rebalance_npc_schedules.js",
+        "mode": "100644",
+        "object": "cb4636b9ccc9e0f5cac40152d4ef8ff9cbb0e9ec",
+        "bytes": 15723,
+        "sha256": "03cac011981b73722d6c72f5fa0c40a488a881fa039ee2eb1bc40e745ae08f43",
+        "checkout": {
+          "bytes": 15723,
+          "sha256": "03cac011981b73722d6c72f5fa0c40a488a881fa039ee2eb1bc40e745ae08f43",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "tools/update_vi.py",
+        "mode": "100644",
+        "object": "193faf05d7c08a3312df1e9cf23b9cc605cb63ad",
+        "bytes": 4433,
+        "sha256": "85b1b963e650f99730eca7d9879c856ebe343bf4739a008354153ee9c774da10",
+        "checkout": {
+          "bytes": 4433,
+          "sha256": "85b1b963e650f99730eca7d9879c856ebe343bf4739a008354153ee9c774da10",
+          "comparison": "exact"
+        }
+      },
+      {
+        "path": "vendor/three.min.js",
+        "mode": "100644",
+        "object": "2359920a6a2e72d4a13c1fc4301400eff79f6f0d",
+        "bytes": 603451,
+        "sha256": "7ae04663bb431808bc025280122162029ea3a354efc5fcca8bd8f95d1a1933e9",
+        "checkout": {
+          "bytes": 603451,
+          "sha256": "7ae04663bb431808bc025280122162029ea3a354efc5fcca8bd8f95d1a1933e9",
+          "comparison": "exact"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "indexRevisionHistory": [
+      "47bae0960d8ca92cc01b0f2098407e965cc2b57f",
+      "b9ca21c52981a127070dfd2780402b8374c41627"
+    ],
+    "sourceLastChanged": "47bae0960d8ca92cc01b0f2098407e965cc2b57f",
+    "observedWorkflow": {
+      "builder": "tools/build.js",
+      "builderWrites": [
+        "target path",
+        "Three Seasons_ One Summer.html"
+      ],
+      "moduleManifest": "tools/modules.json",
+      "dataRecordCount": 69,
+      "dataSourceOrder": [
+        "activities.json",
+        "ambient.json",
+        "art.json",
+        "characters/mira.json",
+        "characters/rin.json",
+        "characters/yuki.json",
+        "collectibles.json",
+        "config.json",
+        "decor.json",
+        "dialogue/group.json",
+        "dialogue/mira_story.json",
+        "dialogue/mira_talk.json",
+        "dialogue/promises.json",
+        "dialogue/random.json",
+        "dialogue/reconciliation.json",
+        "dialogue/rin_story.json",
+        "dialogue/rin_talk.json",
+        "dialogue/rival_mira.json",
+        "dialogue/rival_rin.json",
+        "dialogue/rival_yuki.json",
+        "dialogue/rumors.json",
+        "dialogue/yuki_story.json",
+        "dialogue/yuki_talk.json",
+        "endings/consequences.json",
+        "endings/mira.json",
+        "endings/rin.json",
+        "endings/shared.json",
+        "endings/yuki.json",
+        "events/group.json",
+        "events/mira.json",
+        "events/promises.json",
+        "events/random.json",
+        "events/rin.json",
+        "events/rival.json",
+        "events/rumors.json",
+        "events/yuki.json",
+        "items/gifts.json",
+        "journal.json",
+        "maps/arcade.json",
+        "maps/beach.json",
+        "maps/cafe.json",
+        "maps/city.json",
+        "maps/home.json",
+        "maps/hotel.json",
+        "maps/library.json",
+        "maps/riverside.json",
+        "maps/rooftop.json",
+        "maps/shrine.json",
+        "maps/square.json",
+        "memories.json",
+        "minigames/cooking.json",
+        "minigames/fishing.json",
+        "minigames/piano.json",
+        "minigames/quiz.json",
+        "minigames/race.json",
+        "npc_schedules.json",
+        "promises.json",
+        "relationship_profiles.json",
+        "rival_actions.json",
+        "rumor_templates.json",
+        "schedules/mira.json",
+        "schedules/rin.json",
+        "schedules/yuki.json",
+        "shops.json",
+        "strings/ui.json",
+        "strings/vi.json",
+        "tiles.json",
+        "villager_network.json",
+        "villagers.json"
+      ],
+      "namedModuleOrder": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/RelationshipManager.js",
+        "js/core/PromiseManager.js",
+        "js/core/RivalManager.js",
+        "js/core/RumorManager.js",
+        "js/core/MemoryManager.js",
+        "js/core/WorldTick.js",
+        "js/core/NPCScheduleManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/AudioManager.js",
+        "js/core/Flow.js",
+        "js/game/Art.js",
+        "js/game/Anime.js",
+        "vendor/three.min.js",
+        "js/game/Render25.js",
+        "js/game/Models.js",
+        "js/game/Render3D.js",
+        "js/game/FirstPerson.js",
+        "js/game/Living.js",
+        "js/game/Collect.js",
+        "js/game/FX.js",
+        "js/game/Input.js",
+        "js/game/RenderFP.js",
+        "js/game/World.js",
+        "js/game/UI.js",
+        "js/game/Screens.js",
+        "js/game/MiniGames.js",
+        "js/main.js",
+        "js/game/ExpressionPortraits.js"
+      ],
+      "standaloneScriptOrder": [
+        "js/game/EmbeddedArt.js",
+        "data.bundle.js",
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/RelationshipManager.js",
+        "js/core/PromiseManager.js",
+        "js/core/RivalManager.js",
+        "js/core/RumorManager.js",
+        "js/core/MemoryManager.js",
+        "js/core/WorldTick.js",
+        "js/core/NPCScheduleManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/AudioManager.js",
+        "js/core/Flow.js",
+        "js/game/Art.js",
+        "js/game/Anime.js",
+        "vendor/three.min.js",
+        "js/game/Render25.js",
+        "js/game/Models.js",
+        "js/game/Render3D.js",
+        "js/game/FirstPerson.js",
+        "js/game/Living.js",
+        "js/game/Collect.js",
+        "js/game/FX.js",
+        "js/game/Input.js",
+        "js/game/RenderFP.js",
+        "js/game/World.js",
+        "js/game/UI.js",
+        "js/game/Screens.js",
+        "js/game/MiniGames.js",
+        "js/main.js",
+        "js/game/ExpressionPortraits.js"
+      ],
+      "liveManifest": {
+        "path": "data.manifest.json",
+        "checkoutExists": false,
+        "revisionHistory": []
+      },
+      "tests": [
+        "tests/harness.js",
+        "tests/run_all.js",
+        "tests/validator.js",
+        "tests/legacy_migration_fixtures.test.js"
+      ]
+    }
+  },
+  "preservation": {
+    "publishedOracle": {
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+      "path": "index.html",
+      "bytes": 5409153,
+      "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1"
+    },
+    "historicalCandidate": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+    "gameplayMigrationAuthority": "NEEDS_REVIEW",
+    "reason": "The immutable published/source revision and the local historical V1 candidate have materially different data and rules. Do not substitute one for the other."
+  },
+  "assets": {
+    "markupReferences": [],
+    "cssReferences": [],
+    "embeddedArtPath": "js/game/EmbeddedArt.js",
+    "inlineImageDataUrisByScript": [
+      {
+        "script": "js/game/EmbeddedArt.js",
+        "occurrences": 24
+      },
+      {
+        "script": "js/game/ExpressionPortraits.js",
+        "occurrences": 4
+      }
+    ],
+    "localVendorScripts": [
+      "vendor/three.min.js"
+    ],
+    "nonNullAudioKeys": []
+  }
+}

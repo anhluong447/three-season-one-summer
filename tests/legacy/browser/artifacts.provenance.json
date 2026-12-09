@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task": "R00.04 browser oracle artifact pin",
+  "note": "Committed expectation for every artifact the browser oracle may serve. Values come from the pre-R00 audit records; the oracle refuses to launch when the file on disk, this pin, or any other provenance source disagree. Changing an artifact requires an explicit, reviewed edit here.",
+  "algorithm": "SHA-256 over unmodified file bytes",
+  "artifacts": [
+    {
+      "path": "index.html",
+      "bytes": 5409153,
+      "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+      "sources": [
+        "legacy/original/pointers.json#published",
+        "reports/phase-a/r00/source-manifest.provenance.json#sourceTree",
+        "reports/phase-a/r00/baseline.json#artifacts[0]",
+        "reports/phase-a/preflight.md source-artifact table"
+      ]
+    },
+    {
+      "path": "Three Seasons_ One Summer.html",
+      "bytes": 5407915,
+      "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+      "sources": [
+        "reports/phase-a/r00/baseline.json#artifacts[1]",
+        "reports/phase-a/preflight.md source-artifact table"
+      ]
+    },
+    {
+      "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "bytes": 1761090,
+      "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "sources": [
+        "legacy/original/pointers.json#historicalCandidates[0]",
+        "reports/phase-a/r00/baseline.json#artifacts[3]",
+        "reports/phase-a/preflight.md source-artifact table"
+      ]
+    }
+  ]
+}

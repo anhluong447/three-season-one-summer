@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://three-seasons.invalid/schema/licenses.schema.json",
+  "title": "License registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "licenses"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "licenses": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "spdx",
+          "url",
+          "redistribution",
+          "requiresAttribution",
+          "notes"
+        ],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "spdx": { "type": "string", "pattern": "^[A-Za-z0-9.\\-]+$" },
+          "url": { "type": "string", "pattern": "^https://" },
+          "requiresAttribution": { "type": "boolean" },
+          "redistribution": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["browserEmbedding", "standaloneRedistribution", "modification"],
+            "properties": {
+              "browserEmbedding": { "enum": ["allowed", "review-required", "prohibited"] },
+              "standaloneRedistribution": { "enum": ["allowed", "review-required", "prohibited"] },
+              "modification": { "enum": ["allowed", "review-required", "prohibited"] }
+            }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

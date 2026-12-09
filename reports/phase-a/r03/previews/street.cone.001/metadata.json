@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 152082,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.cone.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.cone.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 138.73831211419753,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.1814002394676208,
+            0.5192913871764993,
+            1.190699939803995
+          ],
+          "min": [
+            -1.1814002394676208,
+            0,
+            -1.1907000567173387
+          ],
+          "size": [
+            2.3628004789352417,
+            0.5192913871764993,
+            2.381399996521334
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.05014163636145958,
+          "position": [
+            3.6101978180250898,
+            1.4997345497592465,
+            3.610197759568418
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.1814002394676208,
+            0.5192913871764993,
+            1.190699939803995
+          ],
+          "min": [
+            -1.1814002394676208,
+            0,
+            -1.1907000567173387
+          ]
+        },
+        "id": "street.cone.001",
+        "lighting": "neutral-studio",
+        "meshes": 4,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 17,
+          "geometries": 12,
+          "renderedTriangles": 34534,
+          "textures": 7
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            38710.94164663553,
+            8500.48174887881,
+            38710.932346818285
+          ],
+          "min": [
+            -38710.94164663553,
+            -8499.96199430793,
+            -38710.95094645278
+          ],
+          "size": [
+            77421.88329327106,
+            17000.44374318674,
+            77421.88329327106
+          ]
+        },
+        "triangles": 17224,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 38.09046256222545,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.cone.001"
+}

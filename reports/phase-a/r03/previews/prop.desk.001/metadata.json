@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 102531,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.desk.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.desk.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 127.07477527006172,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.8998239636421204,
+            0.5488452221874074,
+            0.32857437832502406
+          ],
+          "min": [
+            -0.8998239636421204,
+            0.0000039569708352726884,
+            -0.32857419951108974
+          ],
+          "size": [
+            1.7996479272842407,
+            0.5488412652165722,
+            0.6571485778361138
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.037892538876440895,
+          "position": [
+            2.728262799103744,
+            1.3132371117458292,
+            2.728262888510711
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.8998239636421204,
+            0.5488452221874074,
+            0.32857437832502406
+          ],
+          "min": [
+            -0.8998239636421204,
+            0.0000039569708352726884,
+            -0.32857419951108974
+          ]
+        },
+        "id": "prop.desk.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 10,
+          "geometries": 9,
+          "renderedTriangles": 1978,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            29484.531816661358,
+            8992.215293265288,
+            10766.393725067377
+          ],
+          "min": [
+            -29484.531816661358,
+            -8991.66644408613,
+            -10766.393724888563
+          ],
+          "size": [
+            58969.063633322716,
+            17983.881737351418,
+            21532.78744995594
+          ]
+        },
+        "triangles": 952,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 42.056495928499146,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "prop.desk.001"
+}

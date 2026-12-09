@@ -1,5 +1,19 @@
 # Changelog — Three Seasons: One Summer
 
+## [Phase A / R03] - 2026-12-09 (Asset pipeline and preview harness)
+
+### Added
+- `assets:*` CLI (catalogue, fetch, inspect, validate, normalize, optimize, preview, report, verify) with schema-checked manifests and license registry, SHA-256 provenance and a 300 MiB download budget.
+- `docs/art/` Art Bible, Style Guide, Reference Register, Material Profiles and Asset Requirements; generated `docs/CREDITS.md`.
+- Isolated modern Three.js preview entry (0.187.0, local GLTFLoader/MeshoptDecoder) with Playwright Edge capture, 30 screenshots, 6 contact sheets and two coherence scene definitions.
+- Offline asset tests (`tests/assets`, 6 files / 53 tests) covering license rejection, path traversal, retry bounds, GLB validation, normalization and credits.
+- 22 lawfully sourced prototype assets (20 CC0, 2 CC BY 4.0; 88.4 MiB source, 33.7 MiB runtime).
+
+### Notes
+- No Japanese architecture pack was lawfully downloadable; town buildings are declared blockouts.
+- Aesthetic review is pending on every asset; nothing is `approved-for-production`.
+- The gameplay shell still runs the legacy bridge; R03 adds tooling and evidence, not a renderer.
+
 ## [Version 2.0.1-Round3] - 2026-11-04 (Round 3 Regression Verification Resolution)
 
 ### Fixed & Enhanced

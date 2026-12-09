@@ -3,7 +3,7 @@
     "start": "a",
     "nodes": {
       "a": {
-        "speaker": "lan",
+        "speaker": "npc:Auntie Lan",
         "text": "Oh, you're looking for Mira? I saw her earlier up by the shrine hill. Kaito was running with her, pacing her splits and carrying an ice pack when her ankle twinged. Such a polite, thoughtful young man.",
         "next": "c",
         "effects": [

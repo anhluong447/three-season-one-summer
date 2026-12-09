@@ -3,7 +3,7 @@
     "start": "a",
     "nodes": {
       "a": {
-        "speaker": "kenji",
+        "speaker": "npc:Delivery Boy Kenji",
         "text": "Hey {player}! You won't believe what people are whispering at the arcade. They say someone saw Miss Hoshizaki herself playing claw machines in the corner! Crazy, right?",
         "next": "c",
         "effects": [
@@ -38,15 +38,15 @@
         ]
       },
       "c1": {
-        "speaker": "kenji",
+        "speaker": "npc:Delivery Boy Kenji",
         "text": "Yeah, you're right. Probably just a college tourist who looks fancy. I won't go around spreading nonsense."
       },
       "c2": {
-        "speaker": "kenji",
+        "speaker": "npc:Delivery Boy Kenji",
         "text": "Whoa... seriously?! Man, the whole town's gonna be talking about this!"
       },
       "c3": {
-        "speaker": "kenji",
+        "speaker": "npc:Delivery Boy Kenji",
         "text": "Anyway, let's grab some soda."
       }
     }
@@ -55,7 +55,7 @@
     "start": "a",
     "nodes": {
       "a": {
-        "speaker": "patron",
+        "speaker": "npc:Hotel Patron",
         "text": "Did you hear? People are saying the quiet library girl doesn't actually write those poems. They say she copied them from antique town archives and claimed the credit!",
         "next": "c",
         "effects": [
@@ -97,7 +97,7 @@
         "text": "You show the patron the dated, handwritten revisions and personal marginalia in Yuki's notebook. The patron stammers an apology, thoroughly chastised: 'I... I had no idea. I apologize for repeating baseless gossip.' The rumor is decisively squashed."
       },
       "c2": {
-        "speaker": "patron",
+        "speaker": "npc:Hotel Patron",
         "text": "'Hey, don't shoot the messenger! I'm just saying what everyone's thinking!' People around glance over with suspicious murmurs."
       },
       "c3": {

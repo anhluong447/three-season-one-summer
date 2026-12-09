@@ -1,0 +1,110 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 135284,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.fence.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.fence.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 136.66450183256174,
+      "metadata": {
+        "bounds": {
+          "max": [
+            4.057459191190354,
+            2.5229129791259766,
+            1.0745298877379128
+          ],
+          "min": [
+            -4.057449088992757,
+            0,
+            -1.0745762661099434
+          ],
+          "size": [
+            8.114908280183112,
+            2.5229129791259766,
+            2.149106153847856
+          ]
+        },
+        "camera": {
+          "far": 102.51821130912488,
+          "fov": 38,
+          "near": 0.17086368551520814,
+          "position": [
+            12.302190408193782,
+            5.9768962652686195,
+            12.30216216790897
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            4.057459191190354,
+            2.5229129791259766,
+            1.0745298877379128
+          ],
+          "min": [
+            -4.057449088992757,
+            0,
+            -1.0745762661099434
+          ]
+        },
+        "id": "street.fence.001",
+        "lighting": "neutral-studio",
+        "meshes": 26,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 71,
+          "geometries": 39,
+          "renderedTriangles": 178774,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "sourceBounds": {
+          "max": [
+            31359.64395042509,
+            41335.40625,
+            18252.531453114003
+          ],
+          "min": [
+            -31357.66893606633,
+            -41332.883337020874,
+            -18251.496444862336
+          ],
+          "size": [
+            62717.31288649142,
+            82668.28958702087,
+            36504.02789797634
+          ]
+        },
+        "triangles": 89232,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 51.702682419451826,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.fence.001"
+}

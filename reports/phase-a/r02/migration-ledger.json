@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R02",
+  "wave": 2,
+  "task": "R02.01-R02.12 gameplay engine, save, bridge facade and parity engine",
+  "baselineRevision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "generatedAt": "2026-12-09T05:35:36.697Z",
+  "authority": "Tracked V2 source at b449855 plus the four owner-approved data repairs; legacy oracle at tests/legacy/oracle.cjs is the only comparator.",
+  "statusVocabulary": {
+    "MIGRATED": "The authoritative path is the new module and a differential or unit test fails if it diverges from the oracle.",
+    "LEGACY_BRIDGED": "The feature still executes through the legacy core; only a read-only adapter exists.",
+    "DEFERRED": "Not part of this wave; listed so coverage gaps stay explicit."
+  },
+  "summary": {
+    "modulesMigrated": 12,
+    "methodsMigrated": 223,
+    "differentialCases": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C008",
+      "C009",
+      "C011",
+      "C012",
+      "C013",
+      "C014",
+      "C015",
+      "C016",
+      "C017",
+      "C018",
+      "C019",
+      "C020",
+      "C021",
+      "C022",
+      "C023",
+      "C025",
+      "C026",
+      "C027",
+      "C028",
+      "C029",
+      "C030",
+      "C031",
+      "C032",
+      "C033",
+      "C036",
+      "C037"
+    ],
+    "unitCases": [
+      "C006",
+      "C007",
+      "C010"
+    ],
+    "partialCases": [
+      "C024 (capture port; canvas encoding stays presentation)",
+      "C034 (bridge unit-tested; browser smoke separate)",
+      "C035 (modal blocking/lifecycle; keyboard/touch stays presentation)"
+    ],
+    "r02Tests": {
+      "files": 13,
+      "tests": 75,
+      "unitFiles": 20,
+      "unitTests": 196
+    },
+    "architecture": {
+      "files": 54,
+      "imports": 150,
+      "violations": 0
+    },
+    "contentRecords": 69,
+    "maps": 11,
+    "minigames": 5,
+    "heroines": [
+      "mira",
+      "yuki",
+      "rin"
+    ],
+    "knownDifferences": 21,
+    "notMigratedInWave": []
+  },
+  "modules": [
+    {
+      "id": "R02.01",
+      "title": "Content loader, localization and schema",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/DataStore.js",
+          "lines": "1-178",
+          "symbols": [
+            "Data.loadFiles",
+            "Data._finalize",
+            "Data.t",
+            "Data.reset"
+          ]
+        },
+        {
+          "file": "js/core/Strings.js",
+          "lines": "1-42",
+          "symbols": [
+            "Strings.register",
+            "Strings.loadTable",
+            "Strings.get",
+            "Strings.setLang",
+            "Strings.languages"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/data/content/catalog.ts",
+        "src/domain/content/types.ts",
+        "src/domain/content/localization.ts"
+      ],
+      "writePaths": [
+        "catalog build; no gameplay state writes"
+      ],
+      "tests": [
+        "tests/data/r02/contentCatalog.test.ts",
+        "tests/application/r02/parity.cases.test.ts (C011/C013/C033 fixtures)"
+      ],
+      "adapter": "Application receives an immutable ContentCatalog; no window.TS access.",
+      "eventOrdering": "Paths sorted lexicographically, then per-file enrichment in the legacy order; endings sorted by priority descending with stable ties.",
+      "uiCallers": "None directly; presentation reads the catalog through application queries.",
+      "knownDifferences": [
+        "Duplicate IDs and malformed required records throw ContentError at ingress instead of being silently overwritten or skipped.",
+        "Unknown content folders remain diagnostics, matching the legacy warning."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.02",
+      "title": "Utility, Mulberry32 RNG, state codec and time",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/util.js",
+          "lines": "1-76",
+          "symbols": [
+            "RNG",
+            "util.clamp",
+            "util.deepClone",
+            "util.fmt",
+            "util.cap"
+          ]
+        },
+        {
+          "file": "js/core/GameState.js",
+          "lines": "1-301",
+          "symbols": [
+            "defaults",
+            "newGame",
+            "_buildForecast",
+            "deserialize",
+            "serialize",
+            "slotName",
+            "weekday",
+            "weather",
+            "stepSlot"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/shared/rng.ts",
+        "src/domain/shared/util.ts",
+        "src/domain/session/state.ts"
+      ],
+      "writePaths": [
+        "GameState.newGame",
+        "GameState.deserialize",
+        "GameState.stepSlot",
+        "GameState.serialize"
+      ],
+      "tests": [
+        "tests/application/r02/rng.test.ts",
+        "tests/application/r02/state.test.ts",
+        "tests/application/r02/parity.cases.test.ts (C001-C004)"
+      ],
+      "adapter": "Clock injected as now(); new-day pipeline passed as a callback by the engine.",
+      "eventOrdering": "Forecast days 1..days+1; playSlots increment before slot rollover; daily counters reset before onNewDay; slot event after over check.",
+      "uiCallers": "HUD reads day/slot/weather/money through snapshots.",
+      "knownDifferences": [
+        "RNG state setter does not normalise zero (only the constructor does); persisted loads still normalise via the constructor."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.03",
+      "title": "Conditions and effects typed AST",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/Conditions.js",
+          "lines": "1-113",
+          "symbols": [
+            "parse",
+            "validate",
+            "eq",
+            "evalExpr",
+            "check",
+            "leaves"
+          ]
+        },
+        {
+          "file": "js/core/Effects.js",
+          "lines": "1-155",
+          "symbols": [
+            "SPECS",
+            "parse",
+            "validate",
+            "exec",
+            "run"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/rules/conditions.ts",
+        "src/domain/rules/effects.ts"
+      ],
+      "writePaths": [
+        "flags/money/stats/inventory/journal/affection through domain services",
+        "pending slots/goto/ending routed to the settlement coordinator"
+      ],
+      "tests": [
+        "tests/application/r02/conditions.test.ts",
+        "tests/application/r02/effects.test.ts"
+      ],
+      "adapter": "Resolver interface over engine state; no eval, no Function constructor.",
+      "eventOrdering": "Effects execute left to right; a failing effect warns and does not abort the remaining list.",
+      "uiCallers": "Cues (audio/fx/toast) are data objects drained by presentation.",
+      "knownDifferences": [
+        "Parse caches are bounded at 4096 entries; eviction is behaviour-neutral.",
+        "Malformed non-array any/all still throws like the legacy .some/.every call."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.04",
+      "title": "Relationship, affection, rival, promises, rumors, memory, inventory, stats and journal",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/AffectionManager.js",
+          "lines": "1-74",
+          "symbols": [
+            "stage",
+            "hearts",
+            "nickname",
+            "add",
+            "addTag",
+            "giftLevel",
+            "giftDelta"
+          ]
+        },
+        {
+          "file": "js/core/RelationshipManager.js",
+          "lines": "1-236",
+          "symbols": [
+            "apply",
+            "recordContact",
+            "transition",
+            "scar",
+            "hasScar",
+            "summary",
+            "dailyTick"
+          ]
+        },
+        {
+          "file": "js/core/MemoryManager.js",
+          "lines": "1-184",
+          "symbols": [
+            "record",
+            "addScar",
+            "getScar",
+            "advanceRepair"
+          ]
+        },
+        {
+          "file": "js/core/PromiseManager.js",
+          "lines": "1-285",
+          "symbols": [
+            "offer",
+            "accept",
+            "decline",
+            "cancel",
+            "complete",
+            "miss",
+            "conflictsWith",
+            "list",
+            "resolveDeadlines"
+          ]
+        },
+        {
+          "file": "js/core/RivalManager.js",
+          "lines": "1-440",
+          "symbols": [
+            "isEligible",
+            "recordMeaningfulContact",
+            "setPhase",
+            "resolveConfrontation",
+            "evaluateActionUtility",
+            "dailyTick"
+          ]
+        },
+        {
+          "file": "js/core/RumorManager.js",
+          "lines": "1-190",
+          "symbols": [
+            "spawn",
+            "learnByPlayer",
+            "debunk",
+            "dailyTick"
+          ]
+        },
+        {
+          "file": "js/core/GameState.js",
+          "lines": "flags/money/stats/items/journal sections",
+          "symbols": [
+            "flag",
+            "setFlag",
+            "clearFlag",
+            "incFlag",
+            "addMoney",
+            "addStat",
+            "addItem",
+            "removeItem",
+            "addJournal",
+            "resolve"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/relationship/affection.ts",
+        "src/domain/relationship/relationship.ts",
+        "src/domain/relationship/memory.ts",
+        "src/domain/relationship/promise.ts",
+        "src/domain/relationship/rival.ts",
+        "src/domain/relationship/rumor.ts"
+      ],
+      "writePaths": [
+        "relationship metrics/scars",
+        "affection and knowledge.gifts",
+        "promise ledger and rumor ledger",
+        "inventory, stats, money, flags, journal"
+      ],
+      "tests": [
+        "tests/application/r02/parity.cases.test.ts (C005, C008-C010, C020)",
+        "tests/application/r02/economy.test.ts",
+        "tests/application/r02/effects.test.ts (rel/relstate/scar/rival/rumor/memory/repair/promise)"
+      ],
+      "adapter": "All managers share a SocialHost interface implemented by GameEngine; no singleton.",
+      "eventOrdering": "Scar creation applies trust/resentment then status; rivalry daily tick runs eligibility, one planned action, then phase progression; rumor propagation consumes the gameplay RNG.",
+      "uiCallers": "Relationship page, phone schedule/history, inventory/shop and journal read-only views.",
+      "knownDifferences": [
+        "Legacy _syncCompatibilityFlags reads the never-populated relationships field; the always-clear outcome is preserved explicitly.",
+        "Rumor spawn no longer copies template.text into the instance (matching the actual legacy spawn record)."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.05",
+      "title": "Dialogue state machine",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/DialogueManager.js",
+          "lines": "1-207",
+          "symbols": [
+            "start",
+            "startInline",
+            "startNodes",
+            "_begin",
+            "advance",
+            "choose",
+            "resolveMinigame",
+            "_enter",
+            "_finishDialogue",
+            "abort",
+            "_text",
+            "_tokens",
+            "_speakerView"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/dialogue/dialogue.ts",
+        "src/domain/game/types.ts"
+      ],
+      "writePaths": [
+        "seen counters",
+        "node/choice effects",
+        "minigame tier flags",
+        "pending settlement via effects"
+      ],
+      "tests": [
+        "tests/application/r02/parity.cases.test.ts (C012-C014)",
+        "tests/application/r02/conditions.test.ts (view/token fixtures)"
+      ],
+      "adapter": "Plain view data (line/choice/minigame) with speaker, portrait cues and localized text; no DOM or renderer.",
+      "eventOrdering": "Node effects run before the view is emitted; choice effects run before entering the next node; end emits after stack unwinds.",
+      "uiCallers": "Dialogue panel and choice list consume the view; minigame request consumed by the presentation adapter.",
+      "knownDifferences": [
+        "The view omits the legacy raw node object and exposes nodeId instead; text, choices, hints and portrait cues are unchanged."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.06",
+      "title": "Event engine, NPC schedules and endings",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/EventManager.js",
+          "lines": "1-79",
+          "symbols": [
+            "record",
+            "ready",
+            "roll",
+            "canRun",
+            "available",
+            "first",
+            "markRun",
+            "complete"
+          ]
+        },
+        {
+          "file": "js/core/Flow.js",
+          "lines": "35-115",
+          "symbols": [
+            "resolvePlace",
+            "refreshNPCs",
+            "isPresent",
+            "presentHeroines",
+            "recordSightings"
+          ]
+        },
+        {
+          "file": "js/core/NPCScheduleManager.js",
+          "lines": "1-44",
+          "symbols": [
+            "getSchedule",
+            "getActiveNPCsForMap"
+          ]
+        },
+        {
+          "file": "js/core/EndingManager.js",
+          "lines": "1-19",
+          "symbols": [
+            "evaluate",
+            "get",
+            "paragraphs"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/events/events.ts",
+        "src/domain/events/schedule.ts",
+        "src/domain/events/endings.ts"
+      ],
+      "writePaths": [
+        "eventLog/flags",
+        "knowledge.schedule",
+        "ending id",
+        "rumor/rival effects on completion"
+      ],
+      "tests": [
+        "tests/application/r02/parity.cases.test.ts (C011, C015-C018, C030)"
+      ],
+      "adapter": "Schedule queries return plain locations; presentation maps them to actors.",
+      "eventOrdering": "FNV(event:day:slot) roll; markRun at start; available sorted by descending priority with stable ties; sightings recorded on refresh in heroine order with neighbour fallback.",
+      "uiCallers": "NPC markers, phone schedule grid, event menu labels and ending screen.",
+      "knownDifferences": [],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.07",
+      "title": "Application flow, settlement and use cases",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/Flow.js",
+          "lines": "1-503",
+          "symbols": [
+            "init",
+            "newGame",
+            "afterLoad",
+            "_advance",
+            "_onEnd",
+            "beginForced",
+            "dueForced",
+            "startTalk",
+            "giveGift",
+            "startOuting",
+            "doActivity",
+            "buy",
+            "rest",
+            "sleep",
+            "npcChat",
+            "npcGift",
+            "npcFavor",
+            "npcGossip",
+            "hotspotVisible",
+            "startPromiseAttendance"
+          ]
+        },
+        {
+          "file": "js/core/WorldTick.js",
+          "lines": "1-80",
+          "symbols": [
+            "onNewDay"
+          ]
+        },
+        {
+          "file": "js/main.js",
+          "lines": "60-122",
+          "symbols": [
+            "Game.newGame",
+            "Game._enterGame",
+            "Game.loadSlot (dueForced path only)"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/game/engine.ts",
+        "src/domain/game/host.ts",
+        "src/application/game/headlessGame.ts"
+      ],
+      "writePaths": [
+        "all session state writes routed through GameEngine",
+        "settlement trace",
+        "save attempt step"
+      ],
+      "tests": [
+        "tests/application/r02/parity.cases.test.ts (C002, C004, C012, C017-C020, C037)",
+        "tests/application/r02/economy.test.ts"
+      ],
+      "adapter": "HeadlessGame exposes the oracle command vocabulary, typed outcomes and an ordered settlement trace.",
+      "eventOrdering": "event complete -> cost capture/reset pending -> teleport -> ending/finale OR slot loop (day-over check, refresh, stepSlot, autosave on new day, forced check with stop).",
+      "uiCallers": "Title/new game/load, HUD, dialogue, shop, activity, villager and ending surfaces consume commands and settlement steps.",
+      "knownDifferences": [
+        "Autosave is an injected hook; the settlement step is emitted and content state is unchanged when storage is absent (envelope/store is R02.10).",
+        "main.loadSlot's save read is deferred to R02.10; dueForced/beginForced behavior is implemented and tested."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.08",
+      "title": "World movement, collision, focus and first-person",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/game/World.js",
+          "lines": "1-365",
+          "symbols": [
+            "init",
+            "_refreshAmbient",
+            "enter",
+            "_sync",
+            "reloadEntities",
+            "entityAt",
+            "hotspotAt",
+            "transitionAt",
+            "walkable",
+            "findFocus",
+            "focusLabel",
+            "update",
+            "_tryStart",
+            "interact",
+            "freeze",
+            "teleport"
+          ]
+        },
+        {
+          "file": "js/game/FirstPerson.js",
+          "lines": "1-153",
+          "symbols": [
+            "reset",
+            "_blockedTile",
+            "_move",
+            "_focus",
+            "update"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/world/gridWorld.ts",
+        "src/domain/world/coordinates.ts",
+        "src/domain/world/mapSpatial.ts"
+      ],
+      "writePaths": [
+        "player tile/interpolation state",
+        "persistedLocation where legacy _sync runs",
+        "occupied heroine/ambient positions mirrored per frame"
+      ],
+      "tests": [
+        "tests/application/r02/world.test.ts (C021, C022, FP differential)",
+        "tests/application/r02/parity.cases.test.ts"
+      ],
+      "adapter": "GridWorld.update/updateFp return ordered WorldSignals; GameEngine applies transitions, persistence and events. move/enter/interact are session commands.",
+      "eventOrdering": "arrived -> transition/blocked -> entered; blocked warning at most once per 1.2 s cooldown; transition destination applied by the engine immediately after the signal.",
+      "uiCallers": "World render, HUD location, interaction prompt, photo framing and first-person hint consume engine state after cutover.",
+      "knownDifferences": [
+        "The engine applies a crossed transition immediately; the legacy UI applies it after the fade. The differential compares GridWorld with World, and engine application is asserted separately.",
+        "Ambient NPC wandering stays presentation-owned; the engine mirrors stable positions each frame."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.09",
+      "title": "Collectibles, photo metadata and minigame rules",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/game/Collect.js",
+          "lines": "1-112",
+          "symbols": [
+            "data",
+            "setIds",
+            "itemsOfSet",
+            "has",
+            "count",
+            "total",
+            "owned",
+            "itemName",
+            "itemDesc",
+            "setName",
+            "visible",
+            "update",
+            "pickup",
+            "subject",
+            "canSnap",
+            "snap",
+            "flash",
+            "caption",
+            "remove"
+          ]
+        },
+        {
+          "file": "js/game/MiniGames.js",
+          "lines": "1-340",
+          "symbols": [
+            "run",
+            "race",
+            "quiz",
+            "piano",
+            "fishing",
+            "cooking"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/world/collect.ts",
+        "src/domain/minigames/types.ts",
+        "src/domain/minigames/config.ts",
+        "src/domain/minigames/race.ts",
+        "src/domain/minigames/quiz.ts",
+        "src/domain/minigames/piano.ts",
+        "src/domain/minigames/fishing.ts",
+        "src/domain/minigames/cooking.ts",
+        "src/domain/minigames/index.ts"
+      ],
+      "writePaths": [
+        "collected stamps and set-threshold rewards",
+        "photo album records, cap and per-day affection flag",
+        "minigame result tier and reward item ids"
+      ],
+      "tests": [
+        "tests/application/r02/collect.test.ts (C023, C024)",
+        "tests/application/r02/minigames.test.ts (C025-C029)"
+      ],
+      "adapter": "CollectService handles visibility/pickup/photo metadata; createMinigame builds pure machines with injected random and returns MinigameResult rewards. The engine owns effects and inventory.",
+      "eventOrdering": "collectibleCollected -> threshold rewards in authored order -> all-set bonus once; minigame finish -> one result delivery, duplicate finish rejected.",
+      "uiCallers": "Map collectible sprites, album grid, camera flash/caption, and the five minigame overlays.",
+      "knownDifferences": [
+        "Image bytes come from a capture port; the canvas encoder stays presentation legacy.",
+        "Minigames receive a RandomPort instead of reading session RNG, matching legacy Math.random use."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.10",
+      "title": "Save envelope, V1 migration and bounded store",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "js/core/SaveManager.js",
+          "lines": "1-191",
+          "symbols": [
+            "_key",
+            "migrateSave",
+            "list",
+            "_meta",
+            "save",
+            "autosave",
+            "load",
+            "remove",
+            "hasAny"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/domain/save/codec.ts",
+        "src/domain/save/migrate.ts",
+        "src/application/save/saveStore.ts"
+      ],
+      "writePaths": [
+        "single-key save under threeSeasons.renaissance.save.*",
+        "legacy namespace read-only fallback",
+        "import validates before returning state, never writes"
+      ],
+      "tests": [
+        "tests/application/r02/save.test.ts (C031, C032)",
+        "npm run test:legacy (62 save-compatibility checks)"
+      ],
+      "adapter": "SaveStore exposes save/load/list/remove/exportPayload/importPayload over a StoragePort with typed failures; decodeEnvelope promotes V1 in memory.",
+      "eventOrdering": "encode -> size bound -> decode/validate -> one setItem; load tries the new namespace, then legacy; removal clears both keys.",
+      "uiCallers": "Title continue, save/load screen, autosave step and import/export dialog.",
+      "knownDifferences": [
+        "A loaded V1 payload is promoted in memory and persisted only on the next explicit save.",
+        "The new prefix separates slots from the legacy page; removal clears both namespaces."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.11",
+      "title": "Engine runtime and legacy MVI facade",
+      "status": "LEGACY_BRIDGED",
+      "source": [
+        {
+          "file": "js/main.js",
+          "lines": "1-122",
+          "symbols": [
+            "Game.newGame",
+            "Game.loadSlot",
+            "Game._enterGame",
+            "boot"
+          ]
+        },
+        {
+          "file": "js/game/UI.js",
+          "lines": "1-421",
+          "symbols": [
+            "mode",
+            "root",
+            "stack",
+            "busy",
+            "toast"
+          ]
+        },
+        {
+          "file": "js/game/Screens.js",
+          "lines": "1-775",
+          "symbols": [
+            "open",
+            "close",
+            "title",
+            "save/load",
+            "phone"
+          ]
+        },
+        {
+          "file": "js/game/Input.js",
+          "lines": "1-78",
+          "symbols": [
+            "keydown",
+            "keyup",
+            "pad"
+          ]
+        }
+      ],
+      "newOwner": [
+        "src/application/game/engineRuntime.ts",
+        "src/presentation/legacy/uiBridge.ts",
+        "src/domain/session/contracts.ts"
+      ],
+      "writePaths": [
+        "all commands through one GameSession dispatcher",
+        "world.move translated to GameCommand move",
+        "album removal through AlbumPort"
+      ],
+      "tests": [
+        "tests/application/r02/bridge.test.ts (C034, C035)",
+        "tests/application/r02/world.test.ts engine wiring"
+      ],
+      "adapter": "EngineRuntime implements RuntimePort over HeadlessGame; createLegacyUiBridge classifies READ/COMMAND/VISUAL_ONLY/DEFERRED and dispatches single commands.",
+      "eventOrdering": "phase gate -> command translation -> session dispatch -> frozen snapshot notification; modal phases reject move before dispatch.",
+      "uiCallers": "All legacy views remain on the R01 bridge until createShell composes EngineRuntime.",
+      "knownDifferences": [
+        "Neither EngineRuntime nor the facade is composed in createShell; the iframe is still the production writer, so status is LEGACY_BRIDGED.",
+        "title.toTitle and save.remove stay DEFERRED: no command and a store operation respectively.",
+        "Keyboard/touch mapping and rendering stay presentation legacy."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    },
+    {
+      "id": "R02.12",
+      "title": "Scenario-based differential regression engine",
+      "status": "MIGRATED",
+      "source": [
+        {
+          "file": "tests/legacy/oracle.cjs",
+          "lines": "1-999",
+          "symbols": [
+            "createLegacySession"
+          ]
+        },
+        {
+          "file": "tests/legacy/minigames/harness.cjs",
+          "lines": "1-330",
+          "symbols": [
+            "createMinigameSession",
+            "scriptRandom"
+          ]
+        }
+      ],
+      "newOwner": [
+        "tests/application/r02/support/parityEngine.ts",
+        "tests/application/r02/parity/parity.test.ts",
+        "tests/application/r02/parity.cases.test.ts"
+      ],
+      "writePaths": [],
+      "tests": [
+        "tests/application/r02/parity/parity.test.ts (10 seeds x 30 days)",
+        "tests/application/r02/parity.cases.test.ts (C001-C020, C030, C033, C036, C037)"
+      ],
+      "adapter": "runScenario drives the legacy oracle and HeadlessGame with the same commands, diffs every compared field after each dispatch and emits reports/phase-a/r02/parity-report.{json,md}.",
+      "eventOrdering": "Each command: dispatch both -> settle dialogue/minigame -> forced-event settlement -> diff 10 fields -> property checks; stop at the first diff or violation.",
+      "uiCallers": "None; test-only harness consumed by npm run test:parity and verify:phase-a.",
+      "knownDifferences": [
+        "Coverage is not measured: no provider is installed, so thresholds are not lowered or claimed.",
+        "Browser smoke is not run by the parity suite; npm run test:e2e covers the shell separately."
+      ],
+      "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba"
+    }
+  ],
+  "coverage": {
+    "contentFiles": 69,
+    "mapsCoveredByCatalog": [
+      "home",
+      "square",
+      "beach",
+      "library",
+      "hotel",
+      "arcade",
+      "rooftop",
+      "cafe",
+      "city",
+      "riverside",
+      "shrine"
+    ],
+    "minigamesCoveredByCatalog": [
+      "race",
+      "quiz",
+      "piano",
+      "fishing",
+      "cooking"
+    ],
+    "heroines": [
+      "mira",
+      "yuki",
+      "rin"
+    ],
+    "effectOpcodesImplemented": [
+      "aff",
+      "tag",
+      "flag",
+      "unflag",
+      "inc",
+      "give",
+      "take",
+      "stat",
+      "money",
+      "time",
+      "journal",
+      "know",
+      "goto",
+      "ending",
+      "toast",
+      "sfx",
+      "bgm",
+      "fx",
+      "rel",
+      "relstate",
+      "scar",
+      "promise",
+      "rival",
+      "rumor",
+      "memory",
+      "repair"
+    ],
+    "conditionRootsImplemented": [
+      "day",
+      "slot",
+      "slotIndex",
+      "weekday",
+      "weather",
+      "money",
+      "loc",
+      "affTotal",
+      "affMax",
+      "friendsCount",
+      "heartsTotal"
+    ],
+    "conditionPathsImplemented": [
+      "aff",
+      "stage",
+      "hearts",
+      "stat",
+      "flag",
+      "item",
+      "ev",
+      "seen",
+      "talks",
+      "present",
+      "rel",
+      "rival",
+      "promise",
+      "rumor",
+      "memory",
+      "scar"
+    ],
+    "parityScenarios": {
+      "seeds": [
+        1,
+        7,
+        21,
+        42,
+        77,
+        123,
+        256,
+        999,
+        1234,
+        20240601
+      ],
+      "days": 30,
+      "passed": 10
+    }
+  },
+  "evidence": {
+    "verify": "npm --prefix foundation run verify:phase-a (exit 0 after the last edit)",
+    "r02": "npm --prefix foundation run test:r02 (13 files / 75 tests)",
+    "parity": "npm --prefix foundation run test:parity (2 files / 23 tests; 10/10 scenarios)",
+    "e2e": "npm --prefix foundation run test:e2e (20 browser checks)",
+    "truth": "reports/phase-a/r02/parity-report.json, reports/phase-a/r02/migration-ledger.json, tests/application/r02, tests/data/r02",
+    "oracle": "tests/legacy/oracle.cjs; tests/legacy/minigames/harness.cjs"
+  }
+}

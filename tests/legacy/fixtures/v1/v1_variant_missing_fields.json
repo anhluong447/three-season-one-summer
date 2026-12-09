@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "id": "v1_variant_missing_fields",
+  "kind": "variant",
+  "saveVersion": 1,
+  "writer": "derived from v1_fresh_slot1 (real V1 payload) by a documented mutation",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "variantOf": "v1_fresh_slot1",
+  "mutation": "delete stats, location, knowledge, flags, inventory, journal, seen, eventLog, talkCount, talkedToday, giftedToday, outingLast, friends, npcChat, collected, photos, playSlots, version, rngState",
+  "slot": 1,
+  "storageKey": "threeSeasons.save.1",
+  "seed": 1234,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "clone(v1_fresh_slot1)",
+    "delete stats, location, knowledge, flags, inventory, journal, seen, eventLog, talkCount, talkedToday, giftedToday, outingLast, friends, npcChat, collected, photos, playSlots, version, rngState"
+  ],
+  "covers": [
+    "partial state: defaults filled on load",
+    "rng rebuilt from rngState 1 when absent"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":1,\"slot\":0,\"place\":\"Your Room\",\"hearts\":[3.5,3.5,3.5]},\"state\":{\"playerName\":\"Test Player\",\"day\":1,\"slot\":0,\"money\":40,\"affection\":{\"mira\":70,\"yuki\":70,\"rin\":70},\"forecast\":[null,\"sunny\",\"cloudy\",\"rain\",\"rain\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"rain\",\"rain\",\"sunny\",\"cloudy\",\"sunny\",\"cloudy\",\"sunny\",\"cloudy\"],\"ending\":null},\"flowLocation\":null}",
+  "rawSha256": "c4e6474cec74e9870c1e03e97098548e45046caec4df0ddf85b01c770df3b69d",
+  "payloadSha256": "6b3806b756094739f851f42028df88badc02d22b21d18f3149b52f50ac224d6d",
+  "expected": {
+    "v1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            3.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Test Player",
+        "day": 1,
+        "slot": 0,
+        "money": 40,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 70,
+          "yuki": 70,
+          "rin": 70
+        },
+        "flags": {},
+        "inventory": {},
+        "journal": [],
+        "forecast": [
+          null,
+          "sunny",
+          "cloudy",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "rain",
+          "rain",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "cloudy"
+        ],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 0,
+        "rngState": 1
+      },
+      "stateSha256": "a785d3635e7c5c2c0610e68c50c160112669dd8d2efcd5432a14760cadfe4631",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "ab3abc0088238d997378769c4a6c0637be0793f365bbe3360990f992c6ba794d",
+      "matchesRaw": false
+    },
+    "v2FromV1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            3.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 1,
+        "slot": 0,
+        "money": 40,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 70,
+          "yuki": 70,
+          "rin": 70
+        },
+        "relationship": {
+          "mira": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "yuki": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "rin": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {},
+        "flags": {
+          "near_mira": false,
+          "rival_mira": false,
+          "lost_mira": false,
+          "romance_mira": false,
+          "near_yuki": false,
+          "rival_yuki": false,
+          "lost_yuki": false,
+          "romance_yuki": false,
+          "near_rin": false,
+          "rival_rin": false,
+          "lost_rin": false,
+          "romance_rin": false
+        },
+        "inventory": {},
+        "journal": [],
+        "forecast": [
+          null,
+          "sunny",
+          "cloudy",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "rain",
+          "rain",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "cloudy"
+        ],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 0,
+        "rngState": 1
+      },
+      "stateSha256": "e111c93ff346779fa762c66684a0dff1b53ed254095cd28ac7e91f6f109f0e20",
+      "serializeError": null
+    }
+  }
+}

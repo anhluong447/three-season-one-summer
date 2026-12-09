@@ -1,0 +1,812 @@
+{
+ "schemaVersion": 1,
+ "milestone": "R00",
+ "task": "R00 baseline record: artifact identity, source identity, recorded baselines and evidence snapshot",
+ "status": "CORE_GATE_PASSED_WITH_IDENTIFIED_GAPS",
+ "gateDecision": {
+  "r00CoreGate": "PASS",
+  "r00FullGate": "NOT_PASSED",
+  "fullParitySignoff": "NOT_GRANTED",
+  "aggregation": "COMPLETE",
+  "spec": "Three_Seasons_Renaissance_Phase_A.md, lines 239–246",
+  "criteria": {
+   "source": "Established by preserved Git/HTML pins and the separate content validation of four exact approved working-tree changes. Browser checks serve the pinned artifacts, not rebuilt working data.",
+   "inventory": "Original features, module owners and test plans are recorded in docs/FEATURE_INVENTORY.md §§2–5 and docs/MIGRATION_MAP.md; the generated content inventory is an original baseline snapshot, not a post-repair hash.",
+   "oracle": "VM boots both stacks and advances actual state; the browser naturally boots and plays all three pinned artifacts.",
+   "characterization": "Coordinator combined run: 146 passed, 0 failed/skipped. cases.json identifies all gaps; save/core recordings trace to real execution.",
+   "savesAndWarnings": "Historical V1 writes, V1/V2 restores and migration are captured; 62 assertions passed, 23 artifacts matched. warnings.json separates resolved findings and retained warnings."
+  },
+  "limit": "Browser-only gaps do not block the R00 core baseline. Full parity is not signed off; no R01 work or R02 rewrite was started."
+ },
+ "updatedAt": "2026-12-09T04:18:33Z",
+ "generatedAt": "2026-12-09T03:12:57Z",
+ "generatedBy": "Initial integration audit, reconciled from coordinator verification and generated evidence. This reporting pass did not execute suites, generators, builds, or validators.",
+ "security": {
+  "vm": "Trusted code only. tests/legacy/oracle.cjs executes module bodies with vm.runInContext in a context that still receives host objects; tools/content/lib.js documents 'vm is not a security sandbox: the code runs with full host privileges'. Only run it on artifacts and checkouts you trust natively.",
+  "reportWriters": "Follow symlinks. tools/lib/project.js writeJson/writeText use path.join(ROOT, relPath) plus mkdirSync(recursive) with no realpath containment and no lstat rejection; walk/fingerprint read through symlinked paths. A symlink under reports/, evidence/, tests/legacy/fixtures/ or screenshots/ redirects output outside the repo.",
+  "browserOracle": "Observes but does not block network: tests/legacy/browser/run.js:86 classifies isExternalHttp and records requests.external; no request interception is installed, so page code runs with full browser privileges.",
+  "rootPackageJson": "Untracked file from an unknown external writer; r00:* scripts point at tools/oracle/* and tests/characterization/run.js, which do not exist. Do not edit it."
+ },
+ "revision": {
+  "head": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "branch": "main",
+  "upstream": "origin/main",
+  "aheadBehind": {
+   "ahead": 0,
+   "behind": 0
+  },
+  "dirty": true,
+  "dirtyNote": "Working tree is intentionally dirty during Phase A; see reports/phase-a/preflight.md section 6. No source, artifact, doc or test file was modified by this record."
+ },
+ "authority": {
+  "recorded": "OWNER_SELECTED_V2",
+  "source": "Owner instruction for Phase A; legacy/original/pointers.json is preserved as an immutable artifact pointer, not the decision ledger.",
+  "publishedOracle": {
+   "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+   "path": "index.html",
+   "gitBlob": "32c8d9dc7d29d9635b5ec831a923d66d0db69f3c",
+   "bytes": 5409153,
+   "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1"
+  },
+  "historicalOracle": {
+   "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+   "bytes": 1761090,
+   "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+   "git": "untracked local artifact"
+  },
+  "decision": "Tracked b449855 V2 (69 records, initial affection 0) with the exact approved R00 reference repairs is the gameplay authority. The preserved V1 (48 records, initial affection 70) is only historical and save-compatibility evidence. Neither V1 nor the older supplied V2 may substitute for the pinned publication."
+ },
+ "artifacts": [
+  {
+   "role": "V2 published build / browser oracle",
+   "path": "index.html",
+   "git": "tracked at HEAD",
+   "bytes": 5409153,
+   "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+   "records": 69,
+   "scripts": 40
+  },
+  {
+   "role": "V2 earlier named build (stale strings/Render3D/UI vs current source)",
+   "path": "Three Seasons_ One Summer.html",
+   "git": "untracked",
+   "bytes": 5407915,
+   "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+   "records": 69,
+   "scripts": 40,
+   "equals": "Three_Seasons_One_Summer.html"
+  },
+  {
+   "role": "V2 earlier named build, duplicate bytes",
+   "path": "Three_Seasons_One_Summer.html",
+   "git": "untracked",
+   "bytes": 5407915,
+   "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+   "records": 69,
+   "scripts": 40
+  },
+  {
+   "role": "V1 historical oracle (fuller Vietnamese table)",
+   "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+   "git": "untracked",
+   "bytes": 1761090,
+   "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+   "records": 48,
+   "scripts": 30
+  },
+  {
+   "role": "V1 earlier localization snapshot (do not collapse with the above)",
+   "path": "Three Seasons_ One Summer.html.bak",
+   "git": "untracked",
+   "bytes": 1505879,
+   "sha256": "2f1d4a19e3c7880a671f8214885a0b0d66fd2635947ed2a5821eaa3953b7529e",
+   "records": 48,
+   "scripts": 30
+  }
+ ],
+ "source": {
+  "scope": [
+   "index.html",
+   "js",
+   "data",
+   "vendor",
+   "tools",
+   "tests",
+   "README.md",
+   "LICENSE"
+  ],
+  "scopedFiles": 144,
+  "sha256": "0c96ffe3b1c7d452117764f2f2d46d027d83d7f91a85f9e3b23376dbea2b40b8",
+  "scopeNote": "Historical source audit snapshot; the working tree includes new R00 tooling and tests, not recounted in this pinned scope.",
+  "checkoutMatchesPinnedSource": false,
+  "checkoutChangedFiles": [
+   "data/dialogue/rival_mira.json",
+   "data/dialogue/rumors.json",
+   "data/endings/consequences.json",
+   "data/villagers.json",
+   "tools/build.js"
+  ],
+  "checkoutChangedFilesNote": "Tracked deltas in the audited source scope. The first four are owner-approved data repairs. tools/build.js is a concurrent local edit, not a parity-authority change or verified build input; leave it untouched.",
+  "checkoutExtraJson": [],
+  "contentPath": "data/**/*.json",
+  "contentFiles": 69,
+  "pinnedContentBytes": 938430,
+  "pinnedContentAggregateSha256": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+  "workingContentAggregateSha256": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+  "contentHashMatchesManifest": false,
+  "workingContentIntegrity": "PASS_WITH_EXACT_APPROVED_CHANGES",
+  "manifest": "reports/phase-a/r00/source-manifest.json (pinned data tree); reports/phase-a/r00/source-manifest.provenance.json (Git publication provenance)",
+  "integrityEvidence": "reports/phase-a/r00/content-validation.json#sourceIntegrity: ok true and problems []; validator checks file entries/bytes and Git index/type/mode against the revision. The exact Git blob hashes for data/strings/{ui,vi}.json are accepted as CRLF checkout representations of the same pinned files, not content repairs.",
+  "approvedDataChanges": [
+   {"path":"data/dialogue/rival_mira.json","before":"ef1aa55104ee49661679377d331163c926f3854dc02c8b89aab564c861ea65be","after":"629e3cde7657e5d30799a2244a1d492d9d34be342026190c6c6581b0fe12237d","change":"rival_warn_mira.a speaker lan → npc:Auntie Lan"},
+   {"path":"data/dialogue/rumors.json","before":"e49408639d19969be9fc674506a019d7eef0259e3c7a016d2b12cab0e2e95a0f","after":"94639a637472ce2888865866e7ede2f23c4e42cc4f31518b5a74e28efb539c0d","change":"Four arcade rumor nodes use npc:Delivery Boy Kenji; two plagiarism rumor nodes use npc:Hotel Patron"},
+   {"path":"data/endings/consequences.json","before":"5fd28a45ec73cf82d747193baa69083737989deac3fe0d746dfcec025523ae20","after":"c4e0729ee7592dc43a50f31a5b151d6965c11987ab5af3c8504c739770bd328f","change":"Remove undefined knee_pity and kaito_doubt alternatives from ending_damaged_bond_mira; no ending priority or epilogue change"},
+   {"path":"data/villagers.json","before":"12da005834c0dcdafee0bea011f5172d00e05c060a1fc235f589414aa03aabcd","after":"8c7547f3dffbd826b608eaf4c3b589d8df95a1849df211c5b73783e3f3bc3907","change":"Tanaka tea → green_tea, keeps paperback; Hotel Patron coffee/dessert → fruit_tart. No item, vendor stock or NPC placement added."}
+  ]
+ },
+ "buildIdentity": {
+  "finding": "The provenance audit reproduced the tracked b449855 index.html from that pinned revision. It no longer represents all working-tree data values after the four approved repairs; no rebuilt artifact was promoted as an oracle.",
+  "method": "Pin evidence: docs/LEGACY_AUDIT.md and extraction.provenance.json. Previous integration also ran an in-memory compare on the then-current pre-repair checkout; that historical observation is below, not a current build check.",
+  "preRepairObservation": {
+   "js/game/Render3D.js": "worktree hash equals index.html script hash",
+   "js/game/UI.js": "worktree hash equals index.html script hash",
+   "js/core/util.js": "worktree hash equals index.html script hash",
+   "composeHtml": "The earlier checkout composition differed from pinned HTML after CRLF normalization by JSON key insertion order; this pre-repair comparison is not a current source equivalence claim."
+  },
+  "documentationConflict": "docs/FEATURE_INVENTORY.md section 1 and docs/MIGRATION_MAP.md section 2 state that index.html embeds stale js/game/Render3D.js and js/game/UI.js. Direct hash comparison and reports/phase-a/r00/extraction.provenance.json both show those modules exact in index.html; the difference applies to the 5,407,915-byte supplied standalones (b9ca21c build). The docs were not edited by this record."
+ },
+ "baselines": {
+  "core": {
+   "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+   "checkpointCommand": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs tests/legacy/core.world.test.cjs tests/legacy/minigames/*.test.cjs tests/legacy/browser/oracle.test.cjs",
+   "checkpointResult": {"reporter":"coordinator","exitCode":0,"passed":146,"failed":0,"skipped":0},
+   "runtime": "Node v24.14.1",
+   "runs": 2,
+   "testsPerRun": 29,
+   "passedPerRun": 29,
+   "failedPerRun": 0,
+   "skippedPerRun": 0,
+   "scope": "R00.04 VM and R00.05 core only; not browser parity",
+   "revisions": {
+    "currentV2": {
+     "source": "Checkout data/ and js/ in tools/modules.json order (original core golden snapshot; hashes below are not the raw data-tree aggregate)",
+     "recordCount": 69,
+     "stateAndSaveVersion": 2,
+     "newGameAffection": [
+      0,
+      0,
+      0
+     ],
+     "contentSha256": "7509729575f6b95bcbc8e06c6d39a9b58fd68cee3007b5dcac22d4a66474ba9e",
+     "oracleModulesSha256": "6d784524e1f91f26f80aefb5ca368b1ff78a5462cecdd22d3e977084961fadc0"
+    },
+    "historicalV1": {
+     "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+     "htmlSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+     "recordCount": 48,
+     "stateAndSaveVersion": 1,
+     "newGameAffection": [
+      70,
+      70,
+      70
+     ],
+     "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+     "oracleModulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757"
+    }
+   },
+   "goldenValues": {
+    "seed42ForecastDay1Through31": "csrcscscrsssrcsscccsssrscsssssr",
+    "seed42PostForecastRng": 4039202550,
+    "scheduleMatrixV2Sha256": "1a60026aa063c726c9b77f8bc659f7a51e06c4a5e30ab33091c2c5447d58110c",
+    "currentV2EffectOpcodes": [
+     "aff",
+     "tag",
+     "flag",
+     "unflag",
+     "inc",
+     "give",
+     "take",
+     "stat",
+     "money",
+     "time",
+     "journal",
+     "know",
+     "goto",
+     "ending",
+     "toast",
+     "sfx",
+     "bgm",
+     "fx",
+     "rel",
+     "relstate",
+     "scar",
+     "promise",
+     "rival",
+     "rumor",
+     "memory",
+     "repair"
+    ]
+   }
+  },
+  "browser": {
+   "command": "node tests/legacy/browser/run.js --artifact=all",
+   "generatedAt": "2026-12-09T04:17:08.148Z",
+   "verification": "Coordinator exit 0; 36 passed, 0 failed/blocked. Each served SHA-256 matches its artifact pin.",
+   "environment": {
+    "node": "v24.14.1",
+    "chrome": "158.0.8127.91",
+    "headless": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop (hardware D3D11 per preflight)"
+   },
+   "artifacts": [
+    {
+     "id": "index-v2",
+     "path": "index.html",
+     "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+     "status": "PASS",
+     "checks": 12,
+     "failed": 0,
+     "blocked": 0,
+     "records": 69
+    },
+    {
+     "id": "supplied-v2",
+     "path": "Three Seasons_ One Summer.html",
+     "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+     "status": "PASS",
+     "checks": 12,
+     "failed": 0,
+     "blocked": 0,
+     "records": 69
+    },
+    {
+     "id": "pre-overhaul-v1",
+     "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+     "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+     "status": "PASS",
+     "checks": 12,
+     "failed": 0,
+     "blocked": 0,
+     "records": 48
+    }
+   ],
+   "checks": [
+    "title",
+    "newGame",
+    "hud",
+    "movement",
+    "interaction",
+    "minigame",
+    "photoCapture",
+    "save",
+    "load",
+    "photoRestore",
+    "realInput",
+    "renderPath"
+   ],
+   "screenshots": {
+    "files": 33,
+    "dirs": [
+     "screenshots/browser/index-v2",
+     "screenshots/browser/supplied-v2",
+     "screenshots/browser/pre-overhaul-v1"
+    ],
+    "perArtifact": 11
+   },
+   "notExercised": [
+    "touch and gamepad input",
+    "30-day route and ending flow",
+    "heroine routes, gifts, outings, shops and advanced events",
+    "eligible photo subjects, duplicate handling, FP framing and album capacity",
+    "out-of-home transitions and collectible pickups",
+    "real-browser scoring for race, quiz, piano, fishing and cooking (cooking Skip only)",
+    "interactive FP/2.5D/3D mode switching"
+   ]
+  },
+  "content": {
+   "inventory": {
+    "path": "reports/phase-a/r00/content-inventory.json",
+    "scope": "Pinned pre-repair content snapshot; content-inventory.md and content-graphs.json accompany it. Do not use these as post-repair byte evidence.",
+    "files": 69,
+    "bytes": 938430,
+    "aggregateSha256": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+    "maps": 11,
+    "dialogueRecords": 115,
+    "dialogueNodes": 1170,
+    "events": 73,
+    "endings": 15,
+    "items": 28,
+    "shops": 6,
+    "activities": 15,
+    "minigames": 5,
+    "villagers": 16,
+    "collectibleSets": 4,
+    "collectibleItems": 23,
+    "scars": 7,
+    "stringsDefaults": 2457,
+    "stringsVi": 2176
+   },
+   "validation": {
+    "path": "reports/phase-a/r00/content-validation.json",
+    "generatedAt": "2026-12-09T04:16:31.918Z",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 3,
+    "info": 35,
+    "blocking": false,
+    "baselinePath": "reports/phase-a/r00/content-warnings.baseline.json",
+    "baselineEntries": 48,
+    "new": 0,
+    "escalated": 0,
+    "resolved": 10,
+    "legacyValidator": {
+     "command": "node -e \"require('./tests/validator.js').validateData()\"",
+     "exitCode": 0,
+     "errors": 0,
+     "warnings": 179
+    }
+   },
+   "focusedTest": {"command":"node tools/content/content_validation.test.js","exitCode":0,"groupsPassed":6,"reporter":"coordinator"}
+  },
+  "save": {
+   "fixtureManifest": "reports/phase-a/r00/fixture-manifest.json",
+   "generatedAt": "2026-12-09T04:11:00.555Z",
+   "v1Fixtures": 14,
+   "v1Writers": 5,
+   "v1WriterFixtures": [
+    "v1_fresh_slot1",
+    "v1_midgame_slot2",
+    "v1_midgame_auto",
+    "v1_rival_slot3",
+    "v1_endgame_slot1"
+   ],
+   "v1Variants": 8,
+   "v1Removals": [
+    "v1_removed_slot1"
+   ],
+   "v2Fixtures": 5,
+   "v2Removals": [
+    "v2_removed_slot2"
+   ],
+   "migrations": 3,
+   "restoreTranscriptEntries": 19,
+   "restoreTranscript": "evidence/save/restore-verification.json",
+   "generation": "evidence/save/generation.json",
+   "repeatability": {
+    "path": "evidence/save/repeatability.json",
+    "command": "node tests/legacy/generate-fixtures.cjs --check",
+    "checked": 23,
+    "checkpointExitCode": 0,
+    "runs": 2,
+    "changed": [],
+    "result": "identical",
+    "generatedAt": "2026-12-09T04:11:00.507Z"
+   },
+   "assertionSuite": {
+    "path": "tests/legacy/save.test.cjs",
+    "recordedRun": {"reporter":"coordinator","command":"node tests/legacy/save.test.cjs","exitCode":0,"passed":62}
+   },
+   "clock": "2026-01-01T00:00:00.000Z",
+   "playerName": "Test Player"
+  }
+ },
+ "determinism": {
+  "core": "Two independent runs produced the same 29/29 result (evidence/core/cases.json result.independentRuns=2).",
+  "browser": "Current checkpoint run used each immutable artifact once. Screenshots, photo IDs and JPEG bytes are run-specific; intra-run save/restore hashes match. Artifact identity and PASS statuses are checked, not cross-run image identity.",
+  "fixtures": "The 04:11Z write run agreed across two independent generations; the coordinator's later --check matched all 23 artifacts.",
+  "route": "C037 asserts two identical traces per revision (V2 ending_lonely, V1 ending_nobody) with no unexpected warnings.",
+  "content": "The original inventory hash remains the pinned baseline snapshot. The 04:16Z validation and 04:11Z fixture manifest both record the approved working content aggregate."
+ },
+ "conflicts": [
+  {
+   "id": "AUTH-01",
+   "severity": "high",
+   "summary": "Resolved by owner designation. V2 governs gameplay; V1 differs in new-game affection (0 vs 70), rival mechanism, endings (15 vs 12), maps (11 vs 7) and long-run outcome (ending_lonely vs ending_nobody). The immutable pointer's old authority text is historical.",
+   "evidence": [
+    "legacy/original/pointers.json",
+    "docs/LEGACY_AUDIT.md",
+    "reports/phase-a/r00/evidence/core/cases.json revisions"
+   ]
+  },
+  {
+   "id": "DOC-01",
+   "severity": "medium",
+   "summary": "docs/FEATURE_INVENTORY.md and docs/MIGRATION_MAP.md claim index.html carries stale js/game/Render3D.js and js/game/UI.js; direct hashes and extraction.provenance.json show both exact at HEAD. The stale-module claim fits the 5,407,915-byte supplied standalones instead.",
+   "evidence": [
+    "reports/phase-a/r00/extraction.provenance.json",
+    "hash comparison recorded in buildIdentity"
+   ]
+  },
+  {
+   "id": "DOC-02",
+   "summary": "docs/KNOWN_LEGACY_ISSUES.md §8 predates the coordinator save run. The restore transcript records 14 V1 restores, 5 V2 restores, 3 V1→V2 migrations and 2 remove cases; the save suite passed 62 assertions.",
+   "summary": "docs/KNOWN_LEGACY_ISSUES.md section 8 still says the V1/V2 save fixtures \"were not executed\"; evidence/save/restore-verification.json now records 14 V1 restores, 5 V2 restores, 3 V1->V2 migrations and 2 remove cases, and tests/legacy/save.test.cjs exists.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md",
+    "evidence/save/restore-verification.json",
+    "tests/legacy/save.test.cjs"
+   ]
+  },
+  {
+   "id": "TOOL-01",
+   "severity": "medium",
+   "summary": "Root package.json scripts r00:cases, r00:fixtures, r00:browser, r00:env and r00:all point at tools/oracle/* and tests/characterization/run.js, which do not exist (verified: ls reports no such directories). The file is untracked and has an unknown external writer: do not edit it, and do not use npm run r00:* as a verification path. The working commands are under tests/legacy/ and tools/content/. npm test runs the unrelated legacy suite and rewrites docs/BALANCE.md.",
+   "evidence": [
+    "package.json",
+    "tests/run_all.js line 290 (balance_sim writes docs/BALANCE.md)"
+   ]
+  },
+  {
+   "id": "CONTENT-01",
+   "severity": "medium",
+   "summary": "Resolved in approved working V2: three baselined reference errors, the additionally exposed dessert/kaito_doubt references, and seven speaker labels. The pinned publications still have their original data.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json",
+    "reports/phase-a/r00/content-warnings.baseline.json"
+   ]
+  },
+  {
+   "id": "ART-01",
+   "severity": "low",
+   "summary": "The two 5,407,915-byte standalones are byte-identical to the earlier Git publication b9ca21c, not to HEAD; strings and two modules differ. Browser evidence for supplied-v2 is therefore an older V2 build, not the current source.",
+   "evidence": [
+    "reports/phase-a/r00/extraction.provenance.json",
+    "docs/LEGACY_AUDIT.md"
+   ]
+  },
+  {
+   "id": "GATE-01",
+   "severity": "high",
+   "summary": "Resolved: latest browser summary records 3 × 12 PASS on verified artifact bytes, including photo save/reload/delete, trusted input and an observed completed 3D draw. Unexercised behavior remains listed in cases.json.",
+   "evidence": [
+    "reports/phase-a/r00/evidence/browser/summary.json",
+    "Main independent review"
+   ]
+  },
+  {
+   "id": "GATE-02",
+   "severity": "high",
+   "summary": "Resolved: coordinator verified all 62 assertions, including the working-content pin, and matched the 23 generated artifacts.",
+   "evidence": [
+    "evidence/save/restore-verification.json",
+    "evidence/save/repeatability.json",
+    "tests/legacy/save.test.cjs"
+   ]
+  }
+ ],
+ "remainingLimits": [
+  "No full parity signoff. Unverified feature paths are listed in cases.json; V2-01 remains a known behavior defect.",
+  "Pinned manifests and the pre-repair content inventory/graph remain unchanged. Use the scoped commands below for reproduction; do not overwrite the originals.",
+  "The untracked package.json has concurrent provenance and is not a verification entry point."
+ ],
+ "limitations": [
+  "This report quotes coordinator results and generated evidence; its authors did not execute verification in this reconciliation pass.",
+  "Headless VM skips browser layout, rendering, pointer lock and sound. The DOM-light world/minigame suites exercise real movement, focus and scoring separately; see cases.json for scope.",
+  "Report writers follow symlinks: tools/lib/project.js writeJson/writeText join ROOT lexically with no realpath containment, so a symlinked path redirects output outside the repo.",
+  "The browser oracle records external requests but does not block them (run.js isExternalHttp); captured pages run with full browser privileges.",
+  "The historical V1 artifact is local-only; a fresh clone cannot reproduce the V1 tests without the owner supplying the pinned file (sha256 a5e89196...).",
+  "The original snapshot hashes below are historical; see checkpointEvidence for current report hashes.",
+  "Browser artifacts were intentionally not rebuilt with the repaired data; browser results characterize the immutable publications. The current V2 core/save/content runs use repaired checkout data."
+ ],
+ "rollback": {
+  "statement": "This record created only reports/phase-a/status.md, reports/phase-a/status.json, reports/phase-a/r00/cases.json, reports/phase-a/r00/baseline.json and reports/phase-a/r00/warnings.json. It modified no source, artifact, doc, test or other agent file. Nothing needs rolling back for correctness.",
+  "removeTheseFilesOnly": [
+   "reports/phase-a/status.md",
+   "reports/phase-a/status.json",
+   "reports/phase-a/r00/cases.json",
+   "reports/phase-a/r00/baseline.json",
+   "reports/phase-a/r00/warnings.json"
+  ],
+  "neverDo": [
+   "git reset --hard / git checkout -- . (destroys uncommitted work from other agents and the user)",
+   "node tools/build.js (writes Three_Seasons_One_Summer.html and Three Seasons_ One Summer.html over untracked user artifacts)",
+   "node tests/run_all.js (npm test) while docs/BALANCE.md matters: tests/balance_sim.js rewrites it",
+   "regenerating fixtures without --check first",
+   "rewriting or rebuilding either historical HTML artifact",
+   "editing root package.json (untracked, unknown external writer) or running its r00:* scripts (they point at nonexistent paths)",
+   "running the VM, content tools or report generators in a checkout containing symlinks you do not control (writers follow symlinks; the VM is not a sandbox)",
+   "deleting evidence/, screenshots/, legacy/ or tests/legacy/fixtures/ as part of rollback: only the five report files are this record's output"
+  ],
+  "baselineRecovery": [
+   "Read-only baseline copy: git worktree add ../gem-baseline b449855c191d1ac860d5cccf984cb38e6ec15dba",
+   "Verify HEAD is unchanged: git rev-parse HEAD must print b449855c191d1ac860d5cccf984cb38e6ec15dba",
+   "Verify the published artifact: git rev-parse b449855c191d1ac860d5cccf984cb38e6ec15dba:index.html must print 32c8d9dc7d29d9635b5ec831a923d66d0db69f3c",
+   "Verify historical bytes: sha256sum \"Three Seasons_ One Summer.html.pre_overhaul_bak\" equals a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+   "Restore generated reports by re-running the commands in verificationCommands in dependency order; inspect with --check / --strict flags first"
+  ]
+ },
+ "verificationCommands": [
+  {
+   "command": "node tools/content/inventory.js",
+   "writes": [
+    "reports/phase-a/r00/content-inventory.json",
+    "reports/phase-a/r00/content-inventory.md",
+    "reports/phase-a/r00/content-graphs.json"
+   ],
+   "proves": "content inventory and graph for the input checkout; run in an isolated copy when preserving the original generated reports",
+   "safeWithoutReview": false
+  },
+  {
+   "command": "node tools/content/validate.js",
+   "writes": [
+    "reports/phase-a/r00/content-validation.json",
+    "reports/phase-a/r00/content-validation.md"
+   ],
+   "proves": "source-integrity pins and no new/escalated content findings against the immutable 48-entry baseline; --strict additionally fails on any content error. Do not use --update-baseline.",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs tests/legacy/core.world.test.cjs tests/legacy/minigames/*.test.cjs tests/legacy/browser/oracle.test.cjs",
+   "prereq": "npm --prefix tools/migration ci --ignore-scripts --no-audit --no-fund; historical minigame/save checks require the pinned local V1 backup",
+   "proves": "Characterization and harness checks; coordinator recorded 146 passes with no failures or skips",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "node tests/legacy/save.test.cjs",
+   "proves": "62 save-fixture assertions including current working-data pin; coordinator exit 0",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "node tests/legacy/generate-fixtures.cjs --check",
+   "writes": [],
+   "proves": "Compare current generated artifacts without rewriting the fixtures; 23 matched in the coordinator run",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "node tests/legacy/browser/run.js --artifact=all",
+   "prereq": "Chrome for Testing 158 in ~/.cache/puppeteer; loopback server only",
+   "writes": [
+    "reports/phase-a/r00/evidence/browser/*.json",
+    "screenshots/browser/*"
+   ],
+   "proves": "12 natural-play checks per pinned artifact; coordinator exit 0, 36 total checks",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "node tools/content/content_validation.test.js",
+   "proves": "Six focused groups, including source integrity negatives; coordinator exit 0",
+   "safeWithoutReview": true
+  },
+  {
+   "command": "npm --prefix tools/migration ci --ignore-scripts --no-audit --no-fund && npm --prefix tools/migration test",
+   "proves": "parse5-based extractor/audit unit tests",
+   "safeWithoutReview": true
+  },
+  {
+   "prereq": "Use a separate checkout/output; never replace the pinned manifest with approved working-tree content.",
+   "command": "node tools/migration/source-manifest.js",
+   "writes": [
+    "reports/phase-a/r00/source-manifest.json"
+   ],
+   "proves": "scoped source hashes; note the preexisting file has an unknown writer and must not be overwritten blindly",
+   "safeWithoutReview": false
+  },
+  {
+   "command": "node tools/migration/extract-legacy.mjs",
+   "writes": [
+    "reports/phase-a/r00/extraction.json"
+   ],
+   "proves": "nonexecuting HTML audit; same preexisting-file caveat",
+   "safeWithoutReview": false
+  },
+  {
+   "command": "node tools/migration/audit-legacy.mjs --revision b449855c191d1ac860d5cccf984cb38e6ec15dba",
+   "proves": "provenance audit; prints a new temp directory, refuses an existing one",
+   "safeWithoutReview": true
+  }
+ ],
+ "preRepairEvidenceSnapshot": [
+  {
+   "path": "reports/phase-a/env.json",
+   "bytes": 14692,
+   "sha256": "9d393acc8235d675289c55a166e45a9c5ca557f0d04bdceca5352bff8412b24f",
+   "mtimeUtc": "2026-12-09T02:57:56.871952Z"
+  },
+  {
+   "path": "reports/phase-a/preflight.md",
+   "bytes": 14780,
+   "sha256": "27a07f99be40d440abdad21f6b58d92189e8fed1aa15a8aa838df189299ceaa2",
+   "mtimeUtc": "2026-12-09T02:58:09.938746Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/core/cases.json",
+   "bytes": 7798,
+   "sha256": "b80186027c06232ed4c5cbf3da3856bf14d13c9b1f1f2b98bd20824da49861ab",
+   "mtimeUtc": "2026-12-09T03:09:52.197745Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/core/oracle.md",
+   "bytes": 6491,
+   "sha256": "4f3c1f003b4c916355372a5d046eaf77391c880976c1058ad60d2020761fafff",
+   "mtimeUtc": "2026-12-09T03:09:12.042840Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/browser/summary.json",
+   "bytes": 21414,
+   "sha256": "75c0d51f3c2d65830caca2c438533d7f60bf49cddfb8b860dc688357d3779854",
+   "mtimeUtc": "2026-12-09T03:18:27.814503Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/browser/index-v2.json",
+   "bytes": 44358,
+   "sha256": "4bda67aef8fc35f612b7f50963aa36e14d5e85d5f7da31f24f381195b3a8d3f0",
+   "mtimeUtc": "2026-12-09T03:18:13.137Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/browser/supplied-v2.json",
+   "bytes": 44415,
+   "sha256": "926198ae2ee7e1eb03998b17de4ee1cebe8fce92affefdb7db108bd49ff4ce26",
+   "mtimeUtc": "2026-12-09T03:18:20.642Z"
+  },
+  {
+   "path": "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json",
+   "bytes": 35614,
+   "sha256": "dbfa9c2006171a28573a5c5d5ab29b5436df859c65198c032aeca3af0c423c45",
+   "mtimeUtc": "2026-12-09T03:18:27.813Z"
+  },
+  {
+   "path": "evidence/save/generation.json",
+   "bytes": 37123,
+   "sha256": "ef7cc798699767807515d8c965d9b37c0df15d2df86a2196f3c081d566d418b8",
+   "mtimeUtc": "2026-12-09T03:23:28.410Z"
+  },
+  {
+   "path": "evidence/save/restore-verification.json",
+   "bytes": 24175,
+   "sha256": "15ef7ad3d7367b59dd991cd5a47ce88726e8f0f4dfeda457a416092aa2461605",
+   "mtimeUtc": "2026-12-09T03:23:28.410Z"
+  },
+  {
+   "path": "evidence/save/repeatability.json",
+   "bytes": 3883,
+   "sha256": "29f1f9d52e599a0af42f657237643b07ab83677aa7110da54151b5963400a142",
+   "mtimeUtc": "2026-12-09T03:23:28.411Z"
+  },
+  {
+   "path": "reports/phase-a/r00/content-inventory.json",
+   "bytes": 409117,
+   "sha256": "5628071606027f92eea2c2f72c0f76e93c08a5da4fe2da6c6ebb988a2bccc6aa",
+   "mtimeUtc": "2026-12-09T03:12:22.784386Z"
+  },
+  {
+   "path": "reports/phase-a/r00/content-graphs.json",
+   "bytes": 89039,
+   "sha256": "e30e08e34245c5f267c2a2c3cfb33a0c161a59025d8433f0c967016e7c1c5b19",
+   "mtimeUtc": "2026-12-09T03:12:22.785386Z"
+  },
+  {
+   "path": "reports/phase-a/r00/content-validation.json",
+   "bytes": 46393,
+   "sha256": "77c18300aef3b8c81ab3a48ed7b461ff7e66f89d69fce911bedc5bc7f65e1d7c",
+   "mtimeUtc": "2026-12-09T03:13:20.886473Z"
+  },
+  {
+   "path": "reports/phase-a/r00/content-warnings.baseline.json",
+   "bytes": 9648,
+   "sha256": "3beb2cecc81d9314a000f48bda3f9818ac8b150433b12f31c756814ed804e19c",
+   "mtimeUtc": "2026-12-09T03:10:32.048897Z"
+  },
+  {
+   "path": "reports/phase-a/r00/fixture-manifest.json",
+   "bytes": 31524,
+   "sha256": "fe1d7106390e7b3c1f146dda1c9a76a9110d0e9e139a6c1ccd93ae1415832b1a",
+   "mtimeUtc": "2026-12-09T03:23:28.409Z"
+  },
+  {
+   "path": "reports/phase-a/r00/source-manifest.provenance.json",
+   "bytes": 69612,
+   "sha256": "c909a5e484aefdc9192cfe1cd972c56dfef05bd1b0ebf6dbdad91f32ee57d7fb",
+   "mtimeUtc": "2026-12-09T03:02:49.078462Z"
+  },
+  {
+   "path": "reports/phase-a/r00/extraction.provenance.json",
+   "bytes": 238886,
+   "sha256": "c834aba8949826ded4c2f693a56eb5707f2746c064b03de4a660c89cb8602f0f",
+   "mtimeUtc": "2026-12-09T03:02:49.081503Z"
+  },
+  {
+   "path": "tests/legacy/core.state.test.cjs",
+   "bytes": 19817,
+   "sha256": "cecd0472def7f108f21f925d6e2c5aef898372b1dba1893260cd0bf5fbc8628d",
+   "mtimeUtc": "2026-12-09T03:05:59.867611Z"
+  },
+  {
+   "path": "tests/legacy/core.flow.test.cjs",
+   "bytes": 26675,
+   "sha256": "f852376640d6bdf18a728354a180e23cf01c20f533722f610e278218d813cc05",
+   "mtimeUtc": "2026-12-09T03:07:32.859663Z"
+  },
+  {
+   "path": "tests/legacy/save.test.cjs",
+   "bytes": 23769,
+   "sha256": "916fee308d15ee11220c876301b875f4e3a1a2b48c1212bee792dc407a6b48f4",
+   "mtimeUtc": "2026-12-09T03:23:10.451Z"
+  },
+  {
+   "path": "tests/legacy/oracle.cjs",
+   "bytes": 11302,
+   "sha256": "74790c433c394285861ef33060f98f144fdc8d8cbdd7ceb4af76bce7d629d647",
+   "mtimeUtc": "2026-12-09T03:09:32.097669Z"
+  },
+  {
+   "path": "tests/legacy/generate-fixtures.cjs",
+   "bytes": 74124,
+   "sha256": "8369fb51ce806a308c2e8416e06dc08d1f8155c3ed39c05a93e052dc1c1c3065",
+   "mtimeUtc": "2026-12-09T03:23:24.845Z"
+  },
+  {
+   "path": "tests/legacy/browser/run.js",
+   "bytes": 38458,
+   "sha256": "8cbf08ebcf315eb78b54bcf52215adf561b8701389710b05925439a2e140e47a",
+   "mtimeUtc": "2026-12-09T03:09:51.097532Z"
+  },
+  {
+   "path": "tests/legacy/browser/cdp.js",
+   "bytes": 9085,
+   "sha256": "5c9ebffdf037548f4ced16114f1062cfe7dab1c36da8a996f9ac718dd1e5ae0e",
+   "mtimeUtc": "2026-12-09T03:07:16.741571Z"
+  },
+  {
+   "path": "tests/legacy/browser/server.js",
+   "bytes": 2714,
+   "sha256": "71e48bc16da8aa55976c365171d50ba13b9fdc5f33a0181fba4e70077f0ae606",
+   "mtimeUtc": "2026-12-09T02:57:58.680242Z"
+  },
+  {
+   "path": "docs/FEATURE_INVENTORY.md",
+   "bytes": 19751,
+   "sha256": "c01972afc57b5f1c9e540d3824156d2e6e657de5ca542d095cd5555586a87c14",
+   "mtimeUtc": "2026-12-09T03:03:22.074217Z"
+  },
+  {
+   "path": "docs/KNOWN_LEGACY_ISSUES.md",
+   "bytes": 17831,
+   "sha256": "eefd306f811bcf7c5a2944dc9bcb4795ac5c2b259539fc2cac13d206c086b98f",
+   "mtimeUtc": "2026-12-09T03:02:49.021343Z"
+  },
+  {
+   "path": "docs/LEGACY_AUDIT.md",
+   "bytes": 8775,
+   "sha256": "a1c6a927151e390962381ad8a68e339264ef698dfec05fdda596d37b0a3cb77d",
+   "mtimeUtc": "2026-12-09T03:04:36.653883Z"
+  },
+  {
+   "path": "docs/MIGRATION_MAP.md",
+   "bytes": 15890,
+   "sha256": "82f267b0f49e1ae78dd7ae48980ab51b2681a67230c518f4b366dbb122c498d0",
+   "mtimeUtc": "2026-12-09T03:03:07.852680Z"
+  },
+  {
+   "path": "docs/SAVE_COMPATIBILITY.md",
+   "bytes": 17509,
+   "sha256": "0366352e1a2d4bac9be3f55fd9f6a7abae9e7b03a86b0523848eb4b173e7a5bf",
+   "mtimeUtc": "2026-12-09T03:18:19.113Z"
+  },
+  {
+   "path": "docs/ENVIRONMENT.md",
+   "bytes": 7907,
+   "sha256": "30c3630dab3c39c20e89812e7a3729271d72f635ddac6e130bc8e6e8ea57a796",
+   "mtimeUtc": "2026-12-09T02:58:09.904461Z"
+  },
+  {
+   "path": "package.json",
+   "bytes": 1123,
+   "sha256": "a6e54aebba34c842811b472b5e32715cb6b9e4a8c61e105dfd6384d4acbc70bf",
+   "mtimeUtc": "2026-12-09T02:55:05.027669Z"
+  },
+  {
+   "path": "legacy/original/pointers.json",
+   "bytes": 1107,
+   "sha256": "cf5151811d265d87265e39e39d12d8e1f9caf88a9c92cae2bf81a1c1d121b3af",
+   "mtimeUtc": "2026-12-09T03:03:01.143881Z"
+  }
+ ],
+ "evidenceSnapshotNote": "preRepairEvidenceSnapshot holds historical 03:26–03:29Z hashes, not current file identities or gate results.",
+ "checkpointEvidence": [
+  {"path":"reports/phase-a/r00/content-validation.json","bytes":45478,"sha256":"3f80456c45e49fd00a9395e68a1471db439e24ac4cd38b312cb15759f1b6f03f"},
+  {"path":"reports/phase-a/r00/evidence/browser/summary.json","bytes":64812,"sha256":"8881ae23932328f514146d6b4c187e5d0fc9891935664bfa25abb2323d5a1ad5"},
+  {"path":"reports/phase-a/r00/fixture-manifest.json","bytes":31534,"sha256":"5355848af415b2645678cd1f5428df615ed0b8b47a077d32376d326f60c100d7"},
+  {"path":"evidence/save/repeatability.json","bytes":3883,"sha256":"d02ac6f11b053d2b1c4507b90f7aec12a9202a2681783c0d9dbbf79163a7aff0"},
+  {"path":"evidence/save/restore-verification.json","bytes":24175,"sha256":"4296017c4ee4afcee4f18161854cf0de667ac877fe1a1111f8fc2233919a9fa6"}
+ ]
+}

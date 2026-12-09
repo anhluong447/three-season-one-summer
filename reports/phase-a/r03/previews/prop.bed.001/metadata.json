@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 154936,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.bed.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.bed.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 121.69701244212963,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.45233864555150205,
+            1.2014368671849003,
+            1.0008630156517029
+          ],
+          "min": [
+            -0.45233864555150205,
+            0.000046928172699578496,
+            -1.0008630156517029
+          ],
+          "size": [
+            0.9046772911030041,
+            1.2013899390122007,
+            2.0017260313034058
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.042147400228226994,
+          "position": [
+            3.034612816432343,
+            2.140298562144816,
+            3.034612816432343
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.45233864555150205,
+            1.2014368671849003,
+            1.0008630156517029
+          ],
+          "min": [
+            -0.45233864555150205,
+            0.000046928172699578496,
+            -1.0008630156517029
+          ]
+        },
+        "id": "prop.bed.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 11,
+          "geometries": 10,
+          "renderedTriangles": 100066,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            14821.780398786068,
+            19683.57280770407,
+            32795.27843385935
+          ],
+          "min": [
+            -14821.780398786068,
+            -19682.37132390871,
+            -32795.27843385935
+          ],
+          "size": [
+            29643.560797572136,
+            39365.94413161278,
+            65590.5568677187
+          ]
+        },
+        "triangles": 49990,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 24.885275384374047,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "prop.bed.001"
+}

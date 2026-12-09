@@ -1,0 +1,526 @@
+{
+ "schemaVersion": 1,
+ "milestone": "R00",
+ "task": "R00 warnings ledger: known content/legacy/browser/tooling warnings and decision blockers",
+ "generatedAt": "2026-12-09T03:12:57Z",
+ "updatedAt": "2026-12-09T04:18:33Z",
+ "generatedBy": "R00 reporting pass, from generated audit and coordinator verification; no tests or generators run by this pass.",
+ "scope": "Separates the immutable warning baseline from current approved V2 results, and records historical defects, coverage limits and tooling caveats."
+ "policyVocabulary": {
+  "PRESERVE": "Keep the behavior/data as the historical or shipped baseline.",
+  "FIX_LATER": "Known defect accepted at R00; schedule a reviewed fix with tests.",
+  "SAFETY_HARDENING_REVIEW": "Change would alter observable behavior; needs owner approval and tests before implementation.",
+  "NEEDS_REVIEW": "Unresolved decision or documentation conflict; owner must choose."
+ },
+ "baseline": {
+  "path": "reports/phase-a/r00/content-warnings.baseline.json",
+  "entries": 48,
+  "updatedAt": "2026-12-09T03:10:32.048Z",
+  "contentHash": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+  "policy": "records the current known content warnings/defects at R00.03 time; new warnings or severity escalations block validation",
+  "newIssues": 0,
+  "escalated": 0,
+  "resolved": 10,
+  "blocking": false,
+  "note": "The pinned 48 entries remain unchanged. Latest validation of the approved working tree reports 0 errors, 3 existing warnings and 35 informational findings. The three former error entries and seven speaker entries are resolved in working data, not in the preserved publication."
+ },
+ "summary": {
+  "ledgerEntries": 37,
+  "bySeverity": {
+   "high": 13,
+   "medium": 13,
+   "low": 7,
+   "info": 4
+  },
+  "contentBaselineCounts": {
+   "error": 3,
+   "warning": 10,
+   "info": 35
+  },
+  "currentApprovedV2Counts": {"error":0,"warning":3,"info":35},
+  "legacyValidator": {
+   "command": "node -e \"require('./tests/validator.js').validateData()\"",
+   "exitCode": 0,
+   "errors": 0,
+   "warnings": 179,
+   "kind": "[Dialogue] Unreachable node: 179",
+   "note": "The legacy BFS ignores branch/call/minigame edges; the strict graph finds 0 unreachable nodes."
+  },
+  "browser": {
+   "pageErrors": 0,
+   "consoleEntries": 0,
+   "browserLogEntries": 78,
+   "browserLogEntriesPerArtifact": 26,
+   "externalRequests": 0
+  },
+  "r00CoreBlockers": [],
+  "separateReviews": ["OWN-01", "V2-01", "DOC-01", "DOC-02", "SCOPE-01"]
+ },
+ "entries": [
+  {
+   "id": "CONTENT-E1",
+   "severity": "high",
+   "category": "content",
+   "summary": "The published ending_damaged_bond_mira condition includes undefined knee_pity and kaito_doubt scar references. Both were removed from approved working V2; legitimate broken-promise, resentment and trust alternatives remain.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json baseline.resolved",
+    "reports/phase-a/r00/content-warnings.baseline.json"
+   ],
+   "policy": "FIX_LATER",
+   "status": "resolved in approved working V2",
+   "action": "Keep the pinned warning entry; C030 injects states and does not prove the ending through natural play."
+  },
+  {
+   "id": "CONTENT-E2",
+   "severity": "medium",
+   "category": "content",
+   "summary": "Published Tanaka likes unknown item tea; approved working V2 changes it to green_tea and keeps paperback.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json baseline.resolved"
+   ],
+   "policy": "FIX_LATER",
+   "status": "resolved in approved working V2; NPC still unplaced"
+  },
+  {
+   "id": "CONTENT-E3",
+   "severity": "medium",
+   "category": "content",
+   "summary": "Published Hotel Patron likes unknown items coffee and dessert; approved working V2 removes coffee and replaces dessert with fruit_tart.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json baseline.resolved"
+   ],
+   "policy": "FIX_LATER",
+   "status": "resolved in approved working V2; NPC still unplaced"
+  },
+  {
+   "id": "CONTENT-W1",
+   "severity": "low",
+   "category": "content",
+   "summary": "Seven published dialogue nodes use unlabeled NPC speakers lan, kenji or patron; working V2 supplies npc:Auntie Lan, npc:Delivery Boy Kenji and npc:Hotel Patron in rival_mira.json and rumors.json.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json baseline.resolved"
+   ],
+   "policy": "PRESERVE",
+   "status": "resolved for approved working V2; preserved in the pinned publication",
+   "action": "No warning-baseline rewrite; speaker rendering is not verified on a repaired browser build."
+  },
+  {
+   "id": "CONTENT-W2",
+   "severity": "low",
+   "category": "content",
+   "summary": "locale.vi-extra: 55 Vietnamese keys have no English default (3 dialogue, 9 other, 43 villager) and are unreachable under the current key scheme.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json issues[locale.vi-extra]"
+   ],
+   "policy": "PRESERVE",
+   "status": "3 retained warnings; 0 new warnings or severity escalations"
+  },
+  {
+   "id": "CONTENT-I1",
+   "severity": "info",
+   "category": "content",
+   "summary": "35 informational findings across 10 codes: inert signage hotspots (13), solid anchors on service counters/tables (3), ending priority ties resolved by source order (7), unplaced villagers kenji/tanaka/patron (3), gen has a schedule but no villager entry (1), 120 unused npc_schedules dialogue labels (1), 364 English-fallback vi keys (1), 17+11 dynamic vi overrides (2), interpolation tokens (1), empty art/audio slots (1), legacy-validator warning baseline (1), strict graph 0 unreachable nodes / 0 cycles / 9 call edges (1).",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json summary.byCode",
+    "reports/phase-a/r00/content-validation.md \"Diagnostics (info)\""
+   ],
+   "policy": "PRESERVE",
+   "status": "baselined in R00.03"
+  },
+  {
+   "id": "LEGACY-L01",
+   "severity": "high",
+   "category": "legacy defect (V1)",
+   "summary": "New game forces all three heroines to 70 affection, including unmet heroines.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-01",
+    "reports/phase-a/r00/evidence/core/cases.json revisions.historicalV1.newGameAffection [70,70,70]"
+   ],
+   "policy": "PRESERVE",
+   "status": "documented V1 history; V2 starts at config.initialAffection (0)"
+  },
+  {
+   "id": "LEGACY-L02",
+   "severity": "high",
+   "category": "legacy defect (V1)",
+   "summary": "Every non-lost heroine accumulates Kaito pull daily without being met (knowledge.pull).",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-02",
+    "tests/legacy/core.flow.test.cjs \"C005 historical V1\""
+   ],
+   "policy": "PRESERVE",
+   "status": "documented V1 history"
+  },
+  {
+   "id": "LEGACY-L03",
+   "severity": "high",
+   "category": "legacy defect (V1)",
+   "summary": "NTR event eligible for an unmet heroine on day 4 evening.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-03",
+    "evidence/core/cases.json baselineObservations.historicalRivalEventsInLongRoute"
+   ],
+   "policy": "PRESERVE",
+   "status": "observed in the C037 V1 route (ntr_mira day 4)"
+  },
+  {
+   "id": "LEGACY-L04",
+   "severity": "high",
+   "category": "legacy defect (V1)",
+   "summary": "Day-14 dilemma can fire for never-met heroines because affection is 70.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-04"
+   ],
+   "policy": "PRESERVE",
+   "status": "documented V1 history"
+  },
+  {
+   "id": "LEGACY-L05",
+   "severity": "high",
+   "category": "legacy defect (V1)",
+   "summary": "No V1 save migration; loading a V2 state silently drops relationship/rival/promises/rumors/memories/meaningfulContact.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-05",
+    "docs/SAVE_COMPATIBILITY.md \"Consequences worth knowing\""
+   ],
+   "policy": "PRESERVE",
+   "status": "V2 has migrateSave for V1->V2 only; the downgrade path is a real data-loss path"
+  },
+  {
+   "id": "LEGACY-L06",
+   "severity": "medium",
+   "category": "legacy defect (V1)",
+   "summary": "V1 ships 12 endings and none of the consequence endings; V2 has 15.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-06",
+    "reports/phase-a/r00/content-inventory.json counts.endings 15"
+   ],
+   "policy": "PRESERVE",
+   "status": "content difference, not proof all 15 are reachable"
+  },
+  {
+   "id": "LEGACY-L07",
+   "severity": "low",
+   "category": "documentation defect",
+   "summary": "MiniGames.js header says three games while five are implemented; the stale header survives in V2.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md L-07",
+    "docs/KNOWN_LEGACY_ISSUES.md V2-02"
+   ],
+   "policy": "FIX_LATER",
+   "status": "open"
+  },
+  {
+   "id": "V2-01",
+   "severity": "high",
+   "category": "V2-only defect",
+   "summary": "RelationshipManager reads nonexistent gs.relationships plural field, so anyDating is always false; losing one heroine clears committed while another is dating, routing valid romances into loss/no-commitment endings.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md V2-01 (probe: mira dating, rin lost => committed false, romanceMira true)"
+   ],
+   "policy": "SAFETY_HARDENING_REVIEW",
+   "status": "open, no fix applied",
+   "action": "Owner decision needed before R02 rules work: fixing changes ending selection, so it must be an approved behavior change with tests."
+  },
+  {
+   "id": "V2-03",
+   "severity": "medium",
+   "category": "V2-only observation",
+   "summary": "ExpressionPortraits.js assigns TS_EXPRESSION_SHEETS but no js/ file consumes it; treat the wiring as unverified.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md V2-03"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "open"
+  },
+  {
+   "id": "BROWSER-W1",
+   "severity": "info",
+   "category": "browser console",
+   "summary": "Each headless run logs AudioContext autoplay warnings (26 browser-level log entries per artifact) and zero page errors, zero console entries and zero external requests.",
+   "evidence": [
+    "reports/phase-a/r00/evidence/browser/index-v2.json capture",
+    "reports/phase-a/r00/evidence/browser/supplied-v2.json capture",
+    "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json capture"
+   ],
+   "policy": "PRESERVE",
+   "status": "expected without a user gesture; not a defect"
+  },
+  {
+   "id": "AUTH-01",
+   "severity": "high",
+   "category": "decision blocker",
+   "summary": "Owner selected b449855 V2 with approved reference repairs. V1 is historical only; V1 and V2 materially differ and neither may substitute for the other.",
+   "evidence": [
+    "legacy/original/pointers.json gameplayMigrationAuthority",
+    "docs/LEGACY_AUDIT.md headline",
+    "reports/phase-a/r00/cases.json",
+    "reports/phase-a/r00/baseline.json authority"
+   ],
+   "policy": "PRESERVE",
+   "status": "resolved; pointer files retained as provenance"
+  },
+  {
+   "id": "SCOPE-01",
+   "severity": "high",
+   "category": "coverage gap",
+   "summary": "The previous missing-case list is superseded. C021–C023 and C025–C029 have world/minigame execution; C024 is partial with natural capture/restore/delete on both V1 and V2. Six current V2 rows are partial; cases.json records exact unverified subcases.",
+   "evidence": [
+    "reports/phase-a/r00/cases.json summary and cases"
+   ],
+   "policy": "PRESERVE",
+   "status": "identified gaps, not R00 core blockers",
+   "action": "Do not infer full parity or rewrite readiness for unverified features from scoped R00 evidence."
+  },
+  {
+   "id": "EVID-01",
+   "severity": "medium",
+   "category": "evidence gap",
+   "summary": "Historical transcript-only save uncertainty is superseded by 62 passing save assertions on the settled fixtures.",
+   "evidence": [
+    "tests/legacy/save.test.cjs",
+    "evidence/save/restore-verification.json",
+    "docs/SAVE_COMPATIBILITY.md \"Regenerate and verify\""
+   ],
+   "policy": "FIX_LATER",
+   "status": "resolved",
+   "action": "Use the recorded coordinator result and keep the transcript as supporting evidence."
+  },
+  {
+   "id": "EVID-02",
+   "severity": "low",
+   "category": "evidence limit",
+   "summary": "Browser checks were run once per artifact; no repeat run or variance record exists. Core tests were run twice and save fixtures were regeneration-checked (23 entries, identical).",
+   "evidence": [
+    "reports/phase-a/r00/evidence/browser/summary.json",
+    "reports/phase-a/r00/evidence/core/cases.json",
+    "evidence/save/repeatability.json"
+   ],
+   "policy": "PRESERVE",
+   "status": "current 04:17Z run is accepted for its paths; no deterministic cross-run screenshot/JPEG claim"
+  },
+  {
+   "id": "EVID-04",
+   "severity": "high",
+   "category": "in progress",
+   "summary": "The earlier fixture revision was superseded by the 04:11Z regeneration. The coordinator matched 23 artifacts and passed 62 save assertions, including the working-source content pin.",
+   "evidence": [
+    "tests/legacy/save.test.cjs",
+    "evidence/save/generation.json (04:11Z)",
+    "evidence/save/repeatability.json (two identical generations)",
+    "reports/phase-a/status.json verification"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "resolved",
+   "action": "Reproduce with --check and the save assertions; review any fixture drift instead of regenerating silently."
+  },
+  {
+   "id": "EVID-03",
+   "severity": "low",
+   "category": "in progress",
+   "summary": "Inventory/graph reports intentionally remain a pre-repair snapshot. The 04:16Z validator report checks approved working data against the preserved source manifest and warning baseline.",
+   "evidence": [
+    "reports/phase-a/r00/content-validation.json",
+    "reports/phase-a/r00/content-inventory.json",
+    "reports/phase-a/r00/content-warnings.baseline.json",
+    "tools/content/inventory.js and tools/content/lib.js mtimes"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded provenance distinction; do not quote the inventory hash as current"
+  },
+  {
+   "id": "TOOL-01",
+   "severity": "medium",
+   "category": "tooling",
+   "summary": "package.json r00:cases, r00:fixtures, r00:browser, r00:env and r00:all reference tools/oracle/* and tests/characterization/run.js, which do not exist (both directories absent). The file is untracked with an unknown external writer, so it must not be edited; npm test runs the unrelated legacy suite and tests/balance_sim.js rewrites docs/BALANCE.md.",
+   "evidence": [
+    "package.json scripts",
+    "tests/run_all.js",
+    "tests/balance_sim.js line 290"
+   ],
+   "policy": "FIX_LATER",
+   "status": "open",
+   "action": "Point the scripts at tests/legacy/* and tools/content/*, or remove them. Do not run npm test while docs/BALANCE.md is shared."
+  },
+  {
+   "id": "TOOL-02",
+   "severity": "medium",
+   "category": "ownership / reproducibility",
+   "summary": "Keep source-manifest.json and extraction.json intact, along with the *.provenance.json reports. The data validator deliberately consumes source-manifest.json as the pinned data-byte manifest, while the provenance reports identify the Git publication.",
+   "evidence": [
+    "reports/phase-a/r00/source-manifest.json",
+    "reports/phase-a/r00/extraction.json",
+    "reports/phase-a/r00/source-manifest.provenance.json",
+    "reports/phase-a/r00/extraction.provenance.json"
+   ],
+   "policy": "PRESERVE",
+   "status": "preservation requirement, not a gate blocker",
+   "action": "Run audits in an explicit new output directory; never re-pin the approved working data as b449855."
+  },
+  {
+   "id": "DOC-01",
+   "severity": "medium",
+   "category": "documentation conflict",
+   "summary": "docs/FEATURE_INVENTORY.md section 1 and docs/MIGRATION_MAP.md section 2 say index.html embeds stale js/game/Render3D.js and js/game/UI.js. Hash comparison and extraction.provenance.json show both exact at HEAD; the stale-module claim fits the 5,407,915-byte supplied standalones.",
+   "evidence": [
+    "reports/phase-a/r00/extraction.provenance.json",
+    "reports/phase-a/r00/baseline.json buildIdentity"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "open",
+   "action": "Correct the two docs; do not rely on the stale sentence when choosing the browser oracle."
+  },
+  {
+   "id": "DOC-02",
+   "severity": "medium",
+   "category": "documentation conflict",
+   "summary": "docs/KNOWN_LEGACY_ISSUES.md §8 records that its older audit did not run its original fixture set. Current R00 oracle coverage is separate: 14 V1 restores, 5 V2 restores, 3 migrations, 2 slot-remove cases and 62 save checks passed.",
+   "evidence": [
+    "docs/KNOWN_LEGACY_ISSUES.md section 8",
+    "evidence/save/restore-verification.json"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "historical caveat; refer to current checkpoint for actual runs",
+   "action": "Do not cite the older doc as the current verification status."
+  },
+  {
+   "id": "ART-01",
+   "severity": "low",
+   "category": "artifact identity",
+   "summary": "The two 5,407,915-byte standalones equal the earlier Git publication b9ca21c, not HEAD. Browser evidence labelled supplied-v2 is an older V2 build (strings and two modules differ).",
+   "evidence": [
+    "reports/phase-a/r00/extraction.provenance.json artifacts",
+    "reports/phase-a/r00/baseline.json artifacts"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded; do not cite supplied-v2 as current-source evidence"
+  },
+  {
+   "id": "BUILD-01",
+   "severity": "info",
+   "category": "build identity",
+   "summary": "The pinned Git composition exactly reproduces b449855:index.html. The earlier in-memory working-tree comparison predates the four data repairs and concurrent tools/build.js edits are not part of the approved baseline. No working-tree rebuild was verified or promoted.",
+   "evidence": [
+    "reports/phase-a/r00/baseline.json buildIdentity",
+    "tools/build.js"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded"
+  },
+  {
+   "id": "SAVE-01",
+   "severity": "medium",
+   "category": "deliberate difference",
+   "summary": "V1 tolerates an invalid-shape save (all defaults); V2 migrateSave throws and load refuses it. Pinned as intentional, not normalized away.",
+   "evidence": [
+    "docs/SAVE_COMPATIBILITY.md verified matrix",
+    "tests/legacy/fixtures/v1/v1_variant_invalid_shape.json"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded difference"
+  },
+  {
+   "id": "SAVE-02",
+   "severity": "info",
+   "category": "capability gap",
+   "summary": "Node save fixtures cannot capture a photo (no world canvas) and do not represent in-progress dialogue/minigame state (Flow.snapshot() null). Browser evidence separately captures, reloads and deletes one real scene photo per artifact; no cross-version photo migration is established.",
+   "evidence": [
+    "docs/SAVE_COMPATIBILITY.md \"Not covered\"",
+    "reports/phase-a/r00/fixture-manifest.json gaps"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded"
+  },
+  {
+   "id": "V1-01",
+   "severity": "medium",
+   "category": "reproducibility",
+   "summary": "The pinned historical V1 artifact is local-only and not retrievable from Git. Without the owner-supplied file matching the pinned hash, some core/world historical tests skip and the V1 minigame/save checks cannot reproduce.",
+   "evidence": [
+    "legacy/original/pointers.json",
+    "reports/phase-a/r00/evidence/core/oracle.md"
+   ],
+   "policy": "PRESERVE",
+   "status": "recorded limitation"
+  },
+  {
+   "id": "GATE-01",
+   "severity": "high",
+   "category": "gate",
+   "summary": "Coordinator browser run exited 0: 36 passes across the three artifacts, 0 page errors, served SHA-256 values match, and completed 3D frames were observed. It does not cover all browser behavior.",
+   "evidence": [
+    "reports/phase-a/r00/evidence/browser/summary.json",
+    "Main independent review"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "resolved for the exercised paths",
+   "action": "Keep artifact pins; consult cases.json for the exact natural-play bounds."
+  },
+  {
+   "id": "GATE-02",
+   "severity": "high",
+   "category": "gate",
+   "summary": "Coordinator save run passed 62 checks and fixture --check matched all 23 artifacts. This resolves the earlier missing assertion run.",
+   "evidence": [
+    "evidence/save/restore-verification.json",
+    "evidence/save/repeatability.json",
+    "tests/legacy/save.test.cjs"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "resolved",
+   "action": "Keep documented C031 limits, notably V1 RNG continuation and the null flowLocation contract."
+  },
+  {
+   "id": "OWN-01",
+   "severity": "medium",
+   "category": "ownership",
+   "summary": "Root package.json is untracked and has an unknown external writer; its r00:* scripts point at tools/oracle/* and tests/characterization/run.js, which do not exist. It is not the R00 build contract and must not be edited.",
+   "evidence": [
+    "package.json",
+    "ls tools/oracle tests/characterization (both absent)"
+   ],
+   "policy": "NEEDS_REVIEW",
+   "status": "open",
+   "action": "Owner confirms who wrote it before anyone relies on or changes it; use tests/legacy/* and tools/content/* commands instead."
+  },
+  {
+   "id": "SEC-01",
+   "severity": "high",
+   "category": "security",
+   "summary": "The R00 VM is trusted-code-only, not a sandbox. tests/legacy/oracle.cjs executes V1/V2 module bodies with vm.runInContext in a context that still receives host objects (localStorage, document, Date, Math); tools/content/lib.js states 'vm is not a security sandbox: the code runs with full host privileges'.",
+   "evidence": [
+    "tests/legacy/oracle.cjs",
+    "tools/content/lib.js createDataSandbox comment"
+   ],
+   "policy": "PRESERVE",
+   "status": "documented caveat",
+   "action": "Only feed the oracle and content extractor artifacts you would run natively; never treat them as a containment boundary for untrusted HTML."
+  },
+  {
+   "id": "SEC-02",
+   "severity": "medium",
+   "category": "security",
+   "summary": "Report writers follow symlinks. tools/lib/project.js writeJson/writeText join ROOT with the relative path lexically and call mkdirSync(recursive); there is no realpath containment check and no lstat rejection, and walk/fingerprint read through symlinked paths. A symlink under reports/, evidence/, tests/legacy/fixtures/ or screenshots/ redirects output outside the repository.",
+   "evidence": [
+    "tools/lib/project.js writeJson/writeText/walk",
+    "tools/migration/audit-legacy.mjs lstat use (only lstat in the tooling)"
+   ],
+   "policy": "SAFETY_HARDENING_REVIEW",
+   "status": "documented caveat",
+   "action": "Run generators only in a checkout with no symlinks you do not control; review git status before and after each generation; add realpath containment before running against untrusted trees."
+  },
+  {
+   "id": "SEC-03",
+   "severity": "low",
+   "category": "security",
+   "summary": "The browser oracle observes but does not block network access: tests/legacy/browser/run.js:86 classifies isExternalHttp and the run records requests.external, but no request interception is installed, so page code executes with full browser privileges.",
+   "evidence": [
+    "tests/legacy/browser/run.js isExternalHttp and run summary"
+   ],
+   "policy": "PRESERVE",
+   "status": "documented caveat",
+   "action": "Treat captured pages as trusted code; 0 external requests in the record is an observation, not a containment guarantee."
+  }
+ ],
+ "silentExclusions": []
+}

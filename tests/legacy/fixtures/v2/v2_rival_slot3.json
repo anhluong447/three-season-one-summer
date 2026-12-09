@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "id": "v2_rival_slot3",
+  "kind": "writer",
+  "saveVersion": 2,
+  "writer": "current js/core/SaveManager.js (VERSION 2)",
+  "source": "working-tree js/core/** + data/**",
+  "sourceSha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+  "slot": 3,
+  "storageKey": "threeSeasons.save.3",
+  "seed": 20240707,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "newGame(\"Test Player\", 20240707)",
+    "advanceUntil(day 6): advanceUntil(24 slot steps, 0 forced events: )",
+    "Save.save(3)"
+  ],
+  "covers": [
+    "current V2 rival state after idle days",
+    "manual slot 3"
+  ],
+  "raw": "{\"meta\":{\"version\":2,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":7,\"slot\":0,\"place\":\"Phòng Của Bạn\",\"hearts\":[0,0,0]},\"state\":{\"version\":2,\"playerName\":\"Test Player\",\"day\":7,\"slot\":0,\"money\":40,\"stats\":{\"charm\":0,\"intellect\":0,\"fitness\":0},\"affection\":{\"mira\":0,\"yuki\":0,\"rin\":0},\"relationship\":{\"mira\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null},\"yuki\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null},\"rin\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null}},\"rival\":{\"mira\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":6,\"lastActionDays\":{}},\"yuki\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":6,\"lastActionDays\":{}},\"rin\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":6,\"lastActionDays\":{}}},\"promises\":{\"byId\":{},\"history\":[]},\"rumors\":{\"active\":[],\"knownByPlayer\":[],\"history\":[]},\"memories\":{\"recorded\":[],\"scars\":{\"mira\":{},\"yuki\":{},\"rin\":{}}},\"meaningfulContact\":{},\"flags\":{},\"inventory\":{},\"journal\":[],\"forecast\":[null,\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"rain\",\"sunny\",\"rain\"],\"location\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"down\"},\"seen\":{},\"eventLog\":{},\"talkCount\":{},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{},\"photos\":[],\"knowledge\":{\"schedule\":{},\"bio\":{},\"gifts\":{}},\"ending\":null,\"playSlots\":24,\"rngState\":4059443215},\"flowLocation\":null}",
+  "rawSha256": "49e9c3a28e093882b93f01d55e42a1b9792e17cc21f165dc8a65274250df6fb4",
+  "payloadSha256": "8c521ab9e1e243da819d72656408770a1ba6353262a0e5f429de05616cc54635",
+  "expected": {
+    "v2": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 3,
+        "exists": true,
+        "meta": {
+          "version": 2,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 7,
+          "slot": 0,
+          "place": "Phòng Của Bạn",
+          "hearts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 7,
+        "slot": 0,
+        "money": 40,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 0,
+          "yuki": 0,
+          "rin": 0
+        },
+        "relationship": {
+          "mira": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 6,
+            "lastActionDays": {}
+          },
+          "yuki": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 6,
+            "lastActionDays": {}
+          },
+          "rin": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 6,
+            "lastActionDays": {}
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {},
+        "flags": {},
+        "inventory": {},
+        "journal": [],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "rain",
+          "sunny",
+          "rain"
+        ],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 24,
+        "rngState": 4059443215
+      },
+      "stateSha256": "f6516def77908d38f58424a5e7a75a65f0aa6146dbef6f7e6f3e73d2824b46d5",
+      "serializeError": null
+    },
+    "v2Resave": {
+      "rawSha256": "49e9c3a28e093882b93f01d55e42a1b9792e17cc21f165dc8a65274250df6fb4",
+      "matchesRaw": true
+    }
+  }
+}

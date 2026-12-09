@@ -1,0 +1,50 @@
+{
+  "$comment": "Shared strict compiler options for the R01 source tree. No emit: Vite owns bundling. The '@' alias mirrors vite.config.ts, vitest.config.ts and tools/architecture/rules.json.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "../src/*"
+      ],
+      "@domain/*": [
+        "../src/domain/*"
+      ],
+      "@application/*": [
+        "../src/application/*"
+      ],
+      "@data/*": [
+        "../src/data/*"
+      ],
+      "@presentation/*": [
+        "../src/presentation/*"
+      ],
+      "@infrastructure/*": [
+        "../src/infrastructure/*"
+      ],
+      "@bootstrap/*": [
+        "../src/bootstrap/*"
+      ]
+    },
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "useUnknownInCatchVariables": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "rootDir": "..",
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "types": []
+  }
+}

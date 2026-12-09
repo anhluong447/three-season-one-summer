@@ -1,0 +1,32 @@
+{
+  "name": "three-seasons-one-summer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Three Seasons: One Summer — a 30-day browser visual novel. Phase A R00: legacy audit, content inventory and a runnable legacy oracle.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tests/run_all.js",
+    "r00:manifest": "node tools/migration/source-manifest.js",
+    "r00:extract": "node tools/migration/extract-legacy.mjs",
+    "r00:inventory": "node tools/content/inventory.js",
+    "r00:validate": "node tools/content/validate.js",
+    "r00:cases": "node tests/characterization/run.js",
+    "r00:fixtures": "node tools/oracle/generate-fixtures.js",
+    "r00:browser": "node tools/oracle/browser-oracle.js",
+    "r00:env": "node tools/oracle/probe-env.js",
+    "r00:all": "node tools/migration/source-manifest.js && node tools/migration/extract-legacy.mjs && node tools/content/inventory.js && node tools/content/validate.js && node tests/characterization/run.js && node tools/oracle/generate-fixtures.js",
+    "assets:catalogue": "node foundation/tools/assets/cli.ts catalogue",
+    "assets:fetch": "node foundation/tools/assets/cli.ts fetch",
+    "assets:inspect": "node foundation/tools/assets/cli.ts inspect",
+    "assets:validate": "node foundation/tools/assets/cli.ts validate",
+    "assets:normalize": "node foundation/tools/assets/cli.ts normalize",
+    "assets:optimize": "node foundation/tools/assets/cli.ts optimize",
+    "assets:preview": "node foundation/tools/assets/cli.ts preview",
+    "assets:report": "node foundation/tools/assets/cli.ts report",
+    "assets:verify": "node foundation/tools/assets/cli.ts verify"
+  }
+}

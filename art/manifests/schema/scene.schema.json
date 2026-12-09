@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://three-seasons.invalid/schema/scene.schema.json",
+  "title": "Scene definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "units", "instances", "cameraPreset", "lightingPreset"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]+$" },
+    "units": { "const": "meters" },
+    "description": { "type": "string" },
+    "instances": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "position", "rotationYDegrees"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "assetId": { "type": "string", "minLength": 1 },
+          "blockout": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["size", "reviewRequired"],
+            "properties": {
+              "size": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "number", "exclusiveMinimum": 0 }
+              },
+              "reviewRequired": { "const": true }
+            }
+          },
+          "position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "rotationYDegrees": { "type": "number" },
+          "scale": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "oneOf": [
+          { "required": ["assetId"], "not": { "required": ["blockout"] } },
+          { "required": ["blockout"], "not": { "required": ["assetId"] } }
+        ]
+      }
+    },
+    "cameraPreset": { "enum": ["study-three-quarter", "study-wide", "study-front"] },
+    "lightingPreset": { "enum": ["neutral-studio", "summer-afternoon"] },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "view", "lightingPreset"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "view": { "enum": ["study-wide", "study-three-quarter", "study-front", "detail"] },
+          "lightingPreset": { "enum": ["neutral-studio", "summer-afternoon"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 154160,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.chair.002/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.chair.002",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 115.11798611111111,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.4132789820432663,
+            0.686273240488322,
+            0.28512175872280277
+          ],
+          "min": [
+            -0.4132789820432663,
+            0.000016564647138894717,
+            -0.28512175872280277
+          ],
+          "size": [
+            0.8265579640865326,
+            0.686256675841183,
+            0.5702435174456055
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.2530602850320982,
+            1.102476813122524,
+            1.2530602850320982
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.4132789820432663,
+            0.686273240488322,
+            0.28512175872280277
+          ],
+          "min": [
+            -0.4132789820432663,
+            0.000016564647138894717,
+            -0.28512175872280277
+          ]
+        },
+        "id": "prop.chair.002",
+        "lighting": "neutral-studio",
+        "meshes": 4,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 15,
+          "geometries": 11,
+          "renderedTriangles": 79934,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "sourceBounds": {
+          "max": [
+            13541.912404611707,
+            10409.295199216249,
+            9342.584668070078
+          ],
+          "min": [
+            -13541.912404611707,
+            -10408.649426876662,
+            -9342.584668070078
+          ],
+          "size": [
+            27083.824809223413,
+            20817.94462609291,
+            18685.169336140156
+          ]
+        },
+        "triangles": 39936,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 23.38584540589364,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "prop.chair.002"
+}

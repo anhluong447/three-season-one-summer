@@ -541,7 +541,7 @@
     "name": "Old Scholar Tanaka",
     "location": "library",
     "likes": [
-      "tea",
+      "green_tea",
       "paperback"
     ],
     "chat": [
@@ -555,8 +555,7 @@
     "name": "Hotel Patron",
     "location": "hotel",
     "likes": [
-      "coffee",
-      "dessert"
+      "fruit_tart"
     ],
     "chat": [
       {

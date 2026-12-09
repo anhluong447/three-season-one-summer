@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "hashAlgorithm": "SHA-256 over unmodified file bytes",
+  "published": {
+    "storage": "git-blob",
+    "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+    "path": "index.html",
+    "object": "32c8d9dc7d29d9635b5ec831a923d66d0db69f3c",
+    "bytes": 5409153,
+    "sha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+    "records": 69,
+    "scripts": 40
+  },
+  "historicalCandidates": [
+    {
+      "storage": "local-only; not retrievable from pinned Git history by this pointer",
+      "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "bytes": 1761090,
+      "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "records": 48,
+      "scripts": 30
+    },
+    {
+      "storage": "local-only; not retrievable from pinned Git history by this pointer",
+      "path": "Three Seasons_ One Summer.html.bak",
+      "bytes": 1505879,
+      "sha256": "2f1d4a19e3c7880a671f8214885a0b0d66fd2635947ed2a5821eaa3953b7529e",
+      "records": 48,
+      "scripts": 30
+    }
+  ],
+  "gameplayMigrationAuthority": "NEEDS_REVIEW"
+}

@@ -1,0 +1,110 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 149031,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.cooler.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.cooler.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 107.0441222993827,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.4576156640954602,
+            2.184040367603302,
+            0.8626595175882709
+          ],
+          "min": [
+            -0.4385400992499196,
+            0,
+            -0.4923847851021187
+          ],
+          "size": [
+            0.8961557633453798,
+            2.184040367603302,
+            1.3550443026903896
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.045986124998355436,
+          "position": [
+            3.3205387823043617,
+            3.3393966727141953,
+            3.496138366124667
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.4576156640954602,
+            2.184040367603302,
+            0.8626595175882709
+          ],
+          "min": [
+            -0.4385400992499196,
+            0,
+            -0.4923847851021187
+          ]
+        },
+        "id": "street.cooler.001",
+        "lighting": "neutral-studio",
+        "meshes": 8,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 42,
+          "geometries": 17,
+          "renderedTriangles": 626209,
+          "textures": 14
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_materials_transmission",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            14369.643554205779,
+            35783.3173828125,
+            15084.042757546797
+          ],
+          "min": [
+            -14369.643424503127,
+            -35781.1333424449,
+            -15084.106840157629
+          ],
+          "size": [
+            28739.286978708908,
+            71564.4507252574,
+            30168.149597704425
+          ]
+        },
+        "triangles": 208679,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 33.436847428718515,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.cooler.001"
+}

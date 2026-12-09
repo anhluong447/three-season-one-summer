@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 58375,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.lamp.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.lamp.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 119.59349488811728,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.352244520564284,
+            3.8705554008483887,
+            0.19325018707605635
+          ],
+          "min": [
+            -0.352244520564284,
+            0,
+            -0.19325017217489515
+          ],
+          "size": [
+            0.704489041128568,
+            3.8705554008483887,
+            0.3865003592509515
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.08149659095898328,
+          "position": [
+            5.867754549046795,
+            5.918077348237346,
+            5.867754556497376
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.352244520564284,
+            3.8705554008483887,
+            0.19325018707605635
+          ],
+          "min": [
+            -0.352244520564284,
+            0,
+            -0.19325017217489515
+          ]
+        },
+        "id": "street.lamp.001",
+        "lighting": "neutral-studio",
+        "meshes": 3,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 18,
+          "geometries": 14,
+          "renderedTriangles": 61666,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            11541.996205329895,
+            63415.1796875,
+            6332.228635795414
+          ],
+          "min": [
+            -11541.996205329895,
+            -63411.30913209915,
+            -6332.228635780513
+          ],
+          "size": [
+            23083.99241065979,
+            126826.48881959915,
+            12664.457271575928
+          ]
+        },
+        "triangles": 30610,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 13.066081473947637,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.lamp.001"
+}

@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 230161,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.bench.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.bench.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 97.19195071373457,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.5824717879295349,
+            0.8893166495780684,
+            0.24824422493471954
+          ],
+          "min": [
+            -0.5824717879295349,
+            -0.000025174516741222064,
+            -0.24824422493471954
+          ],
+          "size": [
+            1.1649435758590698,
+            0.8893418240948097,
+            0.4964884498694391
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.766052222151787,
+            1.4642309787302366,
+            1.766052222151787
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.5824717879295349,
+            0.8893166495780684,
+            0.24824422493471954
+          ],
+          "min": [
+            -0.5824717879295349,
+            -0.000025174516741222064,
+            -0.24824422493471954
+          ]
+        },
+        "id": "street.bench.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 10,
+          "geometries": 9,
+          "renderedTriangles": 1334,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            19085.85307508707,
+            14570.976420794846,
+            8134.218518435955
+          ],
+          "min": [
+            -19085.85307508707,
+            -14570.087129319785,
+            -8134.218518435955
+          ],
+          "size": [
+            38171.70615017414,
+            29141.06355011463,
+            16268.43703687191
+          ]
+        },
+        "triangles": 630,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 39.562632470221565,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.bench.001"
+}

@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-09T04:11:00.507Z",
+  "runs": 2,
+  "checked": 23,
+  "changed": [],
+  "result": "identical",
+  "artifacts": [
+    {
+      "file": "tests/legacy/fixtures/v1/v1_fresh_slot1.json",
+      "sha256": "105922616b35bf64ca04fb17cd8510e5b3f463fe31319bba524311ddfbd2389c"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_midgame_slot2.json",
+      "sha256": "4568b3c658adb21a311d28100bd6f0f316369c3a36583236799113820345795d"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_midgame_auto.json",
+      "sha256": "bc502f5df0761fc3a1cc3dbbb0f12519799e7905796bcc636015e2215d25b898"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_rival_slot3.json",
+      "sha256": "ca7c1485dace7288a6e5a0213145c63afcda9809e673286495eb7d2d7f0193b5"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_endgame_slot1.json",
+      "sha256": "2cde199b8cc0d8e4b126d9ab34d734eae681ec8b86bfcaa89e6c2fa4c229acc1"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_fields.json",
+      "sha256": "62c1dc6d40caac1d455542baa1250f556e17837de01c5a507e41130a06d8a847"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_partial_nested.json",
+      "sha256": "b685a6ab699fb8fc93d25797468810a465bcbe4517bab38455ee5584f2369f4f"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_no_forecast.json",
+      "sha256": "13e546b19268a53cf56cb36cd4cf55f35bdda34427f09949aac1cba578cb5220"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_unknown_fields.json",
+      "sha256": "8870bcfdc60131eda636e77037a916edbe2f255239752752f0a8458f8facf8ba"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_invalid_shape.json",
+      "sha256": "c55504b281032e51c6c3a89358bc9ae304774cc61e6870ed2384908722e1282e"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_corrupt_json.json",
+      "sha256": "b66093829cd664eda654fb1333355da7206cde6b6800c4d0d6a5601e300aa151"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_state.json",
+      "sha256": "b6222f842bce9f6ddcc43b4a578633763b51b8f387c5080652584a17c22e2157"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_meta.json",
+      "sha256": "e6526cfa79c0122a821e20822e458d07d56cc7f0764e85ae52ee3883859e6dbc"
+    },
+    {
+      "file": "tests/legacy/fixtures/v1/v1_removed_slot1.json",
+      "sha256": "3c6292155f4cfa0d4eac00d232eb180f98b3a26b36de9b376dd80c5e3a5df5d2"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_fresh_slot1.json",
+      "sha256": "3327171707ee1e00127138f49b155dad16218d603a803e5c63f4b40a5fcb5189"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_midgame_slot2.json",
+      "sha256": "40bf69dadcd370dda5fa70355ab5e2b734aa4156cb2f852a27e9c25aa877f276"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_midgame_auto.json",
+      "sha256": "ab758947c250ab0cb0d8dd0b6edbc38cfa4bf72ff48276b32c9bc5dc80b6f8be"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_rival_slot3.json",
+      "sha256": "50a59908258f477a178929b757ed776ae27d6ea77dac9cb5168eb6e5e998fe3f"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_removed_slot2.json",
+      "sha256": "a138f28f7ccf653911405520584e1a8c799ebcfdb86688ba3c6349698faba82c"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_fresh.json",
+      "sha256": "7ee6e890c98af6b7f758c11138e619e0e518bb644dcc0a861779998ee2601bae"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_midgame.json",
+      "sha256": "fc00e341ac9da3f39e8f979fde6461ef1a2a83278bcbcaa25352a7d1903ad888"
+    },
+    {
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_rival.json",
+      "sha256": "e7dbd515305bf082caac3293bb1a7e45995e85f74b2311700fb010e4b31bd8b8"
+    },
+    {
+      "file": "reports/phase-a/r00/fixture-manifest.json",
+      "sha256": "5355848af415b2645678cd1f5428df615ed0b8b47a077d32376d326f60c100d7"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Three Seasons — Asset Preview Harness</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #d9d5cc; }
+    body { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .preview-canvas { display: block; width: 100vw; height: 100vh; }
+    [data-preview-error]::after {
+      content: "preview error: " attr(data-preview-error);
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: #1b1b1b; color: #ffb4a8; padding: 24px; white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <noscript>This preview harness requires JavaScript and WebGL.</noscript>
+  <script type="module" src="../../src/preview/main.ts"></script>
+</body>
+</html>

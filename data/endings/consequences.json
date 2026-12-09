@@ -8,8 +8,6 @@
         {
           "any": [
             "rel.mira.has_scar.broken_promise",
-            "rel.mira.has_scar.knee_pity",
-            "rel.mira.has_scar.kaito_doubt",
             "rel.mira.resentment >= 25",
             "rel.mira.trust < 40"
           ]

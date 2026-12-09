@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 97594,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.pole.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.pole.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 145.83506317515432,
+      "metadata": {
+        "bounds": {
+          "max": [
+            6.55964679649958,
+            7.0000002812594175,
+            0.9786413570975083
+          ],
+          "min": [
+            -6.559569016098976,
+            -0.0000032892881121800166,
+            -0.9786365630525463
+          ],
+          "size": [
+            13.119215812598556,
+            7.00000357054753,
+            1.9572779201500548
+          ]
+        },
+        "camera": {
+          "far": 165.73921632243542,
+          "fov": 38,
+          "near": 0.27623202720405904,
+          "position": [
+            19.88874484889255,
+            13.022177306514608,
+            19.88870835571473
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            6.55964679649958,
+            7.0000002812594175,
+            0.9786413570975083
+          ],
+          "min": [
+            -6.559569016098976,
+            -0.0000032892881121800166,
+            -0.9786365630525463
+          ]
+        },
+        "id": "street.pole.001",
+        "lighting": "neutral-studio",
+        "meshes": 103,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 219,
+          "geometries": 57,
+          "renderedTriangles": 401354,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            23691.266794849187,
+            114688.00000028126,
+            23691.03214769816
+          ],
+          "min": [
+            -23691.270144052804,
+            -114680.99999971874,
+            -23691.511330050464
+          ],
+          "size": [
+            47382.53693890199,
+            229369,
+            47382.54347774862
+          ]
+        },
+        "triangles": 200610,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 42.17792289588458,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "street.pole.001"
+}

@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 23849,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.grass.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.grass.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 138.36044319058644,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.062626477330923,
+            0.07507525152914103,
+            0.14545970410108566
+          ],
+          "min": [
+            -1.0626237129310923,
+            0.000004838283432700985,
+            -0.14545970410108566
+          ],
+          "size": [
+            2.1252501902620153,
+            0.07507041324570833,
+            0.2909194082021713
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.04474826672247628,
+          "position": [
+            3.2218765862182077,
+            1.1030088459108598,
+            3.2218752040182923
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.062626477330923,
+            0.07507525152914103,
+            0.14545970410108566
+          ],
+          "min": [
+            -1.0626237129310923,
+            0.000004838283432700985,
+            -0.14545970410108566
+          ]
+        },
+        "id": "nature.grass.001",
+        "lighting": "neutral-studio",
+        "meshes": 5,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 19,
+          "geometries": 14,
+          "renderedTriangles": 22318,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            3593.501821730286,
+            1186.9874142841436,
+            4766.278124280274
+          ],
+          "min": [
+            -3595.4076743535697,
+            -1186.9149566455744,
+            -4766.278124280274
+          ],
+          "size": [
+            7188.909496083856,
+            2373.902370929718,
+            9532.556248560548
+          ]
+        },
+        "triangles": 11116,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 33.996716866687194,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "nature.grass.001"
+}

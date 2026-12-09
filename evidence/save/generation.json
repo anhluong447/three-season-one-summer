@@ -1,0 +1,1263 @@
+{
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "win32 x64",
+    "generator": "tests/legacy/generate-fixtures.cjs",
+    "generatedAt": "2026-12-09T04:11:00.555Z",
+    "clock": "2026-01-01T00:00:00.000Z"
+  },
+  "sources": {
+    "legacyArtifact": {
+      "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "bytes": 1761090,
+      "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "records": 48,
+      "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+      "modulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757",
+      "bootBlockCount": 13,
+      "bootBlocks": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/Flow.js",
+        "js/main.js"
+      ],
+      "collectWriter": {
+        "marker": "js/game/Collect.js",
+        "sha256": "5af8089d3a48cf393382a72de2e7d5105ba20ba7e8cedaa68f273d8350d43093",
+        "bytes": 6579
+      },
+      "bootExclusion": {
+        "marker": "js/core/AudioManager.js",
+        "reason": "Web Audio module; the oracle replaces TS.Audio with a call recorder and the save path never reads it"
+      },
+      "mainJsToken": {
+        "token": "fetch(",
+        "reason": "js/main.js loadData() guards its fetch behind /[?&]live\\b/ on location.search; Game.boot() is never invoked because the oracle records the DOMContentLoaded listener without firing it"
+      }
+    },
+    "harness": {
+      "oracle": {
+        "module": "tests/legacy/oracle.cjs",
+        "sha256": "74790c433c394285861ef33060f98f144fdc8d8cbdd7ceb4af76bce7d629d647"
+      },
+      "extractor": {
+        "module": "tools/migration/extract-legacy.mjs",
+        "sha256": "f428696a1fc3918f4cf8b998c743d8ddfb5cbaea2e8ac06d672e4db00c152e90"
+      },
+      "oracleRevision": {
+        "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+        "htmlSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+        "recordCount": 48,
+        "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+        "oracleModulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757"
+      },
+      "sessionFactory": "createLegacySession(content, seed, clock, storage)",
+      "collectAdapter": "pinned js/game/Collect.js source compiled by the session realm after core + js/main.js"
+    },
+    "currentSource": {
+      "modules": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/RelationshipManager.js",
+        "js/core/PromiseManager.js",
+        "js/core/RivalManager.js",
+        "js/core/RumorManager.js",
+        "js/core/MemoryManager.js",
+        "js/core/WorldTick.js",
+        "js/core/NPCScheduleManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/AudioManager.js",
+        "js/core/Flow.js"
+      ],
+      "oracleBootModules": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/RelationshipManager.js",
+        "js/core/PromiseManager.js",
+        "js/core/RivalManager.js",
+        "js/core/RumorManager.js",
+        "js/core/MemoryManager.js",
+        "js/core/WorldTick.js",
+        "js/core/NPCScheduleManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/Flow.js"
+      ],
+      "oracleExcluded": [
+        "js/core/AudioManager.js"
+      ],
+      "modulesSha256": "447e54483b8a9b41b55aa7783600c3a24a575333007be9d1ae1ec1d8bc9f2b3d",
+      "saveManagerSha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+      "content": 69,
+      "contentHash": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+      "sandbox": {
+        "probe": [
+          "require",
+          "process",
+          "fetch",
+          "XMLHttpRequest",
+          "WebSocket",
+          "navigator",
+          "document",
+          "localStorage"
+        ],
+        "types": {
+          "require": "undefined",
+          "process": "undefined",
+          "fetch": "undefined",
+          "XMLHttpRequest": "undefined",
+          "WebSocket": "undefined",
+          "navigator": "undefined",
+          "document": "object",
+          "localStorage": "object"
+        },
+        "reachable": [],
+        "adapters": [
+          {
+            "name": "document",
+            "suppliedBy": "oracle session",
+            "hostCapability": false
+          },
+          {
+            "name": "localStorage",
+            "suppliedBy": "oracle session",
+            "hostCapability": false
+          }
+        ]
+      }
+    },
+    "clock": "2026-01-01T00:00:00.000Z",
+    "player": "Test Player"
+  },
+  "v1": [
+    {
+      "id": "v1_fresh_slot1",
+      "file": "tests/legacy/fixtures/v1/v1_fresh_slot1.json",
+      "slot": 1,
+      "rawSha256": "13c20ee7820d62801273dd3a6ac04740cc65d93d822f5cd30c41aa3a9f8333a5",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "a49de4cc8efb07c48f8982e7b0723319cb2345d8242f7f25dc260eacf8b5b357",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "88437379989b18362cec4cb2a32a2345dfd1c8990b47a27e9173a5e4a7f73a18",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_midgame_slot2",
+      "file": "tests/legacy/fixtures/v1/v1_midgame_slot2.json",
+      "slot": 2,
+      "rawSha256": "2d6798885809770ad40e8cbc3e81d47858d2c7258bb856a7435d9fd414833cb5",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "c6ab0030267f3b78a85860435830ffa77870e3f75718dae3f8e1c0ad698599c3",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 2,
+            "slot": 1,
+            "place": "Beach & Track",
+            "hearts": [
+              4.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "a2be2d2744eeb56906aee774a63e016c6dfdbf71c05ba4d9b509e223f0739179",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_midgame_auto",
+      "file": "tests/legacy/fixtures/v1/v1_midgame_auto.json",
+      "slot": "auto",
+      "rawSha256": "208cb9c4e4b74dd4c0a555255bf64462a3fd82bd66ba8279eb712e04e6a482ca",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "06f3e0e1538e05eb40f60054ef8ae0af01259b4b6816e83fa4803b5f9e9488dd",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": "auto",
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 2,
+            "slot": 0,
+            "place": "Beach & Track",
+            "hearts": [
+              4.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "a4cb50aa7483371538aaf1a27097f4d37e29d667807d6818cd801d8461f85dab",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_rival_slot3",
+      "file": "tests/legacy/fixtures/v1/v1_rival_slot3.json",
+      "slot": 3,
+      "rawSha256": "92ed41c0b36f9bf954f0e27030daec088e9b8be980319fd82e86f0b395bf428c",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "7135e6ecc6d5914a6011c515d66b70b1829b2d86e134ad97ace34abcdfa65715",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 3,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 6,
+            "slot": 1,
+            "place": "Town Square",
+            "hearts": [
+              0,
+              0,
+              2
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "2418bc195ccd5db24431c27b462450f6ea9c41f6a024aef5826c42d3d994fd06",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_endgame_slot1",
+      "file": "tests/legacy/fixtures/v1/v1_endgame_slot1.json",
+      "slot": 1,
+      "rawSha256": "4031aedfb571ec9c10a9b680e712dad5732cdd9722d39d06ed5ba9cea39b9482",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "87f53867f24bf8b82ca0822432bea6155f83ffe87846742a2b2f4ab74c58a2f5",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 30,
+            "slot": 2,
+            "place": "Beach & Track",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "f3b80360a9c86e665f94a9ad69b306d40c21a0e60718d8f7e5b513afc19ea2a5",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_missing_fields",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_fields.json",
+      "slot": 1,
+      "rawSha256": "c4e6474cec74e9870c1e03e97098548e45046caec4df0ddf85b01c770df3b69d",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "a785d3635e7c5c2c0610e68c50c160112669dd8d2efcd5432a14760cadfe4631",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "e111c93ff346779fa762c66684a0dff1b53ed254095cd28ac7e91f6f109f0e20",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_partial_nested",
+      "file": "tests/legacy/fixtures/v1/v1_variant_partial_nested.json",
+      "slot": 1,
+      "rawSha256": "51d8ddc39ec3ef2eb8fc1b78db916b4d756a4dbaa65c831e47704a4b89a9533b",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "f260a1545b911b103342c20e9de77e4aa63d2b59cffdb84573e4ed2aff8f1bf6",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "45c80cd248489f2d67a4d0f566ad1f19fbb22364c3121415d50f4e1b14cdfae1",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_no_forecast",
+      "file": "tests/legacy/fixtures/v1/v1_variant_no_forecast.json",
+      "slot": 1,
+      "rawSha256": "469e1b8bfbb2fca535deaa7dbd02b5fcc52d54c5ae4aa5a5d69e08326d23df35",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "be6c5ffe48efe74b6fd6a04a54ebefb681c35e8e68957107ea3b1a12aa29dad5",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "1c66ff63f5b8722d50a35501817cbb709b046118cd2577651b88cc7efa15af11",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_unknown_fields",
+      "file": "tests/legacy/fixtures/v1/v1_variant_unknown_fields.json",
+      "slot": 1,
+      "rawSha256": "eb7f8ff37c32640d793e2292d56454adac156eb9cebdc80e83d5542cd2029ac7",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "b9af6ca5ca68786ccce2b6992e3abc91b7a50070f19bffa24e8268f8f4198783",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ],
+            "futureMeta": "ignored"
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "304062d7c3dabbe3cd7fc4fe7a7ef6638101fe49b1df49be022139cad1bc2767",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_invalid_shape",
+      "file": "tests/legacy/fixtures/v1/v1_variant_invalid_shape.json",
+      "slot": 1,
+      "rawSha256": "af91849dd3da52c994a3a2216304ab61dc446511b9a5f40f0207bebf7b6ad048",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "043cd2955f7acba909ec865733ae4b541ae3a2e2472b3456b8fd7ad275fc591e",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": false,
+        "warnings": [
+          "load failed: Cannot create property 'day' on string 'not-an-object'"
+        ],
+        "stateSha256": null,
+        "version": null,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_corrupt_json",
+      "file": "tests/legacy/fixtures/v1/v1_variant_corrupt_json.json",
+      "slot": 1,
+      "rawSha256": "76def8536703d2282319ec0c9419882551f292f43147617efe239e5fbe70d620",
+      "v1": {
+        "loadOk": false,
+        "warnings": [
+          "load failed: Unterminated string in JSON at position 868 (line 1 column 869)"
+        ],
+        "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": false,
+          "corrupt": true
+        }
+      },
+      "v2FromV1": {
+        "loadOk": false,
+        "warnings": [
+          "load failed: Unterminated string in JSON at position 868 (line 1 column 869)"
+        ],
+        "stateSha256": null,
+        "version": null,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_missing_state",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_state.json",
+      "slot": 1,
+      "rawSha256": "b89c2d89df6e21a92ed0f551acdf7b630c22a3b47d60b40295fee91152668766",
+      "v1": {
+        "loadOk": false,
+        "warnings": [],
+        "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": false
+        }
+      },
+      "v2FromV1": {
+        "loadOk": false,
+        "warnings": [],
+        "stateSha256": null,
+        "version": null,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_variant_missing_meta",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_meta.json",
+      "slot": 1,
+      "rawSha256": "c68697b5a11d8ed791c2428b9acda3db6216a5c82b0ed6c431e7aedb7819c072",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "a49de4cc8efb07c48f8982e7b0723319cb2345d8242f7f25dc260eacf8b5b357",
+        "resaveMatchesRaw": false,
+        "list": {
+          "slot": 1,
+          "exists": false
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "88437379989b18362cec4cb2a32a2345dfd1c8990b47a27e9173a5e4a7f73a18",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    },
+    {
+      "id": "v1_removed_slot1",
+      "file": "tests/legacy/fixtures/v1/v1_removed_slot1.json",
+      "slot": 1,
+      "rawSha256": "c3f30946945ecf9e3179e744e2def8b40825c06f9e5689a2ebbae4b6a71879f9",
+      "v1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "fddb715fe064230459e5519a4e3ab3c7d0cbbd2a2a00138318724e3bfb7de73e",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "v2FromV1": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "bfb254e0c70155024d4be91c19d00e7fad4e041daa3b7f569d4504cb25f9d51a",
+        "version": 2,
+        "resaveMatchesRaw": false
+      }
+    }
+  ],
+  "v2": [
+    {
+      "id": "v2_fresh_slot1",
+      "file": "tests/legacy/fixtures/v2/v2_fresh_slot1.json",
+      "slot": 1,
+      "rawSha256": "a8a008dcc92ce1c977e27bd548060b800e1e26a80612d453cdb4e92e5aabaa66",
+      "v2": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "e199314a6e1b70ca382f3845a6ab96bfde9847bed7a7010aec26fbac03cbd123",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "v2_midgame_slot2",
+      "file": "tests/legacy/fixtures/v2/v2_midgame_slot2.json",
+      "slot": 2,
+      "rawSha256": "c02afeffbf2deb09f94330ed8bfe5c65eceafaf493054dae827ced4dc1db082d",
+      "v2": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "7db31f73d9188fa60a1898f2a3c7a28c6d049595f743402e78406f69bb895410",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 2,
+            "slot": 1,
+            "place": "Bãi Biển & Đường Chạy",
+            "hearts": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "v2_midgame_auto",
+      "file": "tests/legacy/fixtures/v2/v2_midgame_auto.json",
+      "slot": "auto",
+      "rawSha256": "e6d57ea1e7ec1f1505658cdd408a57c20fabd0ea9f3cb05a7d3fe6c89782cd32",
+      "v2": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "b68b553652a933b546ef0e7ce250fd91de12c4e049171143dc7c06530bf8b2f1",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": "auto",
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 2,
+            "slot": 0,
+            "place": "Bãi Biển & Đường Chạy",
+            "hearts": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "v2_rival_slot3",
+      "file": "tests/legacy/fixtures/v2/v2_rival_slot3.json",
+      "slot": 3,
+      "rawSha256": "49e9c3a28e093882b93f01d55e42a1b9792e17cc21f165dc8a65274250df6fb4",
+      "v2": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "f6516def77908d38f58424a5e7a75a65f0aa6146dbef6f7e6f3e73d2824b46d5",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 3,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 7,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "v2_removed_slot2",
+      "file": "tests/legacy/fixtures/v2/v2_removed_slot2.json",
+      "slot": 2,
+      "rawSha256": "2745596eb83cef2feccfa38563ddd1488d4d8bdeb35ef5738e572880291a69e5",
+      "v2": {
+        "loadOk": true,
+        "warnings": [],
+        "stateSha256": "b37d5f5eb52cb253a60b7b06cb0b742c876872b2780a1dced9f2f790fcfd53b0",
+        "resaveMatchesRaw": true,
+        "list": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "id": "v2_migrated_v1_fresh",
+      "from": "v1_fresh_slot1",
+      "loadOk": true,
+      "warnings": [],
+      "stateSha256": "88437379989b18362cec4cb2a32a2345dfd1c8990b47a27e9173a5e4a7f73a18",
+      "version": 2,
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            3.5,
+            3.5,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "v2_migrated_v1_midgame",
+      "from": "v1_midgame_slot2",
+      "loadOk": true,
+      "warnings": [],
+      "stateSha256": "a2be2d2744eeb56906aee774a63e016c6dfdbf71c05ba4d9b509e223f0739179",
+      "version": 2,
+      "list": {
+        "slot": 2,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 2,
+          "slot": 1,
+          "place": "Beach & Track",
+          "hearts": [
+            4.5,
+            3.5,
+            3.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "v2_migrated_v1_rival",
+      "from": "v1_rival_slot3",
+      "loadOk": true,
+      "warnings": [],
+      "stateSha256": "2418bc195ccd5db24431c27b462450f6ea9c41f6a024aef5826c42d3d994fd06",
+      "version": 2,
+      "list": {
+        "slot": 3,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 6,
+          "slot": 1,
+          "place": "Town Square",
+          "hearts": [
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "removals": [
+    {
+      "id": "v1_removed_slot1",
+      "version": 1,
+      "file": "tests/legacy/fixtures/v1/v1_removed_slot1.json",
+      "rawSha256": "c3f30946945ecf9e3179e744e2def8b40825c06f9e5689a2ebbae4b6a71879f9",
+      "removal": {
+        "removedSlot": 1,
+        "listBefore": {
+          "slot": 1,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        },
+        "listAfter": {
+          "slot": 1,
+          "exists": false
+        },
+        "survivorBefore": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        },
+        "survivorAfter": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 1,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Your Room",
+            "hearts": [
+              3.5,
+              3.5,
+              3.5
+            ]
+          }
+        },
+        "storageAfter": null,
+        "loadAfter": false,
+        "warningsAfterRemove": [],
+        "absentSlot": 3,
+        "absentSlotListAfter": {
+          "slot": 3,
+          "exists": false
+        },
+        "survivorRawSha256": "c3f30946945ecf9e3179e744e2def8b40825c06f9e5689a2ebbae4b6a71879f9",
+        "survivorUnchanged": true,
+        "hasAny": true
+      }
+    },
+    {
+      "id": "v2_removed_slot2",
+      "version": 2,
+      "file": "tests/legacy/fixtures/v2/v2_removed_slot2.json",
+      "rawSha256": "2745596eb83cef2feccfa38563ddd1488d4d8bdeb35ef5738e572880291a69e5",
+      "removal": {
+        "removedSlot": 2,
+        "listBefore": {
+          "slot": 2,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "listAfter": {
+          "slot": 2,
+          "exists": false
+        },
+        "survivorBefore": {
+          "slot": 3,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "survivorAfter": {
+          "slot": 3,
+          "exists": true,
+          "meta": {
+            "version": 2,
+            "savedAt": 1767225600000,
+            "name": "Test Player",
+            "day": 1,
+            "slot": 0,
+            "place": "Phòng Của Bạn",
+            "hearts": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "storageAfter": null,
+        "loadAfter": false,
+        "warningsAfterRemove": [],
+        "absentSlot": 1,
+        "absentSlotListAfter": {
+          "slot": 1,
+          "exists": false
+        },
+        "survivorRawSha256": "2745596eb83cef2feccfa38563ddd1488d4d8bdeb35ef5738e572880291a69e5",
+        "survivorUnchanged": true,
+        "hasAny": true
+      }
+    }
+  ],
+  "photoFeasibility": {
+    "writer": "TS.Photo.snap()",
+    "installed": true,
+    "canSnap": false,
+    "snapReturned": false,
+    "snapError": null,
+    "photosAfter": 0,
+    "worldKeys": [
+      "freeze",
+      "enter"
+    ],
+    "uiKeys": [
+      "hud",
+      "popAll",
+      "showHUD",
+      "toast",
+      "afterArrive"
+    ],
+    "hasWorldMap": false,
+    "hasWorldCanvas": false,
+    "barrier": "Photo.canSnap() needs a live game UI (TS.UI.mode === \"game\", empty stack, no dialogue), TS.World.map and TS.World.canvas; snap() then calls document.createElement(\"canvas\").toDataURL(). The oracle supplies recorders only, and a fabricated data URL would be an invented payload."
+  },
+  "baseline": {
+    "artifact": {
+      "path": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "bytes": 1761090,
+      "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "jsonRecords": 48
+    },
+    "access": "read-only; bytes are parsed by the provenance extractor and compiled by the shared oracle; only the pinned module set plus js/game/Collect.js is evaluated",
+    "pin": {
+      "expectedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "expectedBytes": 1761090,
+      "status": "match"
+    },
+    "coordination": [
+      {
+        "source": "reports/phase-a/r00/source-manifest.json",
+        "status": "match",
+        "recordedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+        "recordedBytes": 1761090,
+        "entry": "htmlArtifacts[]"
+      },
+      {
+        "source": "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json",
+        "status": "match",
+        "recordedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+        "recordedBytes": 1761090,
+        "entry": "artifact",
+        "servedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+        "servedBytesExact": true
+      }
+    ],
+    "extracted": {
+      "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+      "modulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757",
+      "records": 48
+    },
+    "oracleBootBlocks": [
+      {
+        "marker": "js/core/util.js",
+        "sha256": "0c2a1d354e77284877f1fe2538f85e41c312062a066b43feed007124a1c72cf8",
+        "bytes": 3278
+      },
+      {
+        "marker": "js/core/Strings.js",
+        "sha256": "4d9f6a969bd7e6b1e4591a4def55f75477d434bc8b9e25f58285c4fd7ebe05f0",
+        "bytes": 1948
+      },
+      {
+        "marker": "js/core/Conditions.js",
+        "sha256": "e631d0d76602be9fedf48ee304a4fb4770d1c4d838838ecb42747365afbedf55",
+        "bytes": 5128
+      },
+      {
+        "marker": "js/core/DataStore.js",
+        "sha256": "d7ecfa17cf3700599f745818be5653ee6ecda28b988a11b029109413ac86bf6e",
+        "bytes": 9803
+      },
+      {
+        "marker": "js/core/GameState.js",
+        "sha256": "3478934aac25092712b3aab90f4c0a7628cf847151c4bbaeff267df0599fef49",
+        "bytes": 9789
+      },
+      {
+        "marker": "js/core/AffectionManager.js",
+        "sha256": "905a171190d99c6b86d80ae1138b2a72ef2f3e31c96de9285f9182e1707b4b35",
+        "bytes": 3455
+      },
+      {
+        "marker": "js/core/Effects.js",
+        "sha256": "6bb9b6ce062a1a7e09713bf6527afa8c67318a399e9caf118ce6d26206e2e806",
+        "bytes": 5863
+      },
+      {
+        "marker": "js/core/DialogueManager.js",
+        "sha256": "6ecc77c3464bb582d05735cd3eee0a5eee1663d66c56873d1e39a6709e97cd6e",
+        "bytes": 9250
+      },
+      {
+        "marker": "js/core/EventManager.js",
+        "sha256": "5f0f744a6d7078476eda7092794ef2d225b5efb078ba1afa0fe843d91704615c",
+        "bytes": 3907
+      },
+      {
+        "marker": "js/core/SaveManager.js",
+        "sha256": "02db88e47fa8d3bcc267b0ba2411b3bd2e84d3a5ab47a53668791f0866634bb9",
+        "bytes": 2455
+      },
+      {
+        "marker": "js/core/EndingManager.js",
+        "sha256": "62c064fc01866c8038b3a4aebb1f63a594424ae14f8347f7a732f9641a1daf92",
+        "bytes": 923
+      },
+      {
+        "marker": "js/core/Flow.js",
+        "sha256": "93f49d1d0e3dbe723b6cc441cb14cb85ac35ea42f4f79316656fb3cbf36dd498",
+        "bytes": 20153
+      },
+      {
+        "marker": "js/main.js",
+        "sha256": "600fdc46f2738d40de6066548e5bf31806889dbe46f16b0589228c2631cb2767",
+        "bytes": 5045
+      }
+    ],
+    "collectAdapterBlock": {
+      "marker": "js/game/Collect.js",
+      "sha256": "5af8089d3a48cf393382a72de2e7d5105ba20ba7e8cedaa68f273d8350d43093",
+      "bytes": 6579
+    },
+    "executedBlocks": [
+      {
+        "marker": "js/core/util.js",
+        "sha256": "0c2a1d354e77284877f1fe2538f85e41c312062a066b43feed007124a1c72cf8",
+        "bytes": 3278
+      },
+      {
+        "marker": "js/core/Strings.js",
+        "sha256": "4d9f6a969bd7e6b1e4591a4def55f75477d434bc8b9e25f58285c4fd7ebe05f0",
+        "bytes": 1948
+      },
+      {
+        "marker": "js/core/Conditions.js",
+        "sha256": "e631d0d76602be9fedf48ee304a4fb4770d1c4d838838ecb42747365afbedf55",
+        "bytes": 5128
+      },
+      {
+        "marker": "js/core/DataStore.js",
+        "sha256": "d7ecfa17cf3700599f745818be5653ee6ecda28b988a11b029109413ac86bf6e",
+        "bytes": 9803
+      },
+      {
+        "marker": "js/core/GameState.js",
+        "sha256": "3478934aac25092712b3aab90f4c0a7628cf847151c4bbaeff267df0599fef49",
+        "bytes": 9789
+      },
+      {
+        "marker": "js/core/AffectionManager.js",
+        "sha256": "905a171190d99c6b86d80ae1138b2a72ef2f3e31c96de9285f9182e1707b4b35",
+        "bytes": 3455
+      },
+      {
+        "marker": "js/core/Effects.js",
+        "sha256": "6bb9b6ce062a1a7e09713bf6527afa8c67318a399e9caf118ce6d26206e2e806",
+        "bytes": 5863
+      },
+      {
+        "marker": "js/core/DialogueManager.js",
+        "sha256": "6ecc77c3464bb582d05735cd3eee0a5eee1663d66c56873d1e39a6709e97cd6e",
+        "bytes": 9250
+      },
+      {
+        "marker": "js/core/EventManager.js",
+        "sha256": "5f0f744a6d7078476eda7092794ef2d225b5efb078ba1afa0fe843d91704615c",
+        "bytes": 3907
+      },
+      {
+        "marker": "js/core/SaveManager.js",
+        "sha256": "02db88e47fa8d3bcc267b0ba2411b3bd2e84d3a5ab47a53668791f0866634bb9",
+        "bytes": 2455
+      },
+      {
+        "marker": "js/core/EndingManager.js",
+        "sha256": "62c064fc01866c8038b3a4aebb1f63a594424ae14f8347f7a732f9641a1daf92",
+        "bytes": 923
+      },
+      {
+        "marker": "js/core/Flow.js",
+        "sha256": "93f49d1d0e3dbe723b6cc441cb14cb85ac35ea42f4f79316656fb3cbf36dd498",
+        "bytes": 20153
+      },
+      {
+        "marker": "js/main.js",
+        "sha256": "600fdc46f2738d40de6066548e5bf31806889dbe46f16b0589228c2631cb2767",
+        "bytes": 5045
+      },
+      {
+        "marker": "js/game/Collect.js",
+        "sha256": "5af8089d3a48cf393382a72de2e7d5105ba20ba7e8cedaa68f273d8350d43093",
+        "bytes": 6579
+      }
+    ],
+    "executedBlocksDefinition": "oracleBootBlocks followed by the injected js/game/Collect.js adapter, in evaluation order; the oracle itself compiles oracleBootBlocks only",
+    "excluded": {
+      "marker": "js/core/AudioManager.js",
+      "reason": "Web Audio module; the oracle replaces TS.Audio with a call recorder and the save path never reads it"
+    },
+    "mainJsToken": {
+      "token": "fetch(",
+      "reason": "js/main.js loadData() guards its fetch behind /[?&]live\\b/ on location.search; Game.boot() is never invoked because the oracle records the DOMContentLoaded listener without firing it"
+    },
+    "deniedTokens": [
+      "require(",
+      "process.",
+      "fetch(",
+      "XMLHttpRequest",
+      "WebSocket",
+      "document.cookie",
+      "import("
+    ],
+    "sandbox": {
+      "probe": [
+        "require",
+        "process",
+        "fetch",
+        "XMLHttpRequest",
+        "WebSocket",
+        "navigator",
+        "document",
+        "localStorage"
+      ],
+      "types": {
+        "require": "undefined",
+        "process": "undefined",
+        "fetch": "undefined",
+        "XMLHttpRequest": "undefined",
+        "WebSocket": "undefined",
+        "navigator": "undefined",
+        "document": "object",
+        "localStorage": "object"
+      },
+      "reachable": [],
+      "adapters": [
+        {
+          "name": "document",
+          "suppliedBy": "oracle session",
+          "hostCapability": false
+        },
+        {
+          "name": "localStorage",
+          "suppliedBy": "oracle session",
+          "hostCapability": false
+        }
+      ]
+    }
+  }
+}

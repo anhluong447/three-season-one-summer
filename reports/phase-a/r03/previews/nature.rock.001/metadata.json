@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 87489,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.rock.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.rock.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 115.11637635030864,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.08444082960756995,
+            0.14372617057394305,
+            0.16013848036527634
+          ],
+          "min": [
+            -0.08444082960756995,
+            -0.0000060205800465618076,
+            -0.16013848036527634
+          ],
+          "size": [
+            0.1688816592151399,
+            0.1437321911539896,
+            0.3202769607305527
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            0.7579990390733897,
+            0.5213598347652957,
+            0.7579990390733897
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.08444082960756995,
+            0.14372617057394305,
+            0.16013848036527634
+          ],
+          "min": [
+            -0.08444082960756995,
+            -0.0000060205800465618076,
+            -0.16013848036527634
+          ]
+        },
+        "id": "nature.rock.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 9,
+          "geometries": 8,
+          "renderedTriangles": 29750,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            2766.8726637512445,
+            2354.9082138463855,
+            5247.25758612901
+          ],
+          "min": [
+            -2766.8726637512445,
+            -2354.7644936963916,
+            -5247.25758612901
+          ],
+          "size": [
+            5533.745327502489,
+            4709.672707542777,
+            10494.51517225802
+          ]
+        },
+        "triangles": 14844,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 21.147623347227302,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "nature.rock.001"
+}

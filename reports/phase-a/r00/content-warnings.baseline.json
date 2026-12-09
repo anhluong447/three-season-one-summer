@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00.03 — content validation baseline",
+  "generatedAt": "2026-12-09T03:10:32.048Z",
+  "contentHash": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+  "command": "node tools/content/validate.js --update-baseline",
+  "note": "Records the current known content warnings/defects at R00.03 time. New warnings or severity escalations block validation.",
+  "entries": [
+    {
+      "key": "asset.placeholders|art",
+      "severity": "info",
+      "code": "asset.placeholders",
+      "family": "art",
+      "ref": "art"
+    },
+    {
+      "key": "condition.reference|data/endings/consequences.json#[0].cond",
+      "severity": "error",
+      "code": "condition.reference",
+      "family": "content",
+      "ref": "data/endings/consequences.json#[0].cond"
+    },
+    {
+      "key": "dialogue.speaker|rival_warn_mira.a",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rival_warn_mira.a"
+    },
+    {
+      "key": "dialogue.speaker|rumor_rin_arcade_hear.a",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_rin_arcade_hear.a"
+    },
+    {
+      "key": "dialogue.speaker|rumor_rin_arcade_hear.c1",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_rin_arcade_hear.c1"
+    },
+    {
+      "key": "dialogue.speaker|rumor_rin_arcade_hear.c2",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_rin_arcade_hear.c2"
+    },
+    {
+      "key": "dialogue.speaker|rumor_rin_arcade_hear.c3",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_rin_arcade_hear.c3"
+    },
+    {
+      "key": "dialogue.speaker|rumor_yuki_plagiarism_hear.a",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_yuki_plagiarism_hear.a"
+    },
+    {
+      "key": "dialogue.speaker|rumor_yuki_plagiarism_hear.c2",
+      "severity": "warning",
+      "code": "dialogue.speaker",
+      "family": "dialogue",
+      "ref": "rumor_yuki_plagiarism_hear.c2"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_mira_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_empty_mira_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_mira_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_empty_mira_yuki"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_yuki_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_empty_yuki_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_lost_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_lost_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_lost_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_lost_yuki"
+    },
+    {
+      "key": "ending.priority|ending.ending_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "ref": "ending.ending_yuki"
+    },
+    {
+      "key": "legacy.reachability|dialogue.reachability",
+      "severity": "info",
+      "code": "legacy.reachability",
+      "family": "dialogue",
+      "ref": "dialogue.reachability"
+    },
+    {
+      "key": "legacy.validator-warnings|tests/validator.js",
+      "severity": "info",
+      "code": "legacy.validator-warnings",
+      "family": "dialogue",
+      "ref": "tests/validator.js"
+    },
+    {
+      "key": "locale.placeholder|strings.placeholders",
+      "severity": "info",
+      "code": "locale.placeholder",
+      "family": "strings",
+      "ref": "strings.placeholders"
+    },
+    {
+      "key": "locale.vi-dynamic|vi.dynamic.map",
+      "severity": "info",
+      "code": "locale.vi-dynamic",
+      "family": "strings",
+      "ref": "vi.dynamic.map"
+    },
+    {
+      "key": "locale.vi-dynamic|vi.dynamic.villager",
+      "severity": "info",
+      "code": "locale.vi-dynamic",
+      "family": "strings",
+      "ref": "vi.dynamic.villager"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.dialogue",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "ref": "vi.extra.dialogue"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.other",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "ref": "vi.extra.other"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.villager",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "ref": "vi.extra.villager"
+    },
+    {
+      "key": "locale.vi-missing|vi.missing",
+      "severity": "info",
+      "code": "locale.vi-missing",
+      "family": "strings",
+      "ref": "vi.missing"
+    },
+    {
+      "key": "map.anchor-solid|cafe.counter",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "ref": "cafe.counter"
+    },
+    {
+      "key": "map.anchor-solid|cafe.table",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "ref": "cafe.table"
+    },
+    {
+      "key": "map.anchor-solid|shrine.shrine",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "ref": "shrine.shrine"
+    },
+    {
+      "key": "map.hotspot-inert|arcade.hotspot.sign_city",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "arcade.hotspot.sign_city"
+    },
+    {
+      "key": "map.hotspot-inert|beach.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "beach.hotspot.sign_riverside"
+    },
+    {
+      "key": "map.hotspot-inert|cafe.hotspot.exit_door",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "cafe.hotspot.exit_door"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_arcade",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "city.hotspot.sign_arcade"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_cafe",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "city.hotspot.sign_cafe"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_square",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "city.hotspot.sign_square"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.vending_machine",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "city.hotspot.vending_machine"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_beach",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "riverside.hotspot.sign_beach"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_shrine",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "riverside.hotspot.sign_shrine"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_square",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "riverside.hotspot.sign_square"
+    },
+    {
+      "key": "map.hotspot-inert|shrine.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "shrine.hotspot.sign_riverside"
+    },
+    {
+      "key": "map.hotspot-inert|square.hotspot.sign_city",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "square.hotspot.sign_city"
+    },
+    {
+      "key": "map.hotspot-inert|square.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "ref": "square.hotspot.sign_riverside"
+    },
+    {
+      "key": "npc.dialogue-unused|npc_schedules.dialogue",
+      "severity": "info",
+      "code": "npc.dialogue-unused",
+      "family": "npc_schedules",
+      "ref": "npc_schedules.dialogue"
+    },
+    {
+      "key": "npc.identity|gen",
+      "severity": "info",
+      "code": "npc.identity",
+      "family": "npc_schedules",
+      "ref": "gen"
+    },
+    {
+      "key": "villager.like|villager.patron",
+      "severity": "error",
+      "code": "villager.like",
+      "family": "villagers",
+      "ref": "villager.patron"
+    },
+    {
+      "key": "villager.like|villager.tanaka",
+      "severity": "error",
+      "code": "villager.like",
+      "family": "villagers",
+      "ref": "villager.tanaka"
+    },
+    {
+      "key": "villager.unplaced|kenji",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "ref": "kenji"
+    },
+    {
+      "key": "villager.unplaced|patron",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "ref": "patron"
+    },
+    {
+      "key": "villager.unplaced|tanaka",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "ref": "tanaka"
+    }
+  ]
+}

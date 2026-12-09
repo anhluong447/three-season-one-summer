@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 68739,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/coastal.pier.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "coastal.pier.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 151.82672743055556,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.5509263229567665,
+            7.515676736831665,
+            9.513165548559304
+          ],
+          "min": [
+            -1.5509263229567665,
+            0,
+            -9.51320501302208
+          ],
+          "size": [
+            3.101852645913533,
+            7.515676736831665,
+            19.026370561581384
+          ]
+        },
+        "camera": {
+          "far": 240.36617671221538,
+          "fov": 38,
+          "near": 0.40061029452035896,
+          "position": [
+            28.843941205465843,
+            15.854013548722875,
+            28.843921473234452
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.5509263229567665,
+            7.515676736831665,
+            9.513165548559304
+          ],
+          "min": [
+            -1.5509263229567665,
+            0,
+            -9.51320501302208
+          ]
+        },
+        "id": "coastal.pier.001",
+        "lighting": "neutral-studio",
+        "meshes": 12,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 37,
+          "geometries": 25,
+          "renderedTriangles": 169694,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            50819.20282432437,
+            114710.41570717096,
+            57641.744530290365
+          ],
+          "min": [
+            -50819.20282432437,
+            -114702.38569045067,
+            -57639.47767290473
+          ],
+          "size": [
+            101638.40564864874,
+            229412.80139762163,
+            115281.2222031951
+          ]
+        },
+        "triangles": 84780,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 45.48937281265222,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "coastal.pier.001"
+}

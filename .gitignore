@@ -1,0 +1,20 @@
+# Local scratch, backups, and agent state
+.superpowers/
+scratch/
+docs/superpowers/
+*.bak
+*.pre_overhaul_bak
+Three Seasons_ One Summer.html
+Three_Seasons_One_Summer.html
+
+# Node / build artifacts
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Heavy binary asset caches (reproducible via art/manifests/ + assets:fetch/optimize)
+art/quarantine/
+art/source-assets/
+foundation/web/public/asset-preview/assets/
+public/assets/

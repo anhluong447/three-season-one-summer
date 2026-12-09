@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "id": "v2_midgame_slot2",
+  "kind": "writer",
+  "saveVersion": 2,
+  "writer": "current js/core/SaveManager.js (VERSION 2)",
+  "source": "working-tree js/core/** + data/**",
+  "sourceSha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+  "slot": 2,
+  "storageKey": "threeSeasons.save.2",
+  "seed": 20240601,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "newGame(\"Test Player\", 20240601)",
+    "setLocation(beach,15,4) -> autoEvent(mira_first_meeting) -> dialogue drained in 23 steps",
+    "buy(general_store, wristband)",
+    "stand at mira(beach) -> startTalk(mira) -> dialogue drained in 6 steps",
+    "giveGift(mira, wristband) -> love (delta 8), dialogue drained in 1 steps",
+    "doActivity(read_books) -> dialogue drained in 1 steps",
+    "sleep() -> dialogue drained in 1 steps",
+    "stand at mira(beach) -> startTalk(mira) -> dialogue drained in 7 steps",
+    "Save.save(2)"
+  ],
+  "covers": [
+    "current V2 middle game: event, gift, activity, day rollover",
+    "manual slot 2"
+  ],
+  "raw": "{\"meta\":{\"version\":2,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":2,\"slot\":1,\"place\":\"Bãi Biển & Đường Chạy\",\"hearts\":[1,0,0]},\"state\":{\"version\":2,\"playerName\":\"Test Player\",\"day\":2,\"slot\":1,\"money\":18,\"stats\":{\"charm\":0,\"intellect\":1,\"fitness\":0},\"affection\":{\"mira\":25,\"yuki\":0,\"rin\":0},\"relationship\":{\"mira\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"acquaintance\",\"scars\":[],\"lastMeaningfulContactDay\":2,\"neglectDays\":0,\"lastRepairedDay\":null},\"yuki\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null},\"rin\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null}},\"rival\":{\"mira\":{\"phase\":\"observing\",\"interest\":20,\"influence\":13,\"intel\":[\"mira_training\"],\"strategy\":\"none\",\"lastActionDay\":2,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":0,\"lastActionDays\":{\"social_positioning\":2},\"lastAction\":\"social_positioning\"},\"yuki\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":1,\"lastActionDays\":{}},\"rin\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":1,\"lastActionDays\":{}}},\"promises\":{\"byId\":{},\"history\":[]},\"rumors\":{\"active\":[],\"knownByPlayer\":[],\"history\":[]},\"memories\":{\"recorded\":[],\"scars\":{\"mira\":{},\"yuki\":{},\"rin\":{}}},\"meaningfulContact\":{\"mira\":{\"count\":4,\"lastDay\":2,\"history\":[{\"day\":1,\"slot\":0,\"kind\":\"event\",\"actionId\":\"1_0_mira_event\"},{\"day\":1,\"slot\":1,\"kind\":\"talk\",\"actionId\":\"1_1_mira_talk\"},{\"day\":1,\"slot\":2,\"kind\":\"gift\",\"actionId\":\"1_2_mira_gift\"},{\"day\":2,\"slot\":0,\"kind\":\"talk\",\"actionId\":\"2_0_mira_talk\"}],\"processedActions\":{\"1_0_mira_event\":true,\"1_1_mira_talk\":true,\"1_2_mira_gift\":true,\"2_0_mira_talk\":true}}},\"flags\":{\"ev_mira_first_meeting\":true,\"met_mira\":true,\"gifts_mira\":1},\"inventory\":{},\"journal\":[{\"key\":\"mira_first_meeting\",\"day\":1,\"slot\":0,\"type\":null,\"title\":\"Met: the track captain\",\"text\":\"Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I.\"},{\"key\":\"kaito_act_mira_2\",\"day\":2,\"slot\":0,\"type\":\"rival_action\",\"title\":\"[Động thái] Kaito\",\"text\":\"Auntie Lan tấm tắc khen Kaito là một chàng trai lễ phép và đáng tin cậy.\"}],\"forecast\":[null,\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"rain\",\"sunny\",\"sunny\",\"rain\",\"rain\",\"sunny\",\"sunny\",\"sunny\"],\"location\":{\"map\":\"beach\",\"x\":15,\"y\":4,\"dir\":\"down\"},\"seen\":{\"mira_first_meeting\":1,\"mira_talk_1c\":1,\"mira_talk_1a\":1},\"eventLog\":{\"mira_first_meeting\":{\"count\":1,\"lastDay\":1,\"lastSlot\":0}},\"talkCount\":{\"mira\":2},\"talkedToday\":{\"mira\":1},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{},\"photos\":[],\"knowledge\":{\"schedule\":{\"mira\":{\"mon.morning\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"},\"mon.afternoon\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"},\"tue.morning\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"}}},\"bio\":{},\"gifts\":{\"mira\":{\"wristband\":\"love\"}}},\"ending\":null,\"playSlots\":5,\"rngState\":332370286},\"flowLocation\":null}",
+  "rawSha256": "c02afeffbf2deb09f94330ed8bfe5c65eceafaf493054dae827ced4dc1db082d",
+  "payloadSha256": "2f20a65b20bc84f47d09dfbbe501eb307c58505383b947072c614d0c226c3db4",
+  "expected": {
+    "v2": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 2,
+        "exists": true,
+        "meta": {
+          "version": 2,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 2,
+          "slot": 1,
+          "place": "Bãi Biển & Đường Chạy",
+          "hearts": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 2,
+        "slot": 1,
+        "money": 18,
+        "stats": {
+          "charm": 0,
+          "intellect": 1,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 25,
+          "yuki": 0,
+          "rin": 0
+        },
+        "relationship": {
+          "mira": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "acquaintance",
+            "scars": [],
+            "lastMeaningfulContactDay": 2,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "observing",
+            "interest": 20,
+            "influence": 13,
+            "intel": [
+              "mira_training"
+            ],
+            "strategy": "none",
+            "lastActionDay": 2,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 0,
+            "lastActionDays": {
+              "social_positioning": 2
+            },
+            "lastAction": "social_positioning"
+          },
+          "yuki": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 1,
+            "lastActionDays": {}
+          },
+          "rin": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "confrontationOutcome": null,
+            "daysInPhase": 1,
+            "lastActionDays": {}
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {
+          "mira": {
+            "count": 4,
+            "lastDay": 2,
+            "history": [
+              {
+                "day": 1,
+                "slot": 0,
+                "kind": "event",
+                "actionId": "1_0_mira_event"
+              },
+              {
+                "day": 1,
+                "slot": 1,
+                "kind": "talk",
+                "actionId": "1_1_mira_talk"
+              },
+              {
+                "day": 1,
+                "slot": 2,
+                "kind": "gift",
+                "actionId": "1_2_mira_gift"
+              },
+              {
+                "day": 2,
+                "slot": 0,
+                "kind": "talk",
+                "actionId": "2_0_mira_talk"
+              }
+            ],
+            "processedActions": {
+              "1_0_mira_event": true,
+              "1_1_mira_talk": true,
+              "1_2_mira_gift": true,
+              "2_0_mira_talk": true
+            }
+          }
+        },
+        "flags": {
+          "ev_mira_first_meeting": true,
+          "met_mira": true,
+          "gifts_mira": 1
+        },
+        "inventory": {},
+        "journal": [
+          {
+            "key": "mira_first_meeting",
+            "day": 1,
+            "slot": 0,
+            "type": null,
+            "title": "Met: the track captain",
+            "text": "Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I."
+          },
+          {
+            "key": "kaito_act_mira_2",
+            "day": 2,
+            "slot": 0,
+            "type": "rival_action",
+            "title": "[Động thái] Kaito",
+            "text": "Auntie Lan tấm tắc khen Kaito là một chàng trai lễ phép và đáng tin cậy."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "beach",
+          "x": 15,
+          "y": 4,
+          "dir": "down"
+        },
+        "seen": {
+          "mira_first_meeting": 1,
+          "mira_talk_1c": 1,
+          "mira_talk_1a": 1
+        },
+        "eventLog": {
+          "mira_first_meeting": {
+            "count": 1,
+            "lastDay": 1,
+            "lastSlot": 0
+          }
+        },
+        "talkCount": {
+          "mira": 2
+        },
+        "talkedToday": {
+          "mira": 1
+        },
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {
+            "mira": {
+              "mon.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "mon.afternoon": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "tue.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              }
+            }
+          },
+          "bio": {},
+          "gifts": {
+            "mira": {
+              "wristband": "love"
+            }
+          }
+        },
+        "ending": null,
+        "playSlots": 5,
+        "rngState": 332370286
+      },
+      "stateSha256": "7db31f73d9188fa60a1898f2a3c7a28c6d049595f743402e78406f69bb895410",
+      "serializeError": null
+    },
+    "v2Resave": {
+      "rawSha256": "c02afeffbf2deb09f94330ed8bfe5c65eceafaf493054dae827ced4dc1db082d",
+      "matchesRaw": true
+    }
+  }
+}

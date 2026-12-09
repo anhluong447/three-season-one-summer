@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "v1_variant_corrupt_json",
+  "kind": "variant",
+  "saveVersion": 1,
+  "writer": "derived from v1_fresh_slot1 (real V1 payload) by a documented mutation",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "variantOf": "v1_fresh_slot1",
+  "mutation": "payload truncated to invalid JSON",
+  "slot": 1,
+  "storageKey": "threeSeasons.save.1",
+  "seed": 1234,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "clone(v1_fresh_slot1)",
+    "payload truncated to invalid JSON"
+  ],
+  "covers": [
+    "corrupt JSON: list() marks corrupt, load() fails with a warning"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":1,\"slot\":0,\"place\":\"Your Room\",\"hearts\":[3.5,3.5,3.5]},\"state\":{\"version\":1,\"playerName\":\"Test Player\",\"day\":1,\"slot\":0,\"money\":40,\"stats\":{\"charm\":0,\"intellect\":0,\"fitness\":0},\"affection\":{\"mira\":70,\"yuki\":70,\"rin\":70},\"flags\":{},\"inventory\":{},\"journal\":[],\"forecast\":[null,\"sunny\",\"cloudy\",\"rain\",\"rain\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"rain\",\"rain\",\"sunny\",\"cloudy\",\"sunny\",\"cloudy\",\"sunny\",\"cloudy\"],\"location\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"down\"},\"seen\":{},\"eventLog\":{},\"talkCount\":{},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{},\"photos\":[],\"knowledge\":{\"schedule\":{},\"bio\":{},\"gifts\":{}},\"ending\":null,\"playSlots\":0,\"rn",
+  "rawSha256": "76def8536703d2282319ec0c9419882551f292f43147617efe239e5fbe70d620",
+  "payloadSha256": null,
+  "expected": {
+    "v1": {
+      "loadOk": false,
+      "warningPrefixes": [
+        {
+          "prefix": "load failed:",
+          "count": 1
+        }
+      ],
+      "list": {
+        "slot": 1,
+        "exists": false,
+        "corrupt": true
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Alex",
+        "day": 1,
+        "slot": 0,
+        "money": 0,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {},
+        "flags": {},
+        "inventory": {},
+        "journal": [],
+        "forecast": [],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 0,
+        "rngState": 1
+      },
+      "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "1e8e5e0e1d47e29accb86d6ef816f03cf10e56aedbfe38afdea725b8d280a93f",
+      "matchesRaw": false
+    },
+    "v2FromV1": {
+      "loadOk": false,
+      "warningPrefixes": [
+        {
+          "prefix": "load failed:",
+          "count": 1
+        }
+      ],
+      "list": {
+        "slot": 1,
+        "exists": false,
+        "corrupt": true
+      },
+      "state": null,
+      "stateSha256": null,
+      "serializeError": "\"undefined\" is not valid JSON"
+    }
+  }
+}

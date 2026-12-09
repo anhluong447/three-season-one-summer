@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 4,
+  "milestone": "R03",
+  "status": "CORE_READY_ASSET_PIPELINE_READY_VISUAL_REVIEW_PENDING",
+  "exitGate": "PHASE_A_HANDOFF_READY_WITH_VISUAL_REVIEW_PENDING",
+  "exitGateScope": "R03.01-R03.09 under Three_Seasons_Renaissance_Phase_A.md section 6, plus Phase A handoff contract section 10",
+  "verifiedAt": "2026-12-09T06:11:53.151Z",
+  "baselineRevision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "currentRevision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+  "checkpointCommitted": false,
+  "nextMilestoneStarted": false,
+  "fullPhaseASignoff": "NOT_GRANTED",
+  "fullParitySignoff": "NOT_GRANTED",
+  "environment": {
+    "os": "Windows 10.0.26300 x64",
+    "node": "24.22.1 (npm scripts; Git Bash shell resolves 24.14.1)",
+    "npm": "11.11.0",
+    "package": "@three-seasons/foundation@0.1.0",
+    "toolchain": {
+      "typescript": "5.9.3",
+      "vite": "8.4.2",
+      "vitest": "5.1.2",
+      "typesNode": "24.19.4",
+      "three": "0.187.0",
+      "gltfTransform": "4.5.1",
+      "sharp": "0.35.6",
+      "meshoptimizer": "1.3.0",
+      "playwrightCore": "1.65.2",
+      "gltfValidator": "2.0.0-dev.3.10",
+      "ajv": "8.17.1"
+    },
+    "previewBackend": "Microsoft Edge 160.0.4443.8 headless; WebGL 2.0 via ANGLE/SwiftShader (software)"
+  },
+  "previousMilestones": {
+    "R00": {
+      "status": "CORE_GATE_PASSED_WITH_IDENTIFIED_GAPS",
+      "evidence": "reports/phase-a/r00/"
+    },
+    "R01": {
+      "status": "PASS",
+      "evidence": "reports/phase-a/r01/"
+    },
+    "R02": {
+      "status": "WAVE_PASS",
+      "evidence": "reports/phase-a/r02/",
+      "note": "Parity 10/10 scenarios; production shell still composes LegacyRuntimeBridge."
+    }
+  },
+  "deliverables": {
+    "artDocs": [
+      "docs/art/ART_BIBLE.md",
+      "docs/art/STYLE_GUIDE.md",
+      "docs/art/REFERENCE_REGISTER.md",
+      "docs/art/MATERIAL_PROFILES.md",
+      "docs/art/ASSET_REQUIREMENTS.md"
+    ],
+    "manifests": [
+      "art/manifests/candidates.json",
+      "art/manifests/assets.json",
+      "art/manifests/licenses.json",
+      "art/manifests/schema/assets.schema.json",
+      "art/manifests/schema/licenses.schema.json",
+      "art/manifests/schema/candidates.schema.json",
+      "art/manifests/schema/scene.schema.json"
+    ],
+    "pipeline": [
+      "foundation/tools/assets/core.ts",
+      "foundation/tools/assets/model.ts",
+      "foundation/tools/assets/gltf.ts",
+      "foundation/tools/assets/fetch.ts",
+      "foundation/tools/assets/store.ts",
+      "foundation/tools/assets/pipeline.ts",
+      "foundation/tools/assets/preview.ts",
+      "foundation/tools/assets/server.ts",
+      "foundation/tools/assets/report.ts",
+      "foundation/tools/assets/cli.ts",
+      "foundation/tools/assets/vendor-types.d.ts"
+    ],
+    "preview": [
+      "foundation/web/assets/preview.html",
+      "foundation/src/preview/main.ts"
+    ],
+    "scenes": [
+      "art/scene-definitions/interior-material-study.json",
+      "art/scene-definitions/town-street-material-study.json"
+    ],
+    "tests": [
+      "tests/assets/support.ts",
+      "tests/assets/manifest.test.ts",
+      "tests/assets/safety.test.ts",
+      "tests/assets/gltf.test.ts",
+      "tests/assets/optimize.test.ts",
+      "tests/assets/license.test.ts",
+      "tests/assets/distribution.test.ts"
+    ],
+    "credits": "docs/CREDITS.md"
+  },
+  "assets": {
+    "researched": 38,
+    "accepted": 22,
+    "rejectedOrBlocked": 16,
+    "sourceBytes": 92735249,
+    "runtimeBytes": 35310060,
+    "budgetBytes": 314572800,
+    "totalTriangles": 1180245,
+    "licenses": {
+      "CC0-1.0": 20,
+      "CC-BY-4.0": 2
+    },
+    "sources": {
+      "Poly Haven": 19,
+      "Khronos glTF Sample Assets": 3
+    },
+    "rejectedForCause": {
+      "license": [
+        "khronos.virtual-city",
+        "sketchfab.search",
+        "opengameart.japanese-town"
+      ],
+      "style": [
+        "khronos.sponza",
+        "khronos.glam-velvet-sofa"
+      ],
+      "blocked-source": [
+        "kenney.furniture-kit",
+        "kenney.city-suburban",
+        "quaternius.nature",
+        "ugokiya.japanese-town-150",
+        "dpclabs.japan-backstreet",
+        "hanx.japan-town",
+        "poly.pizza.search",
+        "character.rigged-test"
+      ],
+      "over-budget": [
+        "polyhaven.fir-tree",
+        "polyhaven.coast-rocks-01"
+      ]
+    },
+    "gaps": [
+      "No verified direct-download CC0/CC-BY Japanese architecture; town study uses declared blockouts.",
+      "No vending machine, bicycle, hanging sign, awnings, parasol or coastal barrier acquired.",
+      "No rigged character test GLB verified; character profile remains untouched.",
+      "Library/Hotel/Arcade/Rooftop specialty props unresolved.",
+      "Material tiling textures (ambientCG ZIP sets) deferred to Phase B."
+    ]
+  },
+  "preview": {
+    "status": "CAPTURED",
+    "browser": "160.0.4443.8",
+    "backend": "ANGLE SwiftShader (software WebGL 2.0)",
+    "resolution": "960x720",
+    "captures": 30,
+    "blankCaptures": 0,
+    "contactSheets": 6,
+    "assetsCaptured": 22,
+    "scenesCaptured": 2,
+    "sourceVsOptimized": "prop.bed.001 4.04 MB -> 1.27 MB, identical framing",
+    "rendererCounters": "per capture; bed 11 draw calls / 6 textures / 100,066 rendered triangles, max 545 draw calls",
+    "stability": "repeat capture of coastal.pier.001: mean abs diff 0, max 0, identical",
+    "aestheticReview": "NEEDS_REVIEW"
+  },
+  "verification": [
+    {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "result": "inner, web (incl. preview), tools/tests clean"
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0,
+      "result": "54 files, 0 violations"
+    },
+    {
+      "command": "npm run arch:check",
+      "exit": 0,
+      "result": "54 files, 150 imports, 0 allowlist, 0 violations"
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "result": "architecture 12 tests; unit 20 files / 196 tests"
+    },
+    {
+      "command": "npm run test:parity",
+      "exit": 0,
+      "result": "2 files / 23 tests, 10/10 scenarios"
+    },
+    {
+      "command": "npm run test:assets",
+      "exit": 0,
+      "result": "6 files / 53 tests, no network"
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "result": "shell + dist/assets/preview.html + legacy artifact"
+    },
+    {
+      "command": "npm run test:legacy",
+      "exit": 0,
+      "result": "12 files / 147 cases, 62 save checks"
+    },
+    {
+      "command": "npm run content:validate",
+      "exit": 0,
+      "result": "0 errors, 3 warnings, 35 info, 0 new, 0 escalated"
+    },
+    {
+      "command": "npm run assets:verify",
+      "exit": 0,
+      "result": "22 manifests, 2 scenes, budget, credits, 22 GLBs re-read"
+    },
+    {
+      "command": "npm run verify:phase-a",
+      "exit": 0,
+      "result": "full sequence 1-10 after last edit"
+    },
+    {
+      "command": "npm run assets:preview -- --all --contact-sheet",
+      "exit": 0,
+      "result": "30 captures, 6 sheets, 0 blank, repeat diff 0"
+    }
+  ],
+  "gates": {
+    "G-A0": "PASS (prior R00 preservation)",
+    "G-A1": "PASS",
+    "G-A2": "PASS",
+    "G-A3": "PASS",
+    "G-A4": "PASS",
+    "G-A5": "PARTIAL (legacy shell; native cutover not composed)",
+    "G-A6": "PASS",
+    "G-A7": "PASS (22 validated GLBs loaded in WebGL)",
+    "G-A8": "NEEDS_REVIEW (aesthetic signoff pending)",
+    "G-A9": "PASS",
+    "G-A10": "PASS"
+  },
+  "knownDifferences": [
+    "R02.01 content ingress rejects duplicate IDs and malformed required records.",
+    "R02.02 RNG state assignment does not normalise zero.",
+    "R02.05 dialogue views expose nodeId instead of the raw legacy node object.",
+    "R02.08 engine applies a crossed transition immediately; legacy UI waits for the fade.",
+    "R02.08 ambient NPC wandering stays presentation-owned.",
+    "R02.09 photo bytes come from a capture port; canvas encoding stays legacy.",
+    "R02.09 minigames use injected randomness, matching legacy Math.random.",
+    "R02.10 V1 saves are promoted in memory and persisted only on the next explicit save.",
+    "R02.11 EngineRuntime and the MVI facade are not composed in createShell.",
+    "R03 normalization wraps scene roots instead of baking geometry; authored pivots are recorded.",
+    "R03 optimization resizes base-color-family textures to profile caps and keeps normal maps out of WebP.",
+    "R03 preview uses a software WebGL backend; captures prove format/load, not GPU performance."
+  ],
+  "deferredByDesign": [
+    "Production cutover of createShell from LegacyRuntimeBridge to EngineRuntime.",
+    "Japanese town architecture acquisition and visual approval of the asset family.",
+    "Phase B renderer, shaders, seasonal lighting presets, terrain, water, weather.",
+    "GPU performance measurement and target-hardware budgets.",
+    "KTX2/Basis textures, LOD generation and character retargeting."
+  ],
+  "risks": [
+    "Visual coherence is unapproved; Poly Haven realism and Khronos test assets may read as two families.",
+    "No Japanese architecture means town composition cannot be validated beyond blockouts.",
+    "Heavy kits exceed prop triangle guidance; blind decimation was avoided, so draw cost is unmeasured.",
+    "Preview runs on SwiftShader; no frame-rate or hardware claim is possible.",
+    "All R02/R03 files and ~94 MB of asset sources are uncommitted; checkpoint needs owner authorization.",
+    "Parity pins the current content bundle; content changes must regenerate expectations.",
+    "The isolated preview chunk is 662 kB minified; it is not part of the gameplay shell.",
+    "Resource lifecycle is observed via one context per capture and renderer.info counters; no heap/LeakDetector test exists."
+  ],
+  "evidence": {
+    "reports": [
+      "reports/phase-a/r03/asset-catalogue.md",
+      "reports/phase-a/r03/asset-metrics.json",
+      "reports/phase-a/r03/license-audit.md",
+      "reports/phase-a/r03/rejected-assets.md",
+      "reports/phase-a/r03/phase-b-asset-gaps.md",
+      "reports/phase-a/r03/processing-log.jsonl",
+      "reports/phase-a/r03/preview-run.json"
+    ],
+    "previews": "reports/phase-a/r03/previews/",
+    "contactSheets": "reports/phase-a/r03/contact-sheets/",
+    "coherenceScenes": "reports/phase-a/r03/coherence-scenes/",
+    "manifests": "art/manifests/",
+    "credits": "docs/CREDITS.md",
+    "prior": [
+      "reports/phase-a/r00/",
+      "reports/phase-a/r01/",
+      "reports/phase-a/r02/"
+    ]
+  },
+  "phaseBContract": {
+    "session": "GameSession, command dispatcher, read-only snapshot, ordered settlement events (R02).",
+    "content": "ContentCatalog map IDs, anchors, spawns, transitions, hotspots, schedules, localization.",
+    "world": "GridToWorld mapping and collision contract; renderer is a read-only visual adapter.",
+    "assets": "AssetRegistry/AssetDescriptor from art/manifests/assets.json v1; meters, ground-center pivots, shadow flags, required extensions.",
+    "scenes": "SceneDefinition v1 plus two studies; real-map gaps in phase-b-asset-gaps.md.",
+    "constraints": "Modern Three.js only, separate WebGL canvas, no CDN, local decoders, native resolution target; no production renderer yet."
+  },
+  "rollback": {
+    "unit": "Remove foundation/tools/assets, tests/assets, art, docs/art, foundation/src/preview, foundation/web/assets/preview.html, foundation/web/public/assets, reports/phase-a/r03, docs/CREDITS.md and the root assets:* scripts.",
+    "runtime": "R00/R01/R02 are untouched; the legacy artifact and its manifest are byte-identical."
+  },
+  "next": "Owner visual review of reports/phase-a/r03/contact-sheets and coherence-scenes, then authorize a checkpoint commit. Phase B may start R04/R05 technical R&D on these approved-for-prototype assets; mass environment production awaits a Japanese architecture family and art signoff."
+}

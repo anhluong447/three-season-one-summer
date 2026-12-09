@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "town-street-material-study",
+  "units": "meters",
+  "description": "Town street material study with three blockout building masses, utility pole, bench, tree, fence, street lamp, cooler and cone. The blockout masses are declared placeholders: no licensed Japanese architecture was acquired in R03.",
+  "instances": [
+    { "id": "building_a", "blockout": { "size": [6, 3, 4], "reviewRequired": true }, "position": [-7, 0, -2], "rotationYDegrees": 0 },
+    { "id": "building_b", "blockout": { "size": [5, 4, 3.5], "reviewRequired": true }, "position": [-0.5, 0, -2], "rotationYDegrees": 0 },
+    { "id": "building_c", "blockout": { "size": [4.5, 2.6, 3], "reviewRequired": true }, "position": [5.8, 0, -1.5], "rotationYDegrees": 8 },
+    { "id": "pole_01", "assetId": "street.pole.001", "position": [-3.2, 0, 0.2], "rotationYDegrees": 90 },
+    { "id": "bench_01", "assetId": "street.bench.001", "position": [2.0, 0, 0.3], "rotationYDegrees": 180 },
+    { "id": "lamp_01", "assetId": "street.lamp.001", "position": [3.8, 0, -0.4], "rotationYDegrees": 0 },
+    { "id": "bin_01", "assetId": "street.bin.001", "position": [2.7, 0, 1.1], "rotationYDegrees": 30 },
+    { "id": "tree_01", "assetId": "nature.tree.001", "position": [6.8, 0, 2.0], "rotationYDegrees": 0 },
+    { "id": "fence_01", "assetId": "street.fence.001", "position": [9.5, 0, -1.2], "rotationYDegrees": 90 },
+    { "id": "planter_01", "assetId": "street.planter.001", "position": [-1.6, 0, 0.6], "rotationYDegrees": 0 },
+    { "id": "hydrant_01", "assetId": "street.hydrant.001", "position": [1.2, 0, 1.2], "rotationYDegrees": 0 },
+    { "id": "cooler_01", "assetId": "street.cooler.001", "position": [-5.2, 0, 0.15], "rotationYDegrees": 180 },
+    { "id": "cone_01", "assetId": "street.cone.001", "position": [4.6, 0, 1.5], "rotationYDegrees": 0 }
+  ],
+  "cameraPreset": "study-wide",
+  "lightingPreset": "neutral-studio",
+  "captures": [
+    { "id": "wide-neutral", "view": "study-wide", "lightingPreset": "neutral-studio" },
+    { "id": "three-quarter-neutral", "view": "study-three-quarter", "lightingPreset": "neutral-studio" },
+    { "id": "detail-neutral", "view": "detail", "lightingPreset": "neutral-studio" },
+    { "id": "wide-afternoon", "view": "study-wide", "lightingPreset": "summer-afternoon" }
+  ]
+}

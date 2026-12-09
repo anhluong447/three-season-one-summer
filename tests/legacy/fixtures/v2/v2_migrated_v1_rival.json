@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "id": "v2_migrated_v1_rival",
+  "kind": "migration",
+  "saveVersion": 2,
+  "writer": "current js/core/SaveManager.js (VERSION 2) reading a V1 payload",
+  "source": "working-tree js/core/** + data/**",
+  "sourceSha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+  "sourceFixture": "v1_rival_slot3",
+  "sourceRawSha256": "92ed41c0b36f9bf954f0e27030daec088e9b8be980319fd82e86f0b395bf428c",
+  "slot": 3,
+  "storageKey": "threeSeasons.save.3",
+  "seed": 20240707,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "load V1 payload from v1_rival_slot3 into V2 SaveManager.load()",
+    "serialize()"
+  ],
+  "covers": [
+    "V1 -> V2 read compatibility: rival flags mapped onto relationship/rival state"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":6,\"slot\":1,\"place\":\"Town Square\",\"hearts\":[0,0,2]},\"state\":{\"version\":1,\"playerName\":\"Test Player\",\"day\":6,\"slot\":1,\"money\":20,\"stats\":{\"charm\":0,\"intellect\":0,\"fitness\":0},\"affection\":{\"mira\":0,\"yuki\":0,\"rin\":41},\"flags\":{\"pullcut_mira\":0,\"pullcut_rin\":0,\"pullcut_yuki\":0,\"near_rin\":true,\"near_yuki\":true,\"ev_guard_mira\":true,\"near_mira\":true,\"rival_mira\":true,\"rival_rin\":true,\"rival_yuki\":true,\"ev_ntr_mira\":true,\"lost_mira\":true,\"ev_rnd_lost_cat\":true,\"rnd_day\":5,\"ev_after_mira\":true,\"after_mira\":true,\"ev_ntr_yuki\":true,\"lost_yuki\":true},\"inventory\":{},\"journal\":[{\"key\":\"ntr_mira\",\"day\":4,\"slot\":2,\"title\":\"Someone who showed up\",\"text\":\"I took Mira for granted, and someone else did not. I cannot blame her.\"},{\"key\":\"ntr_yuki\",\"day\":5,\"slot\":2,\"title\":\"Someone who showed up\",\"text\":\"I took Yuki for granted, and someone else did not. I cannot blame her.\"}],\"forecast\":[null,\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"rain\",\"sunny\",\"rain\"],\"location\":{\"map\":\"square\",\"x\":12,\"y\":12,\"dir\":\"down\"},\"seen\":{\"guard_mira\":1,\"ntr_mira\":1,\"rnd_lost_cat\":1,\"after_mira\":1,\"ntr_yuki\":1},\"eventLog\":{\"guard_mira\":{\"count\":1,\"lastDay\":3,\"lastSlot\":2},\"ntr_mira\":{\"count\":1,\"lastDay\":4,\"lastSlot\":2},\"rnd_lost_cat\":{\"count\":1,\"lastDay\":5,\"lastSlot\":0},\"after_mira\":{\"count\":1,\"lastDay\":5,\"lastSlot\":1},\"ntr_yuki\":{\"count\":1,\"lastDay\":5,\"lastSlot\":2}},\"talkCount\":{},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{},\"photos\":[],\"knowledge\":{\"schedule\":{},\"bio\":{},\"gifts\":{},\"pull\":{\"mira\":8,\"rin\":13,\"yuki\":9}},\"ending\":null,\"playSlots\":21,\"rngState\":4059443215},\"flowLocation\":null}",
+  "rawSha256": "92ed41c0b36f9bf954f0e27030daec088e9b8be980319fd82e86f0b395bf428c",
+  "payloadSha256": "d9a60f83f840c9ed0edef8e01aedd00ed035b7d4871cabc7e57b932a84bb1384",
+  "expected": {
+    "v2": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 3,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 6,
+          "slot": 1,
+          "place": "Town Square",
+          "hearts": [
+            0,
+            0,
+            2
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 6,
+        "slot": 1,
+        "money": 20,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 0,
+          "yuki": 0,
+          "rin": 41
+        },
+        "relationship": {
+          "mira": {
+            "trust": 20,
+            "security": 10,
+            "resentment": 40,
+            "commitment": "none",
+            "status": "lost",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 20,
+            "security": 10,
+            "resentment": 40,
+            "commitment": "none",
+            "status": "lost",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 35,
+            "security": 30,
+            "resentment": 30,
+            "commitment": "none",
+            "status": "strained",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "won",
+            "interest": 100,
+            "influence": 100,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "yuki": {
+            "phase": "won",
+            "interest": 100,
+            "influence": 100,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "rin": {
+            "phase": "threatening",
+            "interest": 60,
+            "influence": 65,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": 6,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {},
+        "flags": {
+          "pullcut_mira": 0,
+          "pullcut_rin": 0,
+          "pullcut_yuki": 0,
+          "near_rin": true,
+          "near_yuki": true,
+          "ev_guard_mira": true,
+          "near_mira": true,
+          "rival_mira": true,
+          "rival_rin": true,
+          "rival_yuki": true,
+          "ev_ntr_mira": true,
+          "lost_mira": true,
+          "ev_rnd_lost_cat": true,
+          "rnd_day": 5,
+          "ev_after_mira": true,
+          "after_mira": true,
+          "ev_ntr_yuki": true,
+          "lost_yuki": true,
+          "met_rin": true
+        },
+        "inventory": {},
+        "journal": [
+          {
+            "key": "ntr_mira",
+            "day": 4,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Mira for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "ntr_yuki",
+            "day": 5,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Yuki for granted, and someone else did not. I cannot blame her."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "rain",
+          "sunny",
+          "rain"
+        ],
+        "location": {
+          "map": "square",
+          "x": 12,
+          "y": 12,
+          "dir": "down"
+        },
+        "seen": {
+          "guard_mira": 1,
+          "ntr_mira": 1,
+          "rnd_lost_cat": 1,
+          "after_mira": 1,
+          "ntr_yuki": 1
+        },
+        "eventLog": {
+          "guard_mira": {
+            "count": 1,
+            "lastDay": 3,
+            "lastSlot": 2
+          },
+          "ntr_mira": {
+            "count": 1,
+            "lastDay": 4,
+            "lastSlot": 2
+          },
+          "rnd_lost_cat": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 0
+          },
+          "after_mira": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 1
+          },
+          "ntr_yuki": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 2
+          }
+        },
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {},
+          "pull": {
+            "mira": 8,
+            "rin": 13,
+            "yuki": 9
+          }
+        },
+        "ending": null,
+        "playSlots": 21,
+        "rngState": 4059443215
+      },
+      "stateSha256": "2418bc195ccd5db24431c27b462450f6ea9c41f6a024aef5826c42d3d994fd06",
+      "serializeError": null
+    }
+  },
+  "v2Resave": {
+    "rawSha256": "82361a20ae79a13606bcab791ef488370273768480635de5de70cac9bd55a32d",
+    "matchesRaw": false
+  }
+}

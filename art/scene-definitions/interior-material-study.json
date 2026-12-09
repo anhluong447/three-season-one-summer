@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "interior-material-study",
+  "units": "meters",
+  "description": "Home interior material study: bed, desk, chair, shelf, books, lamp, plant and a roller-shutter window under fixed studio light. Props only; no room shell or gameplay.",
+  "instances": [
+    { "id": "bed_01", "assetId": "prop.bed.001", "position": [-1.5, 0, -1.2], "rotationYDegrees": 90 },
+    { "id": "desk_01", "assetId": "prop.desk.001", "position": [1.6, 0, -1.5], "rotationYDegrees": 0 },
+    { "id": "chair_01", "assetId": "prop.chair.001", "position": [1.5, 0, -0.3], "rotationYDegrees": 180 },
+    { "id": "shelf_01", "assetId": "prop.shelf.001", "position": [-2.3, 0, 0.9], "rotationYDegrees": 0 },
+    { "id": "books_01", "assetId": "prop.books.001", "position": [1.35, 0.66, -1.45], "rotationYDegrees": 15 },
+    { "id": "lamp_01", "assetId": "prop.lamp.001", "position": [2.0, 0.66, -1.55], "rotationYDegrees": -20 },
+    { "id": "plant_01", "assetId": "prop.plant.001", "position": [2.5, 0, 0.8], "rotationYDegrees": 0 },
+    { "id": "window_01", "assetId": "prop.window.001", "position": [-0.6, 0, -2.3], "rotationYDegrees": 0, "scale": [0.62, 0.62, 0.62] }
+  ],
+  "cameraPreset": "study-three-quarter",
+  "lightingPreset": "neutral-studio",
+  "captures": [
+    { "id": "wide-neutral", "view": "study-wide", "lightingPreset": "neutral-studio" },
+    { "id": "three-quarter-neutral", "view": "study-three-quarter", "lightingPreset": "neutral-studio" },
+    { "id": "detail-neutral", "view": "detail", "lightingPreset": "neutral-studio" },
+    { "id": "wide-afternoon", "view": "study-wide", "lightingPreset": "summer-afternoon" }
+  ]
+}

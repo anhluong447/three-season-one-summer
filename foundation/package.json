@@ -1,0 +1,50 @@
+{
+  "name": "@three-seasons/foundation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "R01 clean-architecture foundation: pinned TypeScript/Vite/Vitest toolchain, strict DOM-free inner-layer typecheck and enforced module boundaries for Three Seasons: One Summer.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "serve:legacy": "node tools/legacy/serve-legacy.ts",
+    "typecheck": "npm run typecheck:inner && npm run typecheck:web && npm run typecheck:tools",
+    "typecheck:inner": "tsc -p tsconfig.inner.json",
+    "typecheck:web": "tsc -p tsconfig.web.json",
+    "typecheck:tools": "tsc -p tsconfig.node.json",
+    "test": "npm run test:architecture && npm run test:unit",
+    "test:architecture": "vitest run tests/architecture",
+    "test:unit": "vitest run tests/application tests/data tests/domain tests/presentation",
+    "lint": "node tools/lint.mjs",
+    "arch:check": "node tools/architecture/check.mjs",
+    "arch:report": "node tools/architecture/check.mjs --report ../reports/phase-a/r01/architecture.json",
+    "test:r02": "vitest run ../tests/application/r02 ../tests/data/r02",
+    "test:parity": "vitest run ../tests/application/r02/parity",
+    "test:assets": "vitest run ../tests/assets",
+    "test:legacy": "node tools/legacy/run-legacy-tests.ts",
+    "test:e2e": "node ../tests/integration/browser-shell.cjs",
+    "content:validate": "node ../tools/content/validate.js",
+    "assets:verify": "node tools/assets/cli.ts verify",
+    "verify:phase-a": "npm run typecheck && npm run lint && npm run arch:check && npm test && npm run test:parity && npm run test:assets && npm run build && npm run test:legacy && npm run content:validate && npm run assets:verify"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/node": "24.19.4",
+    "@types/three": "0.187.0",
+    "ajv": "8.17.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.3.0",
+    "playwright-core": "1.65.2",
+    "sharp": "0.35.6",
+    "three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

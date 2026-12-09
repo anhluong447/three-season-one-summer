@@ -1,0 +1,123 @@
+{
+  "$comment": "Canonical dependency contract for src/. Consumed by tools/architecture/check.mjs. Keep the alias map in sync with tsconfig.base.json paths and vite.config.ts/vitest.config.ts resolve.alias.",
+  "version": 1,
+  "sourceDir": "src",
+  "aliases": {
+    "@domain": "domain",
+    "@application": "application",
+    "@data": "data",
+    "@presentation": "presentation",
+    "@infrastructure": "infrastructure",
+    "@bootstrap": "bootstrap",
+    "@": ""
+  },
+  "layers": [
+    "domain",
+    "application",
+    "data",
+    "infrastructure",
+    "presentation",
+    "bootstrap"
+  ],
+  "rootLayer": "bootstrap",
+  "allowed": {
+    "domain": [
+      "domain"
+    ],
+    "application": [
+      "application",
+      "domain"
+    ],
+    "data": [
+      "data",
+      "application",
+      "domain"
+    ],
+    "infrastructure": [
+      "infrastructure",
+      "application",
+      "domain"
+    ],
+    "presentation": [
+      "presentation",
+      "application",
+      "domain"
+    ],
+    "bootstrap": [
+      "bootstrap",
+      "presentation",
+      "infrastructure",
+      "data",
+      "application",
+      "domain"
+    ]
+  },
+  "innerLayers": [
+    "domain",
+    "application",
+    "data"
+  ],
+  "forbiddenGlobals": [
+    "window",
+    "document",
+    "localStorage",
+    "sessionStorage",
+    "fetch",
+    "performance",
+    "requestAnimationFrame",
+    "cancelAnimationFrame",
+    "setTimeout",
+    "setInterval",
+    "clearTimeout",
+    "clearInterval",
+    "navigator",
+    "location",
+    "XMLHttpRequest",
+    "WebSocket",
+    "FileReader",
+    "Image",
+    "Audio",
+    "alert",
+    "confirm",
+    "prompt",
+    "process",
+    "globalThis",
+    "require",
+    "eval",
+    "Function",
+    "crypto",
+    "Math.random",
+    "Date.now"
+  ],
+  "universallyForbiddenGlobals": [
+    "eval",
+    "Function",
+    "require",
+    "process",
+    "globalThis"
+  ],
+  "forbiddenProperties": [
+    {
+      "object": "Math",
+      "property": "random"
+    },
+    {
+      "object": "Date",
+      "property": "now"
+    }
+  ],
+  "forbiddenNamespaceProperties": [
+    {
+      "object": "window",
+      "property": "TS"
+    },
+    {
+      "object": "globalThis",
+      "property": "TS"
+    }
+  ],
+  "forbiddenCalls": [
+    "eval",
+    "Function"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 95919,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.tree.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.tree.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 118.42231577932098,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.5905772879595584,
+            2.715420752763748,
+            0.4841714452962493
+          ],
+          "min": [
+            -0.5905772879595584,
+            0,
+            -0.4841714452962493
+          ],
+          "size": [
+            1.1811545759191169,
+            2.715420752763748,
+            0.9683428905924986
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.05717462003541283,
+          "position": [
+            4.116572642549723,
+            4.151877026315741,
+            4.116572642549723
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.5905772879595584,
+            2.715420752763748,
+            0.4841714452962493
+          ],
+          "min": [
+            -0.5905772879595584,
+            0,
+            -0.4841714452962493
+          ]
+        },
+        "id": "nature.tree.001",
+        "lighting": "neutral-studio",
+        "meshes": 2,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 15,
+          "geometries": 12,
+          "renderedTriangles": 413500,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            19351.44599457085,
+            44489.45361328125,
+            15864.845748022199
+          ],
+          "min": [
+            -19351.44599457085,
+            -44486.738192528486,
+            -15864.845748022199
+          ],
+          "size": [
+            38702.8919891417,
+            88976.19180580974,
+            31729.691496044397
+          ]
+        },
+        "triangles": 150124,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 12.90605710885429,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "nature.tree.001"
+}

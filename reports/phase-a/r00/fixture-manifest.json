@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00.06 — save fixtures and baseline reports",
+  "generator": "tests/legacy/generate-fixtures.cjs",
+  "generatorSchema": 1,
+  "clock": "2026-01-01T00:00:00.000Z",
+  "playerName": "Test Player",
+  "sources": {
+    "v1": {
+      "artifact": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "sha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "bytes": 1761090,
+      "jsonRecords": 48,
+      "bootBlockCount": 13,
+      "saveManagerVersion": 1,
+      "writer": "V1 SaveManager block from the artifact",
+      "boot": "shared R00.04 oracle (tests/legacy/oracle.cjs): provenance-extracted js/core/* (excluding js/core/AudioManager.js) and js/main.js compiled in a vm context. The oracle boots oracleBootBlocks only; the pinned js/game/Collect.js source is then evaluated in that same realm by the generator adapter.",
+      "harness": {
+        "oracle": {
+          "module": "tests/legacy/oracle.cjs",
+          "sha256": "74790c433c394285861ef33060f98f144fdc8d8cbdd7ceb4af76bce7d629d647"
+        },
+        "extractor": {
+          "module": "tools/migration/extract-legacy.mjs",
+          "sha256": "f428696a1fc3918f4cf8b998c743d8ddfb5cbaea2e8ac06d672e4db00c152e90"
+        },
+        "revision": {
+          "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+          "htmlSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+          "recordCount": 48,
+          "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+          "oracleModulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757"
+        },
+        "sessionFactory": "createLegacySession(content, seed, clock, storage)",
+        "collectAdapter": "pinned js/game/Collect.js source compiled by the session realm after core + js/main.js; the block hash is COLLECT_SHA256"
+      },
+      "baseline": {
+        "access": "read-only; the artifact is hashed and never rewritten",
+        "gate": "whole-file sha256 and byte length, agreement with R00.02 and R00.04 records, and equality with the oracle revision, all before any block is evaluated",
+        "blockPinning": "oracleBootBlocks is the oracle selection and is pinned separately from the injected js/game/Collect.js adapter; a later run refuses to evaluate if either differs",
+        "coordination": [
+          {
+            "source": "reports/phase-a/r00/source-manifest.json",
+            "status": "match",
+            "recordedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+            "recordedBytes": 1761090,
+            "entry": "htmlArtifacts[]"
+          },
+          {
+            "source": "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json",
+            "status": "match",
+            "recordedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+            "recordedBytes": 1761090,
+            "entry": "artifact",
+            "servedSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+            "servedBytesExact": true
+          }
+        ],
+        "oracleBootBlocks": [
+          {
+            "marker": "js/core/util.js",
+            "sha256": "0c2a1d354e77284877f1fe2538f85e41c312062a066b43feed007124a1c72cf8",
+            "bytes": 3278
+          },
+          {
+            "marker": "js/core/Strings.js",
+            "sha256": "4d9f6a969bd7e6b1e4591a4def55f75477d434bc8b9e25f58285c4fd7ebe05f0",
+            "bytes": 1948
+          },
+          {
+            "marker": "js/core/Conditions.js",
+            "sha256": "e631d0d76602be9fedf48ee304a4fb4770d1c4d838838ecb42747365afbedf55",
+            "bytes": 5128
+          },
+          {
+            "marker": "js/core/DataStore.js",
+            "sha256": "d7ecfa17cf3700599f745818be5653ee6ecda28b988a11b029109413ac86bf6e",
+            "bytes": 9803
+          },
+          {
+            "marker": "js/core/GameState.js",
+            "sha256": "3478934aac25092712b3aab90f4c0a7628cf847151c4bbaeff267df0599fef49",
+            "bytes": 9789
+          },
+          {
+            "marker": "js/core/AffectionManager.js",
+            "sha256": "905a171190d99c6b86d80ae1138b2a72ef2f3e31c96de9285f9182e1707b4b35",
+            "bytes": 3455
+          },
+          {
+            "marker": "js/core/Effects.js",
+            "sha256": "6bb9b6ce062a1a7e09713bf6527afa8c67318a399e9caf118ce6d26206e2e806",
+            "bytes": 5863
+          },
+          {
+            "marker": "js/core/DialogueManager.js",
+            "sha256": "6ecc77c3464bb582d05735cd3eee0a5eee1663d66c56873d1e39a6709e97cd6e",
+            "bytes": 9250
+          },
+          {
+            "marker": "js/core/EventManager.js",
+            "sha256": "5f0f744a6d7078476eda7092794ef2d225b5efb078ba1afa0fe843d91704615c",
+            "bytes": 3907
+          },
+          {
+            "marker": "js/core/SaveManager.js",
+            "sha256": "02db88e47fa8d3bcc267b0ba2411b3bd2e84d3a5ab47a53668791f0866634bb9",
+            "bytes": 2455
+          },
+          {
+            "marker": "js/core/EndingManager.js",
+            "sha256": "62c064fc01866c8038b3a4aebb1f63a594424ae14f8347f7a732f9641a1daf92",
+            "bytes": 923
+          },
+          {
+            "marker": "js/core/Flow.js",
+            "sha256": "93f49d1d0e3dbe723b6cc441cb14cb85ac35ea42f4f79316656fb3cbf36dd498",
+            "bytes": 20153
+          },
+          {
+            "marker": "js/main.js",
+            "sha256": "600fdc46f2738d40de6066548e5bf31806889dbe46f16b0589228c2631cb2767",
+            "bytes": 5045
+          }
+        ],
+        "collectAdapterBlock": {
+          "marker": "js/game/Collect.js",
+          "sha256": "5af8089d3a48cf393382a72de2e7d5105ba20ba7e8cedaa68f273d8350d43093",
+          "bytes": 6579
+        },
+        "executedBlocks": [
+          {
+            "marker": "js/core/util.js",
+            "sha256": "0c2a1d354e77284877f1fe2538f85e41c312062a066b43feed007124a1c72cf8",
+            "bytes": 3278
+          },
+          {
+            "marker": "js/core/Strings.js",
+            "sha256": "4d9f6a969bd7e6b1e4591a4def55f75477d434bc8b9e25f58285c4fd7ebe05f0",
+            "bytes": 1948
+          },
+          {
+            "marker": "js/core/Conditions.js",
+            "sha256": "e631d0d76602be9fedf48ee304a4fb4770d1c4d838838ecb42747365afbedf55",
+            "bytes": 5128
+          },
+          {
+            "marker": "js/core/DataStore.js",
+            "sha256": "d7ecfa17cf3700599f745818be5653ee6ecda28b988a11b029109413ac86bf6e",
+            "bytes": 9803
+          },
+          {
+            "marker": "js/core/GameState.js",
+            "sha256": "3478934aac25092712b3aab90f4c0a7628cf847151c4bbaeff267df0599fef49",
+            "bytes": 9789
+          },
+          {
+            "marker": "js/core/AffectionManager.js",
+            "sha256": "905a171190d99c6b86d80ae1138b2a72ef2f3e31c96de9285f9182e1707b4b35",
+            "bytes": 3455
+          },
+          {
+            "marker": "js/core/Effects.js",
+            "sha256": "6bb9b6ce062a1a7e09713bf6527afa8c67318a399e9caf118ce6d26206e2e806",
+            "bytes": 5863
+          },
+          {
+            "marker": "js/core/DialogueManager.js",
+            "sha256": "6ecc77c3464bb582d05735cd3eee0a5eee1663d66c56873d1e39a6709e97cd6e",
+            "bytes": 9250
+          },
+          {
+            "marker": "js/core/EventManager.js",
+            "sha256": "5f0f744a6d7078476eda7092794ef2d225b5efb078ba1afa0fe843d91704615c",
+            "bytes": 3907
+          },
+          {
+            "marker": "js/core/SaveManager.js",
+            "sha256": "02db88e47fa8d3bcc267b0ba2411b3bd2e84d3a5ab47a53668791f0866634bb9",
+            "bytes": 2455
+          },
+          {
+            "marker": "js/core/EndingManager.js",
+            "sha256": "62c064fc01866c8038b3a4aebb1f63a594424ae14f8347f7a732f9641a1daf92",
+            "bytes": 923
+          },
+          {
+            "marker": "js/core/Flow.js",
+            "sha256": "93f49d1d0e3dbe723b6cc441cb14cb85ac35ea42f4f79316656fb3cbf36dd498",
+            "bytes": 20153
+          },
+          {
+            "marker": "js/main.js",
+            "sha256": "600fdc46f2738d40de6066548e5bf31806889dbe46f16b0589228c2631cb2767",
+            "bytes": 5045
+          },
+          {
+            "marker": "js/game/Collect.js",
+            "sha256": "5af8089d3a48cf393382a72de2e7d5105ba20ba7e8cedaa68f273d8350d43093",
+            "bytes": 6579
+          }
+        ],
+        "executedBlocksDefinition": "oracleBootBlocks followed by the injected js/game/Collect.js adapter, in evaluation order; the oracle itself compiles oracleBootBlocks only",
+        "excluded": {
+          "marker": "js/core/AudioManager.js",
+          "reason": "Web Audio module; the oracle replaces TS.Audio with a call recorder and the save path never reads it"
+        },
+        "mainJsToken": {
+          "token": "fetch(",
+          "reason": "js/main.js loadData() guards its fetch behind /[?&]live\\b/ on location.search; Game.boot() is never invoked because the oracle records the DOMContentLoaded listener without firing it"
+        },
+        "deniedTokens": [
+          "require(",
+          "process.",
+          "fetch(",
+          "XMLHttpRequest",
+          "WebSocket",
+          "document.cookie",
+          "import("
+        ],
+        "sandbox": {
+          "probe": [
+            "require",
+            "process",
+            "fetch",
+            "XMLHttpRequest",
+            "WebSocket",
+            "navigator",
+            "document",
+            "localStorage"
+          ],
+          "types": {
+            "require": "undefined",
+            "process": "undefined",
+            "fetch": "undefined",
+            "XMLHttpRequest": "undefined",
+            "WebSocket": "undefined",
+            "navigator": "undefined",
+            "document": "object",
+            "localStorage": "object"
+          },
+          "reachable": [],
+          "adapters": [
+            {
+              "name": "document",
+              "suppliedBy": "oracle session",
+              "hostCapability": false
+            },
+            {
+              "name": "localStorage",
+              "suppliedBy": "oracle session",
+              "hostCapability": false
+            }
+          ]
+        }
+      }
+    },
+    "v2": {
+      "source": "working-tree js/core/** + data/**",
+      "saveManager": "js/core/SaveManager.js",
+      "saveManagerSha256": "7c0a20a503c300d785d93e5debdbebf8bd1677cd5c49f3e68649d8399316ff90",
+      "saveManagerVersion": 2,
+      "contentFiles": 69,
+      "contentSha256": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+      "harness": "same oracle session factory, loaded with current data/ + js/",
+      "oracleBootModules": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/Conditions.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js",
+        "js/core/AffectionManager.js",
+        "js/core/RelationshipManager.js",
+        "js/core/PromiseManager.js",
+        "js/core/RivalManager.js",
+        "js/core/RumorManager.js",
+        "js/core/MemoryManager.js",
+        "js/core/WorldTick.js",
+        "js/core/NPCScheduleManager.js",
+        "js/core/Effects.js",
+        "js/core/DialogueManager.js",
+        "js/core/EventManager.js",
+        "js/core/SaveManager.js",
+        "js/core/EndingManager.js",
+        "js/core/Flow.js"
+      ],
+      "oracleExcluded": [
+        "js/core/AudioManager.js"
+      ],
+      "sandbox": {
+        "probe": [
+          "require",
+          "process",
+          "fetch",
+          "XMLHttpRequest",
+          "WebSocket",
+          "navigator",
+          "document",
+          "localStorage"
+        ],
+        "types": {
+          "require": "undefined",
+          "process": "undefined",
+          "fetch": "undefined",
+          "XMLHttpRequest": "undefined",
+          "WebSocket": "undefined",
+          "navigator": "undefined",
+          "document": "object",
+          "localStorage": "object"
+        },
+        "reachable": [],
+        "adapters": [
+          {
+            "name": "document",
+            "suppliedBy": "oracle session",
+            "hostCapability": false
+          },
+          {
+            "name": "localStorage",
+            "suppliedBy": "oracle session",
+            "hostCapability": false
+          }
+        ]
+      }
+    },
+    "oracleBoundary": "tests/legacy/oracle.cjs (R00.04) is consumed as the shared session harness; tools/oracle/** is not edited here. Baseline access is read-only and cross-checked against R00.02's source manifest and R00.04's browser evidence (see sources.v1.baseline.coordination)."
+  },
+  "slots": {
+    "storagePrefix": "threeSeasons.save.",
+    "manual": [
+      1,
+      2,
+      3
+    ],
+    "auto": "auto"
+  },
+  "fixtures": [
+    {
+      "id": "v1_fresh_slot1",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v1/v1_fresh_slot1.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "13c20ee7820d62801273dd3a6ac04740cc65d93d822f5cd30c41aa3a9f8333a5",
+      "stateSha256": "a49de4cc8efb07c48f8982e7b0723319cb2345d8242f7f25dc260eacf8b5b357",
+      "covers": [
+        "fresh new game",
+        "manual slot 1",
+        "forecast + rng state",
+        "seed 1234"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_midgame_slot2",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v1/v1_midgame_slot2.json",
+      "saveVersion": 1,
+      "slot": 2,
+      "rawSha256": "2d6798885809770ad40e8cbc3e81d47858d2c7258bb856a7435d9fd414833cb5",
+      "stateSha256": "c6ab0030267f3b78a85860435830ffa77870e3f75718dae3f8e1c0ad698599c3",
+      "covers": [
+        "middle game: day rollover, event, journal, knowledge, inventory, gift, collected set reward",
+        "manual slot 2",
+        "autosave written by the day rollover"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_midgame_auto",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v1/v1_midgame_auto.json",
+      "saveVersion": 1,
+      "slot": "auto",
+      "rawSha256": "208cb9c4e4b74dd4c0a555255bf64462a3fd82bd66ba8279eb712e04e6a482ca",
+      "stateSha256": "06f3e0e1538e05eb40f60054ef8ae0af01259b4b6816e83fa4803b5f9e9488dd",
+      "covers": [
+        "autosave slot",
+        "autosave payload from the day rollover, one state before the manual save"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_rival_slot3",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v1/v1_rival_slot3.json",
+      "saveVersion": 1,
+      "slot": 3,
+      "rawSha256": "92ed41c0b36f9bf954f0e27030daec088e9b8be980319fd82e86f0b395bf428c",
+      "stateSha256": "7135e6ecc6d5914a6011c515d66b70b1829b2d86e134ad97ace34abcdfa65715",
+      "covers": [
+        "rival / near flags from the pull counter",
+        "manual slot 3",
+        "forced-event path while idle"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_endgame_slot1",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v1/v1_endgame_slot1.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "4031aedfb571ec9c10a9b680e712dad5732cdd9722d39d06ed5ba9cea39b9482",
+      "stateSha256": "87f53867f24bf8b82ca0822432bea6155f83ffe87846742a2b2f4ab74c58a2f5",
+      "covers": [
+        "end game: ending evaluated on the final day",
+        "manual slot 1 (reused by a different state)"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_missing_fields",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_fields.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "c4e6474cec74e9870c1e03e97098548e45046caec4df0ddf85b01c770df3b69d",
+      "stateSha256": "a785d3635e7c5c2c0610e68c50c160112669dd8d2efcd5432a14760cadfe4631",
+      "covers": [
+        "partial state: defaults filled on load",
+        "rng rebuilt from rngState 1 when absent"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_partial_nested",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_partial_nested.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "51d8ddc39ec3ef2eb8fc1b78db916b4d756a4dbaa65c831e47704a4b89a9533b",
+      "stateSha256": "f260a1545b911b103342c20e9de77e4aa63d2b59cffdb84573e4ed2aff8f1bf6",
+      "covers": [
+        "nested partial stats: missing intellect/fitness default to 0, a present stats object is merged key-by-key",
+        "nested partial location: missing map/y/dir default to home/6/down, x 9 survives",
+        "nested partial knowledge: missing schedule/bio default to {}, gifts.mira 2 survives",
+        "nested partial affection: missing heroines default to 0 while a present value is kept"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_no_forecast",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_no_forecast.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "469e1b8bfbb2fca535deaa7dbd02b5fcc52d54c5ae4aa5a5d69e08326d23df35",
+      "stateSha256": "be6c5ffe48efe74b6fd6a04a54ebefb681c35e8e68957107ea3b1a12aa29dad5",
+      "covers": [
+        "missing forecast: _buildForecast() runs on load"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_unknown_fields",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_unknown_fields.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "eb7f8ff37c32640d793e2292d56454adac156eb9cebdc80e83d5542cd2029ac7",
+      "stateSha256": "b9af6ca5ca68786ccce2b6992e3abc91b7a50070f19bffa24e8268f8f4198783",
+      "covers": [
+        "unknown fields are ignored, not persisted by serialize()"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_invalid_shape",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_invalid_shape.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "af91849dd3da52c994a3a2216304ab61dc446511b9a5f40f0207bebf7b6ad048",
+      "stateSha256": "043cd2955f7acba909ec865733ae4b541ae3a2e2472b3456b8fd7ad275fc591e",
+      "covers": [
+        "invalid shape: V1 deserialize fills every default; V2 migrateSave rejects it"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_corrupt_json",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_corrupt_json.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "76def8536703d2282319ec0c9419882551f292f43147617efe239e5fbe70d620",
+      "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+      "covers": [
+        "corrupt JSON: list() marks corrupt, load() fails with a warning"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_missing_state",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_state.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "b89c2d89df6e21a92ed0f551acdf7b630c22a3b47d60b40295fee91152668766",
+      "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+      "covers": [
+        "payload without state: load() refuses"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_variant_missing_meta",
+      "kind": "variant",
+      "file": "tests/legacy/fixtures/v1/v1_variant_missing_meta.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "c68697b5a11d8ed791c2428b9acda3db6216a5c82b0ed6c431e7aedb7819c072",
+      "stateSha256": "a49de4cc8efb07c48f8982e7b0723319cb2345d8242f7f25dc260eacf8b5b357",
+      "covers": [
+        "payload without meta: list() reports no slot, load() still restores state"
+      ],
+      "variantOf": "v1_fresh_slot1",
+      "sourceFixture": null
+    },
+    {
+      "id": "v1_removed_slot1",
+      "kind": "removal",
+      "file": "tests/legacy/fixtures/v1/v1_removed_slot1.json",
+      "saveVersion": 1,
+      "slot": 1,
+      "rawSha256": "c3f30946945ecf9e3179e744e2def8b40825c06f9e5689a2ebbae4b6a71879f9",
+      "stateSha256": "fddb715fe064230459e5519a4e3ab3c7d0cbbd2a2a00138318724e3bfb7de73e",
+      "covers": [
+        "slot removal: V1 Save.remove() deletes the payload, list entry and load path",
+        "surviving manual slot 2 is untouched"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    }
+  ],
+  "v2Fixtures": [
+    {
+      "id": "v2_fresh_slot1",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v2/v2_fresh_slot1.json",
+      "saveVersion": 2,
+      "slot": 1,
+      "rawSha256": "a8a008dcc92ce1c977e27bd548060b800e1e26a80612d453cdb4e92e5aabaa66",
+      "stateSha256": "e199314a6e1b70ca382f3845a6ab96bfde9847bed7a7010aec26fbac03cbd123",
+      "covers": [
+        "current V2 fresh save",
+        "manual slot 1"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v2_midgame_slot2",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v2/v2_midgame_slot2.json",
+      "saveVersion": 2,
+      "slot": 2,
+      "rawSha256": "c02afeffbf2deb09f94330ed8bfe5c65eceafaf493054dae827ced4dc1db082d",
+      "stateSha256": "7db31f73d9188fa60a1898f2a3c7a28c6d049595f743402e78406f69bb895410",
+      "covers": [
+        "current V2 middle game: event, gift, activity, day rollover",
+        "manual slot 2"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v2_midgame_auto",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v2/v2_midgame_auto.json",
+      "saveVersion": 2,
+      "slot": "auto",
+      "rawSha256": "e6d57ea1e7ec1f1505658cdd408a57c20fabd0ea9f3cb05a7d3fe6c89782cd32",
+      "stateSha256": "b68b553652a933b546ef0e7ce250fd91de12c4e049171143dc7c06530bf8b2f1",
+      "covers": [
+        "current V2 autosave slot, one state before the manual save"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v2_rival_slot3",
+      "kind": "writer",
+      "file": "tests/legacy/fixtures/v2/v2_rival_slot3.json",
+      "saveVersion": 2,
+      "slot": 3,
+      "rawSha256": "49e9c3a28e093882b93f01d55e42a1b9792e17cc21f165dc8a65274250df6fb4",
+      "stateSha256": "f6516def77908d38f58424a5e7a75a65f0aa6146dbef6f7e6f3e73d2824b46d5",
+      "covers": [
+        "current V2 rival state after idle days",
+        "manual slot 3"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v2_removed_slot2",
+      "kind": "removal",
+      "file": "tests/legacy/fixtures/v2/v2_removed_slot2.json",
+      "saveVersion": 2,
+      "slot": 2,
+      "rawSha256": "2745596eb83cef2feccfa38563ddd1488d4d8bdeb35ef5738e572880291a69e5",
+      "stateSha256": "b37d5f5eb52cb253a60b7b06cb0b742c876872b2780a1dced9f2f790fcfd53b0",
+      "covers": [
+        "slot removal: current V2 Save.remove() deletes the payload, list entry and load path",
+        "surviving manual slot 3 is untouched"
+      ],
+      "variantOf": null,
+      "sourceFixture": null
+    },
+    {
+      "id": "v2_migrated_v1_fresh",
+      "kind": "migration",
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_fresh.json",
+      "saveVersion": 2,
+      "slot": 1,
+      "rawSha256": "13c20ee7820d62801273dd3a6ac04740cc65d93d822f5cd30c41aa3a9f8333a5",
+      "stateSha256": "88437379989b18362cec4cb2a32a2345dfd1c8990b47a27e9173a5e4a7f73a18",
+      "covers": [
+        "V1 -> V2 read compatibility: fresh V1 save"
+      ],
+      "variantOf": null,
+      "sourceFixture": "v1_fresh_slot1"
+    },
+    {
+      "id": "v2_migrated_v1_midgame",
+      "kind": "migration",
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_midgame.json",
+      "saveVersion": 2,
+      "slot": 2,
+      "rawSha256": "2d6798885809770ad40e8cbc3e81d47858d2c7258bb856a7435d9fd414833cb5",
+      "stateSha256": "a2be2d2744eeb56906aee774a63e016c6dfdbf71c05ba4d9b509e223f0739179",
+      "covers": [
+        "V1 -> V2 read compatibility: middle game with event/journal/knowledge/collected"
+      ],
+      "variantOf": null,
+      "sourceFixture": "v1_midgame_slot2"
+    },
+    {
+      "id": "v2_migrated_v1_rival",
+      "kind": "migration",
+      "file": "tests/legacy/fixtures/v2/v2_migrated_v1_rival.json",
+      "saveVersion": 2,
+      "slot": 3,
+      "rawSha256": "92ed41c0b36f9bf954f0e27030daec088e9b8be980319fd82e86f0b395bf428c",
+      "stateSha256": "2418bc195ccd5db24431c27b462450f6ea9c41f6a024aef5826c42d3d994fd06",
+      "covers": [
+        "V1 -> V2 read compatibility: rival flags mapped onto relationship/rival state"
+      ],
+      "variantOf": null,
+      "sourceFixture": "v1_rival_slot3"
+    }
+  ],
+  "coverage": [
+    {
+      "requirement": "fresh save",
+      "status": "covered",
+      "fixture": "v1_fresh_slot1"
+    },
+    {
+      "requirement": "middle game",
+      "status": "covered",
+      "fixture": "v1_midgame_slot2"
+    },
+    {
+      "requirement": "rival flags",
+      "status": "covered",
+      "fixture": "v1_rival_slot3"
+    },
+    {
+      "requirement": "event state",
+      "status": "covered",
+      "fixture": "v1_midgame_slot2",
+      "note": "mira_first_meeting enter event; eventLog + journal + ev_/met_ flags"
+    },
+    {
+      "requirement": "knowledge state",
+      "status": "covered",
+      "fixture": "v1_midgame_slot2",
+      "note": "knowledge.schedule from sightings, knowledge.gifts from the gift"
+    },
+    {
+      "requirement": "collected state",
+      "status": "covered",
+      "fixture": "v1_midgame_slot2",
+      "note": "three shells + set reward flag cset_shells_0 and the +30 money effect"
+    },
+    {
+      "requirement": "photo state",
+      "status": "missing",
+      "fixture": null,
+      "note": "TS.Photo.snap() was executed against the real V1 session: installed=true, canSnap=false, returned=false. It needs a live game UI/world canvas and document.createElement(\"canvas\").toDataURL(); the oracle supplies recorders only, so any nonempty photo payload here would be invented. Every fixture carries photos: [], the shape before a real browser capture (R00.04)."
+    },
+    {
+      "requirement": "end game",
+      "status": "covered",
+      "fixture": "v1_endgame_slot1",
+      "note": "forced events resolved until group_fireworks finale; state.ending set"
+    },
+    {
+      "requirement": "each manual slot",
+      "status": "covered",
+      "fixture": "v1_fresh_slot1, v1_midgame_slot2, v1_rival_slot3",
+      "note": "slots 1, 2, 3"
+    },
+    {
+      "requirement": "auto slot",
+      "status": "covered",
+      "fixture": "v1_midgame_auto",
+      "note": "written by Flow._advance on the day rollover"
+    },
+    {
+      "requirement": "variant: missing fields",
+      "status": "covered",
+      "fixture": "v1_variant_missing_fields"
+    },
+    {
+      "requirement": "variant: nested partial stats/location/knowledge",
+      "status": "covered",
+      "fixture": "v1_variant_partial_nested",
+      "note": "stats/location/knowledge/affection objects are present but incomplete; V1 fills only the missing nested keys and keeps the supplied values"
+    },
+    {
+      "requirement": "slot removal",
+      "status": "covered",
+      "fixture": "v1_removed_slot1, v2_removed_slot2",
+      "note": "Save.remove() on a payload written by the same engine: storage cleared, list entry gone, load() false, the surviving slot unchanged, removing an absent slot a no-op"
+    },
+    {
+      "requirement": "variant: corrupt JSON",
+      "status": "covered",
+      "fixture": "v1_variant_corrupt_json"
+    },
+    {
+      "requirement": "variant: invalid shape",
+      "status": "covered",
+      "fixture": "v1_variant_invalid_shape"
+    },
+    {
+      "requirement": "variant: unknown fields",
+      "status": "covered",
+      "fixture": "v1_variant_unknown_fields"
+    },
+    {
+      "requirement": "variant: no forecast",
+      "status": "covered",
+      "fixture": "v1_variant_no_forecast"
+    },
+    {
+      "requirement": "variant: missing state / missing meta",
+      "status": "covered",
+      "fixture": "v1_variant_missing_state, v1_variant_missing_meta"
+    },
+    {
+      "requirement": "current V2 fixtures",
+      "status": "covered",
+      "fixture": "v2_fresh_slot1, v2_midgame_slot2, v2_rival_slot3, v2_midgame_auto"
+    },
+    {
+      "requirement": "V1 -> V2 read compatibility",
+      "status": "covered",
+      "fixture": "v2_migrated_v1_fresh, v2_migrated_v1_midgame, v2_migrated_v1_rival",
+      "note": "plus expected.v2FromV1 on every V1 fixture"
+    },
+    {
+      "requirement": "collectibles writer coverage",
+      "status": "covered",
+      "fixture": "v1_midgame_slot2",
+      "note": "js/game/Collect.js is the one block outside the oracle boot set; its pinned source runs in the same session realm through the adapter, so Collect.pickup() and the set reward are the artifact's own code"
+    },
+    {
+      "requirement": "baseline access without executing the artifact as a page",
+      "status": "covered",
+      "fixture": null,
+      "note": "shared oracle boot, provenance parse, whole-file hash gate, per-block pinning, realm capability probe and a pre-execution token scan on the evaluated core/Collect blocks; js/main.js is booted by the oracle and its guarded fetch() is recorded, never reached"
+    },
+    {
+      "requirement": "repeatable generation",
+      "status": "covered",
+      "fixture": null,
+      "note": "the write run generates the artifact set twice and refuses to write unless both runs agree; --check is read-only. Result in evidence/save/repeatability.json"
+    }
+  ],
+  "gaps": [
+    "Photo capture state cannot be produced without a browser canvas; TS.Photo.snap() was executed in the V1 session and cannot pass canSnap() without a live UI/world canvas (see coverage: photo state). No photo payload is invented; every fixture carries photos: [].",
+    "Minigame-in-progress state is not represented: V1 Flow.snapshot() always returns null, so no save ever stores mid-minigame state.",
+    "Dialogue-in-progress state is not represented: V1/V2 Save.save() stores flowLocation from Flow.snapshot(), which is null in both versions; saves are only taken between dialogues.",
+    "V1 fixture actions use direct Flow entry points (setLocation, startEvent, giveGift, doActivity, Collect.pickup) rather than pointer input; they are synthetic setups, not a browser playthrough. The state they write is produced by the legacy code itself.",
+    "V1 reads some damaged payloads that V2 rejects (see v1_variant_invalid_shape): V1 deserialize() ignores a non-object state, V2 migrateSave() throws. Recorded as a behaviour difference, not silently normalised.",
+    "js/core/AudioManager.js is excluded from the V1 boot because it needs Web Audio; the oracle substitutes a call recorder for TS.Audio and the save path never reads it. If save state ever starts depending on audio setup, this exclusion is no longer safe.",
+    "js/main.js is booted by the oracle and contains a fetch() in loadData(); it is reachable only behind a `?live` query and Game.boot() is never called, so no request occurs. Recorded in sources.v1.baseline.mainJsToken instead of being stripped."
+  ],
+  "verification": [
+    "node tests/legacy/generate-fixtures.cjs --check",
+    "node tests/legacy/save.test.cjs"
+  ]
+}

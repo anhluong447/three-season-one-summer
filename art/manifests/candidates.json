@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "researchedAt": "2026-12-09",
+  "candidates": [
+    {
+      "id": "prop.bed.001",
+      "title": "Old Bed Frame",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/old_bed_frame",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 prop; direct API metadata and dl.polyhaven.org bundle. High triangle count (49,990) accepted for a hero interior prop and recorded as an exception.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "old_bed_frame",
+        "variant": "1k",
+        "author": "Luca B"
+      }
+    },
+    {
+      "id": "prop.chair.001",
+      "title": "Painted Wooden Chair 01",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/painted_wooden_chair_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 chair, 724 triangles; good scale reference for a human-scale interior.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "painted_wooden_chair_01",
+        "variant": "1k",
+        "author": "Kuutti Siitonen"
+      }
+    },
+    {
+      "id": "prop.chair.002",
+      "title": "Sheen Chair",
+      "category": "interior",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair",
+      "format": "GLB",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Khronos sample asset, CC0 per its metadata.json. Uses KHR_materials_sheen and KHR_materials_variants, so it exercises extension loading in the preview harness; not a visual match for the summer town.",
+      "acquire": {
+        "provider": "github-raw",
+        "slug": "KhronosGroup/glTF-Sample-Assets",
+        "variant": "Models/SheenChair/glTF-Binary/SheenChair.glb",
+        "author": "Eric Chadwick (Wayfair, LLC)",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair",
+        "licenseId": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenChair/glTF-Binary/SheenChair.glb",
+        "attribution": "Sheen Chair by Eric Chadwick (Wayfair, LLC), CC0 1.0"
+      }
+    },
+    {
+      "id": "prop.desk.001",
+      "title": "Wooden Table 01",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/WoodenTable_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 table, 952 triangles, 1.8 m wide; doubles as the Home desk and the town-street stall table.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "WoodenTable_01",
+        "variant": "1k",
+        "author": "Ethan Place"
+      }
+    },
+    {
+      "id": "prop.shelf.001",
+      "title": "Wooden Bookshelf Worn",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/wooden_bookshelf_worn",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 bookshelf, 10,106 triangles, 2.06 m tall; primary Home/Library storage silhouette.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "wooden_bookshelf_worn",
+        "variant": "1k",
+        "author": "Ulan Cabanilla"
+      }
+    },
+    {
+      "id": "prop.books.001",
+      "title": "Book Encyclopedia Set 01",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 book set, 67,306 triangles; dense detail accepted as a close-up prop and flagged for a triangle exception in Phase B.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "book_encyclopedia_set_01",
+        "variant": "1k",
+        "author": "John Malcolm"
+      }
+    },
+    {
+      "id": "prop.lamp.001",
+      "title": "Desk Lamp Arm 01",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 articulated desk lamp, 25,710 triangles; used to check small-prop scale and shadow casting.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "desk_lamp_arm_01",
+        "variant": "1k",
+        "author": "Kuutti Siitonen, Yann Kervran"
+      }
+    },
+    {
+      "id": "prop.plant.001",
+      "title": "Potted Plant 02",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/potted_plant_02",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 potted plant, 69,806 triangles, 0.84 m tall. Leaf cutout alpha is retained; double-sided materials are expected.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "potted_plant_02",
+        "variant": "1k",
+        "author": "Rico Cilliers"
+      }
+    },
+    {
+      "id": "prop.window.001",
+      "title": "Roller Shutter Window 01",
+      "category": "interior",
+      "sourcePage": "https://polyhaven.com/a/rollershutter_window_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 window/shutter module, 1,104 triangles, 5.1 m wide; storefront-scale reference. No fabric curtain asset was verified free, so the window stands in for the Home opening study.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "rollershutter_window_01",
+        "variant": "1k",
+        "author": "MP"
+      }
+    },
+    {
+      "id": "street.pole.001",
+      "title": "Modular Electricity Poles",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/modular_electricity_poles",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 utility-pole kit, 200,610 triangles, 13 m span. Heavy for a single kit; measured and reported, not silently simplified. Wires remain procedural.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "modular_electricity_poles",
+        "variant": "1k",
+        "author": "James Ray Cock"
+      }
+    },
+    {
+      "id": "street.bench.001",
+      "title": "Painted Wooden Bench",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/painted_wooden_bench",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 bench, 630 triangles, 1.17 m wide; town-square and beach seating candidate.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "painted_wooden_bench",
+        "variant": "1k",
+        "author": "Kirill Sannikov"
+      }
+    },
+    {
+      "id": "street.lamp.001",
+      "title": "Street Lamp 01",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/street_lamp_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 street lamp, 30,610 triangles, 3.87 m tall; evening mood candidate for Phase B lighting.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "street_lamp_01",
+        "variant": "1k",
+        "author": "Josh Dean"
+      }
+    },
+    {
+      "id": "street.bin.001",
+      "title": "Metal Trash Can",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/metal_trash_can",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 street litter bin, 13,960 triangles; natural prop placement near benches.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "metal_trash_can",
+        "variant": "1k",
+        "author": "GurJas Studios"
+      }
+    },
+    {
+      "id": "street.fence.001",
+      "title": "Modular Chainlink Fence",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/modular_chainlink_fence",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 fence kit, 89,232 triangles. Fine mesh tiling is likely to alias at distance; flagged for a Phase B LOD and review.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "modular_chainlink_fence",
+        "variant": "1k",
+        "author": "Amal Kumar, James Ray Cock"
+      }
+    },
+    {
+      "id": "street.planter.001",
+      "title": "Planter Box 01",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/planter_box_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 planter, 8,094 triangles; reusable square-edge street greenery.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "planter_box_01",
+        "variant": "1k",
+        "author": "James Ray Cock"
+      }
+    },
+    {
+      "id": "street.hydrant.001",
+      "title": "Fire Hydrant",
+      "category": "street",
+      "sourcePage": "https://polyhaven.com/a/fire_hydrant",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 hydrant, 86,316 triangles. High detail for a small prop; kept for silhouette and close-up material study.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "fire_hydrant",
+        "variant": "1k",
+        "author": "Gonçalo Felício"
+      }
+    },
+    {
+      "id": "street.cone.001",
+      "title": "Traffic Cone",
+      "category": "street",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone",
+      "format": "GLB",
+      "licenseExpected": "CC-BY-4.0",
+      "status": "accepted",
+      "notes": "Khronos sample asset with CC BY 4.0 model and CC0 asphalt texture. Attribution is mandatory; a good small street accent.",
+      "acquire": {
+        "provider": "github-raw",
+        "slug": "KhronosGroup/glTF-Sample-Assets",
+        "variant": "Models/TrafficCone/glTF-Binary/TrafficCone.glb",
+        "author": "hinndia",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TrafficCone",
+        "licenseId": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/TrafficCone/glTF-Binary/TrafficCone.glb",
+        "attribution": "Traffic Cone by hinndia, CC BY 4.0; asphalt texture by Rob Tuytel / Poly Haven, CC0 1.0"
+      }
+    },
+    {
+      "id": "street.cooler.001",
+      "title": "Commercial Refrigerator",
+      "category": "street",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CommercialRefrigerator",
+      "format": "GLB",
+      "licenseExpected": "CC-BY-4.0",
+      "status": "accepted",
+      "notes": "Khronos sample asset, CC BY 4.0 by Eric Chadwick and Sean Thomas. Stands in for a shop-front cooler/vending mass while a Japanese vending machine is missing.",
+      "acquire": {
+        "provider": "github-raw",
+        "slug": "KhronosGroup/glTF-Sample-Assets",
+        "variant": "Models/CommercialRefrigerator/glTF-Binary/CommercialRefrigerator.glb",
+        "author": "Eric Chadwick, Sean Thomas",
+        "pageUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CommercialRefrigerator",
+        "licenseId": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "downloadUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CommercialRefrigerator/glTF-Binary/CommercialRefrigerator.glb",
+        "attribution": "Commercial Refrigerator by Eric Chadwick (Darmstadt Graphics Group GmbH) and Sean Thomas, CC BY 4.0"
+      }
+    },
+    {
+      "id": "nature.tree.001",
+      "title": "Quiver Tree 01",
+      "category": "nature",
+      "sourcePage": "https://polyhaven.com/a/quiver_tree_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 tree, 269,522 triangles. Chosen because the fir/island trees are 60-465 MB; still a heavy silhouette and flagged for Phase B decimation with measured evidence.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "quiver_tree_01",
+        "variant": "1k",
+        "author": "Dario Barresi, James Ray Cock, Rico Cilliers"
+      }
+    },
+    {
+      "id": "nature.rock.001",
+      "title": "Rock 07",
+      "category": "nature",
+      "sourcePage": "https://polyhaven.com/a/rock_07",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 rock, 27,830 triangles; coastal and garden scatter candidate.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "rock_07",
+        "variant": "1k",
+        "author": "Jenelle van Heerden"
+      }
+    },
+    {
+      "id": "nature.grass.001",
+      "title": "Weed Plant 02",
+      "category": "nature",
+      "sourcePage": "https://polyhaven.com/a/weed_plant_02",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 weed/grass clump, 17,062 triangles. Alpha cutout and overdraw must be reviewed in the harness.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "weed_plant_02",
+        "variant": "1k",
+        "author": "Rico Cilliers, Rob Tuytel"
+      }
+    },
+    {
+      "id": "coastal.pier.001",
+      "title": "Modular Wooden Pier",
+      "category": "coastal",
+      "sourcePage": "https://polyhaven.com/a/modular_wooden_pier",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "accepted",
+      "notes": "Poly Haven CC0 pier kit, 84,780 triangles, 19 m run. Beach/coastal blockout candidate; water remains procedural.",
+      "acquire": {
+        "provider": "polyhaven",
+        "slug": "modular_wooden_pier",
+        "variant": "1k",
+        "author": "Rico Cilliers"
+      }
+    },
+    {
+      "id": "kenney.furniture-kit",
+      "title": "Kenney Furniture Kit",
+      "category": "interior",
+      "sourcePage": "https://kenney.nl/assets/furniture-kit",
+      "format": "Kit download (ZIP)",
+      "licenseExpected": "CC0-1.0",
+      "status": "blocked-source",
+      "notes": "Official CC0 kit, but the host returned HTTP 403 to the acquisition client and publishes no stable per-file GLB URL. Not scraped or bypassed; listed as a Phase B lead to retry from an interactive browser."
+    },
+    {
+      "id": "kenney.city-suburban",
+      "title": "Kenney City Kit (Suburban)",
+      "category": "architecture",
+      "sourcePage": "https://kenney.nl/assets/city-kit-suburban",
+      "format": "Kit download (ZIP)",
+      "licenseExpected": "CC0-1.0",
+      "status": "blocked-source",
+      "notes": "Same Kenney host restriction as the furniture kit. Would have supplied modular house shells; blocked, so no architecture was acquired from it."
+    },
+    {
+      "id": "quaternius.nature",
+      "title": "Quaternius Stylized Nature",
+      "category": "nature",
+      "sourcePage": "https://quaternius.com/",
+      "format": "Kit download (vendor page)",
+      "licenseExpected": "CC0-1.0",
+      "status": "blocked-source",
+      "notes": "CC0 per the vendor, but downloads route through a client-side vendor page with no verified static GLB URL. Not acquired."
+    },
+    {
+      "id": "ugokiya.japanese-town-150",
+      "title": "Japanese Town Pack 150",
+      "category": "architecture",
+      "sourcePage": "https://ugokiya3.itch.io/japanese-town-pack-150",
+      "format": "itch.io package",
+      "licenseExpected": "unverified",
+      "status": "blocked-source",
+      "notes": "Strong visual lead for Japanese storefronts, but the delivery path needs an itch.io session and the current asset license and format were not verified. Research lead only; no download attempted."
+    },
+    {
+      "id": "dpclabs.japan-backstreet",
+      "title": "DPC Labs Japan Backstreet",
+      "category": "architecture",
+      "sourcePage": "https://dpclabs.itch.io/japan-backstreet",
+      "format": "itch.io package",
+      "licenseExpected": "unverified",
+      "status": "blocked-source",
+      "notes": "Commercial/itch.io delivery; per-asset redistribution terms not verified. Excluded rather than guessed."
+    },
+    {
+      "id": "hanx.japan-town",
+      "title": "HanX Low-Poly Japan Town Pack",
+      "category": "architecture",
+      "sourcePage": "https://hanx-games.itch.io/low-poly-japan-town-pack",
+      "format": "itch.io package",
+      "licenseExpected": "unverified",
+      "status": "blocked-source",
+      "notes": "No direct HTTPS GLB URL and no verified redistribution permission for embedding. Reported as a Phase B acquisition gap."
+    },
+    {
+      "id": "polyhaven.fir-tree",
+      "title": "Fir Tree 01",
+      "category": "nature",
+      "sourcePage": "https://polyhaven.com/a/fir_tree_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "over-budget",
+      "notes": "1k bundle is 464.78 MB with 7.85M triangles, which alone exceeds the 300 MiB milestone budget. Rejected on storage/complexity, not license."
+    },
+    {
+      "id": "polyhaven.coast-rocks-01",
+      "title": "Coast Rocks 01",
+      "category": "coastal",
+      "sourcePage": "https://polyhaven.com/a/coast_rocks_01",
+      "format": "glTF 1k bundle",
+      "licenseExpected": "CC0-1.0",
+      "status": "over-budget",
+      "notes": "20.68 MB and 1.27M triangles for one scanned rock field; outside the Phase A prop budget. Rock 07 covers the scale study."
+    },
+    {
+      "id": "khronos.virtual-city",
+      "title": "Virtual City",
+      "category": "architecture",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/VirtualCity",
+      "format": "GLB",
+      "licenseExpected": "LicenseRef-3DRT-Testing",
+      "status": "rejected-license",
+      "notes": "Custom 3DRT license limited to glTF testing; not a general redistribution license. Structurally useful, legally unsuitable for the browser build."
+    },
+    {
+      "id": "khronos.sponza",
+      "title": "Sponza",
+      "category": "architecture",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza",
+      "format": "glTF with external resources",
+      "licenseExpected": "CC-BY-4.0",
+      "status": "rejected-style",
+      "notes": "Photoreal Western courtyard; wrong silhouette and material language for a stylized Japanese seaside town, and only distributed as a multi-file glTF. Not acquired."
+    },
+    {
+      "id": "khronos.glam-velvet-sofa",
+      "title": "Glam Velvet Sofa",
+      "category": "interior",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa",
+      "format": "GLB",
+      "licenseExpected": "CC-BY-4.0",
+      "status": "rejected-style",
+      "notes": "Legally usable with attribution, but baroque furniture does not fit the nostalgic summer interior. Sheen Chair covers the material-variant test instead."
+    },
+    {
+      "id": "sketchfab.search",
+      "title": "Sketchfab Japanese Town search",
+      "category": "architecture",
+      "sourcePage": "https://sketchfab.com/search?q=japanese+town",
+      "format": "mixed",
+      "licenseExpected": "per-model",
+      "status": "rejected-license",
+      "notes": "Per-model licenses vary and downloads need an account/API token; no candidate was acquired. Not scraped."
+    },
+    {
+      "id": "poly.pizza.search",
+      "title": "Poly Pizza Japanese props search",
+      "category": "street",
+      "sourcePage": "https://poly.pizza/search/japanese",
+      "format": "mixed",
+      "licenseExpected": "CC0/CC-BY",
+      "status": "blocked-source",
+      "notes": "API access needs a key and the site's download path is account-gated; not acquired. Phase B lead."
+    },
+    {
+      "id": "opengameart.japanese-town",
+      "title": "OpenGameArt Japanese town search",
+      "category": "architecture",
+      "sourcePage": "https://opengameart.org/art-search-advanced?keys=japanese+town",
+      "format": "mixed",
+      "licenseExpected": "mixed (CC0/CC-BY/CC-BY-SA/NC)",
+      "status": "rejected-license",
+      "notes": "Results mix share-alike and non-commercial licenses, and many kits are 2D. Not suitable as a single coherent acquired family without individual verification."
+    },
+    {
+      "id": "character.rigged-test",
+      "title": "Rigged character test model",
+      "category": "character",
+      "sourcePage": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models",
+      "format": "mixed",
+      "licenseExpected": "per-model",
+      "status": "blocked-source",
+      "notes": "No lawfully downloadable rigged GLB/VRM was verified for this milestone; the Khronos rigged samples are test dolls, not town characters. Character pipeline and license profile remain a Phase B gap."
+    },
+    {
+      "id": "ambientcg.wood-texture",
+      "title": "ambientCG wood/plaster tiling textures",
+      "category": "material",
+      "sourcePage": "https://ambientcg.com/",
+      "format": "ZIP texture sets",
+      "licenseExpected": "CC0-1.0",
+      "status": "candidate",
+      "notes": "CC0 tiling textures are a good Phase B material source; ZIP-only delivery was not added in R03 because the GLB/material studies carry their own textures and archive extraction would need its own safety fixture."
+    }
+  ]
+}

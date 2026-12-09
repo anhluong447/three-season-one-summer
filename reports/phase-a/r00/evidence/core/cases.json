@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "scope": "R00.04 VM and R00.05 core only; not browser parity",
+  "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+  "runtime": "Node v24.14.1",
+  "result": { "independentRuns": 2, "testsPerRun": 29, "passedPerRun": 29, "failedPerRun": 0, "skippedPerRun": 0 },
+  "revisions": {
+    "currentV2": {
+      "source": "checkout data/ and js/ in tools/modules.json order, at HEAD b449855c191d1ac860d5cccf984cb38e6ec15dba",
+      "recordCount": 69,
+      "stateAndSaveVersion": 2,
+      "newGameAffection": [0, 0, 0],
+      "contentSha256": "7509729575f6b95bcbc8e06c6d39a9b58fd68cee3007b5dcac22d4a66474ba9e",
+      "oracleModulesSha256": "6d784524e1f91f26f80aefb5ca368b1ff78a5462cecdd22d3e977084961fadc0"
+    },
+    "historicalV1": {
+      "source": "Three Seasons_ One Summer.html.pre_overhaul_bak (historical local artifact, not Git HEAD)",
+      "htmlSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "recordCount": 48,
+      "stateAndSaveVersion": 1,
+      "newGameAffection": [70, 70, 70],
+      "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+      "oracleModulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757"
+    }
+  },
+  "cases": {
+    "C001": { "currentV2": "flow: nine seed inputs, trim/truncate/fallback name, state defaults, start spawn and post-forecast RNG", "historicalV1": "flow: seed 42, original defaults and all heroines at 70; boundary seeds not repeated" },
+    "C002": { "currentV2": "main call and Flow: journal, four intro lines, zero slot cost, requested freeze/HUD/BGM order", "historicalV1": "main call and Flow: journal and intro", "gap": "Main calls are observed at presentation stubs; no browser freeze release, audio playback, or UI verification here" },
+    "C003": { "currentV2": "flow and save/load: days 1–31, forced weather days 10/20/30, exact next RNG output", "historicalV1": "flow and save/load: exact seed-42 forecast and restored state" },
+    "C004": { "currentV2": "rest route over all slots, midnight/counter reset; day-30 midnight fixture reaches day 31 and evaluates ending without overwriting auto", "historicalV1": "rest route midnight and autosave; full day-30 finale in C037" },
+    "C005": { "currentV2": "fixture: eligibility, phase counterplay, lost skip, talk/gift effects, confrontation and retained pullcut flag with no V1 pull", "historicalV1": "fixture: 3/6 flags, pullcut consumption, talk/gift, lost heroine skip and contribution to others, day-4 decay and clamp; also unmodified route in C037", "gap": "Browser comparison for the historical pull math not run by this slice" },
+    "C006": { "currentV2": "fixture: nested boolean grammar, null/empty, numeric/bool coercion, membership, RHS path, invalid and missing-variable behavior" },
+    "C007": { "currentV2": "fixture: every one of the 26 v2 parser/executor opcodes with representative valid arguments; order, error continuation, reference validation and presentation cue requests", "gap": "Not all operand combinations or V2 manager subcommands; audio and particles not rendered" },
+    "C008": { "currentV2": "fixture: all prescribed stage/heart boundaries, 0/100 clamps, repeat floor, signed tag rounding" },
+    "C009": { "currentV2": "fixture plus Flow: all four affection classes, ID/tag conflict priority, restricted gifts, reaction view and knowledge" },
+    "C010": { "currentV2": "fixture: money lower clamp/no upper cap, stat limits, insufficient/zero/negative inventory, journal dedupe" },
+    "C011": { "currentV2": "fixture: 360 day/slot/weather schedule rows (heroines met, affection 20); authored priority, villager rain/default, collisions, bad anchor and stored sightings", "gap": "No world renderer entity placement, promise override, or exhaustive player-state combinations" },
+    "C012": { "currentV2": "fixture: menu eligibility, meet override, seen talk selection, repeat/idle and slot cost" },
+    "C013": { "currentV2": "authored dialogues via fixture entry: rain branch, hidden and locked options, hint, choice and destination effects, tokens, end/abort" },
+    "C014": { "currentV2": "authored race handoff: request and all 3 tiers, duplicate and abort; activity cooking request/cost/item/stat/settlement", "gap": "Injected result tiers only; no physical minigame play, real callback timing, quiz/piano/fishing-specific handoff or scoring" },
+    "C015": { "currentV2": "authored enter/meet/menu/forced examples; presence, condition, priority, once/cooldown, mark-before-completion" },
+    "C016": { "currentV2": "fixture: exact random event roll, equality boundary, another slot, save/reload, day cap and no gameplay RNG usage" },
+    "C017": { "currentV2": "fixture: event completion journal precedes pending teleport and time cost; midnight autosave captures intermediate slot; ending order also in C004/C030" },
+    "C018": { "currentV2": "fixture: forced step truncates multi-slot cost, forced remains due through Save.load, main starts it from correct tile, arrival can reveal a different due event" },
+    "C019": { "currentV2": "Flow and fixture: outdoor weather, time, price and earnings gates, shop stock/funds, outing cooldown and cost, rest/sleep and stat/time changes" },
+    "C020": { "currentV2": "fixture: authored Gen; same-slot chat, level progress, like/neutral gifts and daily eligibility, favor gates/rewards, gossip knowledge, bond once" },
+    "C030": { "currentV2": "fixtures for all 15 authored IDs, priority/ties/fallback, explicit ending before time, authored epilogue interpolation and VI fallback plus injected VI override", "historicalV1": "ordinary full-cycle ending observed in C037; not all V1 ending IDs verified" },
+    "C033": { "currentV2": "real EN/VI dialogue and option strings, real substitutions and localized save place, missing journal translation fallback" },
+    "C036": { "currentV2": "independent VM game state and content, seeded RNG state, localStorage, warnings, core listeners and disposal", "gap": "No DOM/transient browser input listeners and no real Math.random consumer in the loaded gameplay modules" },
+    "C037": { "currentV2": "two identical seed-42 headless route traces: festival/beach/fireworks; day 30 evening at 118 slots, ending_lonely", "historicalV1": "same headless route, two identical traces; extra rival/fallout events, day 30 evening at 118 slots, ending_nobody", "gap": "Direct Flow.placeAt rather than world movement; one scripted approach, no exhaustive story/choice routes" }
+  },
+  "notClaimedByThisSlice": ["C021–C029", "C031–C032", "C034–C035"],
+  "currentV2EffectOpcodes": ["aff", "tag", "flag", "unflag", "inc", "give", "take", "stat", "money", "time", "journal", "know", "goto", "ending", "toast", "sfx", "bgm", "fx", "rel", "relstate", "scar", "promise", "rival", "rumor", "memory", "repair"],
+  "negativeProbeWarningsV2": [
+    "schedule: bad place beach/does_not_exist for yuki",
+    "effect \"unknown nope\" failed: unknown effect command \"unknown\" in \"unknown nope\"",
+    "effect \"aff mira not-a-number\" failed: expected a number in \"aff mira not-a-number\"",
+    "effect \"give\" failed: wrong argument count in \"give\"",
+    "unknown stat luck",
+    "give: unknown item unknown",
+    "give: unknown item unknown_item"
+  ],
+  "baselineObservations": {
+    "seed42ForecastDay1Through31": "csrcscscrsssrcsscccsssrscsssssr (c=cloudy, s=sunny, r=rain; either revision)",
+    "seed42PostForecastRng": 4039202550,
+    "scheduleMatrixV2Sha256": "1a60026aa063c726c9b77f8bc659f7a51e06c4a5e30ab33091c2c5447d58110c",
+    "historicalRivalEventsInLongRoute": [[4, 2, "ntr_mira"], [5, 2, "ntr_yuki"], [6, 2, "ntr_rin"]],
+    "longRouteUnexpectedWarnings": { "currentV2": [], "historicalV1": [] }
+  }
+}

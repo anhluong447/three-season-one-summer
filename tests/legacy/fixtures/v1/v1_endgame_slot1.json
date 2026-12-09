@@ -1,0 +1,739 @@
+{
+  "schema": 1,
+  "id": "v1_endgame_slot1",
+  "kind": "writer",
+  "saveVersion": 1,
+  "writer": "V1 SaveManager embedded in Three Seasons_ One Summer.html.pre_overhaul_bak (VERSION 1)",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "slot": 1,
+  "storageKey": "threeSeasons.save.1",
+  "seed": 20240601,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "newGame(\"Test Player\", 20240601)",
+    "advanceUntil(ending): advanceUntil(107 slot steps, 40 forced events: guard_mira@3.2 ntr_mira@4.2 rnd_lost_cat@5.0 after_mira@5.1 ntr_yuki@5.2 ntr_rin@6.2 after_yuki@7.1 haunt_mira@7.2 rnd_found_coins@7.3 after_rin@8.1 haunt_yuki@8.2 haunt_rin@9.2 group_festival@10.2 rnd_vendor_sample@11.1 haunt_mira@11.2 haunt_yuki@12.2 rnd_lost_cat@12.3 haunt_rin@13.2 rnd_found_coins@13.3 haunt_mira@14.2 haunt_yuki@15.2 haunt_rin@16.2 haunt_mira@17.2 toast_mira@18.2 rnd_lost_cat@19.0 toast_yuki@19.2 group_beach@20.1 rnd_found_coins@21.0 toast_rin@21.2 haunt_mira@22.2 haunt_yuki@23.2 haunt_rin@24.2 haunt_mira@25.2 rnd_found_coins@26.0 haunt_yuki@26.2 rnd_lost_cat@27.0 haunt_rin@27.2 haunt_mira@28.2 haunt_yuki@29.2 group_fireworks@30.2)",
+    "Save.save(1)"
+  ],
+  "covers": [
+    "end game: ending evaluated on the final day",
+    "manual slot 1 (reused by a different state)"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":30,\"slot\":2,\"place\":\"Beach & Track\",\"hearts\":[0,0,0]},\"state\":{\"version\":1,\"playerName\":\"Test Player\",\"day\":30,\"slot\":2,\"money\":2,\"stats\":{\"charm\":0,\"intellect\":0,\"fitness\":4},\"affection\":{\"mira\":0,\"yuki\":0,\"rin\":0},\"flags\":{\"pullcut_mira\":0,\"pullcut_rin\":0,\"pullcut_yuki\":0,\"near_rin\":true,\"near_yuki\":true,\"ev_guard_mira\":true,\"near_mira\":true,\"rival_mira\":true,\"rival_rin\":true,\"rival_yuki\":true,\"ev_ntr_mira\":true,\"lost_mira\":true,\"ev_rnd_lost_cat\":true,\"rnd_day\":27,\"ev_after_mira\":true,\"after_mira\":true,\"ev_ntr_yuki\":true,\"lost_yuki\":true,\"ev_ntr_rin\":true,\"lost_rin\":true,\"ev_after_yuki\":true,\"after_yuki\":true,\"ev_haunt_mira\":true,\"ev_rnd_found_coins\":true,\"ev_after_rin\":true,\"after_rin\":true,\"ev_haunt_yuki\":true,\"ev_haunt_rin\":true,\"ev_group_festival\":true,\"festival_seen\":true,\"ev_rnd_vendor_sample\":true,\"ev_toast_mira\":true,\"toasted_mira\":true,\"ev_toast_yuki\":true,\"toasted_yuki\":true,\"ev_group_beach\":true,\"beach_seen\":true,\"ev_toast_rin\":true,\"toasted_rin\":true,\"ev_group_fireworks\":true},\"inventory\":{\"skewers\":1},\"journal\":[{\"key\":\"ntr_mira\",\"day\":4,\"slot\":2,\"title\":\"Someone who showed up\",\"text\":\"I took Mira for granted, and someone else did not. I cannot blame her.\"},{\"key\":\"ntr_yuki\",\"day\":5,\"slot\":2,\"title\":\"Someone who showed up\",\"text\":\"I took Yuki for granted, and someone else did not. I cannot blame her.\"},{\"key\":\"ntr_rin\",\"day\":6,\"slot\":2,\"title\":\"Someone who showed up\",\"text\":\"I took Rin for granted, and someone else did not. I cannot blame her.\"},{\"key\":\"group_festival\",\"day\":10,\"slot\":2,\"title\":\"Summer Festival\",\"text\":\"The whole town came out to the square for the festival. Lanterns, skewers, a goldfish game I am still angry about, and one quiet moment I will not forget.\"},{\"key\":\"group_beach\",\"day\":20,\"slot\":1,\"title\":\"Beach Day\",\"text\":\"Beach day. Sun, sand, bad volleyball, and a long walk along the shoreline that went nowhere and meant everything.\"},{\"key\":\"group_fireworks\",\"day\":30,\"slot\":2,\"title\":\"The Last Night\",\"text\":\"Thirty days. The fireworks went up over the water and the whole summer fit inside one sky.\"}],\"forecast\":[null,\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"rain\",\"sunny\",\"sunny\",\"rain\",\"rain\",\"sunny\",\"sunny\",\"sunny\"],\"location\":{\"map\":\"beach\",\"x\":23,\"y\":9,\"dir\":\"down\"},\"seen\":{\"guard_mira\":1,\"ntr_mira\":1,\"rnd_lost_cat\":4,\"after_mira\":1,\"ntr_yuki\":1,\"ntr_rin\":1,\"after_yuki\":1,\"haunt_mira\":7,\"rnd_found_coins\":4,\"after_rin\":1,\"haunt_yuki\":6,\"haunt_rin\":5,\"group_festival\":1,\"rnd_vendor_sample\":1,\"toast_mira\":1,\"toast_yuki\":1,\"group_beach\":1,\"toast_rin\":1,\"group_fireworks\":1},\"eventLog\":{\"guard_mira\":{\"count\":1,\"lastDay\":3,\"lastSlot\":2},\"ntr_mira\":{\"count\":1,\"lastDay\":4,\"lastSlot\":2},\"rnd_lost_cat\":{\"count\":4,\"lastDay\":27,\"lastSlot\":0},\"after_mira\":{\"count\":1,\"lastDay\":5,\"lastSlot\":1},\"ntr_yuki\":{\"count\":1,\"lastDay\":5,\"lastSlot\":2},\"ntr_rin\":{\"count\":1,\"lastDay\":6,\"lastSlot\":2},\"after_yuki\":{\"count\":1,\"lastDay\":7,\"lastSlot\":1},\"haunt_mira\":{\"count\":7,\"lastDay\":28,\"lastSlot\":2},\"rnd_found_coins\":{\"count\":4,\"lastDay\":26,\"lastSlot\":0},\"after_rin\":{\"count\":1,\"lastDay\":8,\"lastSlot\":1},\"haunt_yuki\":{\"count\":6,\"lastDay\":29,\"lastSlot\":2},\"haunt_rin\":{\"count\":5,\"lastDay\":27,\"lastSlot\":2},\"group_festival\":{\"count\":1,\"lastDay\":10,\"lastSlot\":2},\"rnd_vendor_sample\":{\"count\":1,\"lastDay\":11,\"lastSlot\":1},\"toast_mira\":{\"count\":1,\"lastDay\":18,\"lastSlot\":2},\"toast_yuki\":{\"count\":1,\"lastDay\":19,\"lastSlot\":2},\"group_beach\":{\"count\":1,\"lastDay\":20,\"lastSlot\":1},\"toast_rin\":{\"count\":1,\"lastDay\":21,\"lastSlot\":2},\"group_fireworks\":{\"count\":1,\"lastDay\":30,\"lastSlot\":2}},\"talkCount\":{},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{},\"photos\":[],\"knowledge\":{\"schedule\":{},\"bio\":{},\"gifts\":{},\"pull\":{\"mira\":8,\"rin\":13,\"yuki\":9}},\"ending\":\"ending_nobody\",\"playSlots\":118,\"rngState\":4059443109},\"flowLocation\":null}",
+  "rawSha256": "4031aedfb571ec9c10a9b680e712dad5732cdd9722d39d06ed5ba9cea39b9482",
+  "payloadSha256": "03759186304293ec0e9a53dcdd7f1d83e118f53083fa37a6198308989fd118bd",
+  "expected": {
+    "v1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 30,
+          "slot": 2,
+          "place": "Beach & Track",
+          "hearts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Test Player",
+        "day": 30,
+        "slot": 2,
+        "money": 2,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 4
+        },
+        "affection": {
+          "mira": 0,
+          "yuki": 0,
+          "rin": 0
+        },
+        "flags": {
+          "pullcut_mira": 0,
+          "pullcut_rin": 0,
+          "pullcut_yuki": 0,
+          "near_rin": true,
+          "near_yuki": true,
+          "ev_guard_mira": true,
+          "near_mira": true,
+          "rival_mira": true,
+          "rival_rin": true,
+          "rival_yuki": true,
+          "ev_ntr_mira": true,
+          "lost_mira": true,
+          "ev_rnd_lost_cat": true,
+          "rnd_day": 27,
+          "ev_after_mira": true,
+          "after_mira": true,
+          "ev_ntr_yuki": true,
+          "lost_yuki": true,
+          "ev_ntr_rin": true,
+          "lost_rin": true,
+          "ev_after_yuki": true,
+          "after_yuki": true,
+          "ev_haunt_mira": true,
+          "ev_rnd_found_coins": true,
+          "ev_after_rin": true,
+          "after_rin": true,
+          "ev_haunt_yuki": true,
+          "ev_haunt_rin": true,
+          "ev_group_festival": true,
+          "festival_seen": true,
+          "ev_rnd_vendor_sample": true,
+          "ev_toast_mira": true,
+          "toasted_mira": true,
+          "ev_toast_yuki": true,
+          "toasted_yuki": true,
+          "ev_group_beach": true,
+          "beach_seen": true,
+          "ev_toast_rin": true,
+          "toasted_rin": true,
+          "ev_group_fireworks": true
+        },
+        "inventory": {
+          "skewers": 1
+        },
+        "journal": [
+          {
+            "key": "ntr_mira",
+            "day": 4,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Mira for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "ntr_yuki",
+            "day": 5,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Yuki for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "ntr_rin",
+            "day": 6,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Rin for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "group_festival",
+            "day": 10,
+            "slot": 2,
+            "title": "Summer Festival",
+            "text": "The whole town came out to the square for the festival. Lanterns, skewers, a goldfish game I am still angry about, and one quiet moment I will not forget."
+          },
+          {
+            "key": "group_beach",
+            "day": 20,
+            "slot": 1,
+            "title": "Beach Day",
+            "text": "Beach day. Sun, sand, bad volleyball, and a long walk along the shoreline that went nowhere and meant everything."
+          },
+          {
+            "key": "group_fireworks",
+            "day": 30,
+            "slot": 2,
+            "title": "The Last Night",
+            "text": "Thirty days. The fireworks went up over the water and the whole summer fit inside one sky."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "beach",
+          "x": 23,
+          "y": 9,
+          "dir": "down"
+        },
+        "seen": {
+          "guard_mira": 1,
+          "ntr_mira": 1,
+          "rnd_lost_cat": 4,
+          "after_mira": 1,
+          "ntr_yuki": 1,
+          "ntr_rin": 1,
+          "after_yuki": 1,
+          "haunt_mira": 7,
+          "rnd_found_coins": 4,
+          "after_rin": 1,
+          "haunt_yuki": 6,
+          "haunt_rin": 5,
+          "group_festival": 1,
+          "rnd_vendor_sample": 1,
+          "toast_mira": 1,
+          "toast_yuki": 1,
+          "group_beach": 1,
+          "toast_rin": 1,
+          "group_fireworks": 1
+        },
+        "eventLog": {
+          "guard_mira": {
+            "count": 1,
+            "lastDay": 3,
+            "lastSlot": 2
+          },
+          "ntr_mira": {
+            "count": 1,
+            "lastDay": 4,
+            "lastSlot": 2
+          },
+          "rnd_lost_cat": {
+            "count": 4,
+            "lastDay": 27,
+            "lastSlot": 0
+          },
+          "after_mira": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 1
+          },
+          "ntr_yuki": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 2
+          },
+          "ntr_rin": {
+            "count": 1,
+            "lastDay": 6,
+            "lastSlot": 2
+          },
+          "after_yuki": {
+            "count": 1,
+            "lastDay": 7,
+            "lastSlot": 1
+          },
+          "haunt_mira": {
+            "count": 7,
+            "lastDay": 28,
+            "lastSlot": 2
+          },
+          "rnd_found_coins": {
+            "count": 4,
+            "lastDay": 26,
+            "lastSlot": 0
+          },
+          "after_rin": {
+            "count": 1,
+            "lastDay": 8,
+            "lastSlot": 1
+          },
+          "haunt_yuki": {
+            "count": 6,
+            "lastDay": 29,
+            "lastSlot": 2
+          },
+          "haunt_rin": {
+            "count": 5,
+            "lastDay": 27,
+            "lastSlot": 2
+          },
+          "group_festival": {
+            "count": 1,
+            "lastDay": 10,
+            "lastSlot": 2
+          },
+          "rnd_vendor_sample": {
+            "count": 1,
+            "lastDay": 11,
+            "lastSlot": 1
+          },
+          "toast_mira": {
+            "count": 1,
+            "lastDay": 18,
+            "lastSlot": 2
+          },
+          "toast_yuki": {
+            "count": 1,
+            "lastDay": 19,
+            "lastSlot": 2
+          },
+          "group_beach": {
+            "count": 1,
+            "lastDay": 20,
+            "lastSlot": 1
+          },
+          "toast_rin": {
+            "count": 1,
+            "lastDay": 21,
+            "lastSlot": 2
+          },
+          "group_fireworks": {
+            "count": 1,
+            "lastDay": 30,
+            "lastSlot": 2
+          }
+        },
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {},
+          "pull": {
+            "mira": 8,
+            "rin": 13,
+            "yuki": 9
+          }
+        },
+        "ending": "ending_nobody",
+        "playSlots": 118,
+        "rngState": 4059443109
+      },
+      "stateSha256": "87f53867f24bf8b82ca0822432bea6155f83ffe87846742a2b2f4ab74c58a2f5",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "4031aedfb571ec9c10a9b680e712dad5732cdd9722d39d06ed5ba9cea39b9482",
+      "matchesRaw": true
+    },
+    "v2FromV1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 30,
+          "slot": 2,
+          "place": "Beach & Track",
+          "hearts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 30,
+        "slot": 2,
+        "money": 2,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 4
+        },
+        "affection": {
+          "mira": 0,
+          "yuki": 0,
+          "rin": 0
+        },
+        "relationship": {
+          "mira": {
+            "trust": 20,
+            "security": 10,
+            "resentment": 40,
+            "commitment": "none",
+            "status": "lost",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 20,
+            "security": 10,
+            "resentment": 40,
+            "commitment": "none",
+            "status": "lost",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 20,
+            "security": 10,
+            "resentment": 40,
+            "commitment": "none",
+            "status": "lost",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "won",
+            "interest": 100,
+            "influence": 100,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "yuki": {
+            "phase": "won",
+            "interest": 100,
+            "influence": 100,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "rin": {
+            "phase": "won",
+            "interest": 100,
+            "influence": 100,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 1,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {},
+        "flags": {
+          "pullcut_mira": 0,
+          "pullcut_rin": 0,
+          "pullcut_yuki": 0,
+          "near_rin": true,
+          "near_yuki": true,
+          "ev_guard_mira": true,
+          "near_mira": true,
+          "rival_mira": true,
+          "rival_rin": true,
+          "rival_yuki": true,
+          "ev_ntr_mira": true,
+          "lost_mira": true,
+          "ev_rnd_lost_cat": true,
+          "rnd_day": 27,
+          "ev_after_mira": true,
+          "after_mira": true,
+          "ev_ntr_yuki": true,
+          "lost_yuki": true,
+          "ev_ntr_rin": true,
+          "lost_rin": true,
+          "ev_after_yuki": true,
+          "after_yuki": true,
+          "ev_haunt_mira": true,
+          "ev_rnd_found_coins": true,
+          "ev_after_rin": true,
+          "after_rin": true,
+          "ev_haunt_yuki": true,
+          "ev_haunt_rin": true,
+          "ev_group_festival": true,
+          "festival_seen": true,
+          "ev_rnd_vendor_sample": true,
+          "ev_toast_mira": true,
+          "toasted_mira": true,
+          "ev_toast_yuki": true,
+          "toasted_yuki": true,
+          "ev_group_beach": true,
+          "beach_seen": true,
+          "ev_toast_rin": true,
+          "toasted_rin": true,
+          "ev_group_fireworks": true
+        },
+        "inventory": {
+          "skewers": 1
+        },
+        "journal": [
+          {
+            "key": "ntr_mira",
+            "day": 4,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Mira for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "ntr_yuki",
+            "day": 5,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Yuki for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "ntr_rin",
+            "day": 6,
+            "slot": 2,
+            "title": "Someone who showed up",
+            "text": "I took Rin for granted, and someone else did not. I cannot blame her."
+          },
+          {
+            "key": "group_festival",
+            "day": 10,
+            "slot": 2,
+            "title": "Summer Festival",
+            "text": "The whole town came out to the square for the festival. Lanterns, skewers, a goldfish game I am still angry about, and one quiet moment I will not forget."
+          },
+          {
+            "key": "group_beach",
+            "day": 20,
+            "slot": 1,
+            "title": "Beach Day",
+            "text": "Beach day. Sun, sand, bad volleyball, and a long walk along the shoreline that went nowhere and meant everything."
+          },
+          {
+            "key": "group_fireworks",
+            "day": 30,
+            "slot": 2,
+            "title": "The Last Night",
+            "text": "Thirty days. The fireworks went up over the water and the whole summer fit inside one sky."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "beach",
+          "x": 23,
+          "y": 9,
+          "dir": "down"
+        },
+        "seen": {
+          "guard_mira": 1,
+          "ntr_mira": 1,
+          "rnd_lost_cat": 4,
+          "after_mira": 1,
+          "ntr_yuki": 1,
+          "ntr_rin": 1,
+          "after_yuki": 1,
+          "haunt_mira": 7,
+          "rnd_found_coins": 4,
+          "after_rin": 1,
+          "haunt_yuki": 6,
+          "haunt_rin": 5,
+          "group_festival": 1,
+          "rnd_vendor_sample": 1,
+          "toast_mira": 1,
+          "toast_yuki": 1,
+          "group_beach": 1,
+          "toast_rin": 1,
+          "group_fireworks": 1
+        },
+        "eventLog": {
+          "guard_mira": {
+            "count": 1,
+            "lastDay": 3,
+            "lastSlot": 2
+          },
+          "ntr_mira": {
+            "count": 1,
+            "lastDay": 4,
+            "lastSlot": 2
+          },
+          "rnd_lost_cat": {
+            "count": 4,
+            "lastDay": 27,
+            "lastSlot": 0
+          },
+          "after_mira": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 1
+          },
+          "ntr_yuki": {
+            "count": 1,
+            "lastDay": 5,
+            "lastSlot": 2
+          },
+          "ntr_rin": {
+            "count": 1,
+            "lastDay": 6,
+            "lastSlot": 2
+          },
+          "after_yuki": {
+            "count": 1,
+            "lastDay": 7,
+            "lastSlot": 1
+          },
+          "haunt_mira": {
+            "count": 7,
+            "lastDay": 28,
+            "lastSlot": 2
+          },
+          "rnd_found_coins": {
+            "count": 4,
+            "lastDay": 26,
+            "lastSlot": 0
+          },
+          "after_rin": {
+            "count": 1,
+            "lastDay": 8,
+            "lastSlot": 1
+          },
+          "haunt_yuki": {
+            "count": 6,
+            "lastDay": 29,
+            "lastSlot": 2
+          },
+          "haunt_rin": {
+            "count": 5,
+            "lastDay": 27,
+            "lastSlot": 2
+          },
+          "group_festival": {
+            "count": 1,
+            "lastDay": 10,
+            "lastSlot": 2
+          },
+          "rnd_vendor_sample": {
+            "count": 1,
+            "lastDay": 11,
+            "lastSlot": 1
+          },
+          "toast_mira": {
+            "count": 1,
+            "lastDay": 18,
+            "lastSlot": 2
+          },
+          "toast_yuki": {
+            "count": 1,
+            "lastDay": 19,
+            "lastSlot": 2
+          },
+          "group_beach": {
+            "count": 1,
+            "lastDay": 20,
+            "lastSlot": 1
+          },
+          "toast_rin": {
+            "count": 1,
+            "lastDay": 21,
+            "lastSlot": 2
+          },
+          "group_fireworks": {
+            "count": 1,
+            "lastDay": 30,
+            "lastSlot": 2
+          }
+        },
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {},
+          "pull": {
+            "mira": 8,
+            "rin": 13,
+            "yuki": 9
+          }
+        },
+        "ending": "ending_nobody",
+        "playSlots": 118,
+        "rngState": 4059443109
+      },
+      "stateSha256": "f3b80360a9c86e665f94a9ad69b306d40c21a0e60718d8f7e5b513afc19ea2a5",
+      "serializeError": null
+    }
+  }
+}

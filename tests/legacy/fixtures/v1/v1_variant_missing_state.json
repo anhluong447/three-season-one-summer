@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "v1_variant_missing_state",
+  "kind": "variant",
+  "saveVersion": 1,
+  "writer": "derived from v1_fresh_slot1 (real V1 payload) by a documented mutation",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "variantOf": "v1_fresh_slot1",
+  "mutation": "delete payload.state (meta kept)",
+  "slot": 1,
+  "storageKey": "threeSeasons.save.1",
+  "seed": 1234,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "clone(v1_fresh_slot1)",
+    "delete payload.state (meta kept)"
+  ],
+  "covers": [
+    "payload without state: load() refuses"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":1,\"slot\":0,\"place\":\"Your Room\",\"hearts\":[3.5,3.5,3.5]},\"flowLocation\":null}",
+  "rawSha256": "b89c2d89df6e21a92ed0f551acdf7b630c22a3b47d60b40295fee91152668766",
+  "payloadSha256": "965356526ce23a894fff6daf802321e60ab2de1aafa3e5a5b33a936d096c9f3f",
+  "expected": {
+    "v1": {
+      "loadOk": false,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": false
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Alex",
+        "day": 1,
+        "slot": 0,
+        "money": 0,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {},
+        "flags": {},
+        "inventory": {},
+        "journal": [],
+        "forecast": [],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 0,
+        "rngState": 1
+      },
+      "stateSha256": "2968b6252d30a74334e83becca7be4ba5f8e67c974cc399268779cef6a5c9559",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "1e8e5e0e1d47e29accb86d6ef816f03cf10e56aedbfe38afdea725b8d280a93f",
+      "matchesRaw": false
+    },
+    "v2FromV1": {
+      "loadOk": false,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": false
+      },
+      "state": null,
+      "stateSha256": null,
+      "serializeError": "\"undefined\" is not valid JSON"
+    }
+  }
+}

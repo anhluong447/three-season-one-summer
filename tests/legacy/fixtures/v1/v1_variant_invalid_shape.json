@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "id": "v1_variant_invalid_shape",
+  "kind": "variant",
+  "saveVersion": 1,
+  "writer": "derived from v1_fresh_slot1 (real V1 payload) by a documented mutation",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "variantOf": "v1_fresh_slot1",
+  "mutation": "state replaced by a string instead of an object",
+  "slot": 1,
+  "storageKey": "threeSeasons.save.1",
+  "seed": 1234,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "clone(v1_fresh_slot1)",
+    "state replaced by a string instead of an object"
+  ],
+  "covers": [
+    "invalid shape: V1 deserialize fills every default; V2 migrateSave rejects it"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":1,\"slot\":0,\"place\":\"Your Room\",\"hearts\":[3.5,3.5,3.5]},\"state\":\"not-an-object\",\"flowLocation\":null}",
+  "rawSha256": "af91849dd3da52c994a3a2216304ab61dc446511b9a5f40f0207bebf7b6ad048",
+  "payloadSha256": "43be1438e0f9e90e3bfe35359ae13c9edaa8e4c25606f8df66d3cf4ba575c6a0",
+  "expected": {
+    "v1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            3.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Alex",
+        "day": 1,
+        "slot": 0,
+        "money": 40,
+        "stats": {
+          "charm": 0,
+          "intellect": 0,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 0,
+          "yuki": 0,
+          "rin": 0
+        },
+        "flags": {},
+        "inventory": {},
+        "journal": [],
+        "forecast": [
+          null,
+          "cloudy",
+          "sunny",
+          "cloudy",
+          "rain",
+          "rain",
+          "sunny",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "down"
+        },
+        "seen": {},
+        "eventLog": {},
+        "talkCount": {},
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {},
+        "photos": [],
+        "knowledge": {
+          "schedule": {},
+          "bio": {},
+          "gifts": {}
+        },
+        "ending": null,
+        "playSlots": 0,
+        "rngState": 4039202509
+      },
+      "stateSha256": "043cd2955f7acba909ec865733ae4b541ae3a2e2472b3456b8fd7ad275fc591e",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "cd0db5771a71749d8d1cf9ece69f8f3b56e8d6bd57afefee4e2b475242576d29",
+      "matchesRaw": false
+    },
+    "v2FromV1": {
+      "loadOk": false,
+      "warningPrefixes": [
+        {
+          "prefix": "load failed:",
+          "count": 1
+        }
+      ],
+      "list": {
+        "slot": 1,
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 1,
+          "slot": 0,
+          "place": "Your Room",
+          "hearts": [
+            3.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": null,
+      "stateSha256": null,
+      "serializeError": "\"undefined\" is not valid JSON"
+    }
+  }
+}

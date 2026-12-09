@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "src",
+  "rules": "foundation/tools/architecture/rules.json",
+  "allowlist": "foundation/architecture-allowlist.json",
+  "files": [
+    "src/application/ports/runtime.ts",
+    "src/application/session/createGame.ts",
+    "src/bootstrap/createShell.ts",
+    "src/data/content/mapCatalog.ts",
+    "src/domain/session/contracts.ts",
+    "src/domain/session/immutability.ts",
+    "src/domain/world/coordinates.ts",
+    "src/domain/world/mapSpatial.ts",
+    "src/infrastructure/browser/iframeHost.ts",
+    "src/infrastructure/diagnostics/consoleLogger.ts",
+    "src/main.ts",
+    "src/presentation/game/shellController.ts",
+    "src/presentation/game/shellViewState.ts",
+    "src/presentation/legacy/LegacyRuntimeBridge.ts",
+    "src/presentation/legacy/legacySurface.ts",
+    "src/presentation/ui/shellView.ts",
+    "src/presentation/ui/store.ts"
+  ],
+  "edgeCount": 29,
+  "edges": [
+    {
+      "from": "src/application/ports/runtime.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "../../domain/session/contracts",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/application/session/createGame.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "../../domain/session/contracts",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/application/session/createGame.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "../../domain/session/contracts",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/application/session/createGame.ts",
+      "to": "src/domain/session/immutability.ts",
+      "specifier": "../../domain/session/immutability",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/application/session/createGame.ts",
+      "to": "src/application/ports/runtime.ts",
+      "specifier": "../ports/runtime",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/application/session/createGame.ts",
+      "specifier": "../application/session/createGame",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/infrastructure/browser/iframeHost.ts",
+      "specifier": "../infrastructure/browser/iframeHost",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/infrastructure/diagnostics/consoleLogger.ts",
+      "specifier": "../infrastructure/diagnostics/consoleLogger",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "specifier": "../presentation/legacy/LegacyRuntimeBridge",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/presentation/game/shellController.ts",
+      "specifier": "../presentation/game/shellController",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/presentation/game/shellViewState.ts",
+      "specifier": "../presentation/game/shellViewState",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/presentation/ui/shellView.ts",
+      "specifier": "../presentation/ui/shellView",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/bootstrap/createShell.ts",
+      "to": "src/presentation/ui/store.ts",
+      "specifier": "../presentation/ui/store",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/data/content/mapCatalog.ts",
+      "to": "src/domain/world/coordinates.ts",
+      "specifier": "../../domain/world/coordinates",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/data/content/mapCatalog.ts",
+      "to": "src/domain/world/mapSpatial.ts",
+      "specifier": "../../domain/world/mapSpatial",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/domain/session/immutability.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "./contracts",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/domain/world/mapSpatial.ts",
+      "to": "src/domain/world/coordinates.ts",
+      "specifier": "./coordinates",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "to": "src/bootstrap/createShell.ts",
+      "specifier": "./bootstrap/createShell",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/presentation/game/shellController.ts",
+      "to": "src/presentation/ui/store.ts",
+      "specifier": "../ui/store",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/game/shellController.ts",
+      "to": "src/presentation/game/shellViewState.ts",
+      "specifier": "./shellViewState",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "../../domain/session/contracts",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "to": "src/application/ports/runtime.ts",
+      "specifier": "../../application/ports/runtime",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "to": "src/presentation/game/shellController.ts",
+      "specifier": "../game/shellController",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "to": "src/presentation/game/shellViewState.ts",
+      "specifier": "../game/shellViewState",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/LegacyRuntimeBridge.ts",
+      "to": "src/presentation/legacy/legacySurface.ts",
+      "specifier": "./legacySurface",
+      "kind": "import",
+      "typeOnly": false
+    },
+    {
+      "from": "src/presentation/legacy/legacySurface.ts",
+      "to": "src/domain/session/contracts.ts",
+      "specifier": "../../domain/session/contracts",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/legacy/legacySurface.ts",
+      "to": "src/application/ports/runtime.ts",
+      "specifier": "../../application/ports/runtime",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/ui/shellView.ts",
+      "to": "src/presentation/game/shellController.ts",
+      "specifier": "../game/shellController",
+      "kind": "import",
+      "typeOnly": true
+    },
+    {
+      "from": "src/presentation/ui/shellView.ts",
+      "to": "src/presentation/game/shellViewState.ts",
+      "specifier": "../game/shellViewState",
+      "kind": "import",
+      "typeOnly": true
+    }
+  ],
+  "summary": {
+    "ok": true,
+    "violations": 0,
+    "suppressed": 0,
+    "byRule": {}
+  },
+  "violations": []
+}

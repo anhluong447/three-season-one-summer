@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "id": "v1_midgame_auto",
+  "kind": "writer",
+  "saveVersion": 1,
+  "writer": "V1 SaveManager embedded in Three Seasons_ One Summer.html.pre_overhaul_bak (VERSION 1)",
+  "source": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+  "sourceSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+  "slot": "auto",
+  "storageKey": "threeSeasons.save.auto",
+  "seed": 20240601,
+  "playerName": "Test Player",
+  "clock": "2026-01-01T00:00:00.000Z",
+  "actions": [
+    "newGame(\"Test Player\", 20240601)",
+    "setLocation(beach,15,4) -> autoEvent(mira_first_meeting) -> dialogue drained in 23 steps",
+    "buy(general_store, wristband)",
+    "stand at mira(beach) -> startTalk(mira) -> dialogue drained in 9 steps",
+    "giveGift(mira, wristband) -> love (delta 8), dialogue drained in 1 steps",
+    "doActivity(read_books) -> dialogue drained in 1 steps",
+    "Collect.pickup(shell_1, shell_2, shell_3)",
+    "sleep() -> dialogue drained in 1 steps",
+    "stand at mira(beach) -> startTalk(mira) -> dialogue drained in 7 steps",
+    "Save.save(2)",
+    "day rollover wrote the autosave slot"
+  ],
+  "covers": [
+    "autosave slot",
+    "autosave payload from the day rollover, one state before the manual save"
+  ],
+  "raw": "{\"meta\":{\"version\":1,\"savedAt\":1767225600000,\"name\":\"Test Player\",\"day\":2,\"slot\":0,\"place\":\"Beach & Track\",\"hearts\":[4.5,3.5,3.5]},\"state\":{\"version\":1,\"playerName\":\"Test Player\",\"day\":2,\"slot\":0,\"money\":48,\"stats\":{\"charm\":0,\"intellect\":1,\"fitness\":0},\"affection\":{\"mira\":94,\"yuki\":70,\"rin\":70},\"flags\":{\"ev_mira_first_meeting\":true,\"met_mira\":true,\"gifts_mira\":1,\"cset_shells_0\":true,\"pullcut_mira\":0,\"pullcut_rin\":0,\"pullcut_yuki\":0},\"inventory\":{},\"journal\":[{\"key\":\"mira_first_meeting\",\"day\":1,\"slot\":0,\"title\":\"Met: the track captain\",\"text\":\"Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I.\"}],\"forecast\":[null,\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"cloudy\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"cloudy\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"rain\",\"sunny\",\"sunny\",\"rain\",\"rain\",\"sunny\",\"sunny\",\"sunny\"],\"location\":{\"map\":\"beach\",\"x\":15,\"y\":4,\"dir\":\"down\"},\"seen\":{\"mira_first_meeting\":1,\"mira_talk_3c\":1},\"eventLog\":{\"mira_first_meeting\":{\"count\":1,\"lastDay\":1,\"lastSlot\":0}},\"talkCount\":{\"mira\":1},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{\"shell_1\":{\"day\":1,\"slot\":3},\"shell_2\":{\"day\":1,\"slot\":3},\"shell_3\":{\"day\":1,\"slot\":3}},\"photos\":[],\"knowledge\":{\"schedule\":{\"mira\":{\"mon.morning\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"},\"mon.afternoon\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"},\"tue.morning\":{\"map\":\"beach\",\"anchor\":\"track\",\"weather\":\"sunny\"}}},\"bio\":{},\"gifts\":{\"mira\":{\"wristband\":\"love\"}},\"pull\":{\"mira\":0,\"rin\":2,\"yuki\":2}},\"ending\":null,\"playSlots\":4,\"rngState\":3427607439},\"flowLocation\":null}",
+  "rawSha256": "208cb9c4e4b74dd4c0a555255bf64462a3fd82bd66ba8279eb712e04e6a482ca",
+  "payloadSha256": "38554c54c79cf73dce33af9c6dfe6f57a345a9096f6b141ec4fee6c8722cf34a",
+  "expected": {
+    "v1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": "auto",
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 2,
+          "slot": 0,
+          "place": "Beach & Track",
+          "hearts": [
+            4.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": {
+        "version": 1,
+        "playerName": "Test Player",
+        "day": 2,
+        "slot": 0,
+        "money": 48,
+        "stats": {
+          "charm": 0,
+          "intellect": 1,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 94,
+          "yuki": 70,
+          "rin": 70
+        },
+        "flags": {
+          "ev_mira_first_meeting": true,
+          "met_mira": true,
+          "gifts_mira": 1,
+          "cset_shells_0": true,
+          "pullcut_mira": 0,
+          "pullcut_rin": 0,
+          "pullcut_yuki": 0
+        },
+        "inventory": {},
+        "journal": [
+          {
+            "key": "mira_first_meeting",
+            "day": 1,
+            "slot": 0,
+            "title": "Met: the track captain",
+            "text": "Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "beach",
+          "x": 15,
+          "y": 4,
+          "dir": "down"
+        },
+        "seen": {
+          "mira_first_meeting": 1,
+          "mira_talk_3c": 1
+        },
+        "eventLog": {
+          "mira_first_meeting": {
+            "count": 1,
+            "lastDay": 1,
+            "lastSlot": 0
+          }
+        },
+        "talkCount": {
+          "mira": 1
+        },
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {
+          "shell_1": {
+            "day": 1,
+            "slot": 3
+          },
+          "shell_2": {
+            "day": 1,
+            "slot": 3
+          },
+          "shell_3": {
+            "day": 1,
+            "slot": 3
+          }
+        },
+        "photos": [],
+        "knowledge": {
+          "schedule": {
+            "mira": {
+              "mon.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "mon.afternoon": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "tue.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              }
+            }
+          },
+          "bio": {},
+          "gifts": {
+            "mira": {
+              "wristband": "love"
+            }
+          },
+          "pull": {
+            "mira": 0,
+            "rin": 2,
+            "yuki": 2
+          }
+        },
+        "ending": null,
+        "playSlots": 4,
+        "rngState": 3427607439
+      },
+      "stateSha256": "06f3e0e1538e05eb40f60054ef8ae0af01259b4b6816e83fa4803b5f9e9488dd",
+      "serializeError": null
+    },
+    "v1Resave": {
+      "rawSha256": "208cb9c4e4b74dd4c0a555255bf64462a3fd82bd66ba8279eb712e04e6a482ca",
+      "matchesRaw": true
+    },
+    "v2FromV1": {
+      "loadOk": true,
+      "warningPrefixes": [],
+      "list": {
+        "slot": "auto",
+        "exists": true,
+        "meta": {
+          "version": 1,
+          "savedAt": 1767225600000,
+          "name": "Test Player",
+          "day": 2,
+          "slot": 0,
+          "place": "Beach & Track",
+          "hearts": [
+            4.5,
+            3.5,
+            3.5
+          ]
+        }
+      },
+      "state": {
+        "version": 2,
+        "playerName": "Test Player",
+        "day": 2,
+        "slot": 0,
+        "money": 48,
+        "stats": {
+          "charm": 0,
+          "intellect": 1,
+          "fitness": 0
+        },
+        "affection": {
+          "mira": 94,
+          "yuki": 70,
+          "rin": 70
+        },
+        "relationship": {
+          "mira": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "acquaintance",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "yuki": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          },
+          "rin": {
+            "trust": 50,
+            "security": 50,
+            "resentment": 0,
+            "commitment": "none",
+            "status": "unmet",
+            "scars": [],
+            "lastMeaningfulContactDay": null,
+            "neglectDays": 0,
+            "lastRepairedDay": null
+          }
+        },
+        "rival": {
+          "mira": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "yuki": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          },
+          "rin": {
+            "phase": "dormant",
+            "interest": 0,
+            "influence": 0,
+            "intel": [],
+            "strategy": "none",
+            "lastActionDay": null,
+            "warningCount": 0,
+            "warningDay": null,
+            "confrontationOutcome": null,
+            "daysInPhase": 0
+          }
+        },
+        "promises": {
+          "byId": {},
+          "history": []
+        },
+        "rumors": {
+          "active": [],
+          "knownByPlayer": [],
+          "history": []
+        },
+        "memories": {
+          "recorded": [],
+          "scars": {
+            "mira": {},
+            "yuki": {},
+            "rin": {}
+          }
+        },
+        "meaningfulContact": {},
+        "flags": {
+          "ev_mira_first_meeting": true,
+          "met_mira": true,
+          "gifts_mira": 1,
+          "cset_shells_0": true,
+          "pullcut_mira": 0,
+          "pullcut_rin": 0,
+          "pullcut_yuki": 0,
+          "near_yuki": false,
+          "rival_yuki": false,
+          "lost_yuki": false,
+          "romance_yuki": false,
+          "near_rin": false,
+          "rival_rin": false,
+          "lost_rin": false,
+          "romance_rin": false
+        },
+        "inventory": {},
+        "journal": [
+          {
+            "key": "mira_first_meeting",
+            "day": 1,
+            "slot": 0,
+            "title": "Met: the track captain",
+            "text": "Her name is Mira. She runs the beach track at dawn, announces her lap counts to the seagulls, and beat me in a race I did not know I had entered. She says she will be here every morning. So will I."
+          }
+        ],
+        "forecast": [
+          null,
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "sunny",
+          "rain",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "sunny",
+          "rain",
+          "cloudy",
+          "cloudy",
+          "sunny",
+          "sunny",
+          "sunny",
+          "cloudy",
+          "rain",
+          "sunny",
+          "sunny",
+          "rain",
+          "rain",
+          "sunny",
+          "sunny",
+          "sunny"
+        ],
+        "location": {
+          "map": "beach",
+          "x": 15,
+          "y": 4,
+          "dir": "down"
+        },
+        "seen": {
+          "mira_first_meeting": 1,
+          "mira_talk_3c": 1
+        },
+        "eventLog": {
+          "mira_first_meeting": {
+            "count": 1,
+            "lastDay": 1,
+            "lastSlot": 0
+          }
+        },
+        "talkCount": {
+          "mira": 1
+        },
+        "talkedToday": {},
+        "giftedToday": {},
+        "outingLast": {},
+        "friends": {},
+        "npcChat": {},
+        "collected": {
+          "shell_1": {
+            "day": 1,
+            "slot": 3
+          },
+          "shell_2": {
+            "day": 1,
+            "slot": 3
+          },
+          "shell_3": {
+            "day": 1,
+            "slot": 3
+          }
+        },
+        "photos": [],
+        "knowledge": {
+          "schedule": {
+            "mira": {
+              "mon.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "mon.afternoon": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              },
+              "tue.morning": {
+                "map": "beach",
+                "anchor": "track",
+                "weather": "sunny"
+              }
+            }
+          },
+          "bio": {},
+          "gifts": {
+            "mira": {
+              "wristband": "love"
+            }
+          },
+          "pull": {
+            "mira": 0,
+            "rin": 2,
+            "yuki": 2
+          }
+        },
+        "ending": null,
+        "playSlots": 4,
+        "rngState": 3427607439
+      },
+      "stateSha256": "a4cb50aa7483371538aaf1a27097f4d37e29d667807d6818cd801d8461f85dab",
+      "serializeError": null
+    }
+  }
+}

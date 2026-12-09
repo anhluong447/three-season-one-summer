@@ -1,0 +1,2705 @@
+{
+  "schemaVersion": 1,
+  "task": "R00.04 — legacy runtime browser oracle",
+  "generatedAt": "2026-12-09T04:16:59.636Z",
+  "status": "PASS",
+  "artifact": {
+    "key": "supplied",
+    "id": "supplied-v2",
+    "label": "Supplied single-file artifact, older build (V2, 69-record bundle)",
+    "expectedBundleRecords": 69,
+    "path": "Three Seasons_ One Summer.html",
+    "bytes": 5407915,
+    "mtime": "2026-11-06T06:38:45.000Z",
+    "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+    "servedUrl": "http://127.0.0.1:49250/legacy.html",
+    "servedBytesExact": true,
+    "servedSha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+    "servedMatchesPinned": true,
+    "provenance": {
+      "status": "match",
+      "path": "Three Seasons_ One Summer.html",
+      "actual": {
+        "bytes": 5407915,
+        "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483",
+        "mtime": "2026-11-06T06:38:45.000Z"
+      },
+      "expected": {
+        "bytes": 5407915,
+        "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483"
+      },
+      "sources": [
+        "tests/legacy/browser/artifacts.provenance.json#artifacts[1]",
+        "reports/phase-a/r00/baseline.json#artifacts[1]"
+      ],
+      "values": [
+        {
+          "source": "tests/legacy/browser/artifacts.provenance.json#artifacts[1]",
+          "bytes": 5407915,
+          "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483"
+        },
+        {
+          "source": "reports/phase-a/r00/baseline.json#artifacts[1]",
+          "bytes": 5407915,
+          "sha256": "575ef2f3d28017c4566cd31e43aab1b9b60284a748ff6e91bb54233f25697483"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "win32",
+    "arch": "x64",
+    "browserPath": "~\\.cache\\puppeteer\\chrome\\win64-158.0.8127.91\\chrome-win64\\chrome.exe",
+    "browserVersion": "Chrome/158.0.8127.91",
+    "protocolVersion": "1.3",
+    "headless": true,
+    "guiRequired": false,
+    "userDataDir": "ts-browser-oracle-8mfB3X",
+    "chromeStderr": [
+      "DevTools listening on ws://127.0.0.1:49252/devtools/browser/8ae05c1e-7d68-4a95-9e5c-f380487e0ff8"
+    ]
+  },
+  "command": "node tests/legacy/browser/run.js --artifact=supplied",
+  "startedAt": "2026-12-09T04:16:51.478Z",
+  "durationMs": 8158,
+  "checks": {
+    "title": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "title": "Three Seasons: One Summer",
+        "rows": [
+          "Trò chơi mới",
+          "Tải game",
+          "Cài đặt",
+          "Thoát"
+        ]
+      }
+    },
+    "newGame": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "playerName": "BrowserQA",
+        "day": 1,
+        "location": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "up",
+          "fpCamera": {
+            "map": "home",
+            "yaw": 0.24497866312686511,
+            "pitch": 0
+          }
+        },
+        "introPresses": 8
+      }
+    },
+    "hud": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "day": "Ngày 1/30 · Thứ Hai",
+        "slot": "Buổi sáng",
+        "weather": "☀ Nắng",
+        "money": "● 40 xu",
+        "place": "Your Room",
+        "stats": [
+          "Quyến rũ0",
+          "Trí tuệ0",
+          "Thể lực0"
+        ],
+        "hidden": false,
+        "hint": "Esc: Menu"
+      }
+    },
+    "movement": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "before": {
+          "map": "home",
+          "x": 5,
+          "y": 6,
+          "dir": "up",
+          "fpCamera": {
+            "map": "home",
+            "yaw": 0.24497866312686511,
+            "pitch": 0
+          }
+        },
+        "afterUp": {
+          "map": "home",
+          "x": 6,
+          "y": 2,
+          "dir": "up",
+          "fpCamera": {
+            "map": "home",
+            "yaw": 0.24497866312686511,
+            "pitch": 0
+          }
+        },
+        "focus": {
+          "type": "hotspot",
+          "id": "kitchen",
+          "label": "Kitchenette"
+        }
+      }
+    },
+    "interaction": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "focus": {
+          "type": "hotspot",
+          "id": "kitchen",
+          "label": "Kitchenette"
+        },
+        "menu": {
+          "title": "Kitchenette",
+          "rows": [
+            {
+              "label": "Nấu một hộp bento",
+              "disabled": false,
+              "right": "-6"
+            },
+            {
+              "label": "Nướng bánh tart trái cây",
+              "disabled": false,
+              "right": "-9"
+            },
+            {
+              "label": "Nấu súp ngư dân",
+              "disabled": true,
+              "right": "-3"
+            },
+            {
+              "label": "Quay lại",
+              "disabled": false,
+              "right": ""
+            }
+          ]
+        }
+      }
+    },
+    "minigame": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "opened": true,
+        "overlay": {
+          "title": "Bento Box",
+          "body": "🍱Nhấn Space / E / click khi vạch chạy nằm trong vùng xanh. Chính giữa là hoàn hảo.Nhấn để bắt đầu nấu.",
+          "hasSkip": true
+        },
+        "skipped": true,
+        "resultObserved": true,
+        "returnedToWorld": true,
+        "outcome": {
+          "text": "A decent bento. A little lopsided, mostly delicious.",
+          "tier": 1,
+          "inventoryDelta": [
+            "homemade_bento"
+          ],
+          "returnedToWorld": true
+        },
+        "error": null,
+        "slot": 1,
+        "method": "Opened through the natural kitchen hotspot UI, then completed through the in-game Skip control (neutral tier). PASS requires the resolved result line and return to the world, not merely the overlay opening."
+      }
+    },
+    "photoCapture": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "input": "CDP Input.dispatchKeyEvent KeyP",
+        "captured": true,
+        "record": {
+          "id": "7898175530",
+          "day": 1,
+          "slot": 1,
+          "map": "home",
+          "place": "Your Room",
+          "who": null,
+          "imgPrefix": "data:image/jpeg;base64,/",
+          "imgChars": 8939
+        },
+        "thumbnail": {
+          "ok": true,
+          "mime": "image/jpeg",
+          "width": 240,
+          "height": 172,
+          "imgChars": 8939,
+          "uniqueColorBuckets": 1375,
+          "meanLuma": 124.07,
+          "darkRatio": 0,
+          "uniform": false
+        },
+        "album": {
+          "tabIndex": 7,
+          "title": "📷 Album  1/30",
+          "cards": 1,
+          "captions": [
+            "Your Room · Ngày 1 · Buổi chiều"
+          ],
+          "firstImage": {
+            "srcPrefix": "data:image/jpeg;base64,/",
+            "complete": true,
+            "naturalWidth": 240,
+            "naturalHeight": 172
+          }
+        },
+        "viewer": {
+          "srcPrefix": "data:image/jpeg;base64,/",
+          "naturalWidth": 240,
+          "naturalHeight": 172,
+          "caption": "Your Room · Ngày 1 · Buổi chiều"
+        },
+        "signature": {
+          "id": "7898175530",
+          "imgChars": 8939,
+          "imgPrefix": "data:image/jpeg;base64,/",
+          "sha256": "da5dd6761932dffd226fd31ed49b60ef4971b2370051af340fa69dd016b13cbf"
+        },
+        "inputProbe": {
+          "total": 52,
+          "keydowns": 15,
+          "pointerdowns": 8,
+          "trusted": 52,
+          "untrusted": 0,
+          "byType": {
+            "pointerdown": {
+              "total": 4,
+              "trusted": 4
+            },
+            "mousedown": {
+              "total": 4,
+              "trusted": 4
+            },
+            "pointerup": {
+              "total": 4,
+              "trusted": 4
+            },
+            "mouseup": {
+              "total": 4,
+              "trusted": 4
+            },
+            "click": {
+              "total": 4,
+              "trusted": 4
+            },
+            "keydown": {
+              "total": 15,
+              "trusted": 15
+            },
+            "keyup": {
+              "total": 15,
+              "trusted": 15
+            },
+            "beforeinput": {
+              "total": 1,
+              "trusted": 1
+            },
+            "input": {
+              "total": 1,
+              "trusted": 1
+            }
+          },
+          "untrustedSamples": [],
+          "keyP": {
+            "type": "keydown",
+            "key": "p",
+            "code": "KeyP",
+            "isTrusted": true,
+            "target": "BODY",
+            "at": 1796789817542
+          },
+          "recentKeys": [
+            {
+              "type": "keydown",
+              "key": "e",
+              "code": "KeyE",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789814489
+            },
+            {
+              "type": "keydown",
+              "key": "ArrowUp",
+              "code": "ArrowUp",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789814765
+            },
+            {
+              "type": "keydown",
+              "key": "e",
+              "code": "KeyE",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789815938
+            },
+            {
+              "type": "keydown",
+              "key": "e",
+              "code": "KeyE",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789816428
+            },
+            {
+              "type": "keydown",
+              "key": "e",
+              "code": "KeyE",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789816543
+            },
+            {
+              "type": "keydown",
+              "key": "p",
+              "code": "KeyP",
+              "isTrusted": true,
+              "target": "BODY",
+              "at": 1796789817542
+            }
+          ]
+        },
+        "guardWhilePhoneOpen": {
+          "canSnapWhilePhoneOpen": false,
+          "photosBefore": 1,
+          "photosAfter": 1
+        },
+        "error": null,
+        "method": "Real CDP key event P in the idle world; the page-side probe confirms the keydown was isTrusted, the stored data URL is decoded in-page (dimensions, MIME, colour spread) and the album plus viewer are opened through the phone UI. A second P with the album open must be rejected by the canSnap guard."
+      }
+    },
+    "save": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "menu": {
+          "title": "Lưu game",
+          "rows": [
+            {
+              "label": "Ô 1",
+              "right": "Trống"
+            },
+            {
+              "label": "Ô 2",
+              "right": "Trống"
+            },
+            {
+              "label": "Ô 3",
+              "right": "Trống"
+            },
+            {
+              "label": "Quay lại",
+              "right": ""
+            }
+          ]
+        },
+        "keys": [
+          "threeSeasons.save.1",
+          "threeSeasons.settings"
+        ],
+        "state": {
+          "playerName": "BrowserQA",
+          "day": 1,
+          "slot": 1,
+          "location": {
+            "map": "home",
+            "x": 6,
+            "y": 2,
+            "dir": "up",
+            "fpCamera": {
+              "map": "home",
+              "yaw": 0.24497866312686511,
+              "pitch": 0
+            }
+          },
+          "money": 34
+        }
+      }
+    },
+    "load": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "titleRows": [
+          "Trò chơi mới",
+          "Tiếp tục",
+          "Tải game",
+          "Cài đặt",
+          "Thoát"
+        ],
+        "before": {
+          "playerName": "BrowserQA",
+          "day": 1,
+          "slot": 1,
+          "location": {
+            "map": "home",
+            "x": 6,
+            "y": 2,
+            "dir": "up",
+            "fpCamera": {
+              "map": "home",
+              "yaw": 0.24497866312686511,
+              "pitch": 0
+            }
+          },
+          "money": 34
+        },
+        "after": {
+          "playerName": "BrowserQA",
+          "day": 1,
+          "slot": 1,
+          "location": {
+            "map": "home",
+            "x": 6,
+            "y": 2,
+            "dir": "up",
+            "fpCamera": {
+              "map": "home",
+              "yaw": 0.24497866312686511,
+              "pitch": 0
+            }
+          },
+          "money": 34
+        }
+      }
+    },
+    "photoRestore": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "beforeSave": {
+          "id": "7898175530",
+          "imgChars": 8939,
+          "imgPrefix": "data:image/jpeg;base64,/",
+          "sha256": "da5dd6761932dffd226fd31ed49b60ef4971b2370051af340fa69dd016b13cbf"
+        },
+        "afterReload": {
+          "id": "7898175530",
+          "imgChars": 8939,
+          "imgPrefix": "data:image/jpeg;base64,/",
+          "sha256": "da5dd6761932dffd226fd31ed49b60ef4971b2370051af340fa69dd016b13cbf"
+        },
+        "decoded": {
+          "ok": true,
+          "mime": "image/jpeg",
+          "width": 240,
+          "height": 172,
+          "imgChars": 8939,
+          "uniqueColorBuckets": 1375,
+          "meanLuma": 124.07,
+          "darkRatio": 0,
+          "uniform": false
+        },
+        "album": {
+          "tabIndex": 7,
+          "title": "📷 Album  1/30",
+          "cards": 1,
+          "captions": [
+            "Your Room · Ngày 1 · Buổi chiều"
+          ],
+          "firstImage": {
+            "srcPrefix": "data:image/jpeg;base64,/",
+            "complete": true,
+            "naturalWidth": 240,
+            "naturalHeight": 172
+          }
+        },
+        "viewer": {
+          "srcPrefix": "data:image/jpeg;base64,/",
+          "naturalWidth": 240,
+          "naturalHeight": 172
+        },
+        "delete": {
+          "before": 1,
+          "after": 0
+        },
+        "method": "The photo was saved through the phone Save menu (already exercised) and the game reloaded and continued; the restored record is compared by SHA-256 of its stored data URL and decoded again, then removed through the album viewer."
+      }
+    },
+    "realInput": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "segments": [
+          {
+            "name": "before-reload",
+            "total": 94,
+            "trusted": 94,
+            "untrusted": 0
+          },
+          {
+            "name": "after-reload",
+            "total": 24,
+            "trusted": 24,
+            "untrusted": 0
+          }
+        ],
+        "combined": {
+          "total": 118,
+          "keydowns": 23,
+          "pointerdowns": 28,
+          "trusted": 118,
+          "untrusted": 0
+        },
+        "byType": {
+          "pointerdown": {
+            "total": 14,
+            "trusted": 14
+          },
+          "mousedown": {
+            "total": 14,
+            "trusted": 14
+          },
+          "pointerup": {
+            "total": 14,
+            "trusted": 14
+          },
+          "mouseup": {
+            "total": 14,
+            "trusted": 14
+          },
+          "click": {
+            "total": 14,
+            "trusted": 14
+          },
+          "keydown": {
+            "total": 23,
+            "trusted": 23
+          },
+          "keyup": {
+            "total": 23,
+            "trusted": 23
+          },
+          "beforeinput": {
+            "total": 1,
+            "trusted": 1
+          },
+          "input": {
+            "total": 1,
+            "trusted": 1
+          }
+        },
+        "keyPTrusted": [
+          {
+            "code": "KeyP",
+            "isTrusted": true,
+            "target": "tab on"
+          }
+        ],
+        "dispatchedByKind": {
+          "click": 14,
+          "key": 22,
+          "insertText": 1,
+          "hold": 1
+        },
+        "effects": {
+          "typedName": "BrowserQA",
+          "movedFromArrowUpHold": true,
+          "textEntry": {
+            "total": 1,
+            "trusted": 1
+          }
+        },
+        "method": "Capture-phase listeners installed in the page record isTrusted for every event; the run then drives the UI only through CDP Input.dispatchKeyEvent / dispatchMouseEvent / insertText. PASS requires every recorded event to be trusted and the effects to show up in game state."
+      }
+    },
+    "renderPath": {
+      "status": "PASS",
+      "via": "natural-play",
+      "detail": {
+        "observed": true,
+        "installedAt": 1796789812775,
+        "frames": 775,
+        "paths": {
+          "3d": 775
+        },
+        "primary": "3d",
+        "firstPath": "3d",
+        "transitions": [
+          {
+            "frame": 1,
+            "from": null,
+            "to": "3d",
+            "via": "renderer-completed",
+            "errored": []
+          },
+          {
+            "frame": 699,
+            "from": null,
+            "to": "3d",
+            "via": "renderer-completed",
+            "errored": []
+          }
+        ],
+        "fallbackEvents": [],
+        "frameErrors": [],
+        "rendererErrors": {
+          "3d": {
+            "present": true,
+            "calls": 775,
+            "errors": 0,
+            "lastError": null
+          },
+          "hd-2d": {
+            "present": true,
+            "calls": 0,
+            "errors": 0,
+            "lastError": null
+          },
+          "first-person-canvas": {
+            "present": true,
+            "calls": 0,
+            "errors": 0,
+            "lastError": null
+          }
+        },
+        "saw3d": true,
+        "fellBack": false,
+        "last": {
+          "frame": 77,
+          "path": "3d",
+          "via": "renderer-completed",
+          "errored": [],
+          "frameError": null,
+          "gfx": "3d",
+          "hd2d": true,
+          "map": "home",
+          "at": 1796789819625
+        }
+      }
+    }
+  },
+  "renderer": {
+    "configured": "3d/fp",
+    "effective": "3d-first-person",
+    "evidence": "observed",
+    "actualPath": "3d",
+    "drawFrames": 775,
+    "drawPaths": {
+      "3d": 775
+    },
+    "fellBack": false,
+    "rendererErrors": {
+      "3d": {
+        "present": true,
+        "calls": 775,
+        "errors": 0,
+        "lastError": null
+      },
+      "hd-2d": {
+        "present": true,
+        "calls": 0,
+        "errors": 0,
+        "lastError": null
+      },
+      "first-person-canvas": {
+        "present": true,
+        "calls": 0,
+        "errors": 0,
+        "lastError": null
+      }
+    },
+    "transitions": [
+      {
+        "frame": 1,
+        "from": null,
+        "to": "3d",
+        "via": "renderer-completed",
+        "errored": []
+      },
+      {
+        "frame": 699,
+        "from": null,
+        "to": "3d",
+        "via": "renderer-completed",
+        "errored": []
+      }
+    ],
+    "webgl": true,
+    "webgl2": true,
+    "webglInfo": {
+      "ok": true,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Ti Laptop GPU (0x000025A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (NVIDIA)",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "backend": "hardware-or-os"
+    },
+    "webgl2Info": {
+      "ok": true,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Ti Laptop GPU (0x000025A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (NVIDIA)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "backend": "hardware-or-os"
+    },
+    "threeAvailable": true
+  },
+  "screen": {
+    "viewport": {
+      "width": 1262,
+      "height": 591,
+      "dpr": 1
+    },
+    "canvas": {
+      "width": 800,
+      "height": 576,
+      "cssWidth": 800,
+      "cssHeight": 576
+    }
+  },
+  "coverage": {
+    "supported": [
+      "title (natural-play)",
+      "newGame (natural-play)",
+      "hud (natural-play)",
+      "movement (natural-play)",
+      "interaction (natural-play)",
+      "minigame (natural-play)",
+      "photoCapture (natural-play)",
+      "save (natural-play)",
+      "load (natural-play)",
+      "photoRestore (natural-play)",
+      "realInput (natural-play)",
+      "renderPath (natural-play)"
+    ],
+    "blocked": [],
+    "unsupported": [
+      "Touch input: not dispatched (no touch emulation exercised in this run).",
+      "Gamepad input: not exercised.",
+      "30-day route and ending flow: not exercised; requires long-form scripted play.",
+      "All heroine routes, gifts, outings, shops and advanced events: not exercised in this short natural-play flow.",
+      "Photo capture is exercised only as a still at home (nothing in frame); the subject bonus, the first-person framing rule and the 30-photo cap are not exercised.",
+      "Race, quiz and piano minigames: not exercised. Cooking was opened and resolved through the in-game Skip control (neutral tier) only; timing-based cooking play was not exercised.",
+      "Browser parity claim: limited to the exercised UI path above."
+    ]
+  },
+  "observations": {
+    "drawProbeInstall": {
+      "ok": true,
+      "installed": true,
+      "renderers": [
+        "3d",
+        "hd-2d",
+        "first-person-canvas"
+      ]
+    },
+    "title": {
+      "title": "Three Seasons: One Summer",
+      "sub": "Một mùa hè. Ba mươi ngày. Ba trái tim.",
+      "labels": [
+        "Trò chơi mới",
+        "Tải game",
+        "Cài đặt",
+        "Thoát"
+      ],
+      "rowCount": 4,
+      "bootText": "",
+      "bodyClasses": ""
+    },
+    "screenshots": [
+      {
+        "name": "01-title",
+        "path": "screenshots/browser/supplied-v2/01-title.png",
+        "bytes": 402398
+      },
+      {
+        "name": "02-game-hud",
+        "path": "screenshots/browser/supplied-v2/02-game-hud.png",
+        "bytes": 393653
+      },
+      {
+        "name": "03-hotspot-menu",
+        "path": "screenshots/browser/supplied-v2/03-hotspot-menu.png",
+        "bytes": 223878
+      },
+      {
+        "name": "04-minigame",
+        "path": "screenshots/browser/supplied-v2/04-minigame.png",
+        "bytes": 137070
+      },
+      {
+        "name": "04-minigame-result",
+        "path": "screenshots/browser/supplied-v2/04-minigame-result.png",
+        "bytes": 269655
+      },
+      {
+        "name": "05a-photo-taken",
+        "path": "screenshots/browser/supplied-v2/05a-photo-taken.png",
+        "bytes": 141676
+      },
+      {
+        "name": "05b-album",
+        "path": "screenshots/browser/supplied-v2/05b-album.png",
+        "bytes": 125155
+      },
+      {
+        "name": "05c-photo-viewer",
+        "path": "screenshots/browser/supplied-v2/05c-photo-viewer.png",
+        "bytes": 160645
+      },
+      {
+        "name": "05-save-menu",
+        "path": "screenshots/browser/supplied-v2/05-save-menu.png",
+        "bytes": 130644
+      },
+      {
+        "name": "06-reloaded",
+        "path": "screenshots/browser/supplied-v2/06-reloaded.png",
+        "bytes": 295101
+      },
+      {
+        "name": "07-album-restored",
+        "path": "screenshots/browser/supplied-v2/07-album-restored.png",
+        "bytes": 166226
+      }
+    ],
+    "nameScreen": {
+      "title": "Bạn tên là gì?",
+      "value": "Alex",
+      "maxLength": 14
+    },
+    "intro": {
+      "stopped": "closed",
+      "presses": 8,
+      "lines": [
+        {
+          "name": "",
+          "text": ""
+        },
+        {
+          "name": "",
+          "text": "Con tàu rít lên rồi dừng lại. Bạn bước xuống một sân ga nhỏ nồng mùi muối biển và kim loại ấm. Vịnh Shiomi. Dân số: không nhiều."
+        },
+        {
+          "name": "",
+          "text": "Gia "
+        },
+        {
+          "name": "",
+          "text": "Gia đình bạn chuyển đi vì công việc và năm học bắt đầu muộn. Còn lại một mùa hè dài: ba mươi ngày để học làm quen một thị trấn mới trước khi nó kịp biết rõ bạn."
+        },
+        {
+          "name": "",
+          "text": "Căn "
+        },
+        {
+          "name": "",
+          "text": "Căn phòng của bạn phía trên quảng trường cũ nhỏ xíu và chất đầy những thùng chưa mở. Cửa sổ nhìn ra biển. Bạn quyết định mấy cái thùng có thể đợi."
+        },
+        {
+          "name": "",
+          "text": "Đi bộ"
+        },
+        {
+          "name": "",
+          "text": "Đi bộ thì miễn phí, nhưng thời gian thì không: mỗi buổi sáng, chiều, tối và đêm chỉ làm được một việc. Hãy khám phá, gặp gỡ mọi người và làm cho mùa hè này đáng nhớ."
+        }
+      ]
+    },
+    "afterIntro": {
+      "mode": "game",
+      "stack": [],
+      "playerName": "BrowserQA",
+      "day": 1,
+      "slot": 0,
+      "money": 40,
+      "stats": {
+        "charm": 0,
+        "intellect": 0,
+        "fitness": 0
+      },
+      "location": {
+        "map": "home",
+        "x": 5,
+        "y": 6,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "inventory": {},
+      "flags": 0,
+      "journal": 3,
+      "photos": 0,
+      "collected": 0,
+      "playSlots": 0,
+      "focus": null,
+      "worldActive": true
+    },
+    "hud": {
+      "day": "Ngày 1/30 · Thứ Hai",
+      "slot": "Buổi sáng",
+      "weather": "☀ Nắng",
+      "money": "● 40 xu",
+      "place": "Your Room",
+      "stats": [
+        "Quyến rũ0",
+        "Trí tuệ0",
+        "Thể lực0"
+      ],
+      "hidden": false,
+      "hint": "Esc: Menu"
+    },
+    "movement": {
+      "before": {
+        "map": "home",
+        "x": 5,
+        "y": 6,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "afterUp": {
+        "map": "home",
+        "x": 6,
+        "y": 2,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "focus": {
+        "type": "hotspot",
+        "id": "kitchen",
+        "label": "Kitchenette"
+      }
+    },
+    "focusBeforeInteract": {
+      "type": "hotspot",
+      "id": "kitchen",
+      "label": "Kitchenette"
+    },
+    "interactionMenu": {
+      "title": "Kitchenette",
+      "rows": [
+        {
+          "label": "Nấu một hộp bento",
+          "disabled": false,
+          "right": "-6"
+        },
+        {
+          "label": "Nướng bánh tart trái cây",
+          "disabled": false,
+          "right": "-9"
+        },
+        {
+          "label": "Nấu súp ngư dân",
+          "disabled": true,
+          "right": "-3"
+        },
+        {
+          "label": "Quay lại",
+          "disabled": false,
+          "right": ""
+        }
+      ]
+    },
+    "minigame": {
+      "title": "Bento Box",
+      "body": "🍱Nhấn Space / E / click khi vạch chạy nằm trong vùng xanh. Chính giữa là hoàn hảo.Nhấn để bắt đầu nấu.",
+      "hasSkip": true
+    },
+    "minigameResult": {
+      "dialogueOpen": true,
+      "text": "A d",
+      "fullText": "A decent bento. A little lopsided, mostly delicious.",
+      "name": "",
+      "tier": 1,
+      "idleInWorld": false,
+      "inventory": {
+        "homemade_bento": 1
+      }
+    },
+    "minigameDialogue": {
+      "stopped": "closed",
+      "presses": 2,
+      "lines": [
+        {
+          "name": "",
+          "text": "A decent"
+        },
+        {
+          "name": "",
+          "text": "A decent bento. A little lopsided, mostly delicious."
+        }
+      ]
+    },
+    "minigameOutcome": {
+      "text": "A decent bento. A little lopsided, mostly delicious.",
+      "tier": 1,
+      "inventoryDelta": [
+        "homemade_bento"
+      ],
+      "returnedToWorld": true
+    },
+    "afterMinigame": {
+      "mode": "game",
+      "stack": [],
+      "playerName": "BrowserQA",
+      "day": 1,
+      "slot": 1,
+      "money": 34,
+      "stats": {
+        "charm": 0,
+        "intellect": 0,
+        "fitness": 0
+      },
+      "location": {
+        "map": "home",
+        "x": 6,
+        "y": 2,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "inventory": {
+        "homemade_bento": 1
+      },
+      "flags": 2,
+      "journal": 3,
+      "photos": 0,
+      "collected": 1,
+      "playSlots": 1,
+      "focus": {
+        "type": "hotspot",
+        "id": "kitchen",
+        "label": "Kitchenette"
+      },
+      "worldActive": true
+    },
+    "photoBefore": {
+      "hasPhotoApi": true,
+      "canSnap": true,
+      "count": 0,
+      "last": null
+    },
+    "photoAfterSnap": {
+      "hasPhotoApi": true,
+      "canSnap": true,
+      "count": 1,
+      "last": {
+        "id": "7898175530",
+        "day": 1,
+        "slot": 1,
+        "map": "home",
+        "place": "Your Room",
+        "who": null,
+        "imgPrefix": "data:image/jpeg;base64,/",
+        "imgChars": 8939
+      }
+    },
+    "photoThumbnail": {
+      "ok": true,
+      "mime": "image/jpeg",
+      "width": 240,
+      "height": 172,
+      "imgChars": 8939,
+      "uniqueColorBuckets": 1375,
+      "meanLuma": 124.07,
+      "darkRatio": 0,
+      "uniform": false
+    },
+    "photoSignatureBeforeSave": {
+      "id": "7898175530",
+      "imgChars": 8939,
+      "imgPrefix": "data:image/jpeg;base64,/",
+      "sha256": "da5dd6761932dffd226fd31ed49b60ef4971b2370051af340fa69dd016b13cbf"
+    },
+    "photoInputProbe": {
+      "total": 52,
+      "keydowns": 15,
+      "pointerdowns": 8,
+      "trusted": 52,
+      "untrusted": 0,
+      "byType": {
+        "pointerdown": {
+          "total": 4,
+          "trusted": 4
+        },
+        "mousedown": {
+          "total": 4,
+          "trusted": 4
+        },
+        "pointerup": {
+          "total": 4,
+          "trusted": 4
+        },
+        "mouseup": {
+          "total": 4,
+          "trusted": 4
+        },
+        "click": {
+          "total": 4,
+          "trusted": 4
+        },
+        "keydown": {
+          "total": 15,
+          "trusted": 15
+        },
+        "keyup": {
+          "total": 15,
+          "trusted": 15
+        },
+        "beforeinput": {
+          "total": 1,
+          "trusted": 1
+        },
+        "input": {
+          "total": 1,
+          "trusted": 1
+        }
+      },
+      "untrustedSamples": [],
+      "keyP": {
+        "type": "keydown",
+        "key": "p",
+        "code": "KeyP",
+        "isTrusted": true,
+        "target": "BODY",
+        "at": 1796789817542
+      },
+      "recentKeys": [
+        {
+          "type": "keydown",
+          "key": "e",
+          "code": "KeyE",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789814489
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789814765
+        },
+        {
+          "type": "keydown",
+          "key": "e",
+          "code": "KeyE",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789815938
+        },
+        {
+          "type": "keydown",
+          "key": "e",
+          "code": "KeyE",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789816428
+        },
+        {
+          "type": "keydown",
+          "key": "e",
+          "code": "KeyE",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789816543
+        },
+        {
+          "type": "keydown",
+          "key": "p",
+          "code": "KeyP",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789817542
+        }
+      ]
+    },
+    "album": {
+      "tabIndex": 7,
+      "title": "📷 Album  1/30",
+      "cards": 1,
+      "captions": [
+        "Your Room · Ngày 1 · Buổi chiều"
+      ],
+      "firstImage": {
+        "srcPrefix": "data:image/jpeg;base64,/",
+        "complete": true,
+        "naturalWidth": 240,
+        "naturalHeight": 172
+      }
+    },
+    "photoGuard": {
+      "canSnapWhilePhoneOpen": false,
+      "photosBefore": 1,
+      "photosAfter": 1
+    },
+    "photoViewer": {
+      "srcPrefix": "data:image/jpeg;base64,/",
+      "naturalWidth": 240,
+      "naturalHeight": 172,
+      "caption": "Your Room · Ngày 1 · Buổi chiều"
+    },
+    "phoneSystemRows": [
+      "Lưu game",
+      "Tải game",
+      "Cài đặt",
+      "Về màn hình chính",
+      "Đóng"
+    ],
+    "saveMenu": {
+      "title": "Lưu game",
+      "rows": [
+        {
+          "label": "Ô 1",
+          "right": "Trống"
+        },
+        {
+          "label": "Ô 2",
+          "right": "Trống"
+        },
+        {
+          "label": "Ô 3",
+          "right": "Trống"
+        },
+        {
+          "label": "Quay lại",
+          "right": ""
+        }
+      ]
+    },
+    "saveStorage": {
+      "keys": [
+        "threeSeasons.save.1",
+        "threeSeasons.settings"
+      ],
+      "raw": "{\"meta\":{\"version\":2,\"savedAt\":1796789818432,\"name\":\"BrowserQA\",\"day\":1,\"slot\":1,\"place\":\"Your Room\",\"hearts\":[0,0,0]},\"state\":{\"version\":2,\"playerName\":\"BrowserQA\",\"day\":1,\"slot\":1,\"money\":34,\"stats\":{\"charm\":0,\"intellect\":0,\"fitness\":0},\"affection\":{\"mira\":0,\"yuki\":0,\"rin\":0},\"relationship\":{\"mira\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null},\"yuki\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null},\"rin\":{\"trust\":50,\"security\":50,\"resentment\":0,\"commitment\":\"none\",\"status\":\"unmet\",\"scars\":[],\"lastMeaningfulContactDay\":null,\"neglectDays\":0,\"lastRepairedDay\":null}},\"rival\":{\"mira\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":0,\"lastActionDays\":{}},\"yuki\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":0,\"lastActionDays\":{}},\"rin\":{\"phase\":\"dormant\",\"interest\":0,\"influence\":0,\"intel\":[],\"strategy\":\"none\",\"lastActionDay\":null,\"warningCount\":0,\"confrontationOutcome\":null,\"daysInPhase\":0,\"lastActionDays\":{}}},\"promises\":{\"byId\":{},\"history\":[]},\"rumors\":{\"active\":[],\"knownByPlayer\":[],\"history\":[]},\"memories\":{\"recorded\":[],\"scars\":{\"mira\":{},\"yuki\":{},\"rin\":{}}},\"meaningfulContact\":{},\"flags\":{\"last_minigame_tier\":1,\"best_cooking\":1},\"inventory\":{\"homemade_bento\":1},\"journal\":[{\"key\":\"arrival\",\"day\":1,\"slot\":0,\"type\":null,\"title\":\"Arrival\",\"text\":\"I've got one summer in Shiomi Cove. Thirty days. The town is small, people keep routines, and routines can be learned. I should walk around, meet people, and keep track of who is where.\"},{\"key\":\"tip_gifts\",\"day\":1,\"slot\":0,\"type\":null,\"title\":\"Tip: gifts\",\"text\":\"Everyone has things they love and things they can't stand. One gift per person per day. The shops know what's in stock; the girls know what they like.\"},{\"key\":\"tip_time\",\"day\":1,\"slot\":0,\"type\":null,\"title\":\"Tip: time\",\"text\":\"Four slots a day. Talking, working, training and outings each take one slot. Walking around is free, so scout first and plan the day.\"}],\"forecast\":[null,\"sunny\",\"rain\",\"cloudy\",\"cloudy\",\"sunny\",\"rain\",\"cloudy\",\"cloudy\",\"cloudy\",\"sunny\",\"sunny\",\"rain\",\"cloudy\",\"rain\",\"sunny\",\"cloudy\",\"rain\",\"sunny\",\"sunny\",\"sunny\",\"cloudy\",\"sunny\",\"cloudy\",\"sunny\",\"sunny\",\"rain\",\"sunny\",\"rain\",\"sunny\",\"sunny\",\"cloudy\"],\"location\":{\"map\":\"home\",\"x\":6,\"y\":2,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"seen\":{},\"eventLog\":{},\"talkCount\":{},\"talkedToday\":{},\"giftedToday\":{},\"outingLast\":{},\"friends\":{},\"npcChat\":{},\"collected\":{\"postcard_1\":{\"day\":1,\"slot\":0}},\"photos\":[{\"id\":\"7898175530\",\"day\":1,\"slot\":1,\"map\":\"home\",\"place\":\"Your Room\",\"who\":null,\"img\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCACsAPADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAwQCBQABBgf/xABHEAABAwICBAgKBwYHAQEAAAABAAIDBBEFMRIhQXEGExQyUWGBsSIkMzRCUnKCkaEVIzVEc7LBByVDYsLRFlNjdJKz"
+    },
+    "inputProbeBeforeReload": {
+      "total": 94,
+      "keydowns": 21,
+      "pointerdowns": 20,
+      "trusted": 94,
+      "untrusted": 0,
+      "byType": {
+        "pointerdown": {
+          "total": 10,
+          "trusted": 10
+        },
+        "mousedown": {
+          "total": 10,
+          "trusted": 10
+        },
+        "pointerup": {
+          "total": 10,
+          "trusted": 10
+        },
+        "mouseup": {
+          "total": 10,
+          "trusted": 10
+        },
+        "click": {
+          "total": 10,
+          "trusted": 10
+        },
+        "keydown": {
+          "total": 21,
+          "trusted": 21
+        },
+        "keyup": {
+          "total": 21,
+          "trusted": 21
+        },
+        "beforeinput": {
+          "total": 1,
+          "trusted": 1
+        },
+        "input": {
+          "total": 1,
+          "trusted": 1
+        }
+      },
+      "untrustedSamples": [],
+      "keyP": {
+        "type": "keydown",
+        "key": "p",
+        "code": "KeyP",
+        "isTrusted": true,
+        "target": "tab on",
+        "at": 1796789817814
+      },
+      "recentKeys": [
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789817654
+        },
+        {
+          "type": "keydown",
+          "key": "p",
+          "code": "KeyP",
+          "isTrusted": true,
+          "target": "tab on",
+          "at": 1796789817814
+        },
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789818323
+        },
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789818325
+        },
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789818436
+        },
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789818437
+        }
+      ]
+    },
+    "drawProbeBeforeReload": {
+      "observed": true,
+      "installedAt": 1796789812775,
+      "frames": 698,
+      "paths": {
+        "3d": 698
+      },
+      "primary": "3d",
+      "firstPath": "3d",
+      "transitions": [
+        {
+          "frame": 1,
+          "from": null,
+          "to": "3d",
+          "via": "renderer-completed",
+          "errored": []
+        }
+      ],
+      "fallbackEvents": [],
+      "frameErrors": [],
+      "rendererErrors": {
+        "3d": {
+          "present": true,
+          "calls": 698,
+          "errors": 0,
+          "lastError": null
+        },
+        "hd-2d": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "first-person-canvas": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "saw3d": true,
+      "fellBack": false,
+      "last": {
+        "frame": 698,
+        "path": "3d",
+        "via": "renderer-completed",
+        "errored": [],
+        "frameError": null,
+        "gfx": "3d",
+        "hd2d": true,
+        "map": "home",
+        "at": 1796789818737
+      }
+    },
+    "drawProbeAfterReloadInstall": {
+      "ok": true,
+      "installed": true,
+      "renderers": [
+        "3d",
+        "hd-2d",
+        "first-person-canvas"
+      ]
+    },
+    "titleAfterReload": {
+      "title": "Three Seasons: One Summer",
+      "sub": "Một mùa hè. Ba mươi ngày. Ba trái tim.",
+      "labels": [
+        "Trò chơi mới",
+        "Tiếp tục",
+        "Tải game",
+        "Cài đặt",
+        "Thoát"
+      ],
+      "rowCount": 5,
+      "bootText": "",
+      "bodyClasses": ""
+    },
+    "afterLoad": {
+      "mode": "game",
+      "stack": [],
+      "playerName": "BrowserQA",
+      "day": 1,
+      "slot": 1,
+      "money": 34,
+      "stats": {
+        "charm": 0,
+        "intellect": 0,
+        "fitness": 0
+      },
+      "location": {
+        "map": "home",
+        "x": 6,
+        "y": 2,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "inventory": {
+        "homemade_bento": 1
+      },
+      "flags": 2,
+      "journal": 3,
+      "photos": 1,
+      "collected": 1,
+      "playSlots": 1,
+      "focus": {
+        "type": "hotspot",
+        "id": "kitchen",
+        "label": "Kitchenette"
+      },
+      "worldActive": true
+    },
+    "photoRestore": {
+      "signature": {
+        "id": "7898175530",
+        "imgChars": 8939,
+        "imgPrefix": "data:image/jpeg;base64,/",
+        "sha256": "da5dd6761932dffd226fd31ed49b60ef4971b2370051af340fa69dd016b13cbf"
+      },
+      "decoded": {
+        "ok": true,
+        "mime": "image/jpeg",
+        "width": 240,
+        "height": 172,
+        "imgChars": 8939,
+        "uniqueColorBuckets": 1375,
+        "meanLuma": 124.07,
+        "darkRatio": 0,
+        "uniform": false
+      },
+      "album": {
+        "tabIndex": 7,
+        "title": "📷 Album  1/30",
+        "cards": 1,
+        "captions": [
+          "Your Room · Ngày 1 · Buổi chiều"
+        ],
+        "firstImage": {
+          "srcPrefix": "data:image/jpeg;base64,/",
+          "complete": true,
+          "naturalWidth": 240,
+          "naturalHeight": 172
+        }
+      },
+      "viewer": {
+        "srcPrefix": "data:image/jpeg;base64,/",
+        "naturalWidth": 240,
+        "naturalHeight": 172
+      },
+      "delete": {
+        "before": 1,
+        "after": 0
+      }
+    },
+    "finalState": {
+      "mode": "game",
+      "stack": [],
+      "playerName": "BrowserQA",
+      "day": 1,
+      "slot": 1,
+      "money": 34,
+      "stats": {
+        "charm": 0,
+        "intellect": 0,
+        "fitness": 0
+      },
+      "location": {
+        "map": "home",
+        "x": 6,
+        "y": 2,
+        "dir": "up",
+        "fpCamera": {
+          "map": "home",
+          "yaw": 0.24497866312686511,
+          "pitch": 0
+        }
+      },
+      "inventory": {
+        "homemade_bento": 1
+      },
+      "flags": 2,
+      "journal": 3,
+      "photos": 0,
+      "collected": 1,
+      "playSlots": 1,
+      "focus": {
+        "type": "hotspot",
+        "id": "kitchen",
+        "label": "Kitchenette"
+      },
+      "worldActive": true
+    },
+    "inputProbe": {
+      "total": 24,
+      "keydowns": 2,
+      "pointerdowns": 8,
+      "trusted": 24,
+      "untrusted": 0,
+      "byType": {
+        "pointerdown": {
+          "total": 4,
+          "trusted": 4
+        },
+        "mousedown": {
+          "total": 4,
+          "trusted": 4
+        },
+        "pointerup": {
+          "total": 4,
+          "trusted": 4
+        },
+        "mouseup": {
+          "total": 4,
+          "trusted": 4
+        },
+        "click": {
+          "total": 4,
+          "trusted": 4
+        },
+        "keydown": {
+          "total": 2,
+          "trusted": 2
+        },
+        "keyup": {
+          "total": 2,
+          "trusted": 2
+        }
+      },
+      "untrustedSamples": [],
+      "keyP": null,
+      "recentKeys": [
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789819250
+        },
+        {
+          "type": "keydown",
+          "key": "Escape",
+          "code": "Escape",
+          "isTrusted": true,
+          "target": "BODY",
+          "at": 1796789819365
+        }
+      ]
+    },
+    "drawProbeAfterReload": {
+      "observed": true,
+      "installedAt": 1796789818990,
+      "frames": 77,
+      "paths": {
+        "3d": 77
+      },
+      "primary": "3d",
+      "firstPath": "3d",
+      "transitions": [
+        {
+          "frame": 1,
+          "from": null,
+          "to": "3d",
+          "via": "renderer-completed",
+          "errored": []
+        }
+      ],
+      "fallbackEvents": [],
+      "frameErrors": [],
+      "rendererErrors": {
+        "3d": {
+          "present": true,
+          "calls": 77,
+          "errors": 0,
+          "lastError": null
+        },
+        "hd-2d": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "first-person-canvas": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "saw3d": true,
+      "fellBack": false,
+      "last": {
+        "frame": 77,
+        "path": "3d",
+        "via": "renderer-completed",
+        "errored": [],
+        "frameError": null,
+        "gfx": "3d",
+        "hd2d": true,
+        "map": "home",
+        "at": 1796789819625
+      }
+    },
+    "drawPath": {
+      "observed": true,
+      "installedAt": 1796789812775,
+      "frames": 775,
+      "paths": {
+        "3d": 775
+      },
+      "primary": "3d",
+      "firstPath": "3d",
+      "transitions": [
+        {
+          "frame": 1,
+          "from": null,
+          "to": "3d",
+          "via": "renderer-completed",
+          "errored": []
+        },
+        {
+          "frame": 699,
+          "from": null,
+          "to": "3d",
+          "via": "renderer-completed",
+          "errored": []
+        }
+      ],
+      "fallbackEvents": [],
+      "frameErrors": [],
+      "rendererErrors": {
+        "3d": {
+          "present": true,
+          "calls": 775,
+          "errors": 0,
+          "lastError": null
+        },
+        "hd-2d": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "first-person-canvas": {
+          "present": true,
+          "calls": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "saw3d": true,
+      "fellBack": false,
+      "last": {
+        "frame": 77,
+        "path": "3d",
+        "via": "renderer-completed",
+        "errored": [],
+        "frameError": null,
+        "gfx": "3d",
+        "hd2d": true,
+        "map": "home",
+        "at": 1796789819625
+      }
+    },
+    "environment": {
+      "href": "http://127.0.0.1:49250/legacy.html",
+      "title": "Three Seasons: One Summer",
+      "lang": "vi",
+      "viewport": {
+        "width": 1262,
+        "height": 591,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 800,
+        "height": 576,
+        "cssWidth": 800,
+        "cssHeight": 576
+      },
+      "visualEdition": {
+        "version": "1.1",
+        "singleFile": true,
+        "sceneCount": 19,
+        "criticalMapRepair": true,
+        "rendererDefault": "2.5d"
+      },
+      "settings": {
+        "gfx": "3d",
+        "view": "fp",
+        "hd2d": true,
+        "textSpeed": 2,
+        "lang": "vi"
+      },
+      "webgl": true,
+      "webgl2": true,
+      "webglInfo": {
+        "ok": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Ti Laptop GPU (0x000025A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "backend": "hardware-or-os"
+      },
+      "webgl2Info": {
+        "ok": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Ti Laptop GPU (0x000025A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "backend": "hardware-or-os"
+      },
+      "threeAvailable": true,
+      "data": {
+        "characters": 3,
+        "maps": 11,
+        "dialogues": 115,
+        "endings": 15,
+        "items": 28,
+        "strings": [
+          "en",
+          "vi"
+        ]
+      },
+      "warnings": [],
+      "drawPath": {
+        "observed": true,
+        "installedAt": 1796789812775,
+        "frames": 775,
+        "paths": {
+          "3d": 775
+        },
+        "primary": "3d",
+        "firstPath": "3d",
+        "transitions": [
+          {
+            "frame": 1,
+            "from": null,
+            "to": "3d",
+            "via": "renderer-completed",
+            "errored": []
+          },
+          {
+            "frame": 699,
+            "from": null,
+            "to": "3d",
+            "via": "renderer-completed",
+            "errored": []
+          }
+        ],
+        "fallbackEvents": [],
+        "frameErrors": [],
+        "rendererErrors": {
+          "3d": {
+            "present": true,
+            "calls": 775,
+            "errors": 0,
+            "lastError": null
+          },
+          "hd-2d": {
+            "present": true,
+            "calls": 0,
+            "errors": 0,
+            "lastError": null
+          },
+          "first-person-canvas": {
+            "present": true,
+            "calls": 0,
+            "errors": 0,
+            "lastError": null
+          }
+        },
+        "saw3d": true,
+        "fellBack": false,
+        "last": {
+          "frame": 77,
+          "path": "3d",
+          "via": "renderer-completed",
+          "errored": [],
+          "frameError": null,
+          "gfx": "3d",
+          "hd2d": true,
+          "map": "home",
+          "at": 1796789819625
+        }
+      }
+    },
+    "input": [
+      {
+        "kind": "click",
+        "selector": ".title-screen .row",
+        "index": 0,
+        "x": 418.6094055175781,
+        "y": 245.89728546142578,
+        "text": "Trò chơi mới"
+      },
+      {
+        "kind": "click",
+        "selector": ".name-input",
+        "index": 0,
+        "x": 630.9999694824219,
+        "y": 282.6744689941406,
+        "text": ""
+      },
+      {
+        "kind": "key",
+        "code": "KeyA",
+        "key": "a",
+        "modifiers": 2
+      },
+      {
+        "kind": "insertText",
+        "text": "BrowserQA",
+        "chars": 9
+      },
+      {
+        "kind": "key",
+        "code": "Enter",
+        "key": "Enter",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "hold",
+        "code": "ArrowUp",
+        "key": "ArrowUp",
+        "ms": 900
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".menu-screen .row",
+        "index": 0,
+        "x": 628.9479370117188,
+        "y": 221.62499237060547,
+        "text": "Nấu một hộp bento -6"
+      },
+      {
+        "kind": "click",
+        "selector": ".mg-skip",
+        "index": 0,
+        "x": 631,
+        "y": 423.75518798828125,
+        "text": "Bỏ qua (kết quả trung bình)"
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyE",
+        "key": "e",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "KeyP",
+        "key": "p",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".phone-screen .tabs .tab",
+        "index": 7,
+        "x": 720.7786254882812,
+        "y": 95.93489456176758,
+        "text": "▧ Album"
+      },
+      {
+        "kind": "key",
+        "code": "KeyP",
+        "key": "p",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".phone-screen .agrid .acard",
+        "index": 0,
+        "x": 369.359375,
+        "y": 296.12523651123047,
+        "text": "Your Room · Ngày 1 · Buổi chiều"
+      },
+      {
+        "kind": "click",
+        "selector": ".photo-view .photo-actions .big-btn",
+        "index": 0,
+        "x": 598.4715576171875,
+        "y": 407.4102478027344,
+        "text": "Quay lại"
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".phone-screen .tabs .tab",
+        "index": 8,
+        "x": 900.3359375,
+        "y": 95.93489456176758,
+        "text": "⚙ Hệ thống"
+      },
+      {
+        "kind": "click",
+        "selector": ".sys-btn",
+        "index": 0,
+        "x": 631.0000305175781,
+        "y": 164.67967987060547,
+        "text": "Lưu game"
+      },
+      {
+        "kind": "click",
+        "selector": ".save-menu .row",
+        "index": 0,
+        "x": 628.9479064941406,
+        "y": 222.13800811767578,
+        "text": "Ô 1 Trống"
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".title-screen .row",
+        "index": 1,
+        "x": 418.6094055175781,
+        "y": 291.0431213378906,
+        "text": "Tiếp tục"
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      },
+      {
+        "kind": "click",
+        "selector": ".phone-screen .tabs .tab",
+        "index": 7,
+        "x": 720.7786254882812,
+        "y": 95.93489456176758,
+        "text": "▧ Album"
+      },
+      {
+        "kind": "click",
+        "selector": ".phone-screen .agrid .acard",
+        "index": 0,
+        "x": 369.359375,
+        "y": 296.12523651123047,
+        "text": "Your Room · Ngày 1 · Buổi chiều"
+      },
+      {
+        "kind": "click",
+        "selector": ".photo-view .photo-actions .mini-link",
+        "index": 0,
+        "x": 696.3775939941406,
+        "y": 404.67510986328125,
+        "text": "Xóa ảnh"
+      },
+      {
+        "kind": "key",
+        "code": "Escape",
+        "key": "Escape",
+        "modifiers": 0
+      }
+    ]
+  },
+  "requests": {
+    "server": [
+      {
+        "method": "GET",
+        "path": "/legacy.html",
+        "status": 200,
+        "bytes": 5407915,
+        "at": "2026-12-09T04:16:51.506Z"
+      },
+      {
+        "method": "GET",
+        "path": "/legacy.html",
+        "status": 200,
+        "bytes": 5407915,
+        "at": "2026-12-09T04:16:51.876Z"
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 204,
+        "bytes": 0,
+        "at": "2026-12-09T04:16:52.175Z"
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 204,
+        "bytes": 0,
+        "at": "2026-12-09T04:16:53.745Z"
+      },
+      {
+        "method": "GET",
+        "path": "/legacy.html",
+        "status": 200,
+        "bytes": 5407915,
+        "at": "2026-12-09T04:16:58.746Z"
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 204,
+        "bytes": 0,
+        "at": "2026-12-09T04:16:58.900Z"
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico",
+        "status": 204,
+        "bytes": 0,
+        "at": "2026-12-09T04:16:59.101Z"
+      }
+    ],
+    "browser": [
+      {
+        "phase": "navigate",
+        "requestId": "0D5592581F596B14392EE81F2FA377B0",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Document",
+        "at": "2026-12-09T04:16:51.870Z",
+        "status": 200,
+        "mimeType": "text/html",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.2",
+        "url": "data:image/webp;base64,...[data URL, 839295 chars]",
+        "urlScheme": "data",
+        "urlChars": 839295,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.149Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.3",
+        "url": "data:image/webp;base64,...[data URL, 90399 chars]",
+        "urlScheme": "data",
+        "urlChars": 90399,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.176Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.4",
+        "url": "data:image/webp;base64,...[data URL, 586943 chars]",
+        "urlScheme": "data",
+        "urlChars": 586943,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.198Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.5",
+        "url": "data:image/webp;base64,...[data URL, 32219 chars]",
+        "urlScheme": "data",
+        "urlChars": 32219,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.214Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.6",
+        "url": "data:image/webp;base64,...[data URL, 893535 chars]",
+        "urlScheme": "data",
+        "urlChars": 893535,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.242Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.7",
+        "url": "data:image/webp;base64,...[data URL, 34663 chars]",
+        "urlScheme": "data",
+        "urlChars": 34663,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.263Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.8",
+        "url": "data:image/webp;base64,...[data URL, 18531 chars]",
+        "urlScheme": "data",
+        "urlChars": 18531,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:52.264Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "navigate",
+        "requestId": "1752.9",
+        "url": "http://127.0.0.1:49250/favicon.ico",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Other",
+        "at": "2026-12-09T04:16:52.265Z",
+        "status": 204,
+        "mimeType": "text/plain",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "new-game",
+        "requestId": "1752.10",
+        "url": "data:image/webp;base64,...[data URL, 26235 chars]",
+        "urlScheme": "data",
+        "urlChars": 26235,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:53.222Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "new-game",
+        "requestId": "1752.11",
+        "url": "data:image/webp;base64,...[data URL, 14955 chars]",
+        "urlScheme": "data",
+        "urlChars": 14955,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:53.231Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "intro",
+        "requestId": "1752.12",
+        "url": "http://127.0.0.1:49250/favicon.ico",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Other",
+        "at": "2026-12-09T04:16:53.746Z",
+        "status": 204,
+        "mimeType": "text/plain",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "photo",
+        "requestId": "1752.14",
+        "url": "data:image/jpeg;base64,...[data URL, 8939 chars]",
+        "urlScheme": "data",
+        "urlChars": 8939,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:57.560Z",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "601042CFD4153B25FD20B3BF1AAAE96B",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Document",
+        "at": "2026-12-09T04:16:58.745Z",
+        "status": 200,
+        "mimeType": "text/html",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.18",
+        "url": "data:image/webp;base64,...[data URL, 839295 chars]",
+        "urlScheme": "data",
+        "urlChars": 839295,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:58.897Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.19",
+        "url": "data:image/webp;base64,...[data URL, 586943 chars]",
+        "urlScheme": "data",
+        "urlChars": 586943,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:58.930Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.20",
+        "url": "data:image/webp;base64,...[data URL, 893535 chars]",
+        "urlScheme": "data",
+        "urlChars": 893535,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:58.965Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.21",
+        "url": "data:image/webp;base64,...[data URL, 18531 chars]",
+        "urlScheme": "data",
+        "urlChars": 18531,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:58.986Z",
+        "status": 200,
+        "mimeType": "image/webp",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.22",
+        "url": "http://127.0.0.1:49250/favicon.ico",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Other",
+        "at": "2026-12-09T04:16:58.987Z",
+        "status": 204,
+        "mimeType": "text/plain",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "reload",
+        "requestId": "1752.23",
+        "url": "http://127.0.0.1:49250/favicon.ico",
+        "urlScheme": "http:",
+        "urlChars": 34,
+        "method": "GET",
+        "type": "Other",
+        "at": "2026-12-09T04:16:59.101Z",
+        "status": 204,
+        "mimeType": "text/plain",
+        "fromCache": false,
+        "failure": null
+      },
+      {
+        "phase": "photo-restore",
+        "requestId": "1752.24",
+        "url": "data:image/jpeg;base64,...[data URL, 8939 chars]",
+        "urlScheme": "data",
+        "urlChars": 8939,
+        "method": "GET",
+        "type": "Image",
+        "at": "2026-12-09T04:16:59.241Z",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "fromCache": false,
+        "failure": null
+      }
+    ],
+    "external": [],
+    "failures": []
+  },
+  "capture": {
+    "pageErrors": [],
+    "console": [],
+    "logEntries": [
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "navigate",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3417
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3404
+      },
+      {
+        "phase": "reload",
+        "source": "other",
+        "level": "warning",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "url": "http://127.0.0.1:49250/legacy.html",
+        "lineNumber": 3417
+      }
+    ],
+    "dataWarnings": [],
+    "rendererFallbackSignals": []
+  }
+}

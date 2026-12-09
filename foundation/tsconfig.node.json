@@ -1,0 +1,37 @@
+{
+  "$comment": "Tools and tests. `Preserve` (not NodeNext) because the tests import the ESM source tree without file extensions and are executed by Vitest, which resolves like a bundler. Node 24 strips types from tools/*.ts at runtime; those files import only node: builtins. The paths table mirrors tsconfig.base.json and adds `vitest`: the repository-level tests/*.ts sit outside this package, so Node resolution cannot reach foundation/node_modules.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@/*": ["../src/*"],
+      "@domain/*": ["../src/domain/*"],
+      "@application/*": ["../src/application/*"],
+      "@data/*": ["../src/data/*"],
+      "@presentation/*": ["../src/presentation/*"],
+      "@infrastructure/*": ["../src/infrastructure/*"],
+      "@bootstrap/*": ["../src/bootstrap/*"],
+      "vitest": ["./node_modules/vitest"],
+      "@gltf-transform/core": ["./node_modules/@gltf-transform/core"],
+      "@gltf-transform/extensions": ["./node_modules/@gltf-transform/extensions"],
+      "@gltf-transform/functions": ["./node_modules/@gltf-transform/functions"],
+      "sharp": ["./node_modules/sharp"],
+      "meshoptimizer": ["./node_modules/meshoptimizer"],
+      "gltf-validator": ["./node_modules/gltf-validator"]
+    }
+  },
+  "include": [
+    "./tools/**/*.ts",
+    "./tests/**/*.ts",
+    "./vite.config.ts",
+    "./vitest.config.ts",
+    "../tests/application/**/*.ts",
+    "../tests/data/**/*.ts",
+    "../tests/domain/**/*.ts",
+    "../tests/assets/**/*.ts"
+  ],
+  "exclude": ["./tests/fixtures/**", "./tests/presentation/**", "../tests/legacy/**", "../tests/fixtures/**"]
+}

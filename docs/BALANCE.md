@@ -1,6 +1,6 @@
 # Balance & Simulation Analysis Report
 
-Generated: 2026-12-07T16:59:18.404Z
+Generated: 2026-12-09T02:53:49.516Z
 Total 30-Day Simulated Runs: 140
 Softlocks / Crashes / NaNs: 0 (0%)
 

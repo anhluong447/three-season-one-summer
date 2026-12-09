@@ -1,0 +1,2875 @@
+{
+  "blockedReason": null,
+  "browserVersion": "160.0.4443.8",
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 68739,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/coastal.pier.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "coastal.pier.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 151.82672743055556,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.5509263229567665,
+            7.515676736831665,
+            9.513165548559304
+          ],
+          "min": [
+            -1.5509263229567665,
+            0,
+            -9.51320501302208
+          ],
+          "size": [
+            3.101852645913533,
+            7.515676736831665,
+            19.026370561581384
+          ]
+        },
+        "camera": {
+          "far": 240.36617671221538,
+          "fov": 38,
+          "near": 0.40061029452035896,
+          "position": [
+            28.843941205465843,
+            15.854013548722875,
+            28.843921473234452
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.5509263229567665,
+            7.515676736831665,
+            9.513165548559304
+          ],
+          "min": [
+            -1.5509263229567665,
+            0,
+            -9.51320501302208
+          ]
+        },
+        "id": "coastal.pier.001",
+        "lighting": "neutral-studio",
+        "meshes": 12,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 37,
+          "geometries": 25,
+          "renderedTriangles": 169694,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            50819.20282432437,
+            114710.41570717096,
+            57641.744530290365
+          ],
+          "min": [
+            -50819.20282432437,
+            -114702.38569045067,
+            -57639.47767290473
+          ],
+          "size": [
+            101638.40564864874,
+            229412.80139762163,
+            115281.2222031951
+          ]
+        },
+        "triangles": 84780,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 45.48937281265222,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 23849,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.grass.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.grass.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 138.36044319058644,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.062626477330923,
+            0.07507525152914103,
+            0.14545970410108566
+          ],
+          "min": [
+            -1.0626237129310923,
+            0.000004838283432700985,
+            -0.14545970410108566
+          ],
+          "size": [
+            2.1252501902620153,
+            0.07507041324570833,
+            0.2909194082021713
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.04474826672247628,
+          "position": [
+            3.2218765862182077,
+            1.1030088459108598,
+            3.2218752040182923
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.062626477330923,
+            0.07507525152914103,
+            0.14545970410108566
+          ],
+          "min": [
+            -1.0626237129310923,
+            0.000004838283432700985,
+            -0.14545970410108566
+          ]
+        },
+        "id": "nature.grass.001",
+        "lighting": "neutral-studio",
+        "meshes": 5,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 19,
+          "geometries": 14,
+          "renderedTriangles": 22318,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            3593.501821730286,
+            1186.9874142841436,
+            4766.278124280274
+          ],
+          "min": [
+            -3595.4076743535697,
+            -1186.9149566455744,
+            -4766.278124280274
+          ],
+          "size": [
+            7188.909496083856,
+            2373.902370929718,
+            9532.556248560548
+          ]
+        },
+        "triangles": 11116,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 33.996716866687194,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 87489,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.rock.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.rock.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 115.11637635030864,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.08444082960756995,
+            0.14372617057394305,
+            0.16013848036527634
+          ],
+          "min": [
+            -0.08444082960756995,
+            -0.0000060205800465618076,
+            -0.16013848036527634
+          ],
+          "size": [
+            0.1688816592151399,
+            0.1437321911539896,
+            0.3202769607305527
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            0.7579990390733897,
+            0.5213598347652957,
+            0.7579990390733897
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.08444082960756995,
+            0.14372617057394305,
+            0.16013848036527634
+          ],
+          "min": [
+            -0.08444082960756995,
+            -0.0000060205800465618076,
+            -0.16013848036527634
+          ]
+        },
+        "id": "nature.rock.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 9,
+          "geometries": 8,
+          "renderedTriangles": 29750,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            2766.8726637512445,
+            2354.9082138463855,
+            5247.25758612901
+          ],
+          "min": [
+            -2766.8726637512445,
+            -2354.7644936963916,
+            -5247.25758612901
+          ],
+          "size": [
+            5533.745327502489,
+            4709.672707542777,
+            10494.51517225802
+          ]
+        },
+        "triangles": 14844,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 21.147623347227302,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 95919,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/nature.tree.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "nature.tree.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 118.42231577932098,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.5905772879595584,
+            2.715420752763748,
+            0.4841714452962493
+          ],
+          "min": [
+            -0.5905772879595584,
+            0,
+            -0.4841714452962493
+          ],
+          "size": [
+            1.1811545759191169,
+            2.715420752763748,
+            0.9683428905924986
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.05717462003541283,
+          "position": [
+            4.116572642549723,
+            4.151877026315741,
+            4.116572642549723
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.5905772879595584,
+            2.715420752763748,
+            0.4841714452962493
+          ],
+          "min": [
+            -0.5905772879595584,
+            0,
+            -0.4841714452962493
+          ]
+        },
+        "id": "nature.tree.001",
+        "lighting": "neutral-studio",
+        "meshes": 2,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 15,
+          "geometries": 12,
+          "renderedTriangles": 413500,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            19351.44599457085,
+            44489.45361328125,
+            15864.845748022199
+          ],
+          "min": [
+            -19351.44599457085,
+            -44486.738192528486,
+            -15864.845748022199
+          ],
+          "size": [
+            38702.8919891417,
+            88976.19180580974,
+            31729.691496044397
+          ]
+        },
+        "triangles": 150124,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 12.90605710885429,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 154936,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.bed.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.bed.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 121.69701244212963,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.45233864555150205,
+            1.2014368671849003,
+            1.0008630156517029
+          ],
+          "min": [
+            -0.45233864555150205,
+            0.000046928172699578496,
+            -1.0008630156517029
+          ],
+          "size": [
+            0.9046772911030041,
+            1.2013899390122007,
+            2.0017260313034058
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.042147400228226994,
+          "position": [
+            3.034612816432343,
+            2.140298562144816,
+            3.034612816432343
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.45233864555150205,
+            1.2014368671849003,
+            1.0008630156517029
+          ],
+          "min": [
+            -0.45233864555150205,
+            0.000046928172699578496,
+            -1.0008630156517029
+          ]
+        },
+        "id": "prop.bed.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 11,
+          "geometries": 10,
+          "renderedTriangles": 100066,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            14821.780398786068,
+            19683.57280770407,
+            32795.27843385935
+          ],
+          "min": [
+            -14821.780398786068,
+            -19682.37132390871,
+            -32795.27843385935
+          ],
+          "size": [
+            29643.560797572136,
+            39365.94413161278,
+            65590.5568677187
+          ]
+        },
+        "triangles": 49990,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 24.885275384374047,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 205556,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.books.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.books.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 108.07367959104938,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.2756528999387859,
+            0.23741818653931634,
+            0.08153529357351892
+          ],
+          "min": [
+            -0.27565016549860355,
+            0,
+            -0.08153529357351892
+          ],
+          "size": [
+            0.5513030654373894,
+            0.23741818653931634,
+            0.16307058714703784
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            0.8357757548996018,
+            0.5876526901895358,
+            0.8357743876795106
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.2756528999387859,
+            0.23741818653931634,
+            0.08153529357351892
+          ],
+          "min": [
+            -0.27565016549860355,
+            0,
+            -0.08153529357351892
+          ]
+        },
+        "id": "prop.books.001",
+        "lighting": "neutral-studio",
+        "meshes": 40,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 87,
+          "geometries": 47,
+          "renderedTriangles": 134674,
+          "textures": 8
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            633.650222282391,
+            3889.8593750117957,
+            2671.6667203977704
+          ],
+          "min": [
+            -634.1628308487125,
+            -3889.6219568134607,
+            -2671.6667203977704
+          ],
+          "size": [
+            1267.8130531311035,
+            7779.481331825256,
+            5343.333440795541
+          ]
+        },
+        "triangles": 67306,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 32.22979438724191,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 144635,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.chair.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.chair.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 121.6600607638889,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.21584848022414038,
+            0.9564821355743334,
+            0.2699237131155083
+          ],
+          "min": [
+            -0.21584848022414038,
+            0,
+            -0.2699237131155083
+          ],
+          "size": [
+            0.43169696044828076,
+            0.9564821355743334,
+            0.5398474262310166
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.4500250793124168,
+            1.4624607257385875,
+            1.4500250793124168
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.21584848022414038,
+            0.9564821355743334,
+            0.2699237131155083
+          ],
+          "min": [
+            -0.21584848022414038,
+            0,
+            -0.2699237131155083
+          ]
+        },
+        "id": "prop.chair.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 10,
+          "geometries": 9,
+          "renderedTriangles": 1522,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            7072.707151504408,
+            15671.003309249878,
+            8844.59030765586
+          ],
+          "min": [
+            -7072.707151504408,
+            -15670.046827114304,
+            -8844.59030765586
+          ],
+          "size": [
+            14145.414303008816,
+            31341.05013636418,
+            17689.18061531172
+          ]
+        },
+        "triangles": 724,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 11.731345456842497,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 154160,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.chair.002/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.chair.002",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 115.11798611111111,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.4132789820432663,
+            0.686273240488322,
+            0.28512175872280277
+          ],
+          "min": [
+            -0.4132789820432663,
+            0.000016564647138894717,
+            -0.28512175872280277
+          ],
+          "size": [
+            0.8265579640865326,
+            0.686256675841183,
+            0.5702435174456055
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.2530602850320982,
+            1.102476813122524,
+            1.2530602850320982
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.4132789820432663,
+            0.686273240488322,
+            0.28512175872280277
+          ],
+          "min": [
+            -0.4132789820432663,
+            0.000016564647138894717,
+            -0.28512175872280277
+          ]
+        },
+        "id": "prop.chair.002",
+        "lighting": "neutral-studio",
+        "meshes": 4,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 15,
+          "geometries": 11,
+          "renderedTriangles": 79934,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "sourceBounds": {
+          "max": [
+            13541.912404611707,
+            10409.295199216249,
+            9342.584668070078
+          ],
+          "min": [
+            -13541.912404611707,
+            -10408.649426876662,
+            -9342.584668070078
+          ],
+          "size": [
+            27083.824809223413,
+            20817.94462609291,
+            18685.169336140156
+          ]
+        },
+        "triangles": 39936,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 23.38584540589364,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 102531,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.desk.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.desk.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 127.07477527006172,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.8998239636421204,
+            0.5488452221874074,
+            0.32857437832502406
+          ],
+          "min": [
+            -0.8998239636421204,
+            0.0000039569708352726884,
+            -0.32857419951108974
+          ],
+          "size": [
+            1.7996479272842407,
+            0.5488412652165722,
+            0.6571485778361138
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.037892538876440895,
+          "position": [
+            2.728262799103744,
+            1.3132371117458292,
+            2.728262888510711
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.8998239636421204,
+            0.5488452221874074,
+            0.32857437832502406
+          ],
+          "min": [
+            -0.8998239636421204,
+            0.0000039569708352726884,
+            -0.32857419951108974
+          ]
+        },
+        "id": "prop.desk.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 10,
+          "geometries": 9,
+          "renderedTriangles": 1978,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            29484.531816661358,
+            8992.215293265288,
+            10766.393725067377
+          ],
+          "min": [
+            -29484.531816661358,
+            -8991.66644408613,
+            -10766.393724888563
+          ],
+          "size": [
+            58969.063633322716,
+            17983.881737351418,
+            21532.78744995594
+          ]
+        },
+        "triangles": 952,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 42.056495928499146,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 69037,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.lamp.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.lamp.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 118.52590084876543,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.10084673016967817,
+            0.8926106989383698,
+            0.3069260153489368
+          ],
+          "min": [
+            -0.10084673016967817,
+            0,
+            -0.3069260153489368
+          ],
+          "size": [
+            0.20169346033935634,
+            0.8926106989383698,
+            0.6138520306978736
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.353196104123822,
+            1.3648013298100807,
+            1.353196104123822
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.10084673016967817,
+            0.8926106989383698,
+            0.3069260153489368
+          ],
+          "min": [
+            -0.10084673016967817,
+            0,
+            -0.3069260153489368
+          ]
+        },
+        "id": "prop.lamp.001",
+        "lighting": "neutral-studio",
+        "meshes": 2,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 11,
+          "geometries": 9,
+          "renderedTriangles": 48266,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            3304.444807469845,
+            14624.53369140625,
+            10057.044744938612
+          ],
+          "min": [
+            -3304.444807469845,
+            -14623.641080707312,
+            -10057.044744938612
+          ],
+          "size": [
+            6608.88961493969,
+            29248.17477211356,
+            20114.089489877224
+          ]
+        },
+        "triangles": 24102,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 8.354077973867733,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 202562,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.plant.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.plant.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 112.2542573302469,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.35057851672172546,
+            0.841190287353351,
+            0.3286932952760253
+          ],
+          "min": [
+            -0.35057851672172546,
+            -0.0000014327497193378225,
+            -0.32868688506906363
+          ],
+          "size": [
+            0.7011570334434509,
+            0.8411917201030703,
+            0.6573801803450889
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.2752450310292385,
+            1.2861803031261212,
+            1.2752482361327193
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.35057851672172546,
+            0.841190287353351,
+            0.3286932952760253
+          ],
+          "min": [
+            -0.35057851672172546,
+            -0.0000014327497193378225,
+            -0.32868688506906363
+          ]
+        },
+        "id": "prop.plant.001",
+        "lighting": "neutral-studio",
+        "meshes": 3,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 13,
+          "geometries": 10,
+          "renderedTriangles": 139674,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            11487.406257420778,
+            10364.677581639648,
+            10538.03255251571
+          ],
+          "min": [
+            -11487.406257420778,
+            -10363.627798049092,
+            -10538.046715760982
+          ],
+          "size": [
+            22974.812514841557,
+            20728.30537968874,
+            21076.07926827669
+          ]
+        },
+        "triangles": 69806,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 23.306838964734755,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 275394,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.shelf.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.shelf.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 110.66971402391975,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.686974374792903,
+            2.0634419918060303,
+            0.2907156511756045
+          ],
+          "min": [
+            -0.686974374792903,
+            -5.960464477539063e-8,
+            -0.2907156809779269
+          ],
+          "size": [
+            1.373948749585806,
+            2.063442051410675,
+            0.5814313321535314
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.04344686367091433,
+          "position": [
+            3.1281741843058315,
+            3.1550018455940894,
+            3.1281741694046703
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.686974374792903,
+            2.0634419918060303,
+            0.2907156511756045
+          ],
+          "min": [
+            -0.686974374792903,
+            -5.960464477539063e-8,
+            -0.2907156809779269
+          ]
+        },
+        "id": "prop.shelf.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 11,
+          "geometries": 10,
+          "renderedTriangles": 20298,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            22510.089338839054,
+            33807.434570252895,
+            9525.88023032248
+          ],
+          "min": [
+            -22510.089338839054,
+            -33805.371128320694,
+            -9525.880230352283
+          ],
+          "size": [
+            45020.17867767811,
+            67612.80569857359,
+            19051.760460674763
+          ]
+        },
+        "triangles": 10106,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 22.574123381319804,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 122101,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.window.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.window.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 131.7881254822531,
+      "metadata": {
+        "bounds": {
+          "max": [
+            2.550000548362732,
+            1.8507739966887702,
+            0.14996803388584812
+          ],
+          "min": [
+            -2.550000548362732,
+            -0.000049443734053911115,
+            -0.14996803388584812
+          ],
+          "size": [
+            5.100001096725464,
+            1.850823440422824,
+            0.29993606777169624
+          ]
+        },
+        "camera": {
+          "far": 64.42993217651893,
+          "fov": 38,
+          "near": 0.10738322029419821,
+          "position": [
+            7.731591861182271,
+            4.061295478047762,
+            7.731591861182271
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            2.550000548362732,
+            1.8507739966887702,
+            0.14996803388584812
+          ],
+          "min": [
+            -2.550000548362732,
+            -0.000049443734053911115,
+            -0.14996803388584812
+          ]
+        },
+        "id": "prop.window.001",
+        "lighting": "neutral-studio",
+        "meshes": 2,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 16,
+          "geometries": 14,
+          "renderedTriangles": 2330,
+          "textures": 7
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            34406.86796820164,
+            30323.891198443813,
+            4914.002566337585
+          ],
+          "min": [
+            -34406.86796820164,
+            -30322.04047389086,
+            -4914.002566337585
+          ],
+          "size": [
+            68813.73593640327,
+            60645.93167233467,
+            9828.00513267517
+          ]
+        },
+        "triangles": 1104,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 47.012416170272154,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 230161,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.bench.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.bench.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 97.19195071373457,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.5824717879295349,
+            0.8893166495780684,
+            0.24824422493471954
+          ],
+          "min": [
+            -0.5824717879295349,
+            -0.000025174516741222064,
+            -0.24824422493471954
+          ],
+          "size": [
+            1.1649435758590698,
+            0.8893418240948097,
+            0.4964884498694391
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.766052222151787,
+            1.4642309787302366,
+            1.766052222151787
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.5824717879295349,
+            0.8893166495780684,
+            0.24824422493471954
+          ],
+          "min": [
+            -0.5824717879295349,
+            -0.000025174516741222064,
+            -0.24824422493471954
+          ]
+        },
+        "id": "street.bench.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 10,
+          "geometries": 9,
+          "renderedTriangles": 1334,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            19085.85307508707,
+            14570.976420794846,
+            8134.218518435955
+          ],
+          "min": [
+            -19085.85307508707,
+            -14570.087129319785,
+            -8134.218518435955
+          ],
+          "size": [
+            38171.70615017414,
+            29141.06355011463,
+            16268.43703687191
+          ]
+        },
+        "triangles": 630,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 39.562632470221565,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 159688,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.bin.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.bin.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 117.17219666280864,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.923465100018918,
+            0.9061697272554738,
+            0.278144896030426
+          ],
+          "min": [
+            -0.9234539025191081,
+            0,
+            -0.278144896030426
+          ],
+          "size": [
+            1.846919002538026,
+            0.9061697272554738,
+            0.556289792060852
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.038887856365839094,
+          "position": [
+            2.7999312570903196,
+            1.7420766009288986,
+            2.7999256583404146
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.923465100018918,
+            0.9061697272554738,
+            0.278144896030426
+          ],
+          "min": [
+            -0.9234539025191081,
+            0,
+            -0.278144896030426
+          ]
+        },
+        "id": "street.bin.001",
+        "lighting": "neutral-studio",
+        "meshes": 8,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 24,
+          "geometries": 16,
+          "renderedTriangles": 27994,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            10050.816160607834,
+            14846.52434076857,
+            9113.97380822897
+          ],
+          "min": [
+            -10049.623457901502,
+            -14845.61816124637,
+            -9113.97380822897
+          ],
+          "size": [
+            20100.439618509336,
+            29692.14250201494,
+            18227.94761645794
+          ]
+        },
+        "triangles": 13960,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 40.83484172555441,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 152082,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.cone.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.cone.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 138.73831211419753,
+      "metadata": {
+        "bounds": {
+          "max": [
+            1.1814002394676208,
+            0.5192913871764993,
+            1.190699939803995
+          ],
+          "min": [
+            -1.1814002394676208,
+            0,
+            -1.1907000567173387
+          ],
+          "size": [
+            2.3628004789352417,
+            0.5192913871764993,
+            2.381399996521334
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.05014163636145958,
+          "position": [
+            3.6101978180250898,
+            1.4997345497592465,
+            3.610197759568418
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            1.1814002394676208,
+            0.5192913871764993,
+            1.190699939803995
+          ],
+          "min": [
+            -1.1814002394676208,
+            0,
+            -1.1907000567173387
+          ]
+        },
+        "id": "street.cone.001",
+        "lighting": "neutral-studio",
+        "meshes": 4,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 17,
+          "geometries": 12,
+          "renderedTriangles": 34534,
+          "textures": 7
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            38710.94164663553,
+            8500.48174887881,
+            38710.932346818285
+          ],
+          "min": [
+            -38710.94164663553,
+            -8499.96199430793,
+            -38710.95094645278
+          ],
+          "size": [
+            77421.88329327106,
+            17000.44374318674,
+            77421.88329327106
+          ]
+        },
+        "triangles": 17224,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 38.09046256222545,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 149031,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.cooler.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.cooler.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 107.0441222993827,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.4576156640954602,
+            2.184040367603302,
+            0.8626595175882709
+          ],
+          "min": [
+            -0.4385400992499196,
+            0,
+            -0.4923847851021187
+          ],
+          "size": [
+            0.8961557633453798,
+            2.184040367603302,
+            1.3550443026903896
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.045986124998355436,
+          "position": [
+            3.3205387823043617,
+            3.3393966727141953,
+            3.496138366124667
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.4576156640954602,
+            2.184040367603302,
+            0.8626595175882709
+          ],
+          "min": [
+            -0.4385400992499196,
+            0,
+            -0.4923847851021187
+          ]
+        },
+        "id": "street.cooler.001",
+        "lighting": "neutral-studio",
+        "meshes": 8,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 42,
+          "geometries": 17,
+          "renderedTriangles": 626209,
+          "textures": 14
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_materials_transmission",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            14369.643554205779,
+            35783.3173828125,
+            15084.042757546797
+          ],
+          "min": [
+            -14369.643424503127,
+            -35781.1333424449,
+            -15084.106840157629
+          ],
+          "size": [
+            28739.286978708908,
+            71564.4507252574,
+            30168.149597704425
+          ]
+        },
+        "triangles": 208679,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 33.436847428718515,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 135284,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.fence.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.fence.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 136.66450183256174,
+      "metadata": {
+        "bounds": {
+          "max": [
+            4.057459191190354,
+            2.5229129791259766,
+            1.0745298877379128
+          ],
+          "min": [
+            -4.057449088992757,
+            0,
+            -1.0745762661099434
+          ],
+          "size": [
+            8.114908280183112,
+            2.5229129791259766,
+            2.149106153847856
+          ]
+        },
+        "camera": {
+          "far": 102.51821130912488,
+          "fov": 38,
+          "near": 0.17086368551520814,
+          "position": [
+            12.302190408193782,
+            5.9768962652686195,
+            12.30216216790897
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            4.057459191190354,
+            2.5229129791259766,
+            1.0745298877379128
+          ],
+          "min": [
+            -4.057449088992757,
+            0,
+            -1.0745762661099434
+          ]
+        },
+        "id": "street.fence.001",
+        "lighting": "neutral-studio",
+        "meshes": 26,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 71,
+          "geometries": 39,
+          "renderedTriangles": 178774,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "sourceBounds": {
+          "max": [
+            31359.64395042509,
+            41335.40625,
+            18252.531453114003
+          ],
+          "min": [
+            -31357.66893606633,
+            -41332.883337020874,
+            -18251.496444862336
+          ],
+          "size": [
+            62717.31288649142,
+            82668.28958702087,
+            36504.02789797634
+          ]
+        },
+        "triangles": 89232,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 51.702682419451826,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 197652,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.hydrant.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.hydrant.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 110.40666811342594,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.43731329609841546,
+            0.7994560238003032,
+            0.15886538282103177
+          ],
+          "min": [
+            -0.43731416093103287,
+            0,
+            -0.15886022322437773
+          ],
+          "size": [
+            0.8746274570294483,
+            0.7994560238003032,
+            0.3177256060454095
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.32593311153474,
+            1.250857813358111,
+            1.3259361237493756
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.43731329609841546,
+            0.7994560238003032,
+            0.15886538282103177
+          ],
+          "min": [
+            -0.43731416093103287,
+            0,
+            -0.15886022322437773
+          ]
+        },
+        "id": "street.hydrant.001",
+        "lighting": "neutral-studio",
+        "meshes": 14,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 35,
+          "geometries": 15,
+          "renderedTriangles": 172694,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            4164.27038190372,
+            13098.287493944168,
+            4648.42005353381
+          ],
+          "min": [
+            -4164.263018047881,
+            -13097.488037920368,
+            -4648.454047239917
+          ],
+          "size": [
+            8328.5333999516,
+            26195.775531864536,
+            9296.874100773726
+          ]
+        },
+        "triangles": 86316,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 22.652853680166736,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 58375,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.lamp.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.lamp.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 119.59349488811728,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.352244520564284,
+            3.8705554008483887,
+            0.19325018707605635
+          ],
+          "min": [
+            -0.352244520564284,
+            0,
+            -0.19325017217489515
+          ],
+          "size": [
+            0.704489041128568,
+            3.8705554008483887,
+            0.3865003592509515
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.08149659095898328,
+          "position": [
+            5.867754549046795,
+            5.918077348237346,
+            5.867754556497376
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.352244520564284,
+            3.8705554008483887,
+            0.19325018707605635
+          ],
+          "min": [
+            -0.352244520564284,
+            0,
+            -0.19325017217489515
+          ]
+        },
+        "id": "street.lamp.001",
+        "lighting": "neutral-studio",
+        "meshes": 3,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 18,
+          "geometries": 14,
+          "renderedTriangles": 61666,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            11541.996205329895,
+            63415.1796875,
+            6332.228635795414
+          ],
+          "min": [
+            -11541.996205329895,
+            -63411.30913209915,
+            -6332.228635780513
+          ],
+          "size": [
+            23083.99241065979,
+            126826.48881959915,
+            12664.457271575928
+          ]
+        },
+        "triangles": 30610,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 13.066081473947637,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 195694,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.planter.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.planter.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 109.35857638888888,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.45630569756031036,
+            0.4249495872142115,
+            0.20683945817021057
+          ],
+          "min": [
+            -0.45630569756031036,
+            0.00001864891179415018,
+            -0.20683945817021057
+          ],
+          "size": [
+            0.9126113951206207,
+            0.42493093830241735,
+            0.41367891634042114
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            1.3835171210977122,
+            0.8345685082340022,
+            1.3835171210977122
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.45630569756031036,
+            0.4249495872142115,
+            0.20683945817021057
+          ],
+          "min": [
+            -0.45630569756031036,
+            0.00001864891179415018,
+            -0.20683945817021057
+          ]
+        },
+        "id": "street.planter.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 9,
+          "geometries": 8,
+          "renderedTriangles": 16250,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            14951.76879195869,
+            6962.068511795718,
+            6777.50852586329
+          ],
+          "min": [
+            -14951.76879195869,
+            -6961.643543559592,
+            -6777.50852586329
+          ],
+          "size": [
+            29903.53758391738,
+            13923.71205535531,
+            13555.01705172658
+          ]
+        },
+        "triangles": 8094,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 45.21077051501638,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 97594,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/street.pole.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "street.pole.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 145.83506317515432,
+      "metadata": {
+        "bounds": {
+          "max": [
+            6.55964679649958,
+            7.0000002812594175,
+            0.9786413570975083
+          ],
+          "min": [
+            -6.559569016098976,
+            -0.0000032892881121800166,
+            -0.9786365630525463
+          ],
+          "size": [
+            13.119215812598556,
+            7.00000357054753,
+            1.9572779201500548
+          ]
+        },
+        "camera": {
+          "far": 165.73921632243542,
+          "fov": 38,
+          "near": 0.27623202720405904,
+          "position": [
+            19.88874484889255,
+            13.022177306514608,
+            19.88870835571473
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            6.55964679649958,
+            7.0000002812594175,
+            0.9786413570975083
+          ],
+          "min": [
+            -6.559569016098976,
+            -0.0000032892881121800166,
+            -0.9786365630525463
+          ]
+        },
+        "id": "street.pole.001",
+        "lighting": "neutral-studio",
+        "meshes": 103,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 219,
+          "geometries": 57,
+          "renderedTriangles": 401354,
+          "textures": 9
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            23691.266794849187,
+            114688.00000028126,
+            23691.03214769816
+          ],
+          "min": [
+            -23691.270144052804,
+            -114680.99999971874,
+            -23691.511330050464
+          ],
+          "size": [
+            47382.53693890199,
+            229369,
+            47382.54347774862
+          ]
+        },
+        "triangles": 200610,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 42.17792289588458,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 111699,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/interior-material-study/wide-neutral.png",
+      "height": 720,
+      "id": "interior-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 134.19105324074073,
+      "metadata": {
+        "bounds": {
+          "max": [
+            2.8505785167217255,
+            2.0634419918060303,
+            1.1907156511756045
+          ],
+          "min": [
+            -2.986974374792903,
+            -0.00003065511511335384,
+            -2.3929801810092255
+          ],
+          "size": [
+            5.837552891514628,
+            2.0634726469211437,
+            3.58369583218483
+          ]
+        },
+        "camera": {
+          "far": 73.74765803846961,
+          "fov": 38,
+          "near": 0.12291276339744935,
+          "position": [
+            10.379386959747604,
+            6.33038842570307,
+            11.075580257840876
+          ]
+        },
+        "id": "interior-material-study",
+        "instances": 8,
+        "lighting": "neutral-studio",
+        "meshes": 51,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 115,
+          "geometries": 64,
+          "renderedTriangles": 448314,
+          "textures": 33
+        },
+        "triangles": 224090,
+        "view": "study-wide",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 37.41186506070023,
+      "variant": "optimized",
+      "view": "study-wide",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 139865,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/interior-material-study/three-quarter-neutral.png",
+      "height": 720,
+      "id": "interior-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 135.97641010802468,
+      "metadata": {
+        "bounds": {
+          "max": [
+            2.8505785167217255,
+            2.0634419918060303,
+            1.1907156511756045
+          ],
+          "min": [
+            -2.986974374792903,
+            -0.00003065511511335384,
+            -2.3929801810092255
+          ],
+          "size": [
+            5.837552891514628,
+            2.0634726469211437,
+            3.58369583218483
+          ]
+        },
+        "camera": {
+          "far": 73.74765803846961,
+          "fov": 38,
+          "near": 0.12291276339744935,
+          "position": [
+            8.781521035580763,
+            4.58539262999829,
+            8.248586699699542
+          ]
+        },
+        "id": "interior-material-study",
+        "instances": 8,
+        "lighting": "neutral-studio",
+        "meshes": 51,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 115,
+          "geometries": 64,
+          "renderedTriangles": 448314,
+          "textures": 33
+        },
+        "triangles": 224090,
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 42.021747825203285,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 339635,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/interior-material-study/detail-neutral.png",
+      "height": 720,
+      "id": "interior-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 128.99594135802468,
+      "metadata": {
+        "bounds": {
+          "max": [
+            2.8505785167217255,
+            2.0634419918060303,
+            1.1907156511756045
+          ],
+          "min": [
+            -2.986974374792903,
+            -0.00003065511511335384,
+            -2.3929801810092255
+          ],
+          "size": [
+            5.837552891514628,
+            2.0634726469211437,
+            3.58369583218483
+          ]
+        },
+        "camera": {
+          "far": 73.74765803846961,
+          "fov": 38,
+          "near": 0.12291276339744935,
+          "position": [
+            3.86501049968279,
+            2.0634419918060303,
+            3.3320761638015686
+          ]
+        },
+        "id": "interior-material-study",
+        "instances": 8,
+        "lighting": "neutral-studio",
+        "meshes": 51,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 111,
+          "geometries": 60,
+          "renderedTriangles": 448266,
+          "textures": 33
+        },
+        "triangles": 224090,
+        "view": "detail",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 61.30805658203347,
+      "variant": "optimized",
+      "view": "detail",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 115922,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/interior-material-study/wide-afternoon.png",
+      "height": 720,
+      "id": "interior-material-study",
+      "kind": "scene",
+      "lighting": "summer-afternoon",
+      "mean": 126.48772810570989,
+      "metadata": {
+        "bounds": {
+          "max": [
+            2.8505785167217255,
+            2.0634419918060303,
+            1.1907156511756045
+          ],
+          "min": [
+            -2.986974374792903,
+            -0.00003065511511335384,
+            -2.3929801810092255
+          ],
+          "size": [
+            5.837552891514628,
+            2.0634726469211437,
+            3.58369583218483
+          ]
+        },
+        "camera": {
+          "far": 73.74765803846961,
+          "fov": 38,
+          "near": 0.12291276339744935,
+          "position": [
+            10.379386959747604,
+            6.33038842570307,
+            11.075580257840876
+          ]
+        },
+        "id": "interior-material-study",
+        "instances": 8,
+        "lighting": "summer-afternoon",
+        "meshes": 51,
+        "renderer": {
+          "exposure": 1.05,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 115,
+          "geometries": 64,
+          "renderedTriangles": 448314,
+          "textures": 33
+        },
+        "triangles": 224090,
+        "view": "study-wide",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 32.995393950535906,
+      "variant": "optimized",
+      "view": "study-wide",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 51503,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/town-street-material-study/wide-neutral.png",
+      "height": 720,
+      "id": "town-street-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 154.00036554783952,
+      "metadata": {
+        "bounds": {
+          "max": [
+            10.574529887737913,
+            7.0000002812594175,
+            6.759569016098976
+          ],
+          "min": [
+            -10,
+            -0.000025174516741222064,
+            -6.35964679649958
+          ],
+          "size": [
+            20.574529887737913,
+            7.000025455776159,
+            13.119215812598556
+          ]
+        },
+        "camera": {
+          "far": 259.9245647382013,
+          "fov": 38,
+          "near": 0.4332076078970022,
+          "position": [
+            37.109911615114136,
+            21.929823484685944,
+            41.3546838600149
+          ]
+        },
+        "id": "town-street-material-study",
+        "instances": 13,
+        "lighting": "neutral-studio",
+        "meshes": 173,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 545,
+          "geometries": 120,
+          "renderedTriangles": 2416813,
+          "textures": 57
+        },
+        "triangles": 805515,
+        "view": "study-wide",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 43.81178448237912,
+      "variant": "optimized",
+      "view": "study-wide",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 70586,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/town-street-material-study/three-quarter-neutral.png",
+      "height": 720,
+      "id": "town-street-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 154.08461709104938,
+      "metadata": {
+        "bounds": {
+          "max": [
+            10.574529887737913,
+            7.0000002812594175,
+            6.759569016098976
+          ],
+          "min": [
+            -10,
+            -0.000025174516741222064,
+            -6.35964679649958
+          ],
+          "size": [
+            20.574529887737913,
+            7.000025455776159,
+            13.119215812598556
+          ]
+        },
+        "camera": {
+          "far": 259.9245647382013,
+          "fov": 38,
+          "near": 0.4332076078970022,
+          "position": [
+            31.478212712453114,
+            15.84774104177188,
+            31.390908878383854
+          ]
+        },
+        "id": "town-street-material-study",
+        "instances": 13,
+        "lighting": "neutral-studio",
+        "meshes": 173,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 545,
+          "geometries": 120,
+          "renderedTriangles": 2416813,
+          "textures": 57
+        },
+        "triangles": 805515,
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 45.500603375856606,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 174857,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/town-street-material-study/detail-neutral.png",
+      "height": 720,
+      "id": "town-street-material-study",
+      "kind": "scene",
+      "lighting": "neutral-studio",
+      "mean": 156.5307103587963,
+      "metadata": {
+        "bounds": {
+          "max": [
+            10.574529887737913,
+            7.0000002812594175,
+            6.759569016098976
+          ],
+          "min": [
+            -10,
+            -0.000025174516741222064,
+            -6.35964679649958
+          ],
+          "size": [
+            20.574529887737913,
+            7.000025455776159,
+            13.119215812598556
+          ]
+        },
+        "camera": {
+          "far": 259.9245647382013,
+          "fov": 38,
+          "near": 0.4332076078970022,
+          "position": [
+            14.149908396573027,
+            7.0000002812594175,
+            14.062604562503768
+          ]
+        },
+        "id": "town-street-material-study",
+        "instances": 13,
+        "lighting": "neutral-studio",
+        "meshes": 173,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 521,
+          "geometries": 120,
+          "renderedTriangles": 2325937,
+          "textures": 57
+        },
+        "triangles": 805515,
+        "view": "detail",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 50.549419229474225,
+      "variant": "optimized",
+      "view": "detail",
+      "width": 960
+    },
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 56076,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/coherence-scenes/town-street-material-study/wide-afternoon.png",
+      "height": 720,
+      "id": "town-street-material-study",
+      "kind": "scene",
+      "lighting": "summer-afternoon",
+      "mean": 150.64909529320988,
+      "metadata": {
+        "bounds": {
+          "max": [
+            10.574529887737913,
+            7.0000002812594175,
+            6.759569016098976
+          ],
+          "min": [
+            -10,
+            -0.000025174516741222064,
+            -6.35964679649958
+          ],
+          "size": [
+            20.574529887737913,
+            7.000025455776159,
+            13.119215812598556
+          ]
+        },
+        "camera": {
+          "far": 259.9245647382013,
+          "fov": 38,
+          "near": 0.4332076078970022,
+          "position": [
+            37.109911615114136,
+            21.929823484685944,
+            41.3546838600149
+          ]
+        },
+        "id": "town-street-material-study",
+        "instances": 13,
+        "lighting": "summer-afternoon",
+        "meshes": 173,
+        "renderer": {
+          "exposure": 1.05,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 539,
+          "geometries": 120,
+          "renderedTriangles": 2398503,
+          "textures": 57
+        },
+        "triangles": 805515,
+        "view": "study-wide",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 37.286288388343124,
+      "variant": "optimized",
+      "view": "study-wide",
+      "width": 960
+    }
+  ],
+  "contactSheets": [
+    "reports/phase-a/r03/contact-sheets/interior-material-study.png",
+    "reports/phase-a/r03/contact-sheets/town-street-material-study.png",
+    "reports/phase-a/r03/contact-sheets/coastal.png",
+    "reports/phase-a/r03/contact-sheets/nature.png",
+    "reports/phase-a/r03/contact-sheets/interior.png",
+    "reports/phase-a/r03/contact-sheets/street.png"
+  ],
+  "stability": {
+    "assetId": "coastal.pier.001",
+    "first": "reports/phase-a/r03/previews/coastal.pier.001/optimized-study-three-quarter.png",
+    "identical": true,
+    "maxAbsDiff": 0,
+    "meanAbsDiff": 0,
+    "second": "reports/phase-a/r03/previews/coastal.pier.001/stability-repeat.png",
+    "view": "study-three-quarter"
+  },
+  "status": "CAPTURED"
+}

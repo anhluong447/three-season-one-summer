@@ -1,0 +1,1110 @@
+{
+  "summary": {
+    "bySeverity": {
+      "error": 0,
+      "warning": 3,
+      "info": 35
+    },
+    "byCode": {
+      "legacy.validator-warnings": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "map.hotspot-inert": {
+        "error": 0,
+        "warning": 0,
+        "info": 13
+      },
+      "map.anchor-solid": {
+        "error": 0,
+        "warning": 0,
+        "info": 3
+      },
+      "ending.priority": {
+        "error": 0,
+        "warning": 0,
+        "info": 7
+      },
+      "npc.identity": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "npc.dialogue-unused": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "villager.unplaced": {
+        "error": 0,
+        "warning": 0,
+        "info": 3
+      },
+      "locale.vi-extra": {
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      },
+      "locale.vi-dynamic": {
+        "error": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "locale.placeholder": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "locale.vi-missing": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "asset.placeholders": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "legacy.reachability": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      }
+    }
+  },
+  "issues": [
+    {
+      "key": "legacy.validator-warnings|tests/validator.js",
+      "severity": "info",
+      "code": "legacy.validator-warnings",
+      "family": "dialogue",
+      "message": "tests/validator.js preserved warning baseline: 179 warnings ([Dialogue] Unreachable node: 179); strict graph finds 0 unreachable nodes.",
+      "ref": "tests/validator.js"
+    },
+    {
+      "key": "map.hotspot-inert|arcade.hotspot.sign_city",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map arcade hotspot sign_city has only a label (signage); interacting is a no-op",
+      "ref": "arcade.hotspot.sign_city"
+    },
+    {
+      "key": "map.hotspot-inert|beach.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map beach hotspot sign_riverside has only a label (signage); interacting is a no-op",
+      "ref": "beach.hotspot.sign_riverside"
+    },
+    {
+      "key": "map.anchor-solid|cafe.counter",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "message": "map cafe anchor \"counter\" sits on a solid tile (service counters/tables are intentional)",
+      "ref": "cafe.counter"
+    },
+    {
+      "key": "map.anchor-solid|cafe.table",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "message": "map cafe anchor \"table\" sits on a solid tile (service counters/tables are intentional)",
+      "ref": "cafe.table"
+    },
+    {
+      "key": "map.hotspot-inert|cafe.hotspot.exit_door",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map cafe hotspot exit_door has only a label (signage); interacting is a no-op",
+      "ref": "cafe.hotspot.exit_door"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_square",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map city hotspot sign_square has only a label (signage); interacting is a no-op",
+      "ref": "city.hotspot.sign_square"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_arcade",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map city hotspot sign_arcade has only a label (signage); interacting is a no-op",
+      "ref": "city.hotspot.sign_arcade"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.sign_cafe",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map city hotspot sign_cafe has only a label (signage); interacting is a no-op",
+      "ref": "city.hotspot.sign_cafe"
+    },
+    {
+      "key": "map.hotspot-inert|city.hotspot.vending_machine",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map city hotspot vending_machine has only a label (signage); interacting is a no-op",
+      "ref": "city.hotspot.vending_machine"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_square",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map riverside hotspot sign_square has only a label (signage); interacting is a no-op",
+      "ref": "riverside.hotspot.sign_square"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_beach",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map riverside hotspot sign_beach has only a label (signage); interacting is a no-op",
+      "ref": "riverside.hotspot.sign_beach"
+    },
+    {
+      "key": "map.hotspot-inert|riverside.hotspot.sign_shrine",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map riverside hotspot sign_shrine has only a label (signage); interacting is a no-op",
+      "ref": "riverside.hotspot.sign_shrine"
+    },
+    {
+      "key": "map.anchor-solid|shrine.shrine",
+      "severity": "info",
+      "code": "map.anchor-solid",
+      "family": "maps",
+      "message": "map shrine anchor \"shrine\" sits on a solid tile (service counters/tables are intentional)",
+      "ref": "shrine.shrine"
+    },
+    {
+      "key": "map.hotspot-inert|shrine.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map shrine hotspot sign_riverside has only a label (signage); interacting is a no-op",
+      "ref": "shrine.hotspot.sign_riverside"
+    },
+    {
+      "key": "map.hotspot-inert|square.hotspot.sign_city",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map square hotspot sign_city has only a label (signage); interacting is a no-op",
+      "ref": "square.hotspot.sign_city"
+    },
+    {
+      "key": "map.hotspot-inert|square.hotspot.sign_riverside",
+      "severity": "info",
+      "code": "map.hotspot-inert",
+      "family": "maps",
+      "message": "map square hotspot sign_riverside has only a label (signage); interacting is a no-op",
+      "ref": "square.hotspot.sign_riverside"
+    },
+    {
+      "key": "ending.priority|ending.ending_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_rin shares priority 100 with ending_mira",
+      "ref": "ending.ending_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_yuki shares priority 100 with ending_mira",
+      "ref": "ending.ending_yuki"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_mira_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_empty_mira_yuki shares priority 70 with ending_self_inflicted_loss",
+      "ref": "ending.ending_empty_mira_yuki"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_yuki_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_empty_yuki_rin shares priority 70 with ending_self_inflicted_loss",
+      "ref": "ending.ending_empty_yuki_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_empty_mira_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_empty_mira_rin shares priority 70 with ending_self_inflicted_loss",
+      "ref": "ending.ending_empty_mira_rin"
+    },
+    {
+      "key": "ending.priority|ending.ending_lost_yuki",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_lost_yuki shares priority 60 with ending_lost_mira",
+      "ref": "ending.ending_lost_yuki"
+    },
+    {
+      "key": "ending.priority|ending.ending_lost_rin",
+      "severity": "info",
+      "code": "ending.priority",
+      "family": "endings",
+      "message": "ending_lost_rin shares priority 60 with ending_lost_mira",
+      "ref": "ending.ending_lost_rin"
+    },
+    {
+      "key": "npc.identity|gen",
+      "severity": "info",
+      "code": "npc.identity",
+      "family": "npc_schedules",
+      "message": "gen has a schedule but no villagers.json or character entry",
+      "ref": "gen"
+    },
+    {
+      "key": "npc.dialogue-unused|npc_schedules.dialogue",
+      "severity": "info",
+      "code": "npc.dialogue-unused",
+      "family": "npc_schedules",
+      "message": "120 distinct npc_schedules.dialogue labels are stored on npcObj but never read by js/",
+      "ref": "npc_schedules.dialogue"
+    },
+    {
+      "key": "villager.unplaced|kenji",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "message": "kenji has no map ambient entry and no npc_schedules entry, so there is no world NPC to interact with",
+      "ref": "kenji"
+    },
+    {
+      "key": "villager.unplaced|tanaka",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "message": "tanaka has no map ambient entry and no npc_schedules entry, so there is no world NPC to interact with",
+      "ref": "tanaka"
+    },
+    {
+      "key": "villager.unplaced|patron",
+      "severity": "info",
+      "code": "villager.unplaced",
+      "family": "villagers",
+      "message": "patron has no map ambient entry and no npc_schedules entry, so there is no world NPC to interact with",
+      "ref": "patron"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.dialogue",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "message": "3 vi keys in \"dialogue\" have no English default: guard_mira.qf.text, guard_yuki.qf.text, guard_rin.qf.text",
+      "ref": "vi.extra.dialogue"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.other",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "message": "9 vi keys in \"other\" have no English default: dia.lost_to_rival_mira.a.text, dia.lost_to_rival_mira.b.text, dia.lost_to_rival_mira.c.text, dia.lost_to_rival_yuki.a.text, dia.lost_to_rival_yuki.b.text, dia.lost_to_rival_yuki.c.text, …",
+      "ref": "vi.extra.other"
+    },
+    {
+      "key": "locale.vi-extra|vi.extra.villager",
+      "severity": "warning",
+      "code": "locale.vi-extra",
+      "family": "strings",
+      "message": "43 vi keys in \"villager\" have no English default: villager.gen.fishing, villager.gen.square, villager.gen.hotel, villager.gen.rain, villager.gen.arcade, villager.bo.shrine, …",
+      "ref": "vi.extra.villager"
+    },
+    {
+      "key": "locale.vi-dynamic|vi.dynamic.villager",
+      "severity": "info",
+      "code": "locale.vi-dynamic",
+      "family": "strings",
+      "message": "17 vi keys in \"villager\" override a code-built key (not registered as a default): villager.gen.name, villager.bo.name, villager.ume.name, villager.lan.name, villager.rei.name, villager.pip.name",
+      "ref": "vi.dynamic.villager"
+    },
+    {
+      "key": "locale.vi-dynamic|vi.dynamic.map",
+      "severity": "info",
+      "code": "locale.vi-dynamic",
+      "family": "strings",
+      "message": "11 vi keys in \"map\" override a code-built key (not registered as a default): map.beach.kicker, map.arcade.kicker, map.home.kicker, map.library.kicker, map.rooftop.kicker, map.square.kicker",
+      "ref": "vi.dynamic.map"
+    },
+    {
+      "key": "locale.placeholder|strings.placeholders",
+      "severity": "info",
+      "code": "locale.placeholder",
+      "family": "strings",
+      "message": "interpolation tokens seen in strings: {a}, {c}, {mira}, {place}, {r}, {sign}, {stage}, {stat}, {title}, {total}, {you} (ui strings format extra tokens; dialogue tokens are player/nick/heroine/day/money/weekday/weather).",
+      "ref": "strings.placeholders"
+    },
+    {
+      "key": "locale.vi-missing|vi.missing",
+      "severity": "info",
+      "code": "locale.vi-missing",
+      "family": "strings",
+      "message": "364 English keys have no vi value and fall back to English by design (char:18, dialogue:9, event:60, item:2, act:37, journal:12, ending:28, mg:14, collect:62, villager:3, friend:4, scar:7, map:108)",
+      "ref": "vi.missing"
+    },
+    {
+      "key": "asset.placeholders|art",
+      "severity": "info",
+      "code": "asset.placeholders",
+      "family": "art",
+      "message": "asset slots configured — sprites 0, portraits 0, tiles 0, backgrounds 0, audio 0",
+      "ref": "art"
+    },
+    {
+      "key": "legacy.reachability|dialogue.reachability",
+      "severity": "info",
+      "code": "legacy.reachability",
+      "family": "dialogue",
+      "message": "strict graph: 0 unreachable dialogue nodes, 0 cycles, 9 call edges. The legacy tests/validator.js reachability BFS ignores branch/call/minigame edges.",
+      "ref": "dialogue.reachability"
+    }
+  ],
+  "sourceIntegrity": {
+    "revision": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+    "baselineSha256": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+    "approvedChanges": [
+      {
+        "path": "data/dialogue/rival_mira.json",
+        "before": "ef1aa55104ee49661679377d331163c926f3854dc02c8b89aab564c861ea65be",
+        "after": "629e3cde7657e5d30799a2244a1d492d9d34be342026190c6c6581b0fe12237d"
+      },
+      {
+        "path": "data/dialogue/rumors.json",
+        "before": "e49408639d19969be9fc674506a019d7eef0259e3c7a016d2b12cab0e2e95a0f",
+        "after": "94639a637472ce2888865866e7ede2f23c4e42cc4f31518b5a74e28efb539c0d"
+      },
+      {
+        "path": "data/endings/consequences.json",
+        "before": "5fd28a45ec73cf82d747193baa69083737989deac3fe0d746dfcec025523ae20",
+        "after": "c4e0729ee7592dc43a50f31a5b151d6965c11987ab5af3c8504c739770bd328f"
+      },
+      {
+        "path": "data/villagers.json",
+        "before": "12da005834c0dcdafee0bea011f5172d00e05c060a1fc235f589414aa03aabcd",
+        "after": "8c7547f3dffbd826b608eaf4c3b589d8df95a1849df211c5b73783e3f3bc3907"
+      }
+    ],
+    "ok": true,
+    "problems": []
+  },
+  "references": {
+    "effectCommands": {
+      "money": {
+        "count": 27,
+        "samples": [
+          "data/activities.json#.fishing.results.2.effects[0]",
+          "data/collectibles.json#.sets.shells.rewards[0].effects[0]",
+          "data/collectibles.json#.sets.postcards.rewards[1].effects[1]",
+          "data/collectibles.json#.sets.stars.rewards[1].effects[0]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[1].effects[4]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[2].effects[4]",
+          "data/dialogue/group.json#.ntr_mira.nodes.bg3.effects[0]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[1].effects[4]"
+        ]
+      },
+      "give": {
+        "count": 23,
+        "samples": [
+          "data/activities.json#.cook_bento.results.1.effects[0]",
+          "data/activities.json#.cook_bento.results.2.effects[0]",
+          "data/activities.json#.cook_tart.results.1.effects[0]",
+          "data/activities.json#.cook_tart.results.2.effects[0]",
+          "data/activities.json#.cook_stew.results.1.effects[0]",
+          "data/activities.json#.cook_stew.results.2.effects[0]",
+          "data/collectibles.json#.sets.shells.rewards[1].effects[1]",
+          "data/collectibles.json#.sets.flowers.rewards[0].effects[0]"
+        ]
+      },
+      "stat": {
+        "count": 65,
+        "samples": [
+          "data/activities.json#.cook_bento.results.2.effects[1]",
+          "data/activities.json#.cook_tart.results.2.effects[1]",
+          "data/activities.json#.cook_stew.results.2.effects[1]",
+          "data/collectibles.json#.sets.shells.rewards[1].effects[0]",
+          "data/collectibles.json#.sets.flowers.rewards[1].effects[0]",
+          "data/collectibles.json#.sets.postcards.rewards[1].effects[0]",
+          "data/collectibles.json#.sets.stars.rewards[0].effects[0]",
+          "data/collectibles.json#.sets.stars.rewards[1].effects[1]"
+        ]
+      },
+      "know": {
+        "count": 18,
+        "samples": [
+          "data/collectibles.json#.sets.postcards.rewards[0].effects[0]",
+          "data/collectibles.json#.sets.postcards.rewards[0].effects[1]",
+          "data/collectibles.json#.sets.postcards.rewards[0].effects[2]",
+          "data/villagers.json#.gen.gossip[0].effects[0]",
+          "data/villagers.json#.gen.gossip[1].effects[0]",
+          "data/villagers.json#.hana.gossip[0].effects[0]",
+          "data/villagers.json#.hana.gossip[1].effects[0]",
+          "data/villagers.json#.taro.gossip[0].effects[0]"
+        ]
+      },
+      "flag": {
+        "count": 59,
+        "samples": [
+          "data/dialogue/group.json#.group_festival.nodes.intro.effects[0]",
+          "data/dialogue/group.json#.group_festival.nodes.pick.choices[0].effects[0]",
+          "data/dialogue/group.json#.group_festival.nodes.pick.choices[1].effects[0]",
+          "data/dialogue/group.json#.group_festival.nodes.pick.choices[2].effects[0]",
+          "data/dialogue/group.json#.group_beach.nodes.intro.effects[0]",
+          "data/dialogue/group.json#.group_beach.nodes.pick.choices[0].effects[0]",
+          "data/dialogue/group.json#.group_beach.nodes.pick.choices[1].effects[0]",
+          "data/dialogue/group.json#.group_beach.nodes.pick.choices[2].effects[0]"
+        ]
+      },
+      "memory": {
+        "count": 7,
+        "samples": [
+          "data/dialogue/group.json#.group_festival.nodes.intro.effects[1]",
+          "data/dialogue/group.json#.group_festival.nodes.end.effects[1]",
+          "data/dialogue/group.json#.group_beach.nodes.intro.effects[1]",
+          "data/dialogue/group.json#.group_fireworks.nodes.intro.effects[1]",
+          "data/dialogue/mira_story.json#.mira_e3.nodes.v2.effects[5]",
+          "data/dialogue/rin_story.json#.rin_e2.nodes.e2.effects[1]",
+          "data/dialogue/yuki_story.json#.yuki_e4.nodes.d12.effects[3]"
+        ]
+      },
+      "fx": {
+        "count": 2,
+        "samples": [
+          "data/dialogue/group.json#.group_festival.nodes.end.effects[0]",
+          "data/dialogue/group.json#.group_fireworks.nodes.intro.effects[0]"
+        ]
+      },
+      "aff": {
+        "count": 272,
+        "samples": [
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[0].effects[0]",
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[0].effects[1]",
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[1].effects[0]",
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[1].effects[1]",
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[2].effects[0]",
+          "data/dialogue/group.json#.group_dilemma_mira_yuki.nodes.c.choices[2].effects[1]",
+          "data/dialogue/group.json#.group_dilemma_yuki_rin.nodes.c.choices[0].effects[0]",
+          "data/dialogue/group.json#.group_dilemma_yuki_rin.nodes.c.choices[0].effects[1]"
+        ]
+      },
+      "rival": {
+        "count": 22,
+        "samples": [
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[1]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[1].effects[1]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[2].effects[1]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[1]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[1].effects[1]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[2].effects[1]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[1]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[1].effects[1]"
+        ]
+      },
+      "rel": {
+        "count": 127,
+        "samples": [
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[2]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[3]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[2]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[3]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[2]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[3]",
+          "data/dialogue/mira_story.json#.mira_e3.nodes.v2.effects[3]",
+          "data/dialogue/mira_story.json#.mira_e3.nodes.v2.effects[4]"
+        ]
+      },
+      "unflag": {
+        "count": 9,
+        "samples": [
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[4]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[6]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[4]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[6]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[4]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[6]",
+          "data/dialogue/rival_mira.json#.guard_mira.nodes.a.effects[0]",
+          "data/dialogue/rival_rin.json#.guard_rin.nodes.a.effects[0]"
+        ]
+      },
+      "inc": {
+        "count": 3,
+        "samples": [
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[0].effects[5]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[0].effects[5]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[0].effects[5]"
+        ]
+      },
+      "time": {
+        "count": 6,
+        "samples": [
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[1].effects[3]",
+          "data/dialogue/group.json#.ntr_mira.nodes.c.choices[2].effects[3]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[1].effects[3]",
+          "data/dialogue/group.json#.ntr_yuki.nodes.c.choices[2].effects[3]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[1].effects[3]",
+          "data/dialogue/group.json#.ntr_rin.nodes.c.choices[2].effects[3]"
+        ]
+      },
+      "tag": {
+        "count": 310,
+        "samples": [
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c1.choices[0].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c1.choices[1].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c1.choices[2].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c2.choices[0].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c2.choices[1].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c2.choices[2].effects[0]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c2.choices[2].effects[1]",
+          "data/dialogue/mira_story.json#.mira_first_meeting.nodes.c2.choices[3].effects[0]"
+        ]
+      },
+      "promise": {
+        "count": 11,
+        "samples": [
+          "data/dialogue/mira_story.json#.mira_e3.nodes.v2.effects[6]",
+          "data/dialogue/promises.json#.promise_attend_mira_clinic_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_mira_dawn_jog_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_yuki_manuscript_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_yuki_lighthouse_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_rin_arcade_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_rin_recital_support_01.nodes.c.choices[0].effects[0]",
+          "data/dialogue/promises.json#.promise_attend_conflict_mira_day14.nodes.c.choices[0].effects[0]"
+        ]
+      },
+      "relstate": {
+        "count": 4,
+        "samples": [
+          "data/dialogue/mira_story.json#.mira_confession.nodes.s5.effects[3]",
+          "data/dialogue/reconciliation.json#.reconcile_rin.nodes.c.choices[2].effects[0]",
+          "data/dialogue/rin_story.json#.rin_confession.nodes.yes6.effects[3]",
+          "data/dialogue/yuki_story.json#.yuki_confession.nodes.ks5.effects[3]"
+        ]
+      },
+      "take": {
+        "count": 2,
+        "samples": [
+          "data/dialogue/random.json#.rnd_lost_cat.nodes.pick.choices[0].effects[0]",
+          "data/dialogue/rin_story.json#.rin_e3.nodes.c1.choices[0].effects[0]"
+        ]
+      },
+      "repair": {
+        "count": 3,
+        "samples": [
+          "data/dialogue/reconciliation.json#.reconcile_mira.nodes.c.choices[0].effects[0]",
+          "data/dialogue/reconciliation.json#.reconcile_yuki.nodes.c.choices[0].effects[0]",
+          "data/dialogue/reconciliation.json#.reconcile_rin.nodes.c.choices[0].effects[0]"
+        ]
+      },
+      "scar": {
+        "count": 6,
+        "samples": [
+          "data/dialogue/reconciliation.json#.reconcile_yuki.nodes.c.choices[1].effects[2]",
+          "data/dialogue/rival_yuki.json#.guard_yuki.nodes.q.effects[3]",
+          "data/dialogue/rumors.json#.rumor_rin_arcade_hear.nodes.c.choices[1].effects[2]",
+          "data/promises.json#.promise_mira_clinic_01.effectsOnMiss[2]",
+          "data/promises.json#.promise_yuki_manuscript_01.effectsOnMiss[2]",
+          "data/promises.json#.promise_rin_arcade_01.effectsOnMiss[2]"
+        ]
+      },
+      "rumor": {
+        "count": 3,
+        "samples": [
+          "data/dialogue/rumors.json#.rumor_rin_arcade_hear.nodes.a.effects[0]",
+          "data/dialogue/rumors.json#.rumor_yuki_plagiarism_hear.nodes.a.effects[0]",
+          "data/dialogue/rumors.json#.rumor_yuki_plagiarism_hear.nodes.c.choices[0].effects[0]"
+        ]
+      },
+      "journal": {
+        "count": 3,
+        "samples": [
+          "data/maps/library.json#.ambient[1].lines[1].effects[0]",
+          "data/maps/square.json#.ambient[0].lines[0].effects[0]",
+          "data/maps/square.json#.ambient[1].lines[0].effects[0]"
+        ]
+      }
+    },
+    "conditionLeaves": {
+      "conditions": 236,
+      "leaves": 472
+    },
+    "flags": {
+      "read": [
+        "after_mira",
+        "after_rin",
+        "after_yuki",
+        "committed",
+        "knows_family_pressure",
+        "knows_knee",
+        "knows_novel",
+        "lost_mira",
+        "lost_rin",
+        "lost_yuki",
+        "met_mira",
+        "met_rin",
+        "met_yuki",
+        "mira_e2_done",
+        "near_mira",
+        "near_rin",
+        "near_yuki",
+        "petted_garden_cat",
+        "rin_arcade_secret",
+        "rival_mira",
+        "rival_rin",
+        "rival_yuki",
+        "romance_mira",
+        "romance_rin",
+        "romance_yuki",
+        "snapped_mira",
+        "snapped_rin",
+        "snapped_yuki",
+        "toasted_mira",
+        "toasted_rin",
+        "toasted_yuki",
+        "warned_rival_mira",
+        "warned_rival_rin",
+        "warned_rival_yuki",
+        "yuki_e2_done"
+      ],
+      "writtenInData": [
+        "after_mira",
+        "after_rin",
+        "after_yuki",
+        "beach_seen",
+        "beach_with_mira",
+        "beach_with_rin",
+        "beach_with_yuki",
+        "committed",
+        "festival_seen",
+        "festival_with_mira",
+        "festival_with_rin",
+        "festival_with_yuki",
+        "knows_family_pressure",
+        "knows_knee",
+        "knows_novel",
+        "lost_mira",
+        "lost_rin",
+        "lost_yuki",
+        "met_mira",
+        "met_rin",
+        "met_yuki",
+        "mira_arc_done",
+        "mira_e2_done",
+        "mira_e3_done",
+        "near_mira",
+        "near_rin",
+        "near_yuki",
+        "petted_garden_cat",
+        "pullcut_mira",
+        "pullcut_rin",
+        "pullcut_yuki",
+        "rain_mira",
+        "rain_rin",
+        "rain_yuki",
+        "rin_arc_done",
+        "rin_arcade_secret",
+        "rin_e2_done",
+        "rival_mira",
+        "rival_rin",
+        "rival_yuki",
+        "romance_mira",
+        "romance_rin",
+        "romance_yuki",
+        "snapped_mira",
+        "snapped_rin",
+        "snapped_yuki",
+        "toasted_mira",
+        "toasted_rin",
+        "toasted_yuki",
+        "warned_rival_mira",
+        "warned_rival_rin",
+        "warned_rival_yuki",
+        "yuki_arc_done",
+        "yuki_conf_1",
+        "yuki_conf_2",
+        "yuki_e1_done",
+        "yuki_e2_done"
+      ],
+      "runtimeLiterals": [
+        "best_",
+        "bond_",
+        "bondshown_",
+        "committed",
+        "confrontation_won_",
+        "cset_all",
+        "ev_",
+        "ev_mira_e3",
+        "ev_rin_e1",
+        "ev_yuki_e4",
+        "favor_",
+        "gifts_",
+        "goss_",
+        "knows_family_pressure",
+        "knows_knee",
+        "knows_novel",
+        "last_minigame_tier",
+        "lost_",
+        "met_",
+        "met_mira",
+        "met_rin",
+        "met_yuki",
+        "mira_e3_done",
+        "near_",
+        "photos_",
+        "pullcut_",
+        "rin_arcade_outing",
+        "rin_arcade_secret",
+        "rin_e1_done",
+        "rival_",
+        "rnd_day",
+        "romance_",
+        "villc_",
+        "warned_rival_",
+        "witnessed_arcade_outing",
+        "yuki_arc_done"
+      ],
+      "runtimePrefixes": [
+        "best_",
+        "bond_",
+        "bondshown_",
+        "confrontation_won_",
+        "cset_",
+        "ev_",
+        "favor_",
+        "gifts_",
+        "goss_",
+        "lost_",
+        "met_",
+        "near_",
+        "photos_",
+        "pullcut_",
+        "rival_",
+        "romance_",
+        "villc_",
+        "warned_rival_"
+      ],
+      "readNeverWritten": []
+    }
+  },
+  "assets": {
+    "spritesConfigured": 0,
+    "portraitsConfigured": 0,
+    "tilesConfigured": 0,
+    "backgroundsConfigured": 0,
+    "audioConfigured": 0,
+    "note": "Unset (null) art/audio slots are placeholders by design; only configured paths are checked."
+  },
+  "limitations": [
+    "Condition validation checks grammar, path roots and enum values, but cannot prove that a runtime state combination is reachable.",
+    "Reachability is a static walk over declared edges (branch/call/minigame included); condition-gated branches can still be dead in practice. Unreachable nodes are informational.",
+    "Dialogue node cycles are diagnostics; call cycles are warnings because DialogueManager has a 500-step loop guard.",
+    "Effect semantics are checked against data ids (heroine/item/map/spawn/ending/promise/rumor/memory/scar) plus audio/fx keys; numeric balance is out of scope.",
+    "Missing vi keys are intentional English fallback (Strings.get); reported as info with per-family counts. Stale extra vi keys are warnings because no current key can select them; extra keys that match code-built keys (map.<id>.kicker, villager.<id>.name) are informational overrides.",
+    "Decor model ids (`m`) are inventoried but not validated against the Three.js builders in js/game/Models.js.",
+    "Art/audio slots are placeholders by design; only non-null paths are checked for file existence.",
+    "The data layer runs in a vm without DOM, WebAudio or input; that context isolates the data layer for convenience but is not a security boundary and executes the checkout's own js/core JavaScript with full host privileges, so only audit a trusted checkout. Browser-only behaviour belongs to R00.04.",
+    "Save fields are introspected from GameState.defaults()/SaveManager; round-trip fixtures belong to R00.06.",
+    "Legacy tests/validator.js warnings are preserved in the validation report but not treated as current defects (its BFS ignores branch/call/minigame edges).",
+    "The historical `Three Seasons_ One Summer.html.pre_overhaul_bak` artifact (V1, 48 dialogue records) is labeled read-only and is not parsed here; its extraction belongs to Provenance (R00.01/R00.02)."
+  ],
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00.03 — content validation",
+  "generatedAt": "2026-12-09T06:12:57.303Z",
+  "contentHash": "e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+  "contentFileCount": 69,
+  "repository": {
+    "head": "b449855c191d1ac860d5cccf984cb38e6ec15dba",
+    "branch": "main",
+    "describe": "b449855-dirty",
+    "dataDirty": "M data/dialogue/rival_mira.json\n M data/dialogue/rumors.json\n M data/endings/consequences.json\n M data/villagers.json"
+  },
+  "load": {
+    "warnings": [],
+    "parseErrors": [],
+    "duplicateJsonKeys": [],
+    "dataLayerModules": [
+      "js/core/util.js",
+      "js/core/Strings.js",
+      "js/core/Conditions.js",
+      "js/core/DataStore.js",
+      "js/core/GameState.js",
+      "js/core/AffectionManager.js",
+      "js/core/RelationshipManager.js",
+      "js/core/PromiseManager.js",
+      "js/core/RivalManager.js",
+      "js/core/RumorManager.js",
+      "js/core/MemoryManager.js",
+      "js/core/WorldTick.js",
+      "js/core/NPCScheduleManager.js",
+      "js/core/Effects.js",
+      "js/core/DialogueManager.js",
+      "js/core/EventManager.js",
+      "js/core/SaveManager.js",
+      "js/core/EndingManager.js",
+      "js/core/AudioManager.js",
+      "js/core/Flow.js"
+    ],
+    "error": null
+  },
+  "save": {
+    "stateVersion": 2,
+    "migrationTarget": 2,
+    "payloadFields": [
+      "meta",
+      "state",
+      "flowLocation"
+    ],
+    "metaFields": [
+      "version",
+      "savedAt",
+      "name",
+      "day",
+      "slot",
+      "place",
+      "hearts"
+    ],
+    "photoCap": 30
+  },
+  "legacyValidator": {
+    "command": "node -e \"require('./tests/validator.js').validateData()\"",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 179,
+    "warningsByKind": {
+      "[Dialogue] Unreachable node": 179
+    },
+    "warningList": [
+      "[Dialogue] Unreachable node: group_festival.end",
+      "[Dialogue] Unreachable node: group_beach.end",
+      "[Dialogue] Unreachable node: group_fireworks.mira",
+      "[Dialogue] Unreachable node: group_fireworks.yuki",
+      "[Dialogue] Unreachable node: group_fireworks.rin",
+      "[Dialogue] Unreachable node: group_fireworks.friends",
+      "[Dialogue] Unreachable node: group_fireworks.friends2",
+      "[Dialogue] Unreachable node: group_fireworks.friends_many",
+      "[Dialogue] Unreachable node: group_fireworks.friends_one",
+      "[Dialogue] Unreachable node: group_fireworks.friends_none",
+      "[Dialogue] Unreachable node: group_fireworks.end",
+      "[Dialogue] Unreachable node: mira_first_meeting.r1",
+      "[Dialogue] Unreachable node: mira_first_meeting.r2",
+      "[Dialogue] Unreachable node: mira_first_meeting.a4",
+      "[Dialogue] Unreachable node: mira_first_meeting.a5",
+      "[Dialogue] Unreachable node: mira_first_meeting.a6",
+      "[Dialogue] Unreachable node: mira_first_meeting.a7",
+      "[Dialogue] Unreachable node: mira_first_meeting.a8",
+      "[Dialogue] Unreachable node: mira_first_meeting.c1",
+      "[Dialogue] Unreachable node: mira_first_meeting.b1",
+      "[Dialogue] Unreachable node: mira_first_meeting.b2",
+      "[Dialogue] Unreachable node: mira_first_meeting.b3",
+      "[Dialogue] Unreachable node: mira_first_meeting.a9",
+      "[Dialogue] Unreachable node: mira_first_meeting.a10",
+      "[Dialogue] Unreachable node: mira_first_meeting.c2",
+      "[Dialogue] Unreachable node: mira_first_meeting.d1",
+      "[Dialogue] Unreachable node: mira_first_meeting.d2",
+      "[Dialogue] Unreachable node: mira_first_meeting.d3",
+      "[Dialogue] Unreachable node: mira_first_meeting.e1",
+      "[Dialogue] Unreachable node: mira_first_meeting.e2",
+      "[Dialogue] Unreachable node: mira_first_meeting.e3",
+      "[Dialogue] Unreachable node: mira_first_meeting.e4",
+      "[Dialogue] Unreachable node: mira_first_meeting.e5",
+      "[Dialogue] Unreachable node: mira_first_meeting.e6",
+      "[Dialogue] Unreachable node: mira_first_meeting.e7",
+      "[Dialogue] Unreachable node: mira_first_meeting.e8",
+      "[Dialogue] Unreachable node: mira_first_meeting.e9",
+      "[Dialogue] Unreachable node: mira_first_meeting.e10",
+      "[Dialogue] Unreachable node: mira_e2.r1",
+      "[Dialogue] Unreachable node: mira_e2.r2",
+      "[Dialogue] Unreachable node: mira_e2.a2",
+      "[Dialogue] Unreachable node: mira_e2.a3",
+      "[Dialogue] Unreachable node: mira_e2.b1",
+      "[Dialogue] Unreachable node: mira_e2.b2",
+      "[Dialogue] Unreachable node: mira_e2.b3",
+      "[Dialogue] Unreachable node: mira_e2.b4",
+      "[Dialogue] Unreachable node: mira_e2.b5",
+      "[Dialogue] Unreachable node: mira_e2.b6",
+      "[Dialogue] Unreachable node: mira_e2.c1",
+      "[Dialogue] Unreachable node: mira_e2.d1",
+      "[Dialogue] Unreachable node: mira_e2.d2",
+      "[Dialogue] Unreachable node: mira_e2.d3",
+      "[Dialogue] Unreachable node: mira_e2.e1",
+      "[Dialogue] Unreachable node: mira_e2.e2",
+      "[Dialogue] Unreachable node: mira_e2.c2",
+      "[Dialogue] Unreachable node: mira_e2.f1",
+      "[Dialogue] Unreachable node: mira_e2.f2",
+      "[Dialogue] Unreachable node: mira_e2.f3",
+      "[Dialogue] Unreachable node: mira_e2.g1",
+      "[Dialogue] Unreachable node: mira_e2.g2",
+      "[Dialogue] Unreachable node: mira_e2.g3",
+      "[Dialogue] Unreachable node: mira_e3.a1b",
+      "[Dialogue] Unreachable node: mira_e3.a2",
+      "[Dialogue] Unreachable node: mira_e3.a3",
+      "[Dialogue] Unreachable node: mira_e3.a4",
+      "[Dialogue] Unreachable node: mira_e3.a5",
+      "[Dialogue] Unreachable node: mira_e3.c1",
+      "[Dialogue] Unreachable node: mira_e3.p1",
+      "[Dialogue] Unreachable node: mira_e3.p2",
+      "[Dialogue] Unreachable node: mira_e3.p3",
+      "[Dialogue] Unreachable node: mira_e3.c2",
+      "[Dialogue] Unreachable node: mira_e3.q1",
+      "[Dialogue] Unreachable node: mira_e3.q2",
+      "[Dialogue] Unreachable node: mira_e3.z1",
+      "[Dialogue] Unreachable node: mira_e3.end1",
+      "[Dialogue] Unreachable node: mira_e3.h1",
+      "[Dialogue] Unreachable node: mira_e3.k1",
+      "[Dialogue] Unreachable node: mira_e3.k2",
+      "[Dialogue] Unreachable node: mira_e3.s1",
+      "[Dialogue] Unreachable node: mira_e3.s2",
+      "[Dialogue] Unreachable node: mira_e3.t1",
+      "[Dialogue] Unreachable node: mira_e3.t2",
+      "[Dialogue] Unreachable node: mira_e3.t3",
+      "[Dialogue] Unreachable node: mira_e3.c3",
+      "[Dialogue] Unreachable node: mira_e3.u1",
+      "[Dialogue] Unreachable node: mira_e3.u2",
+      "[Dialogue] Unreachable node: mira_e3.u3",
+      "[Dialogue] Unreachable node: mira_e3.v1",
+      "[Dialogue] Unreachable node: mira_e3.v2",
+      "[Dialogue] Unreachable node: mira_e3.v3",
+      "[Dialogue] Unreachable node: mira_e3.v4",
+      "[Dialogue] Unreachable node: rnd_lost_cat.end",
+      "[Dialogue] Unreachable node: rnd_street_performer.end",
+      "[Dialogue] Unreachable node: rnd_bottle.end",
+      "[Dialogue] Unreachable node: rnd_shooting_star.end",
+      "[Dialogue] Unreachable node: rin_first_meeting.sun1",
+      "[Dialogue] Unreachable node: rin_first_meeting.sun2",
+      "[Dialogue] Unreachable node: rin_first_meeting.rain1",
+      "[Dialogue] Unreachable node: rin_first_meeting.rain2",
+      "[Dialogue] Unreachable node: rin_first_meeting.c1",
+      "[Dialogue] Unreachable node: rin_first_meeting.flat1",
+      "[Dialogue] Unreachable node: rin_first_meeting.flat2",
+      "[Dialogue] Unreachable node: rin_first_meeting.hon1",
+      "[Dialogue] Unreachable node: rin_first_meeting.hon2",
+      "[Dialogue] Unreachable node: rin_first_meeting.ign1",
+      "[Dialogue] Unreachable node: rin_first_meeting.ign3",
+      "[Dialogue] Unreachable node: rin_first_meeting.tea1",
+      "[Dialogue] Unreachable node: rin_first_meeting.tea2",
+      "[Dialogue] Unreachable node: rin_first_meeting.intro1",
+      "[Dialogue] Unreachable node: rin_first_meeting.intro2",
+      "[Dialogue] Unreachable node: rin_first_meeting.intro3",
+      "[Dialogue] Unreachable node: rin_first_meeting.tea3",
+      "[Dialogue] Unreachable node: rin_first_meeting.tea4",
+      "[Dialogue] Unreachable node: rin_first_meeting.c2",
+      "[Dialogue] Unreachable node: rin_first_meeting.t_flat",
+      "[Dialogue] Unreachable node: rin_first_meeting.t_hon",
+      "[Dialogue] Unreachable node: rin_first_meeting.t_hon2",
+      "[Dialogue] Unreachable node: rin_first_meeting.t_tease",
+      "[Dialogue] Unreachable node: rin_first_meeting.t_tease2",
+      "[Dialogue] Unreachable node: rin_first_meeting.end1",
+      "[Dialogue] Unreachable node: rin_first_meeting.end2",
+      "[Dialogue] Unreachable node: rin_first_meeting.end3",
+      "[Dialogue] Unreachable node: rin_first_meeting.end4",
+      "[Dialogue] Unreachable node: rin_e3.pet1",
+      "[Dialogue] Unreachable node: rin_e3.pet2",
+      "[Dialogue] Unreachable node: rin_e3.c1",
+      "[Dialogue] Unreachable node: rin_e3.treat1",
+      "[Dialogue] Unreachable node: rin_e3.treat2",
+      "[Dialogue] Unreachable node: rin_e3.kind1",
+      "[Dialogue] Unreachable node: rin_e3.tease1",
+      "[Dialogue] Unreachable node: rin_e3.tease2",
+      "[Dialogue] Unreachable node: rin_e3.m1",
+      "[Dialogue] Unreachable node: rin_e3.m2",
+      "[Dialogue] Unreachable node: rin_e3.c2",
+      "[Dialogue] Unreachable node: rin_e3.rv0",
+      "[Dialogue] Unreachable node: rin_e3.rv1",
+      "[Dialogue] Unreachable node: rin_e3.rv2",
+      "[Dialogue] Unreachable node: rin_e3.rv3",
+      "[Dialogue] Unreachable node: rin_e3.c3",
+      "[Dialogue] Unreachable node: rin_e3.w1",
+      "[Dialogue] Unreachable node: rin_e3.w2",
+      "[Dialogue] Unreachable node: rin_e3.s1",
+      "[Dialogue] Unreachable node: rin_e3.o1",
+      "[Dialogue] Unreachable node: rin_e3.o2",
+      "[Dialogue] Unreachable node: rin_e3.e1",
+      "[Dialogue] Unreachable node: rin_e3.e2",
+      "[Dialogue] Unreachable node: guard_mira.p",
+      "[Dialogue] Unreachable node: guard_mira.pf",
+      "[Dialogue] Unreachable node: guard_rin.p",
+      "[Dialogue] Unreachable node: guard_rin.pf",
+      "[Dialogue] Unreachable node: guard_yuki.p",
+      "[Dialogue] Unreachable node: guard_yuki.pf",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm2r",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm3",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fmc1",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm3l",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm3l2",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fmc1b",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm3l3",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm4",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm5",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fmc2",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6a",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6b",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6b2",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6c",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fmc3",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6c2",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm6c3",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm7",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm8",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fmc4",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm9a",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm9b",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm9c",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm10",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm10r",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm10d",
+      "[Dialogue] Unreachable node: yuki_first_meeting.fm11"
+    ],
+    "errorList": [],
+    "counts": {
+      "dialogues": 115,
+      "events": 73,
+      "endings": 15,
+      "heroines": 3
+    },
+    "authoritative": false,
+    "note": "Preserved as the pre-R00.03 warning baseline. Its reachability BFS follows only next/choices, so nodes behind branch/call/minigame edges are reported unreachable. The strict graph in content-graphs.json is authoritative."
+  },
+  "baseline": {
+    "path": "reports/phase-a/r00/content-warnings.baseline.json",
+    "state": "ok",
+    "present": true,
+    "exists": true,
+    "entries": 48,
+    "newIssues": [],
+    "escalated": [],
+    "resolved": [
+      "condition.reference|data/endings/consequences.json#[0].cond",
+      "dialogue.speaker|rival_warn_mira.a",
+      "dialogue.speaker|rumor_rin_arcade_hear.a",
+      "dialogue.speaker|rumor_rin_arcade_hear.c1",
+      "dialogue.speaker|rumor_rin_arcade_hear.c2",
+      "dialogue.speaker|rumor_rin_arcade_hear.c3",
+      "dialogue.speaker|rumor_yuki_plagiarism_hear.a",
+      "dialogue.speaker|rumor_yuki_plagiarism_hear.c2",
+      "villager.like|villager.patron",
+      "villager.like|villager.tanaka"
+    ],
+    "policy": "The warnings baseline records known R00.03 content defects/warnings. Source integrity failures are always blocking. A missing baseline is a bootstrap state and an unreadable one is a hard failure: both fail closed on every current warning/error, and an unreadable baseline blocks until it is repaired or explicitly replaced. With a readable baseline, default validation blocks new warnings/errors or severity escalations; --strict fails on any error, baselined or not.",
+    "updatedAt": "2026-12-09T03:10:32.048Z"
+  },
+  "blocking": false
+}

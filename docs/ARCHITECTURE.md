@@ -1,71 +1,136 @@
-# Three Seasons: One Summer — Systems Architecture
+# Architecture — R01 Clean Foundation
 
-## 1. Overview & Build Pipeline
-`Three Seasons: One Summer` is a data-driven visual novel / RPG dating sim running in both standard modern web browsers (HTML/Canvas/WebGL) and headless Node.js test harnesses.
+This document describes the `src/` tree that R01 introduces. The shipped V2 game
+(`js/`, `data/`, single-file HTML) is described in
+[`LEGACY_SYSTEMS_ARCHITECTURE.md`](LEGACY_SYSTEMS_ARCHITECTURE.md) and stays the
+playable writer during R01. The two runtimes are separate: the new shell never
+bundles the legacy renderer, and the legacy artifact is a same-origin route.
 
-### Source Structure
-- `data/`: 62 JSON data files (config, characters, dialogues, events, schedules, relationship_profiles, promises, rival_actions, rumor_templates, villager_network, memories, endings, strings/vi.json, etc.).
-- `js/core/`: DOM-free core logic (util, Strings, Conditions, DataStore, GameState, AffectionManager, RelationshipManager, PromiseManager, RivalManager, RumorManager, MemoryManager, WorldTick, Effects, DialogueManager, EventManager, SaveManager, EndingManager, Flow).
-- `js/game/`: Rendering, UI, audio, and minigames (Art, Anime, Render25, Models, Render3D, FirstPerson, Living, Collect, FX, Input, World, UI, Screens, MiniGames).
-- `tools/`: Build and extraction tools (`build.py`, `build.js`, `modules.json`, `header.html`, `footer.html`).
-- `tests/`: Automated headless test suites (`harness.js`, `validator.js`, `p0_baseline.test.js`, `p1_rivalry.test.js`, `p2_p3_psychology_promises.test.js`, `p4_kaito_planner.test.js`, `p5_p6_rumors_reconciliation.test.js`, `balance_sim.js`, `run_all.js`).
+## 1. What R01 is
 
-### Build Command
-```bash
-python tools/build.py "Three Seasons_ One Summer.html"
-# or
-node tools/build.js "Three Seasons_ One Summer.html"
+R01 builds the production skeleton around the existing game without changing game
+rules or content:
+
+- one strict TypeScript toolchain (Vite build, Vitest unit suites);
+- a layer/dependency contract that is machine-checked, with a failing negative
+  fixture;
+- an owned session (`createGame`) over an injected runtime port, usable in Node
+  with fake ports;
+- the grid-to-world coordinate contract used later by Phase B;
+- an MVI shell that embeds the immutable legacy artifact as the single gameplay
+  writer, with no duplicated writes;
+- build/test/verification commands that fail loudly.
+
+R01 does **not** migrate gameplay rules, replace the renderer, or write a save
+codec. Those are R02/R03/B.
+
+## 2. Layers
+
+```
+bootstrap ──> presentation, data, infrastructure, application, domain
+presentation ──> application, domain      (+ browser APIs through adapters)
+data ──> application/ports, domain
+infrastructure ──> application/ports, domain
+application ──> domain
+domain ──> domain only
 ```
 
-## 2. Psychological Romance & Dimensions
-In addition to 0–100 `affection`, every heroine tracks three distinct psychological dimensions `[0, 100]`:
-- `trust`: Belief that player's words match actions. Governs confession durability, accusation belief, and recovery.
-- `security`: Sense of reliability and emotional priority. Mitigates vulnerability to Kaito and player absence.
-- `resentment`: Accumulated hurt/anger. Triggers conflict, scars, withdrawal, and eventual rupture.
+`domain` and `application` are DOM-free and Node-free: `tsconfig.inner.json`
+sets `lib: ["ES2022"]` and `types: []`, and the boundary analyzer rejects
+platform globals (`window`, `document`, `localStorage`, `fetch`,
+`performance`, timers, `process`, `globalThis`, `Math.random`, `Date.now`, …).
+Details and the exception process: [`MODULE_BOUNDARIES.md`](MODULE_BOUNDARIES.md).
 
-### Scars
-Durable injury records (`scars`) that persist across time and affection increases. Scars cannot be healed by simple gifts or apologies and require multi-stage reparation (`acknowledgment` -> `sincere_apology` -> `consistent_presence`).
+## 3. Composition root
 
-## 3. Promises & Commitments Pipeline
-Explicit commitments managed by `PromiseManager`:
-- Status lifecycle: `offered` -> `accepted` / `declined` -> `completed` / `missed` / `canceled`.
-- Calendar conflict detection: flags overlapping commitments on the same day and slot.
-- Attendance completion: requires verified event/action attendance.
-- Overdue resolution: automatically detects missed deadlines on day rollover and applies severe trust/resentment consequences.
+`src/main.ts` (browser entry) → `src/bootstrap/createShell.ts`:
 
-## 4. Time Progression & Daily Tick Pipeline
-When advancing to a new day (`slot 3` -> `slot 0`), `GameState.stepSlot()` triggers `TS.WorldTick.onNewDay(day)`:
-1. **Promise Deadlines** (`TS.PromiseManager.resolveDeadlines`): Process overdue accepted commitments.
-2. **Relationship Psychology** (`TS.RelationshipManager.dailyTick`): Update neglect and passive security/resentment drifts.
-3. **Rival Progression** (`TS.RivalManager.dailyTick`): Plan and execute Kaito's autonomous actions.
-4. **Rumor Network** (`TS.RumorManager.dailyTick`): Propagate gossip across villager links.
-5. **Autosave**: Persist game state safely.
+```
+createIframeHost (infrastructure)  -> same-origin iframe, no gameplay knowledge
+  -> createLegacyRuntimeBridge     -> LegacyRuntime + ShellRuntimeControl
+    -> createGame                  -> owned session, the single dispatcher
+      -> createShellController     -> ShellIntent -> ShellModel
+        -> createStore + createShellView  -> DOM render
+```
 
-## 5. Autonomous Kaito Planner & Route Differentiation (Phase P4)
-Kaito operates with an autonomous utility planner (`RivalManager` + `data/rival_actions.json`):
-- **Utility Scoring**: Evaluates heroine compatibility, relationship vulnerabilities, known player neglect, risk/cost, and knowledge prerequisites.
-- **Intel & Privacy Gating**: Kaito cannot act on private secrets (e.g., Rin's hidden retro arcade visits) until credible knowledge is acquired through gossip or witness events.
-- **Visible Escalation**: Phases advance through `dormant` -> `observing` -> `courting` -> `threatening` -> `fractured` -> `won` / `withdrawn`.
-- **Pre-crisis Warning & Window**: Contextual warning issued with at least a 2-calendar-day response window before severe rupture.
-- **Counterplay & Route Differentiation**:
-  - *Mira*: Respect autonomy, truthful presence, non-pity support.
-  - *Yuki*: Respect privacy, engage sincerely with writing, repair breached trust.
-  - *Rin*: Honest support of independence, avoid status performance and class hostility.
+Only the composition root constructs concrete adapters. `createGame` takes the
+runtime by interface, so `tests/application/createGame.test.ts` boots it in Node
+with `FakeRuntime` and no DOM.
 
-## 6. Rumor Network & Misinformation (Phase P5)
-Information propagates along a grounded adjacency network of villagers (`data/villager_network.json`):
-- **Plausible Transmission**: Gossip spreads along physical and social links (e.g., Lan <-> Kenji, Tanaka <-> Yuki, Patron <-> Kaito).
-- **Indelible Truth vs Rebuttable Falsehood**: Malicious false rumors (e.g., Yuki plagiarism) can be debunked with authentic documentary evidence (`manuscript_draft`). True rumors cannot be erased by spending coins.
-- **Diegetic Intel Channels**: Kaito only discovers hidden heroine secrets when rumors successfully propagate to him through network links.
+## 4. Module map
 
-## 7. Persistent Memories & Reconciliation (Phase P6)
-- **Milestone Memories**: Stable IDs recording shared experiences, injuries, and commitments (`data/memories.json`).
-- **Ordered Repair**: Scars require multi-stage reparation without magical amnesia.
-- **Closure & Post-Breakup Content**: Rather than softlocks, broken routes open mature closure dialogues and bittersweet resolution paths.
+| Layer | Path | Role today |
+| --- | --- | --- |
+| domain | `session/contracts.ts` | V2 state shape, command union, events, effects, rejection codes |
+| domain | `session/immutability.ts` | deep clone + deep freeze at the snapshot boundary |
+| domain | `world/coordinates.ts` | `gridToWorld` / `worldToGrid`, yaw, tile size |
+| domain | `world/mapSpatial.ts` | rect containment, region/anchor lookup, spawn resolution |
+| application | `ports/runtime.ts` | `LegacyRuntime` port (snapshot/dispatch/subscribe/dispose) |
+| application | `session/createGame.ts` | ordering, phases, versioned snapshots, lifecycle, diagnostics |
+| data | `content/mapCatalog.ts` | map/spawn/anchor/transition/hotspot/collision projection + validation |
+| infrastructure | `browser/iframeHost.ts` | iframe lifecycle, readiness polling, same-origin checks |
+| infrastructure | `diagnostics/consoleLogger.ts` | scoped console logger |
+| presentation | `legacy/LegacyRuntimeBridge.ts` | read-only legacy bridge; refuses delegation |
+| presentation | `legacy/legacySurface.ts` | structural guards over the legacy `window.TS` surface |
+| presentation | `game/shellViewState.ts` | `ShellModel` → `ShellViewState` (pure) |
+| presentation | `game/shellController.ts` | intents, boot/reload/dispose, generation guard |
+| presentation | `ui/store.ts` | typed external store with dispose semantics |
+| presentation | `ui/shellView.ts` | plain-DOM renderer, stable iframe slot |
+| bootstrap | `createShell.ts` | wiring, logging, teardown |
 
-## 8. Narrative Pacing & Consequence Endings (Phase P7)
-- **Act I–IV Pacing**: Structured 30-day progression preserving milestones (Festival Day 10, Beach Day 20, Fireworks Day 30) at priority 100.
-- **Consequence Endings**:
-  - `ending_damaged_bond_mira`: Romantically together, but trust remains fragile and the ending acknowledges scars.
-  - `ending_bittersweet_closure`: Player and heroine part with dignity, mutual respect, and peaceful resolution.
-  - `ending_self_inflicted_loss`: Player confronts the inevitable result of repeated broken promises and neglect.
+Modules from the R01.02 proposal that gameplay does not use yet (`dialogue/`,
+`events/`, `settlement/`, `save/`, …) are not created. Empty scaffolding is not
+architecture.
+
+## 5. Runtime flow in R01
+
+1. The shell mounts one iframe at `web/public/legacy/artifact.html`
+   (generated by `foundation/web/tools/build-legacy-artifact.mjs`).
+2. The bridge polls until the artifact's own boot finishes, then validates the
+   `window.TS` surface structurally and subscribes to `GameState`/`DM` emitters.
+3. `snapshot()` converts `GameState.serialize()` into the domain `GameStateData`
+   shape; `subscribe` mirrors `slotAdvanced`, `dialogueStarted`,
+   `dialogueEnded`; status (phase/day/slot/place) is polled and event-driven.
+4. `createGame` installs `sessionId: 'legacy-shell'` and subscribes a listener;
+   since no command is accepted, `getSnapshot()` stays `null` and the shell
+   renders the bridge's status mirror instead. This is stated, not hidden:
+   [`COMMAND_CONTRACT.md`](COMMAND_CONTRACT.md) §8.
+5. The MVI loop is `ShellIntent → controller → ShellModel → ShellViewState →
+   view`. Gameplay input goes to the iframe, never through the shell store.
+
+## 6. Coordinates
+
+The gameplay grid is authoritative; saved `x`/`y` are never reinterpreted.
+`gridToWorld` maps a cell to its center (`x + 0.5`, `y + 0.5`), one world unit
+per tile, +X east, +Z south, +Y up, radians for yaw. Round-trip, edge, negative
+and out-of-bounds behaviour is in [`WORLD_COORDINATES.md`](WORLD_COORDINATES.md)
+and `tests/domain/world/`.
+
+## 7. Enforcement and evidence
+
+| Gate | Command | What it proves |
+| --- | --- | --- |
+| types | `npm run typecheck` | inner layers compile without DOM; web and tool configs compile |
+| hygiene | `npm run lint` | no `any`, no double assertion, no `@ts-ignore`, no `debugger` |
+| boundaries | `npm run arch:check` | layer matrix, aliases, re-exports, dynamic imports, globals, cycles |
+| unit | `npm test` | 133 tests (12 architecture + 121 unit), including the negative fixture and the DOM-free failure case |
+| build | `npm run build` | production bundle of the shell entrypoints |
+| legacy | `npm run test:legacy` | the R00 oracle suite still passes |
+| content | `npm run content:validate` | the R00 content validator still exits 0 |
+| e2e | `npm run test:e2e` | real-browser shell run (needs `npm run build` and a browser); separate from `verify:phase-a` |
+
+All commands run from `foundation/`. See [`BUILD_AND_TEST.md`](BUILD_AND_TEST.md).
+
+## 8. Decision records
+
+[ADR-001](adr/ADR-001-modular-monolith.md) modular monolith ·
+[ADR-002](adr/ADR-002-strict-typescript-toolchain.md) strict toolchain ·
+[ADR-003](adr/ADR-003-dependency-rule.md) dependency rule ·
+[ADR-004](adr/ADR-004-single-session-writer.md) single writer ·
+[ADR-005](adr/ADR-005-deterministic-simulation.md) deterministic simulation ·
+[ADR-006](adr/ADR-006-legacy-strangler.md) strangler migration ·
+[ADR-007](adr/ADR-007-save-namespace-policy.md) save V1 read compatibility ·
+[ADR-008](adr/ADR-008-world-coordinates.md) grid/world mapping ·
+[ADR-009](adr/ADR-009-mvi-ui.md) MVI ·
+[ADR-010](adr/ADR-010-cli-assets.md) CLI assets ·
+[ADR-011](adr/ADR-011-static-build-no-cdn.md) static build.

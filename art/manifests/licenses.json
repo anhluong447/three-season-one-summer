@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "licenses": {
+    "CC0-1.0": {
+      "name": "Creative Commons Zero v1.0 Universal",
+      "spdx": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "requiresAttribution": false,
+      "redistribution": {
+        "browserEmbedding": "allowed",
+        "standaloneRedistribution": "allowed",
+        "modification": "allowed"
+      },
+      "notes": "Public-domain dedication. Attribution is optional but recorded anyway for provenance. Poly Haven publishes its models under CC0."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "spdx": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "requiresAttribution": true,
+      "redistribution": {
+        "browserEmbedding": "allowed",
+        "standaloneRedistribution": "allowed",
+        "modification": "allowed"
+      },
+      "notes": "Embedding and redistribution are allowed with author credit, a license link and a modification notice. docs/CREDITS.md is the ship list; optimized WebP/meshopt variants are modifications and are listed as such."
+    },
+    "LicenseRef-3DRT-Testing": {
+      "name": "3DRT license with allowances for glTF testing",
+      "spdx": "LicenseRef-3DRT-Testing",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-3DRT-Testing.txt",
+      "requiresAttribution": true,
+      "redistribution": {
+        "browserEmbedding": "prohibited",
+        "standaloneRedistribution": "prohibited",
+        "modification": "review-required"
+      },
+      "notes": "Testing-only grant, not a redistribution license. Recorded so the gate rejects Virtual City explicitly; no asset entry uses it."
+    }
+  }
+}

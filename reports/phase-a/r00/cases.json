@@ -1,0 +1,919 @@
+{
+ "schemaVersion": 1,
+ "milestone": "R00",
+ "task": "R00 — C001-C037 differential case coverage ledger",
+ "status": "RECONCILED",
+ "gateDecision": {
+  "r00CaseMatrixGate": "PASS_WITH_IDENTIFIED_GAPS",
+  "r00CoreGate": "PASS",
+  "fullParitySignoff": "NOT_GRANTED",
+  "r00FullGate": "NOT_PASSED",
+  "aggregation": "COMPLETE",
+  "authority": "User selected the tracked b449855 source (V2, new-game affection 0) as the Phase A gameplay authority; the pre-overhaul 48-record artifact is historical reference only.",
+  "resolvedBlockers": [
+   "AUTH-01: owner selected b449855 V2 plus the four approved data repairs; immutable provenance still identifies the unrepaired artifacts.",
+   "GATE-01: coordinator browser run (summary generated 2026-12-09T04:17:08.148Z) passed 36 checks across three pinned artifacts. Served hashes match; no page errors.",
+   "GATE-02: coordinator recorded 62 save assertions passed and all 23 fixture artifacts matched; the post-repair manifest pins the approved working data.",
+   "SCOPE-01: the coordinator's 146-test run includes C021–C023 and C025–C029. C024 has executed browser capture and restore on both revisions."
+  ],
+  "blockers": [
+   "Full parity signoff remains unavailable: see notRunOrUnsupported and each case's gaps. This does not block the scoped R00 core exit."
+  ],
+  "coreGateNote": "The spec (lines 239–246) requires exercised core behavior, traceable recordings and identification of unsupported subcases, not a PASS on every matrix row. All 37 current V2 rows have evidence (31 scoped PASS, 6 PARTIAL); partial rows and browser-only gaps are not a waiver for a feature rewrite or a full parity claim. R01 has not started."
+ },
+ "spec": "Three_Seasons_Renaissance_Phase_A.md, case matrix rows C001-C037 (lines 193-229)",
+ "generatedAt": "2026-12-09T03:12:57Z",
+ "updatedAt": "2026-12-09T04:18:33Z",
+ "generatedBy": "R00 evidence reconciliation; latest execution results are from the coordinator and the saved evidence, not this reporting pass.",
+ "updateNote": "Supersedes the earlier 29-test-only assessment. The expanded combined run passed 146 tests with none failed or skipped. Earlier core/save runs remain in counts.reconciliationRuns for traceability.",
+ "statusVocabulary": {
+  "PASS": "An executed assertion or browser check covers the stated scope and passed; platform and scenario limits are recorded separately.",
+  "PARTIAL": "Executed evidence covers only part of the stated scope, or behavior assertions pass while a provenance/pinning assertion or an equivalent required check fails.",
+  "UNVERIFIED": "Executed evidence exists but is not accepted as verified (superseded generation, unconfirmed run, or no recorded pass/fail assertion).",
+  "MISSING": "No executed evidence for the case exists in this repository.",
+  "NOT_RUN": "Revision-specific: this revision was not exercised for this case."
+ },
+ "summary": {
+  "total": 37,
+  "currentV2": {
+   "PASS": 31,
+   "PARTIAL": 6,
+   "UNVERIFIED": 0,
+   "MISSING": 0
+  },
+  "historicalV1": {
+   "PASS": 7,
+   "PARTIAL": 13,
+   "NOT_RUN": 17
+  },
+  "unverifiedCases": [],
+  "partialCases": [
+   "C005",
+   "C014",
+   "C024",
+   "C031",
+   "C034",
+   "C035"
+  ],
+  "missingCases": [],
+  "comment": "Current V2 classification is for exercised legacy behavior, not future-engine parity. Historical V1 minigame coverage is representative: shared module/data identity and matching scripted outcomes, not every V2 edge case rerun on V1."
+ },
+ "evidenceRoots": [
+  "reports/phase-a/r00/evidence/core/cases.json (VM oracle result: 29/29 tests, 2 independent runs)",
+  "reports/phase-a/r00/evidence/core/oracle.md (adapter contract, stub ledger, observed legacy edges)",
+  "reports/phase-a/r00/evidence/browser/{summary,index-v2,supplied-v2,pre-overhaul-v1}.json (headless Chrome, twelve natural-play checks per artifact, generation 2026-12-09T04:17:08.148Z)",
+  "evidence/save/{generation,restore-verification,repeatability}.json (14 V1 and 8 V2 fixtures, restore transcript, 2-run repeatability; regenerated 2026-12-09T04:11:00Z after the content repair, changed [])",
+  "tests/legacy/core.state.test.cjs, tests/legacy/core.flow.test.cjs, tests/legacy/core.world.test.cjs, tests/legacy/minigames/*.test.cjs, tests/legacy/browser/oracle.test.cjs and tests/legacy/save.test.cjs (coordinator run in counts.checkpointRun)"
+ ],
+ "cases": {
+  "C001": {
+   "requirement": "New game seeds 1, 42, 123456, 0 and boundary 32-bit values; defaults, affection, name trim/14-char, initial map/spawn, RNG state",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C001 current V2\" (line 20): nine seed samples incl. 0x7fffffff, 0x80000000, 0xffffffff, 0x100000000, -1; name trim/truncate/fallback; home (5,6) spawn; seed-42 post-forecast RNG 4039202550",
+     "reports/phase-a/r00/evidence/core/cases.json revisions.currentV2 (recordCount 69, state/save version 2, newGameAffection [0,0,0])",
+     "recorded result: 2 independent runs, 29/29 tests passed each"
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C001-C004 historical V1\" (line 453): seed 42 startup, original defaults, affection 70, V1 save writer",
+     "evidence/core/cases.json revisions.historicalV1 (48 records, state/save version 1, newGameAffection [70,70,70])"
+    ]
+   },
+   "gaps": [
+    "Historical V1 boundary-seed matrix (0, 123456, 2^31, 2^32, -1) was not run; only seed 42."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C002": {
+   "requirement": "Start via main.newGame vs Flow only: initial journal, intro, state/slot, freeze and cue contract",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C002 current V2\" (line 41): actual js/main.js entry with UI call recorders; journal, four intro lines, zero slot cost, requested freeze/HUD/BGM order",
+     "evidence/core/oracle.md stub ledger row \"Main UI and World\""
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C001-C004 historical V1\": journal and intro only"
+    ]
+   },
+   "gaps": [
+    "Presentation is stubbed: no browser freeze release, no audio playback, no DOM/UI verification in the VM slice."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C003": {
+   "requirement": "Forecast days 1-31: same seed gives the same forecast; forced days 10/20/30; save/load state",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C003 current V2\" (line 75): exact 31-day forecast, sunny days 10/20/30, save/load continuation",
+     "recorded forecast \"csrcscscrsssrcsscccsssrscsssssr\" and RNG 4039202550 in evidence/core/cases.json baselineObservations"
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C001-C004 historical V1\": exact seed-42 forecast and restored state"
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C004": {
+   "requirement": "Four slots, midnight, day 30/31: slot/day/weekday, playSlots, ending and reset counters",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C004 current V2\" (line 93): all slots, midnight counter reset, day-30 fixture reaches day 31 and evaluates an ending without overwriting autosave"
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C001-C004 historical V1\": rest-route midnight and autosave; full day-30 finale observed in C037 only"
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C005": {
+   "requirement": "Rival/pull at thresholds 3/6 and decay from day 4: knowledge.pull, flags, lost-heroine skip, talk/gift/pullcut, -3 affection and clamp; browser vs VM",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C005 current V2\" (line 118): relationship eligibility, phase counterplay, lost skip, talk/gift effects, confrontation and retained pullcut flag with no V1 pull; passed in the 2026-12-09 reconciliation run (29/29)",
+     "evidence/core/oracle.md \"Observed legacy edges\": V2 runs the relationship/rival world tick and does not update knowledge.pull",
+     "reports/phase-a/r00/evidence/browser/summary.json (2026-12-09T04:17:08.148Z): none of the twelve natural-play checks exercises rivalry; coverage lists heroine routes as unsupported"
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C005 historical V1\" (line 481): window.TS pull math at 3/6, -3 decay from day 4, clamp at zero, contact and lost skip",
+     "evidence/core/cases.json baselineObservations.historicalRivalEventsInLongRoute (ntr_mira day 4, ntr_yuki day 5, ntr_rin day 6)"
+    ]
+   },
+   "gaps": [
+    "The matrix asks for a browser-vs-VM comparison of the historical pull math; only VM evidence exists.",
+    "V2 has no knowledge.pull counter at all, so the V1 threshold/decay behavior is not present to compare. This is a documented mechanism change, not parity."
+   ],
+   "risks": [
+    "The V1 pull rule and the V2 relationship/rival tick are materially different mechanisms; this is a documented deviation, not parity."
+   ],
+   "assertionBasis": "executed VM test; browser comparator absent"
+  },
+  "C006": {
+   "requirement": "Condition grammar and coercion: nested AND/OR/NOT, null/empty, in/!in, right-side path, missing variable and invalid syntax",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C006 current V2\" (line 156)",
+     "evidence/core/oracle.md: validation and evaluation are separate; an unknown left-hand path compared with zero evaluates true"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C007": {
+   "requirement": "Effect parser/execution: every opcode present in source/data, unknown-input warnings, order of mutations",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C007 current V2: core effect opcodes\" (line 176)",
+     "tests/legacy/core.state.test.cjs \"C007 current V2: relationship, scars and repair, memories, promises, rival and rumor opcodes\" (line 206)",
+     "evidence/core/cases.json currentV2EffectOpcodes: 26 opcodes"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "Every opcode has representative valid arguments, but not all operand combinations or V2 manager subcommands are exercised; audio and particles are requested, not rendered."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C008": {
+   "requirement": "Affection thresholds 0/29/30/64/65/99/100: stage, hearts, delta, repeat-talk halving, tag weights rounding",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C008 current V2\" (line 232): all boundaries, 0/100 clamps, repeat floor, signed tag rounding"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C009": {
+   "requirement": "Gifts love/like/neutral/dislike: precedence ID vs tags, inventory consumed, limit/counters, affection, knowledge, reaction",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C009 current V2\" (line 252): four affection classes, ID/tag conflict priority, restricted gifts, reaction view and knowledge"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C010": {
+   "requirement": "Money/stat/inventory/journal: caps, insufficient funds/items, deduplication, negative/zero boundaries",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C010 current V2\" (line 286): money floor/no ceiling, stat limits, insufficient/zero/negative inventory, journal dedupe",
+     "evidence/core/oracle.md: removeItem(existingItem, -2) increases the stack; empty-key journal records are not deduplicated"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "Legacy permissiveness (negative quantities, empty journal keys) is observed and preserved; it is not a validated new command boundary."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C011": {
+   "requirement": "NPC schedule for all days/slots/weather: rule priority, anchor lookup, occupancy fallback, sightings/known schedule",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C011 current V2\" (line 33): 360 day/slot/weather rows (30 days x 4 slots x 3 weathers), authored priority, villager rain/default, collisions, bad anchor, stored sightings",
+     "scheduleMatrixV2Sha256 1a60026a... in evidence/core/cases.json"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "No world-renderer entity placement, no promise override, no exhaustive player-state combinations."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C012": {
+   "requirement": "Talk selection and special menu: story/meet override, repeat choice, idle line, eligibility, pending cost",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C012 current V2\" (line 70)"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C013": {
+   "requirement": "Dialogue state machine: start/advance/choice, locked choice/hint, branch/node effects, localization tokens, end/abort",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C013 current V2\" (line 99): authored rain branch, hidden and locked options, hint, choice and destination effects, tokens, end and abort",
+     "note: an event stays marked in history after abort; executed effects are not rolled back (oracle.md)"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C014": {
+   "requirement": "Minigame dialogue handoff: request payload, win/loss/result effects, continue/abort, duplicate callback",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C014 current V2\" (line 138): race request and all three result tiers, late duplicate and abort; passed in the 2026-12-09 reconciliation run (29/29)",
+     "tests/legacy/core.flow.test.cjs \"C014/C019 current V2\" (line 307): cooking request, cost, item, stat and settlement",
+     "tests/legacy/minigames/minigames.runner.test.cjs verifies real MiniGames finish/skip callbacks in isolation; browser cooking opens and settles through Skip"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "The Flow tiers are injected through DM.resolveMinigame. C025–C029 exercise real scoring separately; timed scoring through the full dialogue/UI handoff and quiz/piano/fishing-specific dialogue handoff remain unverified."
+   ],
+   "assertionBasis": "executed Flow assertions, component checks and partial natural-play handoff"
+  },
+  "C015": {
+   "requirement": "Events meet/menu/enter/forced: trigger, presence, priority, eligibility, once/cooldown, event mark at start",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C015 current V2\" (line 163): authored enter/meet/menu/forced examples; mark-before-completion"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C016": {
+   "requirement": "Deterministic random event: event hash roll, same-slot reload, one random event/day, chance boundary",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C016 current V2\" (line 195): exact roll, equality boundary, another slot, save/reload, daily cap, no gameplay RNG use"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C017": {
+   "requirement": "Flow settlement: event completion/journal, pending reset, teleport, slots, autosave and forced/ending order",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C017 current V2\" (line 221): journal precedes pending teleport and time cost; midnight autosave captures the intermediate slot"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C018": {
+   "requirement": "Forced teleport/interruption: stop advancing after forced, dueForced on load, beginForced exact target",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C018 current V2\" (line 244): forced step truncates a multi-slot cost, stays due through Save.load, main starts it from the correct tile; arrival can reveal a different due event"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "Pending slots after a forced interruption are not resumed automatically (observed legacy behavior, preserved)."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C019": {
+   "requirement": "Outing/activity/shop/rest/sleep: availability, costs, stat/item changes, slot costs, time advance",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C019 current V2\" (line 265): weather, time, price and earnings gates, shop stock/funds, outing cooldown and cost, rest/sleep stat and time changes"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C020": {
+   "requirement": "Villager chat/friendship/gift/favor/gossip: gates, daily/repeat behavior, flags, known info, rewards",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C020 current V2\" (line 321): authored Gen, same-slot chats, level progress, like/neutral gifts and daily eligibility, favor gates/rewards, gossip knowledge, bond once"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "npcCanGift/npcFavor eligibility is a caller/UI gate; direct reads/writes through underlying commands are not proven guarded."
+   ],
+   "risks": [
+    "The 03:36:17Z villager.like errors for tanaka \"tea\" and patron \"coffee\"/\"dessert\" were repaired (data/villagers.json, 03:55Z: tanaka green_tea/paperback, patron fruit_tart) and content-validation.json re-ran at 04:11:35Z with 0 errors; both villager.like entries appear under baseline.resolved. tanaka and patron remain unplaced in data/maps (villager.unplaced info), so the live gift path is still unreachable in the shipped data."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C021": {
+   "requirement": "All map transitions: source map to target spawn, grid coordinates, collision and focus priority",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.world.test.cjs (transitionMatrix, collisionCases, stairGate and focusCases): pinned published V2 HTML, all authored transition rectangles and representative crossings for each, target spawn/location/facing, walls/scenery/bounds, rooftop guard, and collision taking priority over transition. Grid and first-person controllers use real World/UI/Input code."
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "Same suite exercises the historical artifact's own authored routes and collision/gate/focus rules in grid and FP; the V1 FP probe supplies only the renderer capability flag."
+    ]
+   },
+   "gaps": ["Unverified in a real browser: map changes, transition fade/render, pointer-lock travel. The browser probe moves within home only; VM tests position near each route and then drive input."],
+   "assertionBasis": "executed DOM-light VM characterization of both pinned artifacts"
+  },
+  "C022": {
+   "requirement": "Hotspot and interaction: cond/slot/alwaysShow, entity/hotspot/transition ordering, freeze/block",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.world.test.cjs (hotspotCases, focusCases and stairGate): synthetic condition/slot/alwaysShow and overlapping focus fixture on the real grid and FP controllers; confirms freeze, modal/disabled-row blocking, heroine/NPC/hotspot ordering and movement-triggered transition.",
+     "reports/phase-a/r00/evidence/browser/index-v2.json checks.interaction: naturally reached the Kitchenette menu with a disabled cost-gated row."
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "Same suite and fixture variations on pinned V1; pre-overhaul-v1.json checks.interaction observes the real Kitchenette menu."
+    ]
+   },
+   "gaps": ["Fixture variations establish selection semantics; unverified in a real browser: conditional and overlapping focus cases outside the natural kitchen route."],
+   "assertionBasis": "executed world VM and scoped natural browser checks"
+  },
+  "C023": {
+   "requirement": "Collectible pickup: visibility, duplicate prevention, inventory/journal/flags if used, set progress",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.world.test.cjs (collectibleVisibility, collectibleRewards): slot/weather visibility, pickup radius and freeze in grid/FP; all 23 pickups through World.update, per-set thresholds/rewards, no journal writes, and stored progress/no re-awards after restore."
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "Same suite on pinned V1; V1 save-generation/restore evidence additionally captures authored Collect.pickup actions."
+    ]
+   },
+   "gaps": ["Unverified in a real browser: rendered collectible pickup, collection screen and reward notifications; all-item coverage uses explicit positioning, not a natural route."],
+   "assertionBasis": "executed world VM with real pickup and save logic"
+  },
+  "C024": {
+   "requirement": "Photo capture/album: subject eligibility, metadata, duplicate/cap/delete semantics; canvas capture separate",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "reports/phase-a/r00/evidence/browser/index-v2.json checks.photoCapture and checks.photoRestore: trusted KeyP at home, id/day/slot/map/place and who=null, nonuniform decoded 240×172 JPEG, Album 1/30 with caption/viewer; phone-open KeyP rejected. Slot-1 save, reload and Continue restore the same image SHA-256; viewer delete reduces photo count from one to zero.",
+     "supplied-v2.json records both checks on the older V2 sample; tests/legacy/save.test.cjs records the Node no-canvas limitation, not a capture pass."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json: same capture, guard, slot-1 restore/hash/decode and delete checks pass on the pinned V1 artifact (Your Room, who=null)."
+    ]
+   },
+   "gaps": ["Unverified: subject eligibility/bonus, FP framing boundaries, duplicate handling when capture is allowed, 30-photo cap and deletion persistence across another save/reload. The modal guard is not a duplicate test."],
+   "assertionBasis": "executed browser canvas/photo/album checks, not synthetic photo fixtures"
+  },
+  "C025": {
+   "requirement": "Race: reaction boundary, opponent seeded/test-controlled randomness, result payload, timeout",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/minigames/minigames.race.test.cjs: deterministic GO/false start/timeout, scripted opponent spread/speed, tie and exact tier boundaries, fitness bonus, result, input and cleanup. core.flow.test.cjs C014 separately asserts the request and the dialogue's injected result tiers."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": ["tests/legacy/minigames/minigames.revisions.test.cjs verifies shared module/records and matching tier-2 scripted race on V1."]
+   },
+   "gaps": ["Unverified: real-browser race and complete scored dialogue handoff; V1 does not separately run the full V2 boundary matrix."],
+   "assertionBasis": "executed real MiniGames module in VM with fake clock and scripted Math.random"
+  },
+  "C026": {
+   "requirement": "Quiz: question/order handling, correct answer mapping, scoring and result",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/minigames/minigames.quiz.test.cjs: scripted shuffle/distinct questions and rounds cap, rendered answer mapping through click/navigation/number keys, wrong/correct locking and tier thresholds, 14-second timer, skip and teardown."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": ["tests/legacy/minigames/minigames.revisions.test.cjs verifies shared module/records and a matching tier-2, 2/2 quiz on V1."]
+   },
+   "gaps": ["Unverified: real-browser quiz and complete scored dialogue handoff; V1 does not separately run the full V2 boundary matrix."],
+   "assertionBasis": "executed real MiniGames module in VM with fake clock and scripted Math.random"
+  },
+  "C027": {
+   "requirement": "Piano: note input, timing, scoring, cancellation",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/minigames/minigames.piano.test.cjs: song selection/default, lead-in and hit/perfect windows, lanes/accuracy/tiers/combo reset, canvas-click routing, skip and finish cancellation."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": ["tests/legacy/minigames/minigames.revisions.test.cjs verifies shared module/records and matching tier-2, 100%-accuracy scripted piano on V1."]
+   },
+   "gaps": ["Unverified: real-browser piano, audible rendering and complete scored dialogue handoff; V1 does not separately run the full V2 boundary matrix."],
+   "assertionBasis": "executed real MiniGames module in VM with fake clock and host audio recorder"
+  },
+  "C028": {
+   "requirement": "Fishing: cast/wait/strike/catch, fish weights, zone, reward, cleanup",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/minigames/minigames.fishing.test.cjs: cast and bite timing, early/missed presses, scripted fish weights, charm zone, result thresholds, reward and skip/destroy paths; minigames.runner.test.cjs asserts once-only finish reward."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": ["tests/legacy/minigames/minigames.revisions.test.cjs verifies shared module/records, matching tier-2 catches and inventory deltas on V1."]
+   },
+   "gaps": ["Unverified: real-browser fishing and complete scored dialogue handoff; V1 does not separately run the full V2 boundary matrix."],
+   "assertionBasis": "executed real MiniGames module in VM with fake clock and scripted Math.random"
+  },
+  "C029": {
+   "requirement": "Cooking: recipe step, timing, intellect bonus, result and cleanup",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/minigames/minigames.cooking.test.cjs: recipe param/default, step and marker timing, perfect/good/miss thresholds, intellect/zone clamp, neutral skip and destroy.",
+     "tests/legacy/core.flow.test.cjs C014/C019 covers the cooking request and settlement; browser checks.minigame exercises opening through Kitchenette and neutral tier/item award through Skip on all three artifacts."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": ["tests/legacy/minigames/minigames.revisions.test.cjs verifies shared module/records and matching tier-2 timed cooking on V1; pre-overhaul-v1.json separately records opening and neutral Skip in the real browser."]
+   },
+   "gaps": ["Unverified: timing-based cooking through the real browser and full scored dialogue handoff; V1 does not separately run the full V2 boundary matrix."],
+   "assertionBasis": "executed component/Flow assertions and natural browser Skip path"
+  },
+  "C030": {
+   "requirement": "Endings: evaluate priority/order, condition matches, fallback, localized epilogue and explicit ending",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C030 current V2\" (line 311): all 15 authored IDs, equal-priority ties by source order, no-match fallback, null fallback, explicit ending before time, authored epilogue interpolation and VI fallback plus injected VI override; passed in the 2026-12-09 reconciliation run (29/29)",
+     "tests/legacy/core.flow.test.cjs \"C033 current V2\" (line 369) also covers VI epilogue fallback"
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C037 historical V1\": the day-30 route reaches ending_nobody; other V1 ending IDs are unverified"
+    ]
+   },
+   "gaps": [
+    "Ending reachability is asserted from injected states, not from played routes."
+   ],
+   "risks": [
+    "The 03:36:17Z unknown scars \"knee_pity\" and \"kaito_doubt\" were removed from data/endings/consequences.json (03:55Z) and content-validation.json re-ran at 04:11:35Z with 0 errors (condition.reference entry moved to baseline.resolved). The C030 test injects states, so live reachability through authored conditions is still not played."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C031": {
+   "requirement": "V1 save all slots: meta/state/flowLocation, load, list, remove, auto, missing/corrupt, no RNG drift",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "node tests/legacy/save.test.cjs (2026-12-09T04:13Z, after the 04:11Z fixture regeneration): all 62 checks pass, including \"fixtures pin the current V2 source they were generated from\" against content hash e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e; the earlier 03:58Z 61/62 pin failure is resolved",
+     "tests/legacy/save.test.cjs \"V1 restore <id>\" (line 137) and \"V2 reads V1 <id>\" (line 143): loadOk, warning prefixes, Save.list entry, state hash and state equality for every V1 fixture; \"V1 round trip\" (line 152) requires byte-identical re-save for writer fixtures",
+     "tests/legacy/save.test.cjs \"writer fixtures cover manual slots 1-3 and the auto slot\" (line 123) and \"slot removal clears only the removed slot\" (line 197): slots 1/2/3/auto, removal and survivor preservation",
+     "tests/legacy/save.test.cjs \"damaged payloads stay rejected instead of silently normalised\" (line 248): corrupt JSON and missing state are refused by both readers",
+     "evidence/save/{generation,restore-verification}.json records the writer output and restore transcript; evidence/save/repeatability.json records 23 artifacts, 2 runs, changed []",
+     "reports/phase-a/r00/evidence/browser/* (2026-12-09T04:17:08.148Z): natural slot-1 save/load and photo restore PASS on pinned V2, older V2 and historical V1; this is not an all-slot browser assertion."
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "tests/legacy/save.test.cjs \"V1 restore <id>\" (line 137) passed for all 14 V1 fixtures in every recorded run, including 2026-12-09T04:13Z, with meta/state/list/hash assertions and round-trip re-save",
+     "reports/phase-a/r00/evidence/browser/pre-overhaul-v1.json: save and load are PASS (natural-play) on the V1 artifact"
+    ]
+   },
+   "gaps": [
+    "No assertion advances the restored V1 RNG. rngState is hash-pinned and the re-save is byte-identical, but next-roll equivalence after a V1 load is only asserted for the V2 importer (C003).",
+    "flowLocation is null in both writers by design (oracle.md); no non-null flowLocation round trip exists.",
+    "The browser exercises the same revision's slot-1 save/load and photo restore, not cross-version browser loading or the full slot contract."
+   ],
+   "assertionBasis": "executed test/check (62/62; RNG continuation after a V1 load is not asserted)"
+  },
+  "C032": {
+   "requirement": "V1 partial state: missing/extra fields, partial stats/location/knowledge, missing forecast, defaults",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "node tests/legacy/save.test.cjs (2026-12-09T04:13Z): all 62 checks pass, including \"fixtures pin the current V2 source they were generated from\" against content hash e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e",
+     "tests/legacy/fixtures/v1/v1_variant_{missing_fields,partial_nested,no_forecast,unknown_fields,invalid_shape,corrupt_json,missing_state,missing_meta}.json",
+     "tests/legacy/save.test.cjs \"V1 restore <id>\" (line 137) and \"V2 reads V1 <id>\" (line 143) assert loadOk, warnings, list and state hash for each variant",
+     "tests/legacy/save.test.cjs \"damaged payloads stay rejected instead of silently normalised\" (line 248) and \"tolerated-legacy and rejected-modern shapes are both pinned\" (line 260): corrupt/missing state refusal, V1-tolerant non-object state with defaults, missing meta, unknown-field handling, forecast rebuild and partial nested stats/location/knowledge defaults"
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/save.test.cjs \"V1 restore <id>\" (line 137) passed for all eight variants in the recorded runs, including 2026-12-09T04:13Z; the tolerated/rejected assertions at line 260 pin the V1 defaults and the V2 rejection difference"
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check (62/62 after the 04:11Z fixture regeneration)"
+  },
+  "C033": {
+   "requirement": "Locale EN/VI: fallback, interpolation, dialogue/node/options, journal and save metadata",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C033 current V2\" (line 369): real EN/VI dialogue and option strings, real substitutions, localized save place, missing journal translation fallback"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [],
+   "assertionBasis": "executed test/check"
+  },
+  "C034": {
+   "requirement": "UI smoke: title, new game, dialogue, HUD, phone, settings, inventory, map, album, title return",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "reports/phase-a/r00/evidence/browser/summary.json (2026-12-09T04:17:08.148Z): title, newGame, HUD, movement, interaction, minigame, photoCapture, save, load, photoRestore, realInput and renderPath are PASS for all three artifacts",
+     "index-v2.json observations: title labels, name screen maxLength 14, eight intro presses, HUD values, phone System tab rows (save/load/settings/return to title/close), slot-1 save, reload to title with Continue, load restoring name/day/slot/money/location, album 1/30 and photo viewer/delete",
+     "screenshots/browser/{index-v2,supplied-v2,pre-overhaul-v1}/01-title.png through 07-album-restored.png (11 files per artifact, 33 total)"
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "pre-overhaul-v1.json applies the same twelve natural-play checks to the V1 artifact; all PASS, including photo capture and album restore"
+    ]
+   },
+   "gaps": [
+    "Settings, inventory and map screens are not exercised. The title screen is reached by page reload, not by the in-game return-to-title row; the phone System menu is opened but its settings content is not inspected."
+   ],
+   "assertionBasis": "executed browser checks (partial UI scope)"
+  },
+  "C035": {
+   "requirement": "Input and mode: keyboard/pointer/touch if present, FP/2.5D/3D setting, pause/freeze, no action leakage",
+   "status": "PARTIAL",
+   "currentV2": {
+    "status": "PARTIAL",
+    "evidence": [
+     "reports/phase-a/r00/evidence/browser/index-v2.json checks.realInput records trusted CDP keyboard/pointer events driving name, movement and menus; checks.renderPath records completed 3D draws rather than inferring them from settings.",
+     "tests/legacy/core.world.test.cjs separately asserts grid/FP movement and keyboard suppression under freeze/modal states in a DOM-light VM.",
+     "coverage.unsupported: touch not dispatched, gamepad not exercised"
+    ]
+   },
+   "historicalV1": {
+    "status": "PARTIAL",
+    "evidence": [
+     "pre-overhaul-v1.json checks.realInput and checks.renderPath verify trusted input and completed 3D draws on V1; the world VM exercises V1 freeze/modal routing separately."
+    ]
+   },
+   "gaps": [
+    "Unverified: touch/gamepad dispatch, interactive FP/2.5D/3D switching and full browser pause/focus/action-leakage matrix. A completed 3D draw is not a mode switch."
+   ],
+   "assertionBasis": "executed browser checks (partial input/mode scope)"
+  },
+  "C036": {
+   "requirement": "Two independent sessions: state, RNG, warnings and listeners isolated",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.state.test.cjs \"C036 current V2\" (line 361): independent VM game state and content, seeded RNG, localStorage, warnings, listener disposal"
+    ]
+   },
+   "historicalV1": {
+    "status": "NOT_RUN",
+    "evidence": [
+     "Historical V1 was characterized only for C001-C005, C030 and C037 (tests/legacy/core.flow.test.cjs historical tests; evidence in reports/phase-a/r00/evidence/core/cases.json). No V1 run exists for this case, so no V1/V2 parity claim is supported."
+    ]
+   },
+   "gaps": [
+    "No DOM/transient browser input listeners and no real Math.random consumer in the loaded gameplay modules."
+   ],
+   "assertionBasis": "executed test/check"
+  },
+  "C037": {
+   "requirement": "Long run: 30-day route through rest/activity/dialogue/events; terminal state, no infinite settlement",
+   "status": "PASS",
+   "currentV2": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C037 current V2\" (line 438): two identical seed-42 traces, festival/beach/fireworks, day 30 evening at 118 slots, ending_lonely, no settlement loop"
+    ]
+   },
+   "historicalV1": {
+    "status": "PASS",
+    "evidence": [
+     "tests/legacy/core.flow.test.cjs \"C037 historical V1\" (line 513): same bounded route, two identical traces, extra rival/fallout events, day 30 evening at 118 slots, ending_nobody"
+    ]
+   },
+   "gaps": [
+    "Route uses direct Flow.placeAt rather than world movement, one scripted approach, no exhaustive story/choice routes."
+   ],
+   "risks": [
+    "Outcomes differ by design: ending_lonely (V2) vs ending_nobody (V1). This is a recorded difference, not parity."
+   ],
+   "assertionBasis": "executed test/check"
+  }
+ },
+ "notRunOrUnsupported": {
+  "C021–C023": "real-browser transition/collision/conditional hotspot and collectible paths beyond the home/kitchen smoke; VM paths use controlled placement and fixtures",
+  "C024": "eligible or ineligible subjects, FP framing, duplicates with the camera enabled, cap at 30, and persistence after deleting then saving again",
+  "C025–C029": "real-browser scored timing paths (cooking Skip only), full dialogue integration and historical edge-case matrix",
+  "C005": "no browser-vs-VM rivalry comparison; V2 has no knowledge.pull counter to compare with the V1 rule",
+  "C014": "injected Flow tiers and independently tested game callbacks do not prove timed result delivery through all dialogue routes",
+  "C031": "restored-V1 RNG continuation is not asserted; flowLocation is null by design",
+  "C034": "settings, inventory, map and in-game return-to-title are not exercised",
+  "C035": "touch, gamepad, interactive renderer/view switching and complete browser pause/freeze/action-leakage checks"
+ },
+ "counts": {
+  "testFiles": {
+   "tests/legacy/core.state.test.cjs": "13 tests",
+   "tests/legacy/core.flow.test.cjs": "16 tests (3 historical V1)",
+   "tests/legacy/core.world.test.cjs": "C021–C023: published V2 and historical V1 with grid/FP probes",
+   "tests/legacy/minigames/*.test.cjs": "C025–C029 component, runner and revision checks",
+   "tests/legacy/browser/oracle.test.cjs": "artifact pinning and renderer observation; no browser launch claimed by this unit file",
+   "tests/legacy/save.test.cjs": "custom check runner, 62 checks"
+  },
+  "recordedCoreResult": {
+   "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+   "runs": 2,
+   "testsPerRun": 29,
+   "passedPerRun": 29,
+   "failedPerRun": 0,
+   "skippedPerRun": 0,
+   "runtime": "Node v24.14.1"
+  },
+  "checkpointRun": {
+   "reportedBy": "coordinator",
+   "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs tests/legacy/core.world.test.cjs tests/legacy/minigames/*.test.cjs tests/legacy/browser/oracle.test.cjs",
+   "exitCode": 0,
+   "passed": 146,
+   "failed": 0,
+   "skipped": 0,
+   "saveCommand": "node tests/legacy/save.test.cjs",
+   "saveChecksPassed": 62,
+   "fixtureCommand": "node tests/legacy/generate-fixtures.cjs --check",
+   "fixtureArtifactsMatched": 23
+  },
+  "reconciliationRuns": [
+   {
+    "phase": "pre-content-repair",
+    "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+    "at": "2026-12-09T03:54Z",
+    "tests": 29,
+    "passed": 29,
+    "failed": 0
+   },
+   {
+    "phase": "pre-content-repair",
+    "command": "node tests/legacy/save.test.cjs",
+    "at": "2026-12-09T03:54Z",
+    "checks": 62,
+    "passed": 62,
+    "failed": 0
+   },
+   {
+    "phase": "post-content-repair",
+    "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+    "at": "2026-12-09T03:58Z",
+    "tests": 29,
+    "passed": 29,
+    "failed": 0
+   },
+   {
+    "phase": "post-content-repair",
+    "command": "node tests/legacy/save.test.cjs",
+    "at": "2026-12-09T03:58Z",
+    "checks": 62,
+    "passed": 61,
+    "failed": 1,
+    "failure": "fixtures pin the current V2 source they were generated from: content hash e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e != manifest 51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510"
+   },
+   {
+    "phase": "post-content-repair fixture regeneration",
+    "command": "node --test tests/legacy/core.state.test.cjs tests/legacy/core.flow.test.cjs",
+    "at": "2026-12-09T04:14Z",
+    "tests": 29,
+    "passed": 29,
+    "failed": 0
+   },
+   {
+    "phase": "post-content-repair fixture regeneration",
+    "command": "node tests/legacy/save.test.cjs",
+    "at": "2026-12-09T04:13Z",
+    "checks": 62,
+    "passed": 62,
+    "failed": 0
+   }
+  ],
+  "fixtureRegeneration": {
+   "at": "2026-12-09T04:11:00Z",
+   "manifest": "reports/phase-a/r00/fixture-manifest.json (content hash e8a413a6778ac1a656a771b5f70b6f9d0da1d82f8a3969473ac889564d506f9e)",
+   "evidence": "evidence/save/repeatability.json: 2 runs, 23 artifacts, changed [], result identical; evidence/save/generation.json and restore-verification.json rewritten",
+   "readBy": "reconciliation re-read the artifacts and reran both suites; it did not run the generator"
+  },
+  "recordedBrowserResult": {
+   "command": "node tests/legacy/browser/run.js --artifact=all",
+   "generatedAt": "2026-12-09T04:17:08.148Z",
+   "exitCode": 0,
+   "artifacts": 3,
+   "checksPerArtifact": 12,
+   "passedChecks": 36,
+   "failedChecks": 0,
+   "blockedChecks": 0,
+   "pageErrors": 0,
+   "consoleEntries": 0
+  }
+ },
+ "decisionsNeeded": [
+  "Retain V2-01 as a known defect unless the owner approves an ending-selection behavior change with tests; this is not an R00 evidence blocker.",
+  "Do not use the scoped R00 core gate as permission for R01 or as a future-engine parity result."
+ ],
+ "reconciledBy": "R00 reporting pass: inspected test assertions and generated evidence; recorded coordinator results without rerunning suites or changing source, tests, fixtures, or pinned manifests."
+}

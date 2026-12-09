@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00 — C025-C029 minigame characterization against the published legacy module",
+  "scope": "Module-level behavior of js/game/MiniGames.js (race, quiz, piano, fishing, cooking) and its MG.run wrapper, driven with deterministic virtual time, scripted Math.random and a DOM/canvas shim. Both revisions are exercised from their own artifact: currentV2 = index.html at b449855, historicalV1 = Three Seasons_ One Summer.html.pre_overhaul_bak. This is not browser evidence, not dialogue-integration evidence and not an audio/render check.",
+  "generatedAt": "2026-12-09T04:12:00Z",
+  "command": "node --test \"tests/legacy/minigames/*.test.cjs\"",
+  "runtime": "Node v24.14.1",
+  "result": {
+    "independentRuns": 2,
+    "testsPerRun": 75,
+    "passedPerRun": 75,
+    "failedPerRun": 0,
+    "skippedPerRun": 0,
+    "durationPerRunMs": [
+      1748.6904,
+      1850.9196
+    ],
+    "perFile": {
+      "tests/legacy/minigames/minigames.race.test.cjs": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.quiz.test.cjs": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.piano.test.cjs": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.fishing.test.cjs": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.cooking.test.cjs": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.runner.test.cjs": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "tests/legacy/minigames/minigames.revisions.test.cjs": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0
+      }
+    }
+  },
+  "revisions": {
+    "currentV2": {
+      "artifact": "index.html",
+      "artifactSha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+      "module": {
+        "path": "js/game/MiniGames.js",
+        "bytes": 23574,
+        "sha256": "37da8f0609510843ea80dfcafddbdcc3c2a2e831dc283444bdd0ccbda5f9fabd",
+        "provenance": "byte-identical to the js/game/MiniGames.js script block embedded in index.html at b449855"
+      },
+      "coreStack": [
+        "js/core/util.js",
+        "js/core/Strings.js",
+        "js/core/DataStore.js",
+        "js/core/GameState.js"
+      ],
+      "records": {
+        "minigames/race.json": "ebbe131669cf7b4d622109b4350862fe0588bc127a3abfa4fb0e4a681f4c60f0",
+        "minigames/quiz.json": "899bcdc8199272bc023264cadc1e3f531ff99d7300c35c10d6b2845e764ee821",
+        "minigames/piano.json": "32554da850d341631914aa7fa3bac8460f9aacd43e18f671f7d0a0b72e3d1b90",
+        "minigames/fishing.json": "f5e13186034cdc119485d2a8959fc9ea05a7435b897e9d25c6e85be5f2839275",
+        "minigames/cooking.json": "db33963caa2546708456ffef42cedc4b30747a033d395c09047e8c6a6acb3849"
+      }
+    },
+    "historicalV1": {
+      "artifact": "Three Seasons_ One Summer.html.pre_overhaul_bak",
+      "artifactSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "module": {
+        "path": "js/game/MiniGames.js",
+        "lfNormalizedBytes": 23575,
+        "lfNormalizedSha256": "3c1b0c7f923beabdb118d4876e413c83d302e61156f24024a299f1f34b593dbb",
+        "extractedRawBytes": 23916,
+        "equivalence": "identical to currentV2 after CRLF->LF normalization and trimEnd; the only textual difference is one extra trailing blank line"
+      },
+      "coreStack": "the artifact's own js/core/util.js, Strings.js, DataStore.js, GameState.js blocks",
+      "records": "all five minigames records stable-hash identically to currentV2 and to the checkout data/"
+    },
+    "equivalenceObserved": {
+      "moduleText": "equal modulo trailing blank line",
+      "records": "five of five equal",
+      "outcomeDifferential": "race tier 2, quiz 2/2 tier 2, piano 100% tier 2, fishing 3 catches tier 2, cooking perfect tier 2 in both revisions, with identical reward arrays"
+    }
+  },
+  "harness": {
+    "path": "tests/legacy/minigames/harness.cjs",
+    "realCode": "the revision's MiniGames module and its own util/Strings/DataStore/GameState run unmodified",
+    "shimmed": [
+      "DOM element tree (createElement, appendChild, textContent, classList, style, listeners, getBoundingClientRect)",
+      "recording 2D canvas context (all drawing calls are no-ops, gradients return addColorStop)",
+      "TS.Art.drawPortrait/roundRect recorders; TS.Audio.sfx records keys; TS.UI.h/T mirror the real 6-line UI helpers",
+      "virtual clock and timer queue: advance(ms) fires due setTimeout callbacks in due/id order and sets performance.now",
+      "Math.random replaced by a seeded mulberry32 stream or an explicit scripted value queue (values repeat after exhaustion)"
+    ],
+    "notFaked": "no game function, scoring expression, tier rule, timer constant or data record is replaced; every tier and score below is produced by the shipped module",
+    "determinism": "fixed seeds plus fixed random scripts; two independent full runs are byte-identical in the asserted values"
+  },
+  "cases": {
+    "C025": {
+      "requirement": "Race: reaction boundary, opponent seeded/test-controlled randomness, result payload, timeout",
+      "statusProposal": {
+        "currentV2": "PARTIAL",
+        "historicalV1": "PARTIAL"
+      },
+      "executedBehaviors": [
+        "Intro requires confirm/click; round 1 waits (900 + roll*1500)ms, so roll 0.5 fires GO at exactly 1650ms; the 1649ms sample still shows 'Wait for it...' and 1650ms shows 'GO!' with sfx 'go'.",
+        "Reaction is performance.now() - goAt; you = clamp(ms/1000 - fitness*0.018, 0.12, +inf). 0ms and 259ms clamp/pass to 0.120s/0.259s.",
+        "Mira = clamp(0.3/speed + (roll-0.5)*0.16, 0.15, +inf): speed 1.25 -> 0.240s; speed 2 with roll 0 -> 0.150s (floor); roll 1 -> 0.380s.",
+        "Tier from average (mira - you): +0.041 -> 2, +0.039 -> 1, -0.119 -> 1, -0.121 -> 0. A 0.000 margin counts as a Mira win on the row ('Mira wins!') but lands in tier 1.",
+        "False start while waiting: you = 0.850s, row ends 'false start!', sfx 'miss', the pending GO timer is cleared.",
+        "No press within 1600ms of GO: react(null) yields you = 1.600s and a loss for that round.",
+        "Five fitness points subtract 0.09s (0.300 -> 0.210) and move a tie to tier 2; ten points clamp the reaction at 0.120s.",
+        "Result payload is the delivered tier after 1100ms between rounds and 1300ms after the last round, then destroy() and the callback run on a 0ms timer. Race exposes no rewards array.",
+        "Portrait expression is inverted from the row: Mira is 'sad' when the player wins and 'happy' when Mira wins.",
+        "Skip (panel link or inst.skipTo) delivers tier 1 once, removes the panel and abandons the pending GO timer without a second tier."
+      ],
+      "assertionBasis": "executed assertions against the real module; rows, sfx keys, portrait expressions and delivered tiers are all observed",
+      "notCovered": [
+        "Dialogue-side result consumption (DialogueManager.resolveMinigame, last_minigame_tier/best_race flags, affection/fitness rewards) is out of this slice; core.flow C014 covers a race request and result-node tiers.",
+        "Space/E/Enter and click routing through Input.js and the real DOM/canvas is not exercised; onPress('confirm') and the stage onclick handler are called directly.",
+        "Math.random is scripted, so no distribution test of Mira's unseeded RNG; the module does not draw from TS.RNG or the save's rng state."
+      ],
+      "testRefs": [
+        "tests/legacy/minigames/minigames.race.test.cjs",
+        "tests/legacy/minigames/minigames.runner.test.cjs"
+      ]
+    },
+    "C026": {
+      "requirement": "Quiz: question/order handling, correct answer mapping, scoring and result",
+      "statusProposal": {
+        "currentV2": "PARTIAL",
+        "historicalV1": "PARTIAL"
+      },
+      "executedBehaviors": [
+        "rounds = min(params.rounds || 5, questions.length); rounds 99 clamps to 16. The pool and each answer set are shuffled with sort(() => Math.random() - 0.5).",
+        "Each rendered question exists in data/minigames/quiz.json; its four rendered options are exactly that record's answers with labels '1'..'4'; the correct answer is the option whose text is a[correct], independent of shuffle position.",
+        "Clicking the correct option increments the hidden correct count, adds class 'right', clears 'sel', plays sfx 'perfect' and draws Yuki 'happy'; a wrong option increments nothing, plays 'miss' and draws Yuki 'sad', while the correct option is still revealed with 'right'.",
+        "Inputs are locked during the 1000ms reveal: further option clicks, onPress('confirm') and numKey() emit no judgement and add no marks.",
+        "The progress line is stale between questions: choose() does not refresh 'Question n/N · Correct: c'; the next question shows the updated count.",
+        "14s per question: update(7) sets the bar to 50%; crossing zero auto-chooses index -1 as wrong (sfx 'miss') and starts the 1000ms reveal; update is inert while locked; the next question resets the clock (update(1) -> 92.857% = 13/14).",
+        "Keyboard: sel starts at 0, 'up'/'down' wrap over 4 options, 'confirm' scores sel; numKey(n) scores rendered index n; out-of-range numKey(9) is ignored.",
+        "Tiers from the answered pool: mistakes <= 1 -> 2; correct >= ceil(N/2) -> 1; else 0. Verified 4/4 and 3/4 -> 2; 2/4 -> 1; 1/4 and 0/4 -> 0.",
+        "End state: final line is the tier text, progress becomes 'Score: c/N', then finish after 1500ms; skip delivers neutral tier 1; destroy clears the reveal timer so no next question or tier follows."
+      ],
+      "assertionBasis": "executed assertions against the real module; questions/options read from the live DOM and mapped to the real quiz records",
+      "notCovered": [
+        "Dialogue handoff for Yuki's quiz (rounds from node params, tier effects on affection/knowledge) is not executed here.",
+        "Pool/option shuffles are deterministic per seed but engine-order dependent; no assertion pins one specific shuffle permutation or uniqueness across seeds.",
+        "No browser keyboard/timer evidence and no localization-table switching."
+      ],
+      "testRefs": [
+        "tests/legacy/minigames/minigames.quiz.test.cjs"
+      ]
+    },
+    "C027": {
+      "requirement": "Piano: note input, timing, scoring, cancellation",
+      "statusProposal": {
+        "currentV2": "PARTIAL",
+        "historicalV1": "PARTIAL"
+      },
+      "executedBehaviors": [
+        "Song = params.song or the first song key; titles render from the records ('Lullaby for a Quiet Hotel', 'Étude for Impatient Hands'); an unknown song falls back to the first song without a warning.",
+        "Each note beat is note[0] + (song.lead || 4); the clock starts at t=-2.2 and beat = max(0,t)*bpm/60. Pressing the first note's lane at t=0 (beat 0) does nothing; the same press at beat 4 is 'perfect'.",
+        "Hit window is 0.32 beats and perfect is <0.12 beats (not seconds): at 84bpm offsets 0.119 -> perfect, 0.121 -> hit, 0.3199 -> hit, 0.3201 -> no hit.",
+        "Only the closest unhit note in the pressed lane within the window is consumed; a wrong-lane press scores nothing and resets the combo; an unhit note past beat+window becomes a miss and resets the combo.",
+        "Accuracy = hits/30 for lullaby: 30 hits -> 100%, best combo 30, tier 2, Rin 'happy'; 15 hits -> 50%, best combo 15, tier 1; 14 hits -> 47%, tier 0 with Rin 'sad'.",
+        "Canvas mousedown maps clientX with floor(x/90) clamped to lanes 0..3 through getBoundingClientRect; clicking the first note's lane at its beat is 'perfect'.",
+        "The game ends when beat > last beat + 2, sets the accuracy/combo line, then finishes after 1500ms.",
+        "destroy() removes the panel and sets alive=false; update() still runs and computes the end, but the deferred finish is suppressed, so no tier is delivered. This is the observed cancellation semantics.",
+        "Skip delivers neutral tier 1 once and removes the panel."
+      ],
+      "assertionBasis": "executed assertions against the real module with exact beat-driven update() calls",
+      "notCovered": [
+        "Real animation-frame timing, canvas rendering/pixel layout, and audio playback are not verified.",
+        "Only the lullaby was scored in detail; waltz/etude select correctly but their timing/accuracy was not driven note-by-note.",
+        "Dialogue handoff and Rin's tier effects are not executed here.",
+        "Keyboard lane mapping (arrows/WASD/d-pad) is Input.js behavior; only onPress lane names and canvas clicks were exercised."
+      ],
+      "testRefs": [
+        "tests/legacy/minigames/minigames.piano.test.cjs"
+      ]
+    },
+    "C028": {
+      "requirement": "Fishing: cast/wait/strike/catch, fish weights, zone, reward, cleanup",
+      "statusProposal": {
+        "currentV2": "PARTIAL",
+        "historicalV1": "PARTIAL"
+      },
+      "executedBehaviors": [
+        "Ready state shows 'Cast 1/4: press Space / E / click to cast.'; a canvas mousedown casts and plays sfx 'confirm'.",
+        "Cast timer = 1.1 + roll*2.1 s; roll 0.5 -> 2.15s. update(2.10) is still waiting and update(0.06) yields 'A bite! Press now!' with sfx 'go'.",
+        "Pressing during the wait is a lost cast: 'Too early! You scared the fish.', sfx 'miss', and the abandoned wait timer never bites.",
+        "Letting the 0.95s bite window expire gives 'Too slow. It got away.' and no catch.",
+        "Hooking during the bite picks a fish by weight out of total 9: roll 0 -> fish_minnow, 0.7 -> fish_mackerel, 0.95 -> fish_golden_carp; zone centre = 0.3 + roll*0.4.",
+        "Zone width = fish.zone + charm*0.015 capped at 0.6. Minnow half-zone is 0.15 at charm 0 and 0.225 at charm 10, so marker 0.70 (0.20 from centre) misses at charm 0 and catches at charm 10; 0.62 catches at charm 0.",
+        "Marker m advances at fish.speed*0.9 per second and bounces at 0 and 1; pressing with |m - centre| <= width/2 scores fish.value and pushes the fish id into rewards; otherwise 'It slipped off the hook...'.",
+        "Caught row uses the real item name ('Caught a Silver Minnow!', mackerel/carp names from data). Result text holds 1.3s for a catch and 1.1s for a loss before the next cast.",
+        "Tier from score: >=5 -> 2 (1+2+4 = 7 verified), >=2 -> 1 (two minnows verified), else 0 (one minnow verified). End text is 'You caught N fish.' and finish follows after 1400ms.",
+        "rewards is the caught-id array; MG.run grants one of each via the real GameState.addItem after destroy, once. Destroy before finish leaves inventory empty.",
+        "Skip pushes fish_minnow and finishes neutral; each skip click pushes one minnow, so a double click before the deferred finish grants two minnows while delivering a single tier 1."
+      ],
+      "assertionBasis": "executed assertions against the real module and real GameState.addItem/inventory",
+      "notCovered": [
+        "Canvas bobber/zone rendering, item icons and inventory UI are not checked.",
+        "Fishing dialogue request/reward effects and the item's later uses are not executed here.",
+        "The weighting is verified at three scripted rolls, not statistically sampled.",
+        "The double-skip reward accumulation is characterized, not judged: it may be an unintended quirk (see quirksAndDefects)."
+      ],
+      "testRefs": [
+        "tests/legacy/minigames/minigames.fishing.test.cjs",
+        "tests/legacy/minigames/minigames.runner.test.cjs"
+      ]
+    },
+    "C029": {
+      "requirement": "Cooking: recipe step, timing, intellect bonus, result and cleanup",
+      "statusProposal": {
+        "currentV2": "PARTIAL",
+        "historicalV1": "PARTIAL"
+      },
+      "executedBehaviors": [
+        "recipe = params.recipe when it names a record, else the first recipe (bento); bento/tart/stew titles and step counts render from the records, and every listed recipe starts at step 1 of its own count.",
+        "Before the first press the marker does not move and result text is 'Press to start cooking.'; the first press starts step 1 (icon/label/'Step n/N').",
+        "Per step: zone width = min(0.6, step.zone + intellect*0.004), centre = 0.25 + roll*0.5, marker speed = step.speed*0.9 per second and bounces. Roll 0.5 gives centre 0.50; step 1 zone is 35%..65% at intellect 0.",
+        "Press score: |m-centre| <= width*0.2 -> 2 ('Perfect!', sfx 'perfect'), <= width/2 -> 1 ('Good', sfx 'hit'), else 0 ('Oops!', sfx 'miss'). A second press during the 750ms inter-step wait is ignored.",
+        "Tier from average points over steps: >=1.35 -> 2, >=0.7 -> 1, else 0. Verified 4 perfect -> 2; 4 good -> 1; 2 perfect+2 good -> 2; 1 perfect+3 good -> 1; 2 good+2 miss -> 0.",
+        "Intellect widens the perfect margin: the same distances (0.064/0.056/0.052/0.048) score Good x4 at intellect 0 (tier 1) and Perfect x4 at intellect 10 (tier 2).",
+        "Width clamp: intellect 100 on step 4 (base 0.22) renders width 60% and a 0.123 offset scores Good; without the 0.6 clamp it would be Perfect.",
+        "End state: tier icon (😖/🙂/😋) and tier label, then finish after 1500ms; the panel is removed. Skip delivers neutral tier 1.",
+        "destroy() clears the pending step timer and removes the panel; advancing 5s afterwards does not start step 2 or deliver a tier."
+      ],
+      "assertionBasis": "executed assertions against the real module with exact marker distances",
+      "notCovered": [
+        "Dialogue request/cost/stat settlement for cooking is covered by core.flow C014 and the browser tier-1 skip check, not re-executed here.",
+        "Keyboard Space/E/Enter routing and real frame-rate marker motion are not exercised.",
+        "Only bento scoring was explored in detail; tart/stew were checked for title/step count only.",
+        "Localization overrides for step labels/titles were not switched at runtime."
+      ],
+      "testRefs": [
+        "tests/legacy/minigames/minigames.cooking.test.cjs"
+      ]
+    }
+  },
+  "quirksAndDefects": [
+    {
+      "id": "MG-UNKNOWN-TDZ",
+      "case": "C025-C029 runner",
+      "observed": "MG.run('hopscotch') warns 'unknown minigame hopscotch' and calls finish(1), but the deferred finish callback closes over the outer `const inst` that the early return never initialises. Advancing timers throws ReferenceError (Cannot access 'inst' before initialization), so the neutral tier is never delivered. parent.mg and inst.skipTo are also left unset for this branch.",
+      "evidence": "tests/legacy/minigames/minigames.runner.test.cjs 'unknown games warn and resolve the neutral tier'",
+      "note": "The panel has no skip link in this branch, so a bad game id would leave the dialogue waiting as well as logging an error.",
+      "sourceRef": "js/game/MiniGames.js:35-37"
+    },
+    {
+      "id": "MG-FISH-DOUBLE-SKIP",
+      "case": "C028",
+      "observed": "The skip handler pushes fish_minnow before calling finish(1). Clicking skip twice before the 0ms finish timer runs accumulates two minnows in rewards; the done flag suppresses the second tier but not the first reward array, and MG.run grants every entry, producing fish_minnow x2 for one completed game.",
+      "evidence": "tests/legacy/minigames/minigames.runner.test.cjs 'fishing rewards are applied once, by the finish wrapper'",
+      "sourceRef": "js/game/MiniGames.js:218 and :277",
+      "note": "The skip handler is `f.skip.onclick = () => { caught.push('fish_minnow'); finish(1); }`; rewards = caught."
+    },
+    {
+      "id": "MG-QUIZ-STALE-COUNTER",
+      "case": "C026",
+      "observed": "choose() increments the correct count but does not refresh the progress line. The displayed 'Correct: c' stays at the previous value until the next question's next() rewrites it.",
+      "evidence": "tests/legacy/minigames/minigames.quiz.test.cjs 'click path marks right/wrong, locks the question and scores'"
+    },
+    {
+      "id": "MG-RANDOM-NOT-SAVE-SEEDED",
+      "case": "C025-C029",
+      "observed": "All five games call Math.random() directly. They never draw from TS.RNG or GameState.rng/rngState, so minigame rolls are not part of the save's deterministic stream.",
+      "evidence": "harness scripted Math.random and module reads; no TS.RNG call is reachable from MiniGames.js"
+    },
+    {
+      "id": "MG-DESTROY-SEMANTICS",
+      "case": "C027/C028",
+      "observed": "destroy() sets alive=false and detaches the panel. Piano and fishing keep processing update()/end() and schedule their finish timer, but the timer's `if (alive)` guard suppresses the callback; race and quiz clear their timers. The result is the same (no tier after destroy) through two different mechanisms.",
+      "evidence": "piano 'canvas clicks map to lanes, destroy cancels the finish callback'; fishing 'destroy cancels the finishing callback without clearing casts'"
+    }
+  ],
+  "proposedCaseLedgerDelta": {
+    "currentV2": {
+      "C025": "PARTIAL (expanded: reaction/tie/false-start/timeout/fitness/speed/clamp/result payload; dialogue and browser routing still open)",
+      "C026": "MISSING -> PARTIAL (question/option mapping, click/keyboard/numKey input, lock, 14s timer, tiers, result, skip, destroy)",
+      "C027": "MISSING -> PARTIAL (lead-in, beat-based windows, combo/miss, accuracy tiers, click lanes, skip, destroy)",
+      "C028": "MISSING -> PARTIAL (wait/bite/early/slow, weighted fish, zone/charm, score tiers, rewards, skip, destroy)",
+      "C029": "PARTIAL (expanded: step scoring, tier thresholds, intellect bonus, clamp, skip, destroy)"
+    },
+    "historicalV1": {
+      "C025": "NOT_RUN -> PARTIAL (same module text modulo a trailing blank line and identical records; outcome differential matches V2)",
+      "C026": "NOT_RUN -> PARTIAL",
+      "C027": "NOT_RUN -> PARTIAL",
+      "C028": "NOT_RUN -> PARTIAL",
+      "C029": "NOT_RUN -> PARTIAL"
+    },
+    "comment": "These are module-level status proposals only. No case is claimed PASS because browser routing, dialogue-side consumption and audio/render behavior were not executed in this slice."
+  },
+  "gaps": [
+    "No browser evidence for C025-C029: the tests call the module's onPress/update/click handlers directly and use a shimmed DOM/canvas, not the real Input.js, animation-frame loop or renderer.",
+    "Dialogue-side consumption of the returned tier (DialogueManager.resolveMinigame, last_minigame_tier/best_race flags, affection/stat rewards, cooking cost/item) is not re-executed; core.flow C014 and the browser cooking skip remain the only integration evidence.",
+    "No localization runtime switching; all text checks ran in English with the shipped ui.json defaults.",
+    "No audio playback verification (keys are recorded, not played) and no canvas pixel/layout verification.",
+    "Math.random is scripted, so distributions are not sampled and the module is confirmed not to use the save RNG rather than tested for statistical properties.",
+    "Tart/stew cooking steps, waltz/etude note-by-note timing, and quiz shuffle permutations were not individually scored.",
+    "No save/restore or mid-minigame persistence check; Flow.snapshot() was not exercised in this slice."
+  ],
+  "artifacts": {
+    "tests": {
+      "tests/legacy/minigames/harness.cjs": "7ddb3e322a0461ee66183773041642f356e3acf22799ebebdefc06297e9db544",
+      "tests/legacy/minigames/minigames.race.test.cjs": "2a636fdcad3ebfc7d96f3f48014184700389ae0f248d49a9448ea7d3a1afdff2",
+      "tests/legacy/minigames/minigames.quiz.test.cjs": "33274f0edfcf086ec37fc3afbfbf9a12b5f289e581abbdf10eee41f94c5fc5b4",
+      "tests/legacy/minigames/minigames.piano.test.cjs": "b01b32fef4f0e3b284709d34daf31172d6fac9c5b85d43871b23cf795201979b",
+      "tests/legacy/minigames/minigames.fishing.test.cjs": "a7f1a2e225adceed1ba479a93a6f3089eab938f5a2ce1f27684ba48e6e36ee1a",
+      "tests/legacy/minigames/minigames.cooking.test.cjs": "ca3cd79e32e744b7fd6e2519e1b1fa6d156aa86341dce09a5870418b4a87b554",
+      "tests/legacy/minigames/minigames.runner.test.cjs": "fec465848fbef4548138792f4172571d349ae8a5ff3eafcc154c27ce6b1a680a",
+      "tests/legacy/minigames/minigames.revisions.test.cjs": "53852d7db5e88431c932efccd68127cfabc0e74c1453b9d90e900a10cd73a805"
+    },
+    "priorEvidence": [
+      "tests/legacy/core.flow.test.cjs 'C014 current V2' race request and result tiers",
+      "tests/legacy/core.flow.test.cjs 'C014/C019 current V2' cooking bento request, cost, item and settlement",
+      "reports/phase-a/r00/evidence/browser/index-v2.json checks.minigame (cooking opened and skipped at tier 1)"
+    ]
+  },
+  "sharedRunnerBehavior": {
+    "observed": [
+      "MG.run sets parent.mg and inst.skipTo for every known game; the unknown-game early return sets neither.",
+      "finish() is idempotent through a done flag; any game's skip link delivers exactly one tier 1 and MG.run then destroys the panel before invoking the callback on a 0ms timer.",
+      "Rewards are granted in that same deferred wrapper: one GameState.addItem(id, 1) per entry of inst.rewards; race/quiz/piano/cooking have no rewards array and grant nothing.",
+      "All five games expose destroy/onPress/update; destroy before finish yields no tier even after 5s of virtual time.",
+      "Every skip scenario leaves zero pending timers; the quiz and cooking destroy paths clear their own timers."
+    ],
+    "testRefs": [
+      "tests/legacy/minigames/minigames.runner.test.cjs"
+    ]
+  }
+}

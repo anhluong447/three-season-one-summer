@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 275394,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.shelf.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.shelf.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 110.66971402391975,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.686974374792903,
+            2.0634419918060303,
+            0.2907156511756045
+          ],
+          "min": [
+            -0.686974374792903,
+            -5.960464477539063e-8,
+            -0.2907156809779269
+          ],
+          "size": [
+            1.373948749585806,
+            2.063442051410675,
+            0.5814313321535314
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.04344686367091433,
+          "position": [
+            3.1281741843058315,
+            3.1550018455940894,
+            3.1281741694046703
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.686974374792903,
+            2.0634419918060303,
+            0.2907156511756045
+          ],
+          "min": [
+            -0.686974374792903,
+            -5.960464477539063e-8,
+            -0.2907156809779269
+          ]
+        },
+        "id": "prop.shelf.001",
+        "lighting": "neutral-studio",
+        "meshes": 1,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 11,
+          "geometries": 10,
+          "renderedTriangles": 20298,
+          "textures": 6
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            22510.089338839054,
+            33807.434570252895,
+            9525.88023032248
+          ],
+          "min": [
+            -22510.089338839054,
+            -33805.371128320694,
+            -9525.880230352283
+          ],
+          "size": [
+            45020.17867767811,
+            67612.80569857359,
+            19051.760460674763
+          ]
+        },
+        "triangles": 10106,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 22.574123381319804,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "prop.shelf.001"
+}

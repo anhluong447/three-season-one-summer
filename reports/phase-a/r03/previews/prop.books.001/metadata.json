@@ -1,0 +1,109 @@
+{
+  "captures": [
+    {
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "blank": false,
+      "bytes": 205556,
+      "consoleErrors": [],
+      "file": "reports/phase-a/r03/previews/prop.books.001/optimized-study-three-quarter.png",
+      "height": 720,
+      "id": "prop.books.001",
+      "kind": "asset",
+      "lighting": "neutral-studio",
+      "mean": 108.07367959104938,
+      "metadata": {
+        "bounds": {
+          "max": [
+            0.2756528999387859,
+            0.23741818653931634,
+            0.08153529357351892
+          ],
+          "min": [
+            -0.27565016549860355,
+            0,
+            -0.08153529357351892
+          ],
+          "size": [
+            0.5513030654373894,
+            0.23741818653931634,
+            0.16307058714703784
+          ]
+        },
+        "camera": {
+          "far": 60,
+          "fov": 38,
+          "near": 0.03,
+          "position": [
+            0.8357757548996018,
+            0.5876526901895358,
+            0.8357743876795106
+          ]
+        },
+        "framedBounds": {
+          "max": [
+            0.2756528999387859,
+            0.23741818653931634,
+            0.08153529357351892
+          ],
+          "min": [
+            -0.27565016549860355,
+            0,
+            -0.08153529357351892
+          ]
+        },
+        "id": "prop.books.001",
+        "lighting": "neutral-studio",
+        "meshes": 40,
+        "renderer": {
+          "exposure": 1,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "outputColorSpace": "srgb",
+          "three": "187",
+          "toneMapping": 4
+        },
+        "rendererInfo": {
+          "drawCalls": 87,
+          "geometries": 47,
+          "renderedTriangles": 134674,
+          "textures": 8
+        },
+        "requiredExtensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "sourceBounds": {
+          "max": [
+            633.650222282391,
+            3889.8593750117957,
+            2671.6667203977704
+          ],
+          "min": [
+            -634.1628308487125,
+            -3889.6219568134607,
+            -2671.6667203977704
+          ],
+          "size": [
+            1267.8130531311035,
+            7779.481331825256,
+            5343.333440795541
+          ]
+        },
+        "triangles": 67306,
+        "variant": "optimized",
+        "view": "study-three-quarter",
+        "viewport": {
+          "height": 720,
+          "width": 960
+        }
+      },
+      "pageErrors": [],
+      "requestFailures": [],
+      "stdev": 32.22979438724191,
+      "variant": "optimized",
+      "view": "study-three-quarter",
+      "width": 960
+    }
+  ],
+  "id": "prop.books.001"
+}

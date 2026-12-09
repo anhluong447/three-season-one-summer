@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "scope": "R00 C021–C023 characterization of the pinned published V2 and historical V1. PASS applies to the stated VM checks, not full browser or cross-revision parity.",
+  "test": "tests/legacy/core.world.test.cjs",
+  "command": "node --test tests/legacy/core.world.test.cjs",
+  "runtime": "Node v24.14.1",
+  "result": {
+    "exitCode": 0,
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "breakdown": "13 behavior probes plus one parent group per artifact"
+  },
+  "reproduction": "Run from the repository root. If parse5 is not installed, run npm ci --prefix tools/migration first. The V2 Git blob must be available. An absent local V1 backup skips its group; a checksum mismatch for either artifact fails before execution.",
+  "revisions": {
+    "publishedV2": {
+      "source": "b449855c191d1ac860d5cccf984cb38e6ec15dba:index.html (Git blob; not the working copy)",
+      "htmlSha256": "131f95d0cf6833a14ba7011053d18dd4a6eaffefcf03f5c55e4d4223e730f1a1",
+      "contentSha256": "7509729575f6b95bcbc8e06c6d39a9b58fd68cee3007b5dcac22d4a66474ba9e",
+      "oracleModulesSha256": "6d784524e1f91f26f80aefb5ca368b1ff78a5462cecdd22d3e977084961fadc0",
+      "worldModulesSha256": "c67f7bbe0c29c0288111f338dde52051f4a29c99e57d8c9f9490384055305819"
+    },
+    "historicalV1": {
+      "source": "Three Seasons_ One Summer.html.pre_overhaul_bak (pinned local artifact)",
+      "htmlSha256": "a5e89196edf3e80129981b5439f716ee477126c39453c05647adcc463a602392",
+      "contentSha256": "d6d54a13f076370b88b2a82c349cb9aa842fb64127a50ffa84910b004f0fe3d0",
+      "oracleModulesSha256": "3f27b5b9b531b09b8915d4c4a7c9d570dc1c558d830aecee064ba28c6fee3757",
+      "worldModulesSha256": "d926192bd3ec0a69c38812f9023ef690d4e561a6014efe48882aae9fa04cc31a"
+    }
+  },
+  "method": {
+    "source": "Parse the hash-checked HTML without executing it or its data bundle. Load strict authored JSON and the original core sources in tests/legacy/oracle.cjs, then evaluate the original ordered world modules in the same realm: js/game/{FirstPerson,Living,Collect,Input,World,UI,Screens}.js. Hashes of module sets are canonical hashes of ordered [path, SHA-256 of source] pairs.",
+    "controls": "Fixed seed 65, clock 1700000000000, English, isolated saves, manual 50 ms World.update frames (plus zero-delta focus probes). Synthetic keyboard events exercise original Input handlers and UI routing. World.events invokes the real UI transition subscriber, including spawn resolution, fade waits, freeze and release. The host advances timer callbacks deterministically rather than waiting for real time.",
+    "fixtures": "World.enter sets up the source approach; each matrix crossing itself is caused by movement, not a direct transition or Flow.placeAt call. Travel uses day 1 evening and completed-introduction flags; focus overlap uses explicitly placed records. All-item pickup probes position at the item on a rainy night; separate night-gate probes approach by movement. No World, Input, UI or Collect gameplay implementation is replaced.",
+    "hostBoundaries": "Minimal element tree and event host; oracle audio call records and memory storage. Historical first-person activation additionally needs R3D.available(), so the host advertises renderer capability only in that V1 mode. Neither the GPU nor browser pointer lock is initialized. Actual browser rendering, pointer and gamepad dispatch, CSS fades/timing, audio, and fresh boot are not verified by this VM."
+  },
+  "cases": {
+    "C021": {
+      "requirement": "All authored map transitions, destination spawn and grid coordinates; collision/focus",
+      "vm": {
+        "publishedV2": { "status": "PASS", "maps": 11, "transitionRectangles": 26, "crossings": 52 },
+        "historicalV1": { "status": "PASS", "maps": 7, "transitionRectangles": 12, "crossings": 24 }
+      },
+      "vectors": "commonRoutes and newRoutes in tests/legacy/core.world.test.cjs record each source rectangle, chosen entry tile and direction, target spawn key and expected target coordinates. Every authored rectangle is checked tile by tile and crossed once per movement controller.",
+      "destinationsBySourceV2": {
+        "arcade": ["square", "city east edge", "city north edge"],
+        "beach": ["square", "riverside"],
+        "cafe": ["city"],
+        "city": ["square", "arcade west edge", "arcade south edge", "cafe"],
+        "home": ["square"],
+        "hotel": ["square"],
+        "library": ["square", "rooftop"],
+        "riverside": ["beach", "square", "shrine"],
+        "rooftop": ["library"],
+        "shrine": ["riverside"],
+        "square": ["beach", "arcade", "hotel", "library", "home", "city", "riverside"]
+      },
+      "alsoObserved": [
+        "The authored arrival cell is synced before transfer and the destination spawn is persisted during fade-in. The door is never a confirm target; busy/frozen suppress confirm until release.",
+        "Both controllers block walls, bounds, and a solid wardrobe on a base floor tile; invalid entry coordinates fall back to the home spawn. V2 cafe exit (9,13) and city cafe exit (17,2) are in transition rectangles but solid: the other approach tiles transfer.",
+        "The library stair blocks in the morning, emits the localized warning, throttles repeated attempts, and opens in the evening. Entity occupancy can stop entry onto a transition even when the tile itself is walkable."
+      ],
+      "browser": { "status": "NOT_RUN", "gap": "The separate browser walk stays on home; no browser transition, crossing coordinate, or stair gate evidence." },
+      "remaining": ["Not a complete playthrough of every route from a fresh game; each rectangle has one traversed approach per controller. Not all passable edge cells and dynamic schedule/weather combinations are traversed."]
+    },
+    "C022": {
+      "requirement": "Hotspot cond/slot/alwaysShow; entity, hotspot and transition priority; freeze/block",
+      "vm": { "publishedV2": "PASS", "historicalV1": "PASS" },
+      "observed": [
+        "No authored hotspot in either artifact declares cond, slots or alwaysShow. A synthetic variant of the real Kitchenette record checks condition false, matching/mismatching slots, and that alwaysShow bypasses slots but does not bypass cond.",
+        "A heroine wins an exact focus tie with a villager. Facing a villager prioritizes their menu over a co-located hotspot. In grid mode, a faced hotspot beats a side heroine; a side heroine beats an off-axis hotspot. Off-axis villagers are ignored, then adjacent/current-tile hotspot fallback applies. Grid movement clears focus. First-person ignores a heroine behind the player and uses the faced entity or the hotspot along the ray.",
+        "Confirm on the Kitchenette opens the actual menu; a disabled cost row does not open dialogue, spend money or advance the slot. The open menu diverts movement input; a desk look dialogue freezes the world. Frozen focus clears and confirm has no effect. Walking the overlapping door still travels; pressing confirm and traveling are separate paths."
+      ],
+      "browser": {
+        "status": "PARTIAL",
+        "evidence": ["../browser/index-v2.json#checks.interaction", "../browser/supplied-v2.json#checks.interaction", "../browser/pre-overhaul-v1.json#checks.interaction"],
+        "observed": "Existing browser runs observe natural movement to the home Kitchenette and a four-row menu with a disabled row. The full conditional, overlap, and freeze/gate matrix is not exercised in those runs."
+      },
+      "remaining": ["The priority probe resolves heroine focus but does not render the heroine portrait menu. No browser assertion for synthetic gate variants, focus collisions, or transition freeze."]
+    },
+    "C023": {
+      "requirement": "Collectible visibility and pickup, duplicate prevention, inventory/journal/flags, set progress",
+      "vm": { "publishedV2": "PASS", "historicalV1": "PASS", "itemsPerArtifact": 23 },
+      "observed": [
+        "Visibility filters by current map, ownership, slot and weather. Standing on an ineligible item, being one tile away, or remaining frozen does not pick it up. Movement into range at night collects it in grid and first-person mode and records the original day/slot. Repeat update and direct duplicate pickup cannot replace that timestamp.",
+        "World.update collects all 23 authored items after positioning on the item tiles. Counts advance in sets of 6 shells, 6 flowers, 6 postcards and 5 stars. Individual set reward flags appear only when thresholds are reached (3/6 or 3/5). All-items flag and +100 completion reward apply only on the final pickup. Combined reward delta is +230 coins, +2 each stat, sports_drink/bookmark/bouquet and three learned gift preferences; journal is unchanged.",
+        "Real Save export/import preserves all 23 timestamps and progress. Revisiting and directly trying a duplicate after restoration does not add inventory or re-award coins."
+      ],
+      "browser": { "status": "NOT_RUN", "gap": "No browser check asserts an actual pickup, visible glint behavior, or the Collection tab. Photo/save browser coverage is separate." },
+      "remaining": ["All-item sweep is positioned, not a continuous natural route. It does not claim an inventory cap; no collectible-specific capacity rule is present in either original pickup implementation."]
+    }
+  }
+}

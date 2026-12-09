@@ -1,0 +1,4146 @@
+{
+  "schemaVersion": 1,
+  "milestone": "R00",
+  "task": "R00.03 — content graphs",
+  "generatedAt": "2026-12-09T03:12:22.776Z",
+  "contentHash": "51860374140451dcc753ef562757d8af0b420be1aa136fe53b945423c6c5c510",
+  "maps": {
+    "nodes": [
+      {
+        "id": "arcade",
+        "name": "Arcade & Shops",
+        "indoor": false,
+        "w": 25,
+        "h": 18,
+        "bgm": "bgm_arcade"
+      },
+      {
+        "id": "beach",
+        "name": "Beach & Track",
+        "indoor": false,
+        "w": 25,
+        "h": 18,
+        "bgm": "bgm_beach"
+      },
+      {
+        "id": "cafe",
+        "name": "Seaside Café",
+        "indoor": true,
+        "w": 18,
+        "h": 14,
+        "bgm": "bgm_cafe"
+      },
+      {
+        "id": "city",
+        "name": "Downtown Promenade",
+        "indoor": false,
+        "w": 26,
+        "h": 20,
+        "bgm": "bgm_city"
+      },
+      {
+        "id": "home",
+        "name": "Your Room",
+        "indoor": true,
+        "w": 12,
+        "h": 9,
+        "bgm": "bgm_home"
+      },
+      {
+        "id": "hotel",
+        "name": "Hotel Garden & Piano Room",
+        "indoor": false,
+        "w": 25,
+        "h": 18,
+        "bgm": "bgm_hotel"
+      },
+      {
+        "id": "library",
+        "name": "Library & Tea House",
+        "indoor": false,
+        "w": 25,
+        "h": 18,
+        "bgm": "bgm_library"
+      },
+      {
+        "id": "riverside",
+        "name": "Willow Riverbank",
+        "indoor": false,
+        "w": 26,
+        "h": 20,
+        "bgm": "bgm_riverside"
+      },
+      {
+        "id": "rooftop",
+        "name": "Library Rooftop",
+        "indoor": false,
+        "w": 16,
+        "h": 10,
+        "bgm": "bgm_library"
+      },
+      {
+        "id": "shrine",
+        "name": "Hilltop Shrine",
+        "indoor": false,
+        "w": 24,
+        "h": 22,
+        "bgm": "bgm_shrine"
+      },
+      {
+        "id": "square",
+        "name": "Town Square",
+        "indoor": false,
+        "w": 25,
+        "h": 18,
+        "bgm": "bgm_town"
+      }
+    ],
+    "edges": [
+      {
+        "from": "arcade",
+        "to": "square",
+        "spawn": "from_arcade",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 0,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "arcade",
+        "to": "city",
+        "spawn": "from_arcade",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 24,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "arcade",
+        "to": "city",
+        "spawn": "from_arcade",
+        "kind": "transition",
+        "index": 2,
+        "rect": {
+          "x": 10,
+          "y": 0,
+          "w": 3,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "beach",
+        "to": "square",
+        "spawn": "from_beach",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 24,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "beach",
+        "to": "riverside",
+        "spawn": "from_beach",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 24,
+          "y": 13,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "cafe",
+        "to": "city",
+        "spawn": "from_cafe",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 8,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "city",
+        "to": "square",
+        "spawn": "from_city",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "city",
+        "to": "arcade",
+        "spawn": "from_city",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 0,
+          "y": 8,
+          "w": 1,
+          "h": 6
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "city",
+        "to": "arcade",
+        "spawn": "from_city",
+        "kind": "transition",
+        "index": 2,
+        "rect": {
+          "x": 9,
+          "y": 19,
+          "w": 4,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "city",
+        "to": "cafe",
+        "spawn": "from_city",
+        "kind": "transition",
+        "index": 3,
+        "rect": {
+          "x": 16,
+          "y": 2,
+          "w": 2,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "home",
+        "to": "square",
+        "spawn": "from_home",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 5,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "hotel",
+        "to": "square",
+        "spawn": "from_hotel",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 11,
+          "y": 17,
+          "w": 3,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "library",
+        "to": "square",
+        "spawn": "from_library",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 11,
+          "y": 0,
+          "w": 3,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "library",
+        "to": "rooftop",
+        "spawn": "from_library",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 11,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "riverside",
+        "to": "beach",
+        "spawn": "from_riverside",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "riverside",
+        "to": "square",
+        "spawn": "from_riverside",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 25,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "riverside",
+        "to": "shrine",
+        "spawn": "from_riverside",
+        "kind": "transition",
+        "index": 2,
+        "rect": {
+          "x": 11,
+          "y": 0,
+          "w": 4,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "rooftop",
+        "to": "library",
+        "spawn": "from_rooftop",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "shrine",
+        "to": "riverside",
+        "spawn": "from_shrine",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 7,
+          "y": 21,
+          "w": 8,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "beach",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 0,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "arcade",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 24,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "hotel",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 2,
+        "rect": {
+          "x": 11,
+          "y": 0,
+          "w": 3,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "library",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 3,
+        "rect": {
+          "x": 11,
+          "y": 17,
+          "w": 3,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "home",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 4,
+        "rect": {
+          "x": 20,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "city",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 5,
+        "rect": {
+          "x": 24,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "square",
+        "to": "riverside",
+        "spawn": "from_square",
+        "kind": "transition",
+        "index": 6,
+        "rect": {
+          "x": 0,
+          "y": 13,
+          "w": 1,
+          "h": 3
+        },
+        "missingSpawn": false
+      }
+    ],
+    "links": [
+      "arcade -> square (spawn from_arcade)",
+      "arcade -> city (spawn from_arcade)",
+      "arcade -> city (spawn from_arcade)",
+      "beach -> square (spawn from_beach)",
+      "beach -> riverside (spawn from_beach)",
+      "cafe -> city (spawn from_cafe)",
+      "city -> square (spawn from_city)",
+      "city -> arcade (spawn from_city)",
+      "city -> arcade (spawn from_city)",
+      "city -> cafe (spawn from_city)",
+      "home -> square (spawn from_home)",
+      "hotel -> square (spawn from_hotel)",
+      "library -> square (spawn from_library)",
+      "library -> rooftop (spawn from_library)",
+      "riverside -> beach (spawn from_riverside)",
+      "riverside -> square (spawn from_riverside)",
+      "riverside -> shrine (spawn from_riverside)",
+      "rooftop -> library (spawn from_rooftop)",
+      "shrine -> riverside (spawn from_shrine)",
+      "square -> beach (spawn from_square)",
+      "square -> arcade (spawn from_square)",
+      "square -> hotel (spawn from_square)",
+      "square -> library (spawn from_square)",
+      "square -> home (spawn from_square)",
+      "square -> city (spawn from_square)",
+      "square -> riverside (spawn from_square)"
+    ],
+    "rooftopLibraryLinks": [
+      {
+        "from": "library",
+        "to": "rooftop",
+        "spawn": "from_library",
+        "kind": "transition",
+        "index": 1,
+        "rect": {
+          "x": 11,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      },
+      {
+        "from": "rooftop",
+        "to": "library",
+        "spawn": "from_rooftop",
+        "kind": "transition",
+        "index": 0,
+        "rect": {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        "missingSpawn": false
+      }
+    ],
+    "mermaid": [
+      "graph LR",
+      "  arcade[\"Arcade & Shops\"]",
+      "  beach[\"Beach & Track\"]",
+      "  cafe[\"Seaside Café\"]",
+      "  city[\"Downtown Promenade\"]",
+      "  home[\"Your Room\"]",
+      "  hotel[\"Hotel Garden & Piano Room\"]",
+      "  library[\"Library & Tea House\"]",
+      "  riverside[\"Willow Riverbank\"]",
+      "  rooftop[\"Library Rooftop\"]",
+      "  shrine[\"Hilltop Shrine\"]",
+      "  square[\"Town Square\"]",
+      "  arcade -->|from_arcade| square",
+      "  arcade -->|from_arcade| city",
+      "  arcade -->|from_arcade| city",
+      "  beach -->|from_beach| square",
+      "  beach -->|from_beach| riverside",
+      "  cafe -->|from_cafe| city",
+      "  city -->|from_city| square",
+      "  city -->|from_city| arcade",
+      "  city -->|from_city| arcade",
+      "  city -->|from_city| cafe",
+      "  home -->|from_home| square",
+      "  hotel -->|from_hotel| square",
+      "  library -->|from_library| square",
+      "  library -->|from_library| rooftop",
+      "  riverside -->|from_riverside| beach",
+      "  riverside -->|from_riverside| square",
+      "  riverside -->|from_riverside| shrine",
+      "  rooftop -->|from_rooftop| library",
+      "  shrine -->|from_shrine| riverside",
+      "  square -->|from_square| beach",
+      "  square -->|from_square| arcade",
+      "  square -->|from_square| hotel",
+      "  square -->|from_square| library",
+      "  square -->|from_square| home",
+      "  square -->|from_square| city",
+      "  square -->|from_square| riverside"
+    ],
+    "dot": [
+      "digraph maps {",
+      "  rankdir=LR;",
+      "  arcade [label=\"Arcade & Shops\"];",
+      "  beach [label=\"Beach & Track\"];",
+      "  cafe [label=\"Seaside Café\"];",
+      "  city [label=\"Downtown Promenade\"];",
+      "  home [label=\"Your Room\"];",
+      "  hotel [label=\"Hotel Garden & Piano Room\"];",
+      "  library [label=\"Library & Tea House\"];",
+      "  riverside [label=\"Willow Riverbank\"];",
+      "  rooftop [label=\"Library Rooftop\"];",
+      "  shrine [label=\"Hilltop Shrine\"];",
+      "  square [label=\"Town Square\"];",
+      "  arcade -> square [label=\"from_arcade\"];",
+      "  arcade -> city [label=\"from_arcade\"];",
+      "  arcade -> city [label=\"from_arcade\"];",
+      "  beach -> square [label=\"from_beach\"];",
+      "  beach -> riverside [label=\"from_beach\"];",
+      "  cafe -> city [label=\"from_cafe\"];",
+      "  city -> square [label=\"from_city\"];",
+      "  city -> arcade [label=\"from_city\"];",
+      "  city -> arcade [label=\"from_city\"];",
+      "  city -> cafe [label=\"from_city\"];",
+      "  home -> square [label=\"from_home\"];",
+      "  hotel -> square [label=\"from_hotel\"];",
+      "  library -> square [label=\"from_library\"];",
+      "  library -> rooftop [label=\"from_library\"];",
+      "  riverside -> beach [label=\"from_riverside\"];",
+      "  riverside -> square [label=\"from_riverside\"];",
+      "  riverside -> shrine [label=\"from_riverside\"];",
+      "  rooftop -> library [label=\"from_rooftop\"];",
+      "  shrine -> riverside [label=\"from_shrine\"];",
+      "  square -> beach [label=\"from_square\"];",
+      "  square -> arcade [label=\"from_square\"];",
+      "  square -> hotel [label=\"from_square\"];",
+      "  square -> library [label=\"from_square\"];",
+      "  square -> home [label=\"from_square\"];",
+      "  square -> city [label=\"from_square\"];",
+      "  square -> riverside [label=\"from_square\"];",
+      "}"
+    ]
+  },
+  "mapReachability": {
+    "start": "home",
+    "reachable": [
+      "arcade",
+      "beach",
+      "cafe",
+      "city",
+      "home",
+      "hotel",
+      "library",
+      "riverside",
+      "rooftop",
+      "shrine",
+      "square"
+    ],
+    "unreachable": []
+  },
+  "dialogue": {
+    "totals": {
+      "dialogues": 115,
+      "nodes": 1170,
+      "edges": 1288,
+      "unreachableNodes": 0,
+      "cycles": 0,
+      "callEdges": 9
+    },
+    "edgesByKind": {
+      "line": 860,
+      "choice-0": 124,
+      "choice-1": 116,
+      "choice-2": 112,
+      "choice-3": 21,
+      "call-return": 9,
+      "branch": 15,
+      "branch-else": 12,
+      "minigame-0": 6,
+      "minigame-1": 6,
+      "minigame-2": 6,
+      "choice-4": 1
+    },
+    "calls": [
+      {
+        "from": "group_beach",
+        "node": "mira",
+        "to": "mira_beach"
+      },
+      {
+        "from": "group_beach",
+        "node": "yuki",
+        "to": "yuki_beach"
+      },
+      {
+        "from": "group_beach",
+        "node": "rin",
+        "to": "rin_beach"
+      },
+      {
+        "from": "group_festival",
+        "node": "mira",
+        "to": "mira_festival"
+      },
+      {
+        "from": "group_festival",
+        "node": "yuki",
+        "to": "yuki_festival"
+      },
+      {
+        "from": "group_festival",
+        "node": "rin",
+        "to": "rin_festival"
+      },
+      {
+        "from": "group_fireworks",
+        "node": "mira",
+        "to": "mira_fireworks_romance"
+      },
+      {
+        "from": "group_fireworks",
+        "node": "yuki",
+        "to": "yuki_fireworks_romance"
+      },
+      {
+        "from": "group_fireworks",
+        "node": "rin",
+        "to": "rin_fireworks_romance"
+      }
+    ],
+    "callCycles": [],
+    "perDialogue": {
+      "after_mira": {
+        "nodes": 2,
+        "edges": 1,
+        "edgesByKind": {
+          "line": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "b"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "after_rin": {
+        "nodes": 2,
+        "edges": 1,
+        "edgesByKind": {
+          "line": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "b"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "after_yuki": {
+        "nodes": 2,
+        "edges": 1,
+        "edgesByKind": {
+          "line": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "b"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "group_beach": {
+        "nodes": 7,
+        "edges": 9,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "choice-3": 1,
+          "call-return": 3
+        },
+        "start": "intro",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": [
+          {
+            "node": "mira",
+            "dialogue": "mira_beach"
+          },
+          {
+            "node": "yuki",
+            "dialogue": "yuki_beach"
+          },
+          {
+            "node": "rin",
+            "dialogue": "rin_beach"
+          }
+        ]
+      },
+      "group_dilemma_mira_rin": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "ra",
+          "rb",
+          "rc"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "group_dilemma_mira_yuki": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "ra",
+          "rb",
+          "rc"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "group_dilemma_yuki_rin": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "ra",
+          "rb",
+          "rc"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "group_festival": {
+        "nodes": 8,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 3,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "choice-3": 1,
+          "call-return": 3
+        },
+        "start": "intro",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": [
+          {
+            "node": "mira",
+            "dialogue": "mira_festival"
+          },
+          {
+            "node": "yuki",
+            "dialogue": "yuki_festival"
+          },
+          {
+            "node": "rin",
+            "dialogue": "rin_festival"
+          }
+        ]
+      },
+      "group_fireworks": {
+        "nodes": 11,
+        "edges": 15,
+        "edgesByKind": {
+          "line": 5,
+          "branch": 5,
+          "branch-else": 2,
+          "call-return": 3
+        },
+        "start": "intro",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": [
+          {
+            "node": "mira",
+            "dialogue": "mira_fireworks_romance"
+          },
+          {
+            "node": "yuki",
+            "dialogue": "yuki_fireworks_romance"
+          },
+          {
+            "node": "rin",
+            "dialogue": "rin_fireworks_romance"
+          }
+        ]
+      },
+      "guard_mira": {
+        "nodes": 7,
+        "edges": 6,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "branch": 1,
+          "branch-else": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "p",
+          "pf",
+          "q",
+          "r"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "guard_rin": {
+        "nodes": 7,
+        "edges": 6,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "branch": 1,
+          "branch-else": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "p",
+          "pf",
+          "q",
+          "r"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "guard_yuki": {
+        "nodes": 7,
+        "edges": 6,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "branch": 1,
+          "branch-else": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "p",
+          "pf",
+          "q",
+          "r"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "haunt_mira": {
+        "nodes": 1,
+        "edges": 0,
+        "edgesByKind": {},
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "a"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "haunt_rin": {
+        "nodes": 1,
+        "edges": 0,
+        "edgesByKind": {},
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "a"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "haunt_yuki": {
+        "nodes": 1,
+        "edges": 0,
+        "edgesByKind": {},
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "a"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "lost_to_rival_mira": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "lost_to_rival_rin": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "lost_to_rival_yuki": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_beach": {
+        "nodes": 17,
+        "edges": 21,
+        "edgesByKind": {
+          "line": 14,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "f4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_challenge": {
+        "nodes": 16,
+        "edges": 15,
+        "edgesByKind": {
+          "line": 12,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "l4",
+          "o4",
+          "w5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_confession": {
+        "nodes": 21,
+        "edges": 24,
+        "edgesByKind": {
+          "line": 17,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "endf",
+          "s9"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_e1": {
+        "nodes": 26,
+        "edges": 30,
+        "edgesByKind": {
+          "line": 23,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "h8"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_e2": {
+        "nodes": 24,
+        "edges": 29,
+        "edgesByKind": {
+          "branch": 1,
+          "branch-else": 1,
+          "line": 20,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "g3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_e3": {
+        "nodes": 31,
+        "edges": 38,
+        "edgesByKind": {
+          "branch": 1,
+          "branch-else": 1,
+          "line": 25,
+          "choice-0": 3,
+          "choice-1": 3,
+          "choice-2": 2,
+          "choice-3": 2,
+          "choice-4": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "end1",
+          "v4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_e4": {
+        "nodes": 30,
+        "edges": 34,
+        "edgesByKind": {
+          "line": 27,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "choice-3": 1,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "z6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_festival": {
+        "nodes": 18,
+        "edges": 22,
+        "edgesByKind": {
+          "line": 15,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "f4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_fireworks_romance": {
+        "nodes": 16,
+        "edges": 17,
+        "edgesByKind": {
+          "line": 14,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "d6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_first_meeting": {
+        "nodes": 30,
+        "edges": 35,
+        "edgesByKind": {
+          "line": 26,
+          "branch": 1,
+          "branch-else": 1,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "e10"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_outing_crawl": {
+        "nodes": 15,
+        "edges": 16,
+        "edgesByKind": {
+          "line": 13,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "d6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_outing_jog": {
+        "nodes": 13,
+        "edges": 14,
+        "edgesByKind": {
+          "line": 11,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "d4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_1a": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_1b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_1c": {
+        "nodes": 8,
+        "edges": 9,
+        "edgesByKind": {
+          "line": 6,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_2a": {
+        "nodes": 10,
+        "edges": 11,
+        "edgesByKind": {
+          "line": 8,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_2b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_2c": {
+        "nodes": 10,
+        "edges": 11,
+        "edgesByKind": {
+          "line": 8,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_3a": {
+        "nodes": 10,
+        "edges": 11,
+        "edgesByKind": {
+          "line": 8,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_3b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "mira_talk_3c": {
+        "nodes": 11,
+        "edges": 12,
+        "edgesByKind": {
+          "line": 9,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "b6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "ntr_mira": {
+        "nodes": 17,
+        "edges": 17,
+        "edgesByKind": {
+          "line": 14,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "l",
+          "w"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "ntr_rin": {
+        "nodes": 17,
+        "edges": 17,
+        "edgesByKind": {
+          "line": 14,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "l",
+          "w"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "ntr_yuki": {
+        "nodes": 17,
+        "edges": 17,
+        "edgesByKind": {
+          "line": 14,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "l",
+          "w"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_conflict_mira_day14": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_conflict_rin_day14": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_mira_clinic_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_mira_dawn_jog_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_rin_arcade_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_rin_recital_support_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_yuki_lighthouse_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "promise_attend_yuki_manuscript_01": {
+        "nodes": 4,
+        "edges": 3,
+        "edgesByKind": {
+          "line": 2,
+          "choice-0": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "d1"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "reconcile_mira": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "reconcile_rin": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "reconcile_yuki": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_beach": {
+        "nodes": 14,
+        "edges": 14,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 1,
+          "choice-1": 1
+        },
+        "start": "b1",
+        "startExists": true,
+        "terminals": [
+          "s7"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_confession": {
+        "nodes": 16,
+        "edges": 19,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "c0",
+        "startExists": true,
+        "terminals": [
+          "f_end",
+          "yes6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_e1": {
+        "nodes": 29,
+        "edges": 33,
+        "edgesByKind": {
+          "line": 26,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "game6"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_e2": {
+        "nodes": 19,
+        "edges": 23,
+        "edgesByKind": {
+          "line": 15,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 1,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1
+        },
+        "start": "p1",
+        "startExists": true,
+        "terminals": [
+          "e2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_e3": {
+        "nodes": 28,
+        "edges": 34,
+        "edgesByKind": {
+          "line": 23,
+          "branch": 1,
+          "branch-else": 1,
+          "choice-0": 3,
+          "choice-1": 3,
+          "choice-2": 3
+        },
+        "start": "g1",
+        "startExists": true,
+        "terminals": [
+          "e2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_e4": {
+        "nodes": 29,
+        "edges": 34,
+        "edgesByKind": {
+          "line": 25,
+          "choice-0": 3,
+          "choice-1": 3,
+          "choice-2": 3
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "end3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_festival": {
+        "nodes": 16,
+        "edges": 19,
+        "edgesByKind": {
+          "line": 13,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2
+        },
+        "start": "f1",
+        "startExists": true,
+        "terminals": [
+          "f_end2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_fireworks_romance": {
+        "nodes": 14,
+        "edges": 15,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "w1",
+        "startExists": true,
+        "terminals": [
+          "k5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_first_meeting": {
+        "nodes": 30,
+        "edges": 35,
+        "edgesByKind": {
+          "line": 26,
+          "branch": 1,
+          "branch-else": 1,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "s1",
+        "startExists": true,
+        "terminals": [
+          "end4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_outing_arcade": {
+        "nodes": 13,
+        "edges": 14,
+        "edgesByKind": {
+          "line": 11,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_outing_tea": {
+        "nodes": 13,
+        "edges": 14,
+        "edgesByKind": {
+          "line": 11,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_piano_lesson": {
+        "nodes": 7,
+        "edges": 6,
+        "edgesByKind": {
+          "line": 3,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "hi",
+          "lo",
+          "mid"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_1a": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_1b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_1c": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_2a": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_2b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_2c": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_3a": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_3b": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rin_talk_3c": {
+        "nodes": 9,
+        "edges": 10,
+        "edgesByKind": {
+          "line": 7,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "p2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rival_warn_mira": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rival_warn_rin": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rival_warn_yuki": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_bottle": {
+        "nodes": 5,
+        "edges": 5,
+        "edgesByKind": {
+          "line": 3,
+          "choice-0": 1,
+          "choice-1": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_found_coins": {
+        "nodes": 2,
+        "edges": 1,
+        "edgesByKind": {
+          "line": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "b"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_lost_cat": {
+        "nodes": 6,
+        "edges": 7,
+        "edgesByKind": {
+          "line": 4,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_rain_mira": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_rain_rin": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_rain_yuki": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_shooting_star": {
+        "nodes": 3,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_street_performer": {
+        "nodes": 6,
+        "edges": 7,
+        "edgesByKind": {
+          "line": 4,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "end"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rnd_vendor_sample": {
+        "nodes": 2,
+        "edges": 1,
+        "edgesByKind": {
+          "line": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "b"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rumor_rin_arcade_hear": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "rumor_yuki_plagiarism_hear": {
+        "nodes": 5,
+        "edges": 4,
+        "edgesByKind": {
+          "line": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "snap_mira": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "snap_rin": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "snap_yuki": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "toast_mira": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "toast_rin": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "toast_yuki": {
+        "nodes": 3,
+        "edges": 2,
+        "edgesByKind": {
+          "line": 2
+        },
+        "start": "a",
+        "startExists": true,
+        "terminals": [
+          "c"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_beach": {
+        "nodes": 13,
+        "edges": 17,
+        "edgesByKind": {
+          "line": 10,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "g1",
+        "startExists": true,
+        "terminals": [
+          "g7"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_book_quiz": {
+        "nodes": 9,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1
+        },
+        "start": "q1",
+        "startExists": true,
+        "terminals": [
+          "re0",
+          "re1",
+          "re2"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_confession": {
+        "nodes": 16,
+        "edges": 19,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "k1",
+        "startExists": true,
+        "terminals": [
+          "kfend",
+          "ks5"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_e1": {
+        "nodes": 25,
+        "edges": 33,
+        "edgesByKind": {
+          "line": 20,
+          "choice-0": 4,
+          "choice-1": 4,
+          "choice-2": 4,
+          "choice-3": 1
+        },
+        "start": "a1",
+        "startExists": true,
+        "terminals": [
+          "a14"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_e2": {
+        "nodes": 15,
+        "edges": 18,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2
+        },
+        "start": "b1",
+        "startExists": true,
+        "terminals": [
+          "b9"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_e3": {
+        "nodes": 19,
+        "edges": 25,
+        "edgesByKind": {
+          "line": 15,
+          "choice-0": 3,
+          "choice-1": 3,
+          "choice-2": 3,
+          "choice-3": 1
+        },
+        "start": "c1",
+        "startExists": true,
+        "terminals": [
+          "c12"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_e4": {
+        "nodes": 21,
+        "edges": 25,
+        "edgesByKind": {
+          "line": 18,
+          "minigame-0": 1,
+          "minigame-1": 1,
+          "minigame-2": 1,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1,
+          "choice-3": 1
+        },
+        "start": "d1",
+        "startExists": true,
+        "terminals": [
+          "d12"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_festival": {
+        "nodes": 15,
+        "edges": 19,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "f1",
+        "startExists": true,
+        "terminals": [
+          "f9"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_fireworks_romance": {
+        "nodes": 15,
+        "edges": 19,
+        "edgesByKind": {
+          "line": 12,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2,
+          "choice-3": 1
+        },
+        "start": "h1",
+        "startExists": true,
+        "terminals": [
+          "h11"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_first_meeting": {
+        "nodes": 29,
+        "edges": 40,
+        "edgesByKind": {
+          "line": 21,
+          "branch": 2,
+          "branch-else": 2,
+          "choice-0": 5,
+          "choice-1": 5,
+          "choice-2": 5
+        },
+        "start": "fm1",
+        "startExists": true,
+        "terminals": [
+          "fm11"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_outing_reading": {
+        "nodes": 13,
+        "edges": 16,
+        "edgesByKind": {
+          "line": 10,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2
+        },
+        "start": "o1",
+        "startExists": true,
+        "terminals": [
+          "o8"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_outing_tea": {
+        "nodes": 13,
+        "edges": 16,
+        "edgesByKind": {
+          "line": 10,
+          "choice-0": 2,
+          "choice-1": 2,
+          "choice-2": 2
+        },
+        "start": "o1",
+        "startExists": true,
+        "terminals": [
+          "o8"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_1a": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_1b": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_1c": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_2a": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_2b": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_2c": {
+        "nodes": 6,
+        "edges": 7,
+        "edgesByKind": {
+          "line": 4,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t3"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_3a": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_3b": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      },
+      "yuki_talk_3c": {
+        "nodes": 7,
+        "edges": 8,
+        "edgesByKind": {
+          "line": 5,
+          "choice-0": 1,
+          "choice-1": 1,
+          "choice-2": 1
+        },
+        "start": "t1",
+        "startExists": true,
+        "terminals": [
+          "t4"
+        ],
+        "unreachable": [],
+        "cycles": [],
+        "calls": []
+      }
+    }
+  },
+  "events": {
+    "byTrigger": {
+      "meet": [
+        "mira_e1",
+        "mira_e2",
+        "mira_e3",
+        "mira_e4",
+        "snap_mira",
+        "rin_e2",
+        "rin_e3",
+        "rin_e4",
+        "snap_rin",
+        "yuki_e1",
+        "yuki_e2",
+        "yuki_e3",
+        "yuki_e4",
+        "snap_yuki"
+      ],
+      "menu": [
+        "mira_confession",
+        "mira_challenge",
+        "rin_confession",
+        "rin_piano_lesson",
+        "yuki_confession",
+        "yuki_book_quiz"
+      ],
+      "enter": [
+        "mira_first_meeting",
+        "event_promise_mira_clinic_01",
+        "event_promise_mira_dawn_jog_01",
+        "event_promise_yuki_manuscript_01",
+        "event_promise_yuki_lighthouse_01",
+        "event_promise_rin_arcade_01",
+        "event_promise_rin_recital_support_01",
+        "event_promise_conflict_mira_day14",
+        "event_promise_conflict_rin_day14",
+        "rin_first_meeting",
+        "rin_e1",
+        "yuki_first_meeting"
+      ],
+      "forced": [
+        "group_festival",
+        "group_beach",
+        "group_fireworks",
+        "group_dilemma_mira_yuki",
+        "group_dilemma_yuki_rin",
+        "group_dilemma_mira_rin",
+        "ntr_mira",
+        "lost_to_rival_mira",
+        "ntr_yuki",
+        "lost_to_rival_yuki",
+        "ntr_rin",
+        "lost_to_rival_rin",
+        "after_mira",
+        "after_yuki",
+        "after_rin",
+        "guard_mira",
+        "guard_yuki",
+        "guard_rin",
+        "haunt_mira",
+        "toast_mira",
+        "haunt_yuki",
+        "toast_yuki",
+        "haunt_rin",
+        "toast_rin",
+        "rnd_lost_cat",
+        "rnd_street_performer",
+        "rnd_found_coins",
+        "rnd_vendor_sample",
+        "rnd_bottle",
+        "rnd_shooting_star",
+        "rnd_rain_mira",
+        "rnd_rain_yuki",
+        "rnd_rain_rin",
+        "rival_warn_mira",
+        "rival_warn_yuki",
+        "rival_warn_rin",
+        "event_rumor_rin_arcade",
+        "event_rumor_yuki_plagiarism",
+        "event_reconcile_mira",
+        "event_reconcile_yuki",
+        "event_reconcile_rin"
+      ]
+    },
+    "counts": {
+      "meet": 14,
+      "menu": 6,
+      "enter": 12,
+      "forced": 41
+    },
+    "prerequisites": [
+      {
+        "event": "mira_e1",
+        "requires": "mira_first_meeting",
+        "expr": "ev.mira_first_meeting >= 1"
+      },
+      {
+        "event": "mira_e2",
+        "requires": "mira_e1",
+        "expr": "ev.mira_e1 >= 1"
+      },
+      {
+        "event": "mira_e3",
+        "requires": "mira_e2",
+        "expr": "ev.mira_e2 >= 1"
+      },
+      {
+        "event": "mira_e4",
+        "requires": "mira_e2",
+        "expr": "ev.mira_e2 >= 1"
+      },
+      {
+        "event": "mira_confession",
+        "requires": "mira_e4",
+        "expr": "ev.mira_e4 >= 1"
+      },
+      {
+        "event": "mira_challenge",
+        "requires": "mira_first_meeting",
+        "expr": "ev.mira_first_meeting >= 1"
+      },
+      {
+        "event": "rin_e2",
+        "requires": "rin_e1",
+        "expr": "ev.rin_e1 >= 1"
+      },
+      {
+        "event": "rin_e3",
+        "requires": "rin_e2",
+        "expr": "ev.rin_e2 >= 1"
+      },
+      {
+        "event": "rin_e4",
+        "requires": "rin_e2",
+        "expr": "ev.rin_e2 >= 1"
+      },
+      {
+        "event": "rin_confession",
+        "requires": "rin_e4",
+        "expr": "ev.rin_e4 >= 1"
+      },
+      {
+        "event": "rin_piano_lesson",
+        "requires": "rin_e2",
+        "expr": "ev.rin_e2 >= 1"
+      },
+      {
+        "event": "yuki_e1",
+        "requires": "yuki_first_meeting",
+        "expr": "ev.yuki_first_meeting >= 1"
+      },
+      {
+        "event": "yuki_e2",
+        "requires": "yuki_e1",
+        "expr": "ev.yuki_e1 >= 1"
+      },
+      {
+        "event": "yuki_e3",
+        "requires": "yuki_e2",
+        "expr": "ev.yuki_e2 >= 1"
+      },
+      {
+        "event": "yuki_e4",
+        "requires": "yuki_e3",
+        "expr": "ev.yuki_e3 >= 1"
+      },
+      {
+        "event": "yuki_confession",
+        "requires": "yuki_e4",
+        "expr": "ev.yuki_e4 >= 1"
+      },
+      {
+        "event": "yuki_book_quiz",
+        "requires": "yuki_first_meeting",
+        "expr": "ev.yuki_first_meeting >= 1"
+      }
+    ],
+    "promiseLinks": [
+      {
+        "promise": "promise_mira_clinic_01",
+        "event": "event_promise_mira_clinic_01"
+      },
+      {
+        "promise": "promise_mira_dawn_jog_01",
+        "event": "event_promise_mira_dawn_jog_01"
+      },
+      {
+        "promise": "promise_yuki_manuscript_01",
+        "event": "event_promise_yuki_manuscript_01"
+      },
+      {
+        "promise": "promise_yuki_lighthouse_01",
+        "event": "event_promise_yuki_lighthouse_01"
+      },
+      {
+        "promise": "promise_rin_arcade_01",
+        "event": "event_promise_rin_arcade_01"
+      },
+      {
+        "promise": "promise_rin_recital_support_01",
+        "event": "event_promise_rin_recital_support_01"
+      },
+      {
+        "promise": "promise_conflict_mira_day14",
+        "event": "event_promise_conflict_mira_day14"
+      },
+      {
+        "promise": "promise_conflict_rin_day14",
+        "event": "event_promise_conflict_rin_day14"
+      }
+    ],
+    "dialogues": [
+      "after_mira",
+      "after_rin",
+      "after_yuki",
+      "group_beach",
+      "group_dilemma_mira_rin",
+      "group_dilemma_mira_yuki",
+      "group_dilemma_yuki_rin",
+      "group_festival",
+      "group_fireworks",
+      "guard_mira",
+      "guard_rin",
+      "guard_yuki",
+      "haunt_mira",
+      "haunt_rin",
+      "haunt_yuki",
+      "lost_to_rival_mira",
+      "lost_to_rival_rin",
+      "lost_to_rival_yuki",
+      "mira_challenge",
+      "mira_confession",
+      "mira_e1",
+      "mira_e2",
+      "mira_e3",
+      "mira_e4",
+      "mira_first_meeting",
+      "ntr_mira",
+      "ntr_rin",
+      "ntr_yuki",
+      "promise_attend_conflict_mira_day14",
+      "promise_attend_conflict_rin_day14",
+      "promise_attend_mira_clinic_01",
+      "promise_attend_mira_dawn_jog_01",
+      "promise_attend_rin_arcade_01",
+      "promise_attend_rin_recital_support_01",
+      "promise_attend_yuki_lighthouse_01",
+      "promise_attend_yuki_manuscript_01",
+      "reconcile_mira",
+      "reconcile_rin",
+      "reconcile_yuki",
+      "rin_confession",
+      "rin_e1",
+      "rin_e2",
+      "rin_e3",
+      "rin_e4",
+      "rin_first_meeting",
+      "rin_piano_lesson",
+      "rival_warn_mira",
+      "rival_warn_rin",
+      "rival_warn_yuki",
+      "rnd_bottle",
+      "rnd_found_coins",
+      "rnd_lost_cat",
+      "rnd_rain_mira",
+      "rnd_rain_rin",
+      "rnd_rain_yuki",
+      "rnd_shooting_star",
+      "rnd_street_performer",
+      "rnd_vendor_sample",
+      "rumor_rin_arcade_hear",
+      "rumor_yuki_plagiarism_hear",
+      "snap_mira",
+      "snap_rin",
+      "snap_yuki",
+      "toast_mira",
+      "toast_rin",
+      "toast_yuki",
+      "yuki_book_quiz",
+      "yuki_confession",
+      "yuki_e1",
+      "yuki_e2",
+      "yuki_e3",
+      "yuki_e4",
+      "yuki_first_meeting"
+    ]
+  },
+  "save": {
+    "stateVersion": 2,
+    "migration": {
+      "fromVersion": 1,
+      "toVersion": 2,
+      "sourceDeclaredVersion": 2,
+      "fieldsReadByMigrate": [
+        "affection",
+        "day",
+        "flags",
+        "inventory",
+        "journal",
+        "meaningfulContact",
+        "memories",
+        "money",
+        "promises",
+        "relationship",
+        "rival",
+        "rumors",
+        "slot",
+        "stats",
+        "version"
+      ],
+      "source": "js/core/SaveManager.js#migrateSave"
+    },
+    "payload": {
+      "fields": [
+        "meta",
+        "state",
+        "flowLocation"
+      ],
+      "source": "js/core/SaveManager.js#save"
+    },
+    "slots": {
+      "manual": [
+        1,
+        2,
+        3
+      ],
+      "auto": "auto",
+      "keys": [
+        "auto",
+        1,
+        2,
+        3
+      ]
+    },
+    "stateFields": [
+      {
+        "name": "version",
+        "type": "number"
+      },
+      {
+        "name": "playerName",
+        "type": "string"
+      },
+      {
+        "name": "day",
+        "type": "number"
+      },
+      {
+        "name": "slot",
+        "type": "number"
+      },
+      {
+        "name": "money",
+        "type": "number"
+      },
+      {
+        "name": "stats",
+        "type": "object",
+        "sampleKeys": [
+          "charm",
+          "intellect",
+          "fitness"
+        ]
+      },
+      {
+        "name": "affection",
+        "type": "object",
+        "sampleKeys": [
+          "mira",
+          "yuki",
+          "rin"
+        ]
+      },
+      {
+        "name": "relationship",
+        "type": "object",
+        "sampleKeys": [
+          "mira",
+          "yuki",
+          "rin"
+        ]
+      },
+      {
+        "name": "rival",
+        "type": "object",
+        "sampleKeys": [
+          "mira",
+          "yuki",
+          "rin"
+        ]
+      },
+      {
+        "name": "promises",
+        "type": "object",
+        "sampleKeys": [
+          "byId",
+          "history"
+        ]
+      },
+      {
+        "name": "rumors",
+        "type": "object",
+        "sampleKeys": [
+          "active",
+          "knownByPlayer",
+          "history"
+        ]
+      },
+      {
+        "name": "memories",
+        "type": "object",
+        "sampleKeys": [
+          "recorded",
+          "scars"
+        ]
+      },
+      {
+        "name": "meaningfulContact",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "flags",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "inventory",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "journal",
+        "type": "array"
+      },
+      {
+        "name": "forecast",
+        "type": "array"
+      },
+      {
+        "name": "location",
+        "type": "object",
+        "sampleKeys": [
+          "map",
+          "x",
+          "y",
+          "dir"
+        ]
+      },
+      {
+        "name": "seen",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "eventLog",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "talkCount",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "talkedToday",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "giftedToday",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "outingLast",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "friends",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "npcChat",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "collected",
+        "type": "object",
+        "sampleKeys": []
+      },
+      {
+        "name": "photos",
+        "type": "array"
+      },
+      {
+        "name": "knowledge",
+        "type": "object",
+        "sampleKeys": [
+          "schedule",
+          "bio",
+          "gifts"
+        ]
+      },
+      {
+        "name": "ending",
+        "type": "null"
+      },
+      {
+        "name": "playSlots",
+        "type": "number"
+      },
+      {
+        "name": "rngState",
+        "type": "number"
+      }
+    ],
+    "metaFields": [
+      "version",
+      "savedAt",
+      "name",
+      "day",
+      "slot",
+      "place",
+      "hearts"
+    ],
+    "photos": {
+      "max": 30,
+      "subjectIds": [
+        "mira",
+        "yuki",
+        "rin"
+      ],
+      "recordFields": [
+        "id",
+        "day",
+        "slot",
+        "map",
+        "place",
+        "who",
+        "img"
+      ],
+      "source": "js/game/Collect.js"
+    },
+    "sources": {
+      "defaults": "js/core/GameState.js#defaults",
+      "meta": "js/core/SaveManager.js#_meta",
+      "migration": "js/core/SaveManager.js#migrateSave"
+    }
+  },
+  "eventTeleports": [
+    {
+      "event": "group_festival",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "group_beach",
+      "map": "beach",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "group_fireworks",
+      "map": "beach",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "group_dilemma_mira_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "group_dilemma_yuki_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "group_dilemma_mira_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "ntr_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "lost_to_rival_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "ntr_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "lost_to_rival_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "ntr_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "lost_to_rival_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "after_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "after_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "after_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "guard_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "guard_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "guard_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "haunt_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "toast_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "haunt_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "toast_yuki",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "haunt_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "toast_rin",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_mira_clinic_01",
+      "map": "beach",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_mira_dawn_jog_01",
+      "map": "beach",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_yuki_manuscript_01",
+      "map": "library",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_yuki_lighthouse_01",
+      "map": "beach",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_rin_arcade_01",
+      "map": "arcade",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_rin_recital_support_01",
+      "map": "hotel",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_conflict_mira_day14",
+      "map": "beach",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_promise_conflict_rin_day14",
+      "map": "hotel",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "rival_warn_mira",
+      "map": "square",
+      "spawn": "festival",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "rival_warn_yuki",
+      "map": "library",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "rival_warn_rin",
+      "map": "hotel",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_rumor_rin_arcade",
+      "map": "square",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_rumor_yuki_plagiarism",
+      "map": "library",
+      "spawn": "default",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_reconcile_mira",
+      "map": "beach",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_reconcile_yuki",
+      "map": "library",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    },
+    {
+      "event": "event_reconcile_rin",
+      "map": "beach",
+      "spawn": "from_square",
+      "mapExists": true,
+      "spawnExists": true
+    }
+  ],
+  "transitions": [
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "!flag.met_mira",
+        "slot in morning,afternoon"
+      ],
+      "place": "beach/track",
+      "map": "beach",
+      "anchor": "track",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == morning",
+        "weather == rain"
+      ],
+      "place": "beach/pavilion",
+      "map": "beach",
+      "anchor": "pavilion",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == morning",
+        "weekday in sat,sun"
+      ],
+      "place": "beach/shore",
+      "map": "beach",
+      "anchor": "shore",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == morning"
+      ],
+      "place": "beach/track",
+      "map": "beach",
+      "anchor": "track",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weather == rain"
+      ],
+      "place": "arcade/food_stall",
+      "map": "arcade",
+      "anchor": "food_stall",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weekday in mon,wed,fri,sun"
+      ],
+      "place": "beach/track",
+      "map": "beach",
+      "anchor": "track",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon"
+      ],
+      "place": "arcade/food_stall",
+      "map": "arcade",
+      "anchor": "food_stall",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == evening",
+        "weekday == sun"
+      ],
+      "place": "square/fountain",
+      "map": "square",
+      "anchor": "fountain",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == evening"
+      ],
+      "place": "arcade/food_stall",
+      "map": "arcade",
+      "anchor": "food_stall",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "rule",
+      "when": [
+        "slot == night",
+        "weekday == fri"
+      ],
+      "place": "beach/shore",
+      "map": "beach",
+      "anchor": "shore",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "default:morning",
+      "when": null,
+      "place": "beach/track",
+      "map": "beach",
+      "anchor": "track",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "default:afternoon",
+      "when": null,
+      "place": "arcade/food_stall",
+      "map": "arcade",
+      "anchor": "food_stall",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "default:evening",
+      "when": null,
+      "place": "arcade/food_stall",
+      "map": "arcade",
+      "anchor": "food_stall",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "mira",
+      "kind": "default:night",
+      "when": null,
+      "place": null,
+      "map": "null",
+      "mapExists": false,
+      "anchorExists": false
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "!flag.met_rin",
+        "slot in morning,afternoon,evening"
+      ],
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == morning",
+        "weather == rain"
+      ],
+      "place": "hotel/piano_room",
+      "map": "hotel",
+      "anchor": "piano_room",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == morning"
+      ],
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weekday == sun",
+        "flag.met_rin",
+        "aff.rin >= 8"
+      ],
+      "place": "arcade/cabinet",
+      "map": "arcade",
+      "anchor": "cabinet",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weekday == sat"
+      ],
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon"
+      ],
+      "place": "hotel/piano_room",
+      "map": "hotel",
+      "anchor": "piano_room",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == evening",
+        "weekday in wed,sat",
+        "flag.met_rin",
+        "aff.rin >= 8"
+      ],
+      "place": "arcade/cabinet",
+      "map": "arcade",
+      "anchor": "cabinet",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == evening",
+        "weekday in mon,fri",
+        "weather == rain"
+      ],
+      "place": "hotel/piano_room",
+      "map": "hotel",
+      "anchor": "piano_room",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == evening",
+        "weekday in mon,thu,sun"
+      ],
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == evening"
+      ],
+      "place": "hotel/lawn",
+      "map": "hotel",
+      "anchor": "lawn",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == night",
+        "weekday in mon,wed,fri"
+      ],
+      "place": "hotel/piano_room",
+      "map": "hotel",
+      "anchor": "piano_room",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "rule",
+      "when": [
+        "slot == night"
+      ],
+      "place": "hotel/lawn",
+      "map": "hotel",
+      "anchor": "lawn",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "default:morning",
+      "when": null,
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "default:afternoon",
+      "when": null,
+      "place": "hotel/piano_room",
+      "map": "hotel",
+      "anchor": "piano_room",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "default:evening",
+      "when": null,
+      "place": "hotel/gazebo",
+      "map": "hotel",
+      "anchor": "gazebo",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "rin",
+      "kind": "default:night",
+      "when": null,
+      "place": "hotel/lawn",
+      "map": "hotel",
+      "anchor": "lawn",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "!flag.met_yuki",
+        "slot in morning,afternoon,evening"
+      ],
+      "place": "library/desk",
+      "map": "library",
+      "anchor": "desk",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == night",
+        "weather == rain"
+      ],
+      "place": "library/desk",
+      "map": "library",
+      "anchor": "desk",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == night",
+        "weekday in tue,wed,thu,sat",
+        "aff.yuki >= 15"
+      ],
+      "place": "rooftop/bench",
+      "map": "rooftop",
+      "anchor": "bench",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weather == rain"
+      ],
+      "place": "library/tea_table",
+      "map": "library",
+      "anchor": "tea_table",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == afternoon",
+        "weekday in sat,sun"
+      ],
+      "place": "library/tea_table",
+      "map": "library",
+      "anchor": "tea_table",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == morning",
+        "weekday in sat,sun"
+      ],
+      "place": "library/nook",
+      "map": "library",
+      "anchor": "nook",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "rule",
+      "when": [
+        "slot == evening",
+        "weekday in tue,thu,sat"
+      ],
+      "place": "library/tea_table",
+      "map": "library",
+      "anchor": "tea_table",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "default:morning",
+      "when": null,
+      "place": "library/desk",
+      "map": "library",
+      "anchor": "desk",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "default:afternoon",
+      "when": null,
+      "place": "library/desk",
+      "map": "library",
+      "anchor": "desk",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "default:evening",
+      "when": null,
+      "place": "library/desk",
+      "map": "library",
+      "anchor": "desk",
+      "mapExists": true,
+      "anchorExists": true
+    },
+    {
+      "heroine": "yuki",
+      "kind": "default:night",
+      "when": null,
+      "place": null,
+      "map": "null",
+      "mapExists": false,
+      "anchorExists": false
+    }
+  ]
+}
