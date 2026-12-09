@@ -1,17 +1,17 @@
 # clean-checkout-reproduction — A.1.08.01
 
 Generated for the Phase A.1 handoff from a fresh detached worktree at commit
-`593a94eb5a77c6238803c7a28c77fbce8f2e743f`, tree `af4a7da9e0caf30864d8ecd631f6a7515dae699c`
-(909 tracked files, `git status --porcelain` empty at start).
+`70e04596b60647ab3988e9dca4fc7f8b364fd5bf`, tree `be9e3b4dac66cebabffa16299eabccb8a10c0525`
+(921 tracked files, `git status --porcelain` empty at start).
 
 ## Procedure
 
 ```bash
 git worktree add --detach /d/gem-phase-a1-clean HEAD
-cd /d/gem-phase-a1-clean/foundation    && npm ci   # exit 0, 4 s, lockfile unchanged
+cd /d/gem-phase-a1-clean/foundation    && npm ci   # exit 0, 6 s, lockfile unchanged
 cd /d/gem-phase-a1-clean/tools/migration && npm ci # exit 0, 2 s, lockfile unchanged
 # supply the two pinned untracked historical artifacts (see below)
-cd /d/gem-phase-a1-clean/foundation && npm run verify:core  # exit 0, 46 s
+cd /d/gem-phase-a1-clean/foundation && npm run verify:core  # exit 0, 65 s
 git worktree remove --force /d/gem-phase-a1-clean && git worktree prune
 ```
 
@@ -59,7 +59,7 @@ reproduction limitation of `test:legacy`, recorded here and in `final.md`; no ga
 ## Raw aggregates from the interrupted attempt
 
 `reports/phase-a1/verification/clean-checkout/tier-a-core.json` and `tier-b-core.json` are the raw
-`verify:core` aggregates left by the interrupted earlier Wave 5 run (commit `593a94e`). Tier A records
+`verify:core` aggregates left by the interrupted earlier Wave 5 run (commit `593a94e`, superseded by this record at `70e0459`). Tier A records
 `test:legacy` exit 1; tier B records `clean: true` and every step PASS. Neither file carries its own
 procedure record, so the authoritative procedure, prerequisites and hashes are the ones above; the
 tier files are kept only as corroborating raw output.

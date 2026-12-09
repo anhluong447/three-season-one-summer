@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-09T14:31:54.953Z",
+  "startedAt": "2026-12-09T14:46:46.423Z",
   "executablePath": "C:\\Users\\Anh Luong\\.cache\\puppeteer\\chrome\\win64-158.0.8127.91\\chrome-win64\\chrome.exe",
   "checks": [
     {
@@ -96,7 +96,7 @@
       "status": "PASS",
       "detail": {
         "before": 9,
-        "after": 75,
+        "after": 74,
         "counters": {
           "sessions": 1,
           "saveWriters": 1,
@@ -121,7 +121,7 @@
       "status": "PASS",
       "detail": {
         "version": 2,
-        "savedAt": 1796826719090,
+        "savedAt": 1796827610540,
         "name": "Native QA",
         "day": 1,
         "slot": 0,
@@ -152,7 +152,7 @@
       "status": "PASS",
       "detail": {
         "suggested": "three-seasons-save-1.json",
-        "bytes": 2810
+        "bytes": 2817
       }
     },
     {
@@ -166,7 +166,7 @@
       "name": "importing portable JSON resumes the native playthrough without writing a slot",
       "status": "PASS",
       "detail": {
-        "importedHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 79"
+        "importedHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 78"
       }
     },
     {
@@ -180,14 +180,14 @@
       "name": "an authored cross-map transition reaches the beach",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1051"
+        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1041"
       }
     },
     {
       "name": "walking to Mira opens her authored social menu",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1543",
+        "hud": "Day 1 · Afternoon · sunny · Beach & Track · $40 · C0 I0 F0 · rev 1521",
         "probe": {
           "heroine": "mira",
           "mapId": "beach",
@@ -244,15 +244,15 @@
       "name": "a heroine talk reaches a rendered dialogue choice",
       "status": "PASS",
       "detail": {
-        "choiceText": "1Ready when you are, Captain."
+        "choiceText": "1Salty. Always salty."
       }
     },
     {
       "name": "clicking a choice dispatches exactly one command",
       "status": "PASS",
       "detail": {
-        "before": 1546,
-        "after": 1547
+        "before": 1524,
+        "after": 1525
       }
     },
     {
@@ -263,7 +263,7 @@
       "name": "walking to the authored beach stall opens its menu",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Evening · sunny · Beach & Track · $40 · C0 I0 F0 · rev 2116"
+        "hud": "Day 1 · Evening · sunny · Beach & Track · $40 · C0 I0 F0 · rev 2078"
       }
     },
     {
@@ -288,14 +288,14 @@
       "name": "buying applies the authored price once",
       "status": "PASS",
       "detail": {
-        "shopHud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2117"
+        "shopHud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2079"
       }
     },
     {
       "name": "walking to the authored fishing rock opens its menu",
       "status": "PASS",
       "detail": {
-        "hud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2457"
+        "hud": "Day 1 · Evening · sunny · Beach & Track · $29 · C0 I0 F0 · rev 2420"
       }
     },
     {
@@ -303,7 +303,7 @@
       "status": "PASS",
       "detail": {
         "before": "Round 0/4 · 0.0s · Score 0GO!Tier: - · ready",
-        "after": "Round 2/4 · 1.2s · Score 0GO!Tier: - · wait",
+        "after": "Round 2/4 · 2.6s · Score 0GO!Tier: - · wait",
         "frames": 1
       }
     },
@@ -316,7 +316,7 @@
       "status": "PASS",
       "detail": {
         "target": "riverside",
-        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 3657"
+        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 3618"
       }
     },
     {
@@ -324,7 +324,7 @@
       "status": "PASS",
       "detail": {
         "target": "shrine",
-        "hud": "Day 1 · Night · sunny · Hilltop Shrine · $29 · C0 I0 F0 · rev 4286"
+        "hud": "Day 1 · Night · sunny · Hilltop Shrine · $29 · C0 I0 F0 · rev 4244"
       }
     },
     {
@@ -332,7 +332,7 @@
       "status": "PASS",
       "detail": {
         "target": "riverside",
-        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 4331"
+        "hud": "Day 1 · Night · sunny · Willow Riverbank · $29 · C0 I0 F0 · rev 4292"
       }
     },
     {
@@ -340,7 +340,7 @@
       "status": "PASS",
       "detail": {
         "target": "beach",
-        "hud": "Day 1 · Night · sunny · Beach & Track · $29 · C0 I0 F0 · rev 4968"
+        "hud": "Day 1 · Night · sunny · Beach & Track · $29 · C0 I0 F0 · rev 4922"
       }
     },
     {
@@ -348,7 +348,7 @@
       "status": "PASS",
       "detail": {
         "target": "square",
-        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 5164"
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 5112"
       }
     },
     {
@@ -356,7 +356,7 @@
       "status": "PASS",
       "detail": {
         "target": "arcade",
-        "hud": "Day 1 · Night · sunny · Arcade & Shops · $29 · C0 I0 F0 · rev 6061"
+        "hud": "Day 1 · Night · sunny · Arcade & Shops · $29 · C0 I0 F0 · rev 6001"
       }
     },
     {
@@ -364,7 +364,7 @@
       "status": "PASS",
       "detail": {
         "target": "city",
-        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 6913"
+        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 6856"
       }
     },
     {
@@ -372,7 +372,7 @@
       "status": "PASS",
       "detail": {
         "target": "cafe",
-        "hud": "Day 1 · Night · sunny · Seaside Café · $29 · C0 I0 F0 · rev 7769"
+        "hud": "Day 1 · Night · sunny · Seaside Café · $29 · C0 I0 F0 · rev 7704"
       }
     },
     {
@@ -380,7 +380,7 @@
       "status": "PASS",
       "detail": {
         "target": "city",
-        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 7816"
+        "hud": "Day 1 · Night · sunny · Downtown Promenade · $29 · C0 I0 F0 · rev 7751"
       }
     },
     {
@@ -388,7 +388,7 @@
       "status": "PASS",
       "detail": {
         "target": "square",
-        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 8449"
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 8379"
       }
     },
     {
@@ -396,7 +396,7 @@
       "status": "PASS",
       "detail": {
         "target": "hotel",
-        "hud": "Day 1 · Night · sunny · Hotel Garden & Piano Room · $29 · C0 I0 F0 · rev 9084"
+        "hud": "Day 1 · Night · sunny · Hotel Garden & Piano Room · $29 · C0 I0 F0 · rev 9016"
       }
     },
     {
@@ -404,7 +404,7 @@
       "status": "PASS",
       "detail": {
         "target": "square",
-        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 9130"
+        "hud": "Day 1 · Night · sunny · Town Square · $29 · C0 I0 F0 · rev 9062"
       }
     },
     {
@@ -412,7 +412,7 @@
       "status": "PASS",
       "detail": {
         "target": "library",
-        "hud": "Day 1 · Night · sunny · Library & Tea House · $29 · C0 I0 F0 · rev 9761"
+        "hud": "Day 1 · Night · sunny · Library & Tea House · $29 · C0 I0 F0 · rev 9692"
       }
     },
     {
@@ -442,7 +442,7 @@
       "name": "the beach heroine menu opens for Mira",
       "status": "PASS",
       "detail": {
-        "hud": "Day 2 · Morning · cloudy · Beach & Track · $29 · C0 I0 F0 · rev 12591",
+        "hud": "Day 2 · Morning · cloudy · Beach & Track · $29 · C0 I0 F0 · rev 12493",
         "probe": {
           "heroine": "mira",
           "mapId": "beach",
@@ -477,7 +477,7 @@
       "name": "the race minigame opens from the authored event",
       "status": "PASS",
       "detail": {
-        "shot": 138134
+        "shot": 138251
       }
     },
     {
@@ -492,7 +492,7 @@
       "name": "the library heroine menu opens for Yuki",
       "status": "PASS",
       "detail": {
-        "hud": "Day 2 · Evening · cloudy · Library & Tea House · $29 · C0 I0 F0 · rev 15611",
+        "hud": "Day 2 · Evening · cloudy · Library & Tea House · $29 · C0 I0 F0 · rev 15515",
         "probe": {
           "heroine": "yuki",
           "mapId": "library",
@@ -527,7 +527,7 @@
       "name": "the quiz minigame opens from the authored event",
       "status": "PASS",
       "detail": {
-        "shot": 148374
+        "shot": 149953
       }
     },
     {
@@ -554,7 +554,7 @@
       "name": "the cooking minigame opens",
       "status": "PASS",
       "detail": {
-        "shot": 142101
+        "shot": 141367
       }
     },
     {
@@ -597,8 +597,8 @@
       "name": "a malformed import is rejected without changing state",
       "status": "PASS",
       "detail": {
-        "before": 19700,
-        "after": 19700
+        "before": 19582,
+        "after": 19582
       }
     },
     {
@@ -613,16 +613,16 @@
       "name": "movement keys do not dispatch while a modal is open",
       "status": "PASS",
       "detail": {
-        "before": 19700,
-        "after": 19700
+        "before": 19582,
+        "after": 19582
       }
     },
     {
       "name": "blur and visibility loss keep one writer and no scheduled frames",
       "status": "PASS",
       "detail": {
-        "before": 19700,
-        "after": 19700
+        "before": 19582,
+        "after": 19582
       }
     },
     {
@@ -789,7 +789,7 @@
         "runtime": {
           "runtime": "native",
           "disposed": false,
-          "revision": 3322,
+          "revision": 3287,
           "counters": {
             "sessions": 1,
             "saveWriters": 1,
@@ -816,7 +816,7 @@
         "runtime": {
           "runtime": "native",
           "disposed": false,
-          "revision": 3322,
+          "revision": 3287,
           "counters": {
             "sessions": 1,
             "saveWriters": 1,
@@ -843,7 +843,7 @@
         "runtime": {
           "runtime": "native",
           "disposed": false,
-          "revision": 3322,
+          "revision": 3287,
           "counters": {
             "sessions": 1,
             "saveWriters": 1,
@@ -884,7 +884,7 @@
         "report": {
           "runtime": "native",
           "disposed": true,
-          "revision": 20717,
+          "revision": 20599,
           "counters": {
             "sessions": 0,
             "saveWriters": 0,
@@ -917,8 +917,8 @@
   ],
   "minigameScreenshot": {
     "path": "reports/phase-a1/browser/native-minigame.png",
-    "bytes": 141346,
-    "sha256": "a768e958058e7fbd5a44f9b921eee7396e80ceba844884cf6bffb10cde96dbaa"
+    "bytes": 141339,
+    "sha256": "d7a47e7ca979ed348637fa66566923667b0b3df68f712dd0bdaf6a8a6a3d16aa"
   },
   "maps": {
     "visited": [
@@ -936,60 +936,60 @@
     "screenshots": {
       "beach": {
         "path": "reports/phase-a1/browser/screenshots/beach.png",
-        "bytes": 137943,
-        "sha256": "9b7f8cc164731f24dd24b4f44a3d2f22170b02feeefaa40a291372ce76adc450"
+        "bytes": 137905,
+        "sha256": "9707eb7970b174d3600f7987885ae399d35014995a6e04f5e195324ab40f936c"
       },
       "riverside": {
         "path": "reports/phase-a1/browser/screenshots/riverside.png",
-        "bytes": 128963,
-        "sha256": "6ddce1c833354983955afa65506759db34e8a0ff56fe169fd7e6e51a40ebb1e1"
+        "bytes": 128916,
+        "sha256": "75940aeada1572e289b3149c44c29c376cc6701190c063c97d6f7af844e1d980"
       },
       "shrine": {
         "path": "reports/phase-a1/browser/screenshots/shrine.png",
-        "bytes": 130065,
-        "sha256": "1c910db2e7dc10c157858074f0634499cd42b0a9ee115aa55d8d3ee4b4e9abf7"
+        "bytes": 129824,
+        "sha256": "9e2e429c14c9eecad60ca0729f3ea7490a329b737fb9ab1c936bfb085620f623"
       },
       "square": {
         "path": "reports/phase-a1/browser/screenshots/square.png",
-        "bytes": 137578,
-        "sha256": "c8579e88992fe19dfa04f05d8bbdb6a5fac456465a1c75c361cbb044efb2e8e5"
+        "bytes": 137455,
+        "sha256": "35679fe025beb0953c0918d70a32270617848f222da977cef85219fed9f2b80d"
       },
       "arcade": {
         "path": "reports/phase-a1/browser/screenshots/arcade.png",
-        "bytes": 139022,
-        "sha256": "cf80491343239650c9a595f896cef09ed7335a66584d63ef5bb933ba181fb090"
+        "bytes": 139017,
+        "sha256": "a7fdbb84adce74e4b7f5b95f2a6838b48247d3e05b71f946913bbea5a1894b12"
       },
       "city": {
         "path": "reports/phase-a1/browser/screenshots/city.png",
-        "bytes": 130298,
-        "sha256": "85f07b6838d79189dc239c7e8dea53dd23f91c0567e373656937733931ff90e2"
+        "bytes": 130356,
+        "sha256": "9b4c964298c30d732bf7527c94ac4d001f19afcdea797ca346deb901d7407ca7"
       },
       "cafe": {
         "path": "reports/phase-a1/browser/screenshots/cafe.png",
-        "bytes": 143299,
-        "sha256": "77e8cea6cc61ef4458bde2e88a4e9f3c71832e02fcae414352b58eb1f68f87fe"
+        "bytes": 143219,
+        "sha256": "ba969ad96844319432ef25bb676f396f7cf81d822d878672d9d861eaa5713366"
       },
       "hotel": {
         "path": "reports/phase-a1/browser/screenshots/hotel.png",
-        "bytes": 138538,
-        "sha256": "37b94de5755563ebc0d035a52f2be599f157f895269d8418b4ef4a6a4d4cbcc1"
+        "bytes": 138403,
+        "sha256": "9f314095d9d95639de037cf6cc6c6a728b54c551293ddaac7a8ebe283cf5f9a4"
       },
       "library": {
         "path": "reports/phase-a1/browser/screenshots/library.png",
-        "bytes": 142393,
-        "sha256": "4d8772540e4b53876e8bc4f86388e2f7cdb8faeb4abe3fe190d39ee9fb8e7768"
+        "bytes": 142471,
+        "sha256": "391fd71eefce67fd49decd2380f7082c42d0683ff07e082dfda9bae4d64eea05"
       },
       "home": {
         "path": "reports/phase-a1/browser/screenshots/home.png",
-        "bytes": 145683,
-        "sha256": "c465b959969da0db51337b736193760852afb56eca380885de21a9d4f713b5dd"
+        "bytes": 145762,
+        "sha256": "72a679e941443b0e92267b71b85e09336350c6f93838317e97fea2e6407e70d5"
       }
     }
   },
   "endingScreenshot": {
     "path": "reports/phase-a1/browser/native-ending.png",
-    "bytes": 199676,
-    "sha256": "0025e4585d965bb3cec009cae94cdcc75e09f23d81a8f3aeb6aba6bd0d38ab4a"
+    "bytes": 199701,
+    "sha256": "e91a7a11ee09b64219392c471dc848d86613a86ca6608a00bba6f5f24aa08a26"
   },
   "isolatedContext": {
     "storageIsolated": true,
@@ -1001,7 +1001,7 @@
     "runtime": {
       "runtime": "native",
       "disposed": false,
-      "revision": 3322,
+      "revision": 3287,
       "counters": {
         "sessions": 1,
         "saveWriters": 1,
@@ -1016,12 +1016,12 @@
   },
   "screenshot": {
     "path": "reports/phase-a1/browser/native-exploration.png",
-    "bytes": 145476,
-    "sha256": "344eedc2e6afa6133c8ec34ed3a317714caeeeac57f9b0f51fe8293124cbeaec"
+    "bytes": 145634,
+    "sha256": "5960eb09c6122b56f3322322229e446d40e3e8a7806bd227cc68b210a975cbbc"
   },
   "revisions": {
     "title": 0,
-    "live": 20717
+    "live": 20599
   },
   "counters": {
     "live": {
@@ -1045,33 +1045,33 @@
       "timers": 0
     }
   },
-  "finalHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 20717",
+  "finalHud": "Day 1 · Morning · sunny · Your Room · $40 · C0 I0 F0 · rev 20599",
   "requests": [
     {
-      "url": "http://127.0.0.1:64366/?seed=15",
+      "url": "http://127.0.0.1:62124/?seed=15",
       "type": "document"
     },
     {
-      "url": "http://127.0.0.1:64366/assets/main-B4D4nJbR.js",
+      "url": "http://127.0.0.1:62124/assets/main-B4D4nJbR.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:64366/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "url": "http://127.0.0.1:62124/assets/modulepreload-polyfill-P2Xu9kJm.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:64366/assets/main-B4iVC5Ku.css",
+      "url": "http://127.0.0.1:62124/assets/main-B4iVC5Ku.css",
       "type": "stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64366/assets/createNativeGame-Cuj3Kf0h.js",
+      "url": "http://127.0.0.1:62124/assets/createNativeGame-Cuj3Kf0h.js",
       "type": "script"
     },
     {
-      "url": "http://127.0.0.1:64366/assets/createGame-DxaPsYwB.js",
+      "url": "http://127.0.0.1:62124/assets/createGame-DxaPsYwB.js",
       "type": "script"
     }
   ],
-  "finishedAt": "2026-12-09T14:35:08.477Z",
+  "finishedAt": "2026-12-09T14:49:58.117Z",
   "ok": true
 }

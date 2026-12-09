@@ -14,7 +14,7 @@ Machine summary: `reports/phase-a1/final.json`. Per-step evidence:
 | Field | Value |
 | --- | --- |
 | Milestone / task | Phase A.1 Wave 5 — A.1.08.04 final handoff (A.1.08.01, .02, .03 included) |
-| Baseline / current revision | V2 baseline pinned in R00; branch `renaissance/phase-a1`, commit `593a94e`, tree `af4a7da9e0caf30864d8ecd631f6a7515dae699c` at verification |
+| Baseline / current revision | V2 baseline pinned in R00; branch `renaissance/phase-a1`, commit `70e0459`, tree `be9e3b4dac66cebabffa16299eabccb8a10c0525` at verification |
 | Status | `A1_INCOMPLETE` (A1-5 PARTIAL, G-A8 NEEDS_REVIEW); local only, not pushed, not merged |
 | What changed (why) | `foundation/tools/verify/phase-a1.ts` + `foundation/package.json` scripts (`verify:core`, `verify:phase-a1`); `src/main.ts` accepts `/?seed=<n>` (existing tests-only seed option) so browser runs are deterministic; `tests/integration/native-game.mjs` pins seed 15, re-plans interaction paths and reports a failure probe; `docs/PHASE_B_HANDOFF.md`; `docs/ROLLBACK.md`; `docs/BUILD_AND_TEST.md`, `docs/ENVIRONMENT.md` updated to the real commands; `reports/phase-a1/verification/{core,phase-a1,clean-checkout}.{json,md}`; this report and `final.json` |
 | Behavior preserved / deliberate differences | Legacy content and V2 `data/`, `js/`, `vendor/`, `tools/` untouched; parity oracle unchanged; the native runtime is the default route and legacy stays reachable at `/?mode=legacy` and `/legacy/artifact.html` |
@@ -84,7 +84,7 @@ Totals: 380 Vitest cases, 147 `node:test` cases, 62 save-compatibility checks, 1
 | A1-5 Parity, route qualification and coverage | **PARTIAL** | 24 parity tests pass; coverage below declared target |
 | A1-6 Browser E2E, lifecycle and network isolation | PASS | legacy 20, native 109, lifecycle 6 checks; no CDN |
 | A1-7 Asset qualification and 11-map gap plan | PASS | 22/22 classified, budget + gap plan present; no aesthetic signoff |
-| A1-8 Clean checkout reproduction and strict aggregate | PASS | fresh worktree at `593a94e`, `verify:core` exit 0, removed |
+| A1-8 Clean checkout reproduction and strict aggregate | PASS | fresh worktree at `70e0459`, `verify:core` exit 0, removed |
 
 ## Gate matrix — G-A0 … G-A10 (Section 7.2)
 
@@ -130,9 +130,9 @@ SwiftShader preview captures only prove decoder compatibility.
 
 ## Clean checkout reproduction (A.1.08.01)
 
-Fresh detached worktree at `593a94e` (909 tracked files, clean `git status`), then `npm ci` in
+Fresh detached worktree at `70e0459` (921 tracked files, clean `git status`), then `npm ci` in
 `foundation` and in `tools/migration` (both lockfiles unchanged), then `npm run verify:core` →
-exit **0**, all 11 steps PASS (46 s). Worktree removed with `git worktree remove --force` +
+exit **0**, all 11 steps PASS (65 s). Worktree removed with `git worktree remove --force` +
 `git worktree prune`; `git worktree list` shows only the five pre-existing worktrees.
 
 Two prerequisites a bare checkout does not satisfy (A1-REPRO-01): `tools/migration` needs its own

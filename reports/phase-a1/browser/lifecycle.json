@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "milestone": "A1.06",
-  "generatedAt": "2026-12-09T14:35:24.349Z",
+  "generatedAt": "2026-12-09T14:50:12.543Z",
   "cycles": 10,
   "mapChanges": 20,
   "counters": {
@@ -14,7 +14,7 @@
     "animationFrames": 1,
     "timers": 0
   },
-  "revision": 1436,
+  "revision": 1286,
   "checks": [
     {
       "name": "first start reaches Home",

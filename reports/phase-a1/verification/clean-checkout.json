@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "kind": "clean-checkout-reproduction",
   "milestone": "A.1.08.01",
-  "generatedAt": "2026-12-09T13:32:13.631Z",
+  "generatedAt": "2026-12-09T14:45:25.385Z",
+  "commit": "70e04596b60647ab3988e9dca4fc7f8b364fd5bf",
   "host": {
     "platform": "win32",
     "osRelease": "10.0.26300",
@@ -14,9 +15,9 @@
     "path": "D:/gem-phase-a1-clean",
     "createdWith": "git worktree add --detach /d/gem-phase-a1-clean HEAD",
     "branch": "detached HEAD",
-    "commit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
-    "tree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
-    "trackedFiles": 909,
+    "commit": "70e04596b60647ab3988e9dca4fc7f8b364fd5bf",
+    "tree": "be9e3b4dac66cebabffa16299eabccb8a10c0525",
+    "trackedFiles": 921,
     "statusAtStart": [],
     "cleanAtStart": true
   },
@@ -26,7 +27,7 @@
       "cwd": "foundation",
       "command": "npm ci",
       "exitCode": 0,
-      "seconds": 4,
+      "seconds": 6,
       "lockfileUnchanged": true,
       "note": "88 packages from package-lock.json"
     },
@@ -63,75 +64,75 @@
     "command": "npm run verify:core",
     "profile": "core",
     "exitCode": 0,
-    "elapsedMs": 45964,
+    "elapsedMs": 63211,
     "evidenceCopiedFrom": "reports/phase-a1/verification/core.json",
-    "evidenceSha256": "9386d05eec32e04698496a3820126555db5dec58d2d3586d849f401212d99e91",
+    "evidenceSha256": "90325169cd57020f09bb356d95e47b1daf699fc8c9b88395b7bbb14f44e6e160",
     "steps": [
       {
         "id": "typecheck",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 7750
+        "elapsedMs": 10862
       },
       {
         "id": "lint",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 915
+        "elapsedMs": 1203
       },
       {
         "id": "arch:check",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1158
+        "elapsedMs": 1560
       },
       {
         "id": "test",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 14599
+        "elapsedMs": 20554
       },
       {
         "id": "test:parity",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 6990
+        "elapsedMs": 9547
       },
       {
         "id": "test:legacy",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 4753
+        "elapsedMs": 6586
       },
       {
         "id": "content:validate",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1624
+        "elapsedMs": 1989
       },
       {
         "id": "test:save:browser",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 2994
+        "elapsedMs": 4007
       },
       {
         "id": "test:assets",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1985
+        "elapsedMs": 2530
       },
       {
         "id": "verify:assets",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 2225
+        "elapsedMs": 3105
       },
       {
         "id": "build",
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 963
+        "elapsedMs": 1257
       }
     ],
     "gates": [
@@ -177,8 +178,8 @@
       },
       {
         "id": "A1-8",
-        "status": "NOT_RUN",
-        "reason": "no clean-checkout evidence recorded; run the A.1.08.01 procedure"
+        "status": "PASS",
+        "reason": "clean checkout PASS; tested unknown, HEAD 70e04596b60647ab3988e9dca4fc7f8b364fd5bf"
       }
     ],
     "assets": {
@@ -223,6 +224,6 @@
   "result": {
     "status": "PASS",
     "exitCode": 0,
-    "reason": "fresh worktree at 593a94eb5a77c6238803c7a28c77fbce8f2e743f reproduced verify:core PASS with both lockfile-pinned installs and the two pinned untracked historical artifacts; the worktree was removed afterwards"
+    "reason": "fresh worktree at 70e04596b60647ab3988e9dca4fc7f8b364fd5bf reproduced verify:core PASS with both lockfile-pinned installs and the two pinned untracked historical artifacts; the worktree was removed afterwards"
   }
 }

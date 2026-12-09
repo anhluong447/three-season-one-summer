@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "phase-a1-final",
   "milestone": "A.1.08.04",
-  "generatedAt": "2026-12-09T14:36:26.020Z",
+  "generatedAt": "2026-12-09T14:50:30.773Z",
   "repository": {
     "branch": "renaissance/phase-a1",
-    "headCommit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
-    "headTree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "headCommit": "70e04596b60647ab3988e9dca4fc7f8b364fd5bf",
+    "headTree": "be9e3b4dac66cebabffa16299eabccb8a10c0525",
     "localOnly": true,
     "pushed": false,
     "mergedToMain": false
@@ -319,8 +319,8 @@
   },
   "cleanCheckout": {
     "path": "reports/phase-a1/verification/clean-checkout.json",
-    "commit": "593a94eb5a77c6238803c7a28c77fbce8f2e743f",
-    "tree": "af4a7da9e0caf30864d8ecd631f6a7515dae699c",
+    "commit": "70e04596b60647ab3988e9dca4fc7f8b364fd5bf",
+    "tree": "be9e3b4dac66cebabffa16299eabccb8a10c0525",
     "status": "PASS",
     "exitCode": 0,
     "worktreeRemoved": true,
@@ -347,80 +347,80 @@
       "typecheck": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 10483
+        "elapsedMs": 9790
       },
       "lint": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1193
+        "elapsedMs": 1047
       },
       "arch:check": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1553
+        "elapsedMs": 1331
       },
       "test": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 18470
+        "elapsedMs": 16655
       },
       "test:parity": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 8996
+        "elapsedMs": 8143
       },
       "test:legacy": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 5883
+        "elapsedMs": 5160
       },
       "content:validate": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1882
+        "elapsedMs": 1896
       },
       "test:save:browser": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 4544
+        "elapsedMs": 3469
       },
       "test:assets": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 2801
+        "elapsedMs": 2052
       },
       "verify:assets": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 2927
+        "elapsedMs": 2626
       },
       "build": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 1272
+        "elapsedMs": 1179
       },
       "test:coverage": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 13432
+        "elapsedMs": 11707
       },
       "test:e2e:legacy": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 10232
+        "elapsedMs": 10287
       },
       "test:e2e:native": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 194560
+        "elapsedMs": 192727
       },
       "test:lifecycle": {
         "status": "PASS",
         "exitCode": 0,
-        "elapsedMs": 16082
+        "elapsedMs": 14624
       }
     },
-    "elapsedMs": 294330
+    "elapsedMs": 282709
   },
   "knownGaps": [
     {

@@ -1,7 +1,7 @@
 # verification-aggregate — phase-a1
 
-Generated 2026-12-09T14:35:24.605Z by `npm run verify:phase-a1`.
-Branch `renaissance/phase-a1`, commit `593a94eb5a77c6238803c7a28c77fbce8f2e743f`, tree `af4a7da9e0caf30864d8ecd631f6a7515dae699c`, worktree dirty (52 path(s) recorded).
+Generated 2026-12-09T14:50:12.794Z by `npm run verify:phase-a1`.
+Branch `renaissance/phase-a1`, commit `70e04596b60647ab3988e9dca4fc7f8b364fd5bf`, tree `be9e3b4dac66cebabffa16299eabccb8a10c0525`, worktree dirty (42 path(s) recorded).
 
 ## Environment
 
@@ -20,21 +20,21 @@ Branch `renaissance/phase-a1`, commit `593a94eb5a77c6238803c7a28c77fbce8f2e743f`
 
 | step | status | exit | elapsed | evidence | reason |
 | --- | --- | --- | --- | --- | --- |
-| typecheck | PASS | 0 | 10483 ms | — | — |
-| lint | PASS | 0 | 1193 ms | — | — |
-| arch:check | PASS | 0 | 1553 ms | — | — |
-| test | PASS | 0 | 18470 ms | — | — |
-| test:parity | PASS | 0 | 8996 ms | — | — |
-| test:legacy | PASS | 0 | 5883 ms | — | — |
-| content:validate | PASS | 0 | 1882 ms | — | — |
-| test:save:browser | PASS | 0 | 4544 ms | — | — |
-| test:assets | PASS | 0 | 2801 ms | — | — |
-| verify:assets | PASS | 0 | 2927 ms | reports/phase-a1/assets/qualification.json | — |
-| build | PASS | 0 | 1272 ms | foundation/dist/index.html | — |
-| test:coverage | PASS | 0 | 13432 ms | reports/phase-a1/parity/coverage-summary.json | — |
-| test:e2e:legacy | PASS | 0 | 10232 ms | reports/phase-a1/browser/legacy-e2e.json | — |
-| test:e2e:native | PASS | 0 | 194560 ms | reports/phase-a1/browser/native-e2e.json | — |
-| test:lifecycle | PASS | 0 | 16082 ms | reports/phase-a1/browser/lifecycle.json | — |
+| typecheck | PASS | 0 | 9790 ms | — | — |
+| lint | PASS | 0 | 1047 ms | — | — |
+| arch:check | PASS | 0 | 1331 ms | — | — |
+| test | PASS | 0 | 16655 ms | — | — |
+| test:parity | PASS | 0 | 8143 ms | — | — |
+| test:legacy | PASS | 0 | 5160 ms | — | — |
+| content:validate | PASS | 0 | 1896 ms | — | — |
+| test:save:browser | PASS | 0 | 3469 ms | — | — |
+| test:assets | PASS | 0 | 2052 ms | — | — |
+| verify:assets | PASS | 0 | 2626 ms | reports/phase-a1/assets/qualification.json | — |
+| build | PASS | 0 | 1179 ms | foundation/dist/index.html | — |
+| test:coverage | PASS | 0 | 11707 ms | reports/phase-a1/parity/coverage-summary.json | — |
+| test:e2e:legacy | PASS | 0 | 10287 ms | reports/phase-a1/browser/legacy-e2e.json | — |
+| test:e2e:native | PASS | 0 | 192727 ms | reports/phase-a1/browser/native-e2e.json | — |
+| test:lifecycle | PASS | 0 | 14624 ms | reports/phase-a1/browser/lifecycle.json | — |
 
 ## Gates
 
@@ -48,7 +48,7 @@ Branch `renaissance/phase-a1`, commit `593a94eb5a77c6238803c7a28c77fbce8f2e743f`
 | A1-5 | Parity, route qualification and coverage | PARTIAL | 2 step(s) passed: test:parity, test:coverage; coverage statements 80.92% (target 90%), branches 67.55% (target 85%); coverage statements 80.92% (target 90%), branches 67.55% (target 85%) |
 | A1-6 | Browser E2E, lifecycle and network isolation | PASS | 3 step(s) passed: test:e2e:legacy, test:e2e:native, test:lifecycle |
 | A1-7 | Asset qualification and 11-map gap plan | PASS | 2 step(s) passed: test:assets, verify:assets; 22 assets classified against 22 manifest entries; aestheticApproval NEEDS_REVIEW is not a mechanical PASS |
-| A1-8 | Clean checkout reproduction and strict aggregate | PASS | clean checkout PASS; tested unknown, HEAD 593a94eb5a77c6238803c7a28c77fbce8f2e743f |
+| A1-8 | Clean checkout reproduction and strict aggregate | PASS | clean checkout PASS; matches HEAD |
 
 ## Coverage
 

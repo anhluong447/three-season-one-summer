@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T14:31:53.841Z",
+  "generatedAt": "2026-12-09T14:46:45.317Z",
   "status": "PASS",
   "shell": {
     "dist": "foundation/dist",
@@ -37,9 +37,9 @@
         "title": "Three Seasons: One Summer",
         "overlayHidden": true,
         "frame": {
-          "src": "http://127.0.0.1:61435/legacy/artifact.html",
-          "origin": "http://127.0.0.1:61435",
-          "topOrigin": "http://127.0.0.1:61435",
+          "src": "http://127.0.0.1:60756/legacy/artifact.html",
+          "origin": "http://127.0.0.1:60756",
+          "topOrigin": "http://127.0.0.1:60756",
           "focused": true
         }
       }
@@ -48,9 +48,9 @@
       "name": "shell focuses the game frame after ready",
       "status": "PASS",
       "detail": {
-        "src": "http://127.0.0.1:61435/legacy/artifact.html",
-        "origin": "http://127.0.0.1:61435",
-        "topOrigin": "http://127.0.0.1:61435",
+        "src": "http://127.0.0.1:60756/legacy/artifact.html",
+        "origin": "http://127.0.0.1:60756",
+        "topOrigin": "http://127.0.0.1:60756",
         "focused": true
       }
     },
@@ -119,8 +119,8 @@
       "name": "fullscreen does not change gameplay state",
       "status": "PASS",
       "detail": {
-        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1274611733}",
-        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1274611733}"
+        "beforeFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1275503823}",
+        "afterFullscreen": "{\"p\":\"Alex\",\"d\":1,\"l\":{\"map\":\"home\",\"x\":5,\"y\":6,\"dir\":\"up\",\"fpCamera\":{\"map\":\"home\",\"yaw\":0.24497866312686511,\"pitch\":0}},\"r\":1275503823}"
       }
     },
     {
@@ -182,8 +182,8 @@
       "status": "PASS",
       "detail": {
         "focused": true,
-        "origin": "http://127.0.0.1:61435",
-        "topOrigin": "http://127.0.0.1:61435",
+        "origin": "http://127.0.0.1:60756",
+        "topOrigin": "http://127.0.0.1:60756",
         "titleRows": [
           "Trò chơi mới",
           "Tiếp tục",
@@ -253,40 +253,40 @@
   "results": {
     "screenshot": {
       "path": "reports/phase-a/r01/bridge/shell-exploration.png",
-      "bytes": 527042
+      "bytes": 527194
     },
     "console": [],
     "requests": [
       {
-        "url": "http://127.0.0.1:61435/?mode=legacy",
+        "url": "http://127.0.0.1:60756/?mode=legacy",
         "type": "Document"
       },
       {
-        "url": "http://127.0.0.1:61435/assets/main-B4D4nJbR.js",
+        "url": "http://127.0.0.1:60756/assets/main-B4D4nJbR.js",
         "type": "Script"
       },
       {
-        "url": "http://127.0.0.1:61435/assets/modulepreload-polyfill-P2Xu9kJm.js",
+        "url": "http://127.0.0.1:60756/assets/modulepreload-polyfill-P2Xu9kJm.js",
         "type": "Script"
       },
       {
-        "url": "http://127.0.0.1:61435/assets/main-B4iVC5Ku.css",
+        "url": "http://127.0.0.1:60756/assets/main-B4iVC5Ku.css",
         "type": "Stylesheet"
       },
       {
-        "url": "http://127.0.0.1:61435/assets/createShell-BI7bbSPg.js",
+        "url": "http://127.0.0.1:60756/assets/createShell-BI7bbSPg.js",
         "type": "Script"
       },
       {
-        "url": "http://127.0.0.1:61435/assets/createGame-DxaPsYwB.js",
+        "url": "http://127.0.0.1:60756/assets/createGame-DxaPsYwB.js",
         "type": "Script"
       },
       {
-        "url": "http://127.0.0.1:61435/favicon.ico",
+        "url": "http://127.0.0.1:60756/favicon.ico",
         "type": "Other"
       },
       {
-        "url": "http://127.0.0.1:61435/legacy/artifact.html",
+        "url": "http://127.0.0.1:60756/legacy/artifact.html",
         "type": "Document"
       },
       {
@@ -318,7 +318,7 @@
         "type": "Image"
       },
       {
-        "url": "http://127.0.0.1:61435/favicon.ico",
+        "url": "http://127.0.0.1:60756/favicon.ico",
         "type": "Other"
       },
       {
@@ -330,7 +330,7 @@
         "type": "Image"
       },
       {
-        "url": "http://127.0.0.1:61435/legacy/artifact.html",
+        "url": "http://127.0.0.1:60756/legacy/artifact.html",
         "type": "Document"
       },
       {
@@ -362,7 +362,7 @@
       "records": 36
     },
     "finalStatus": {
-      "text": "Exploring · Day 1 · Buổi sáng · Phòng Của Bạn",
+      "text": "Title screen · Day 1 · Buổi sáng · Phòng Của Bạn",
       "phase": "ready",
       "tone": "ready"
     },
@@ -376,35 +376,35 @@
   "console": [],
   "requests": [
     {
-      "url": "http://127.0.0.1:61435/?mode=legacy",
+      "url": "http://127.0.0.1:60756/?mode=legacy",
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:61435/assets/main-B4D4nJbR.js",
+      "url": "http://127.0.0.1:60756/assets/main-B4D4nJbR.js",
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:61435/assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "url": "http://127.0.0.1:60756/assets/modulepreload-polyfill-P2Xu9kJm.js",
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:61435/assets/main-B4iVC5Ku.css",
+      "url": "http://127.0.0.1:60756/assets/main-B4iVC5Ku.css",
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:61435/assets/createShell-BI7bbSPg.js",
+      "url": "http://127.0.0.1:60756/assets/createShell-BI7bbSPg.js",
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:61435/assets/createGame-DxaPsYwB.js",
+      "url": "http://127.0.0.1:60756/assets/createGame-DxaPsYwB.js",
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:61435/favicon.ico",
+      "url": "http://127.0.0.1:60756/favicon.ico",
       "type": "Other"
     },
     {
-      "url": "http://127.0.0.1:61435/legacy/artifact.html",
+      "url": "http://127.0.0.1:60756/legacy/artifact.html",
       "type": "Document"
     },
     {
@@ -436,7 +436,7 @@
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:61435/favicon.ico",
+      "url": "http://127.0.0.1:60756/favicon.ico",
       "type": "Other"
     },
     {
@@ -448,7 +448,7 @@
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:61435/legacy/artifact.html",
+      "url": "http://127.0.0.1:60756/legacy/artifact.html",
       "type": "Document"
     },
     {
